@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "resorts": {
   "badger-pass": {
    "maps": [
@@ -522,12 +522,12 @@
   "echo-mountain": {
    "maps": [
     {
-     "id": 26841,
-     "year": 2022,
-     "img": "https://files.skimap.org/6yjtvx4rulfd6o3ew0lkj5j9tf4f",
-     "avif": "https://files.skimap.org/1gnzgla1mxodxiwhtay252i0izgb 800w, https://files.skimap.org/8w3tlixatreggtkwwkc0ie6lq7lz 1200w",
+     "id": 49504,
+     "year": 2026,
+     "img": "https://files.skimap.org/py0lbhoz8pfr8tnv119ksvn4ciep",
+     "avif": "https://files.skimap.org/58pypvjx5huatizzo70h7z7vp249 800w, https://files.skimap.org/dnofs7x2vrhtvuqpisphmlkxhln6 1200w",
      "w": 1000,
-     "h": 578,
+     "h": 697,
      "artist": null,
      "area": 1034
     }
@@ -720,13 +720,13 @@
   "steamboat": {
    "maps": [
     {
-     "id": 46358,
+     "id": 49823,
      "year": 2026,
-     "img": "https://files.skimap.org/dy4bmjvfsqyzjnyf0vp53cx1ubn3",
-     "avif": "https://files.skimap.org/mrrcfm43427i47lzi672s1787s6u 800w, https://files.skimap.org/p066ttba5ww8l4tmlayh7arotmfm 1200w",
+     "img": "https://files.skimap.org/95qipiiyrzwd7156z4z4yp4usa6t",
+     "avif": "https://files.skimap.org/6zsp5asfb42k0b7c6rc2zjs89jbb 800w, https://files.skimap.org/ztkeltugmwzzj9iycrrgspi5ol8x 1200w",
      "w": 1000,
-     "h": 703,
-     "artist": "Stefan Bast",
+     "h": 754,
+     "artist": null,
      "area": 500
     }
    ]
@@ -958,6 +958,16 @@
      "h": 656,
      "artist": "James Niehues",
      "area": 228
+    },
+    {
+     "id": 49661,
+     "year": 2026,
+     "img": "https://files.skimap.org/j44x3l9ttysjp2ayrl6n80zhm6wf",
+     "avif": "https://files.skimap.org/98x4xy55qpdt70odfzyhixygamkc 800w, https://files.skimap.org/8sgar93db8hchsm2qpn671thfs71 1200w",
+     "w": 1000,
+     "h": 667,
+     "artist": null,
+     "area": 228
     }
    ]
   },
@@ -1006,12 +1016,12 @@
   "sundance": {
    "maps": [
     {
-     "id": 42894,
-     "year": 2025,
-     "img": "https://files.skimap.org/rta543pxxdcqn4ovdvhf37wfcbqd",
-     "avif": "https://files.skimap.org/i2kjp06joym47tk1id5pav8hxml5 800w, https://files.skimap.org/nz4fgi7vct6fgjad52ywoge25who 1200w",
+     "id": 49551,
+     "year": 2026,
+     "img": "https://files.skimap.org/eb1iyf38z9rm9h1gytnqxa7qt9eq",
+     "avif": "https://files.skimap.org/zs64sarsa8w3ugv1c9f8b1m0bt98 800w, https://files.skimap.org/4zxld3y7vzhxlehf3mqic4ivba6p 1200w",
      "w": 1000,
-     "h": 1286,
+     "h": 1313,
      "artist": null,
      "area": 230
     }
@@ -1020,13 +1030,13 @@
   "whistler": {
    "maps": [
     {
-     "id": 36017,
-     "year": 2025,
-     "img": "https://files.skimap.org/qjqd36zjgm8bxb2s59nop7uzygx4",
-     "avif": "https://files.skimap.org/b1ov8dpz9xgyyb64odtcda0qmwmv 800w, https://files.skimap.org/7aa1sa95oxv7xny8wbhz4vo0f32t 1200w",
+     "id": 49838,
+     "year": 2026,
+     "img": "https://files.skimap.org/9bd107oujcair8j317z6hswgdxme",
+     "avif": "https://files.skimap.org/2348r86rnoiq2vsl8punh8ro1j1w 800w, https://files.skimap.org/p494ftg5kvxsfevfvkntbchqm5eo 1200w",
      "w": 1000,
      "h": 703,
-     "artist": "James Niehues",
+     "artist": null,
      "area": 28
     }
    ]
