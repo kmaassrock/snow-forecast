@@ -43,7 +43,12 @@ async function publish(msg) {
   const r = await fetch(`${SITE}data/upcoming.json`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`upcoming.json ${r.status}`);
   const up = await r.json();
-  if (Date.now() - Date.parse(up.generated) > 8 * 3600e3) throw new Error(`upcoming.json is stale (${up.generated})`);
+  // GitHub often skips the 3-hourly site rebuild, so the list can be hours old. Past 12 h,
+  // skip this run with a warning instead of failing (a failure emails the owner every time).
+  if (Date.now() - Date.parse(up.generated) > 12 * 3600e3) {
+    console.log(`::warning::upcoming.json is stale (${up.generated}); skipping channel alerts this run`);
+    return;
+  }
 
   const state = readJSON(STATE_FILE) || {};
   const send = !!process.env.SEND;
