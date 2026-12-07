@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "resorts": {
   "badger-pass": {
    "maps": [
@@ -372,7 +372,7 @@
      "avif": "https://files.skimap.org/4nq9wmpbmkdt5y2pc2ko49s3jxn8 800w, https://files.skimap.org/d8t1hk855f0wqvz38sd2m1iuthbz 1200w",
      "w": 1000,
      "h": 541,
-     "artist": null,
+     "artist": "James Niehues",
      "area": 543
     }
    ]
@@ -660,7 +660,7 @@
      "avif": "https://files.skimap.org/b8442z3xrfk4q8qvhya4x28tek5u 800w, https://files.skimap.org/a3wnu1q458wqtd2e7npzvqdtkbdy 1200w",
      "w": 1000,
      "h": 596,
-     "artist": null,
+     "artist": "James Niehues",
      "area": 518
     },
     {
@@ -1016,13 +1016,13 @@
   "sundance": {
    "maps": [
     {
-     "id": 49551,
+     "id": 50152,
      "year": 2026,
-     "img": "https://files.skimap.org/eb1iyf38z9rm9h1gytnqxa7qt9eq",
-     "avif": "https://files.skimap.org/zs64sarsa8w3ugv1c9f8b1m0bt98 800w, https://files.skimap.org/4zxld3y7vzhxlehf3mqic4ivba6p 1200w",
+     "img": "https://files.skimap.org/wu749bjyutqmbsy8a5ximkwvwywg",
+     "avif": "https://files.skimap.org/p4kdyl4l5a66k8td3ofybr1zxz2a 800w, https://files.skimap.org/6q4mjs18ftsso2y3efc4e3gs151x 1200w",
      "w": 1000,
-     "h": 1313,
-     "artist": null,
+     "h": 1323,
+     "artist": "Rad Smith",
      "area": 230
     }
    ]
