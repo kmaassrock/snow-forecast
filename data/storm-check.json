@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "stations": {
   "356:CA:SNTL": [
    {
@@ -26,7 +26,7 @@
     "measuredIn": 21,
     "waterIn": 3.6,
     "ratio": 6,
-    "ahead1In": 20,
+    "ahead1In": 19.9,
     "ahead3In": 17.3
    },
    {
@@ -73,7 +73,7 @@
     "measuredIn": 25,
     "waterIn": 4.6,
     "ratio": 6,
-    "ahead1In": 24.7,
+    "ahead1In": 24.6,
     "ahead3In": 20.3
    },
    {
@@ -92,7 +92,7 @@
     "waterIn": 1.8,
     "ratio": 6.7,
     "ahead1In": 10.8,
-    "ahead3In": 11.4
+    "ahead3In": 11.3
    }
   ],
   "518:CA:SNTL": [
@@ -121,7 +121,7 @@
     "waterIn": 2.5,
     "ratio": 6,
     "ahead1In": 15.9,
-    "ahead3In": 13.3
+    "ahead3In": 13.2
    },
    {
     "from": "2026-11-16",
@@ -185,7 +185,7 @@
     "measuredIn": 8,
     "waterIn": 2.1,
     "ratio": 6,
-    "ahead1In": 10.4,
+    "ahead1In": 10.3,
     "ahead3In": 10.9
    }
   ],
@@ -262,7 +262,7 @@
     "waterIn": 2.8,
     "ratio": 7.5,
     "ahead1In": 17.7,
-    "ahead3In": 15.4
+    "ahead3In": 15.3
    },
    {
     "from": "2026-11-16",
@@ -308,8 +308,8 @@
     "measuredIn": 27,
     "waterIn": 5.9,
     "ratio": 6,
-    "ahead1In": 31.2,
-    "ahead3In": 24.8
+    "ahead1In": 31.1,
+    "ahead3In": 24.7
    },
    {
     "from": "2026-11-13",
@@ -367,7 +367,7 @@
     "waterIn": 1.2,
     "ratio": 10.8,
     "ahead1In": 9.7,
-    "ahead3In": 7.5
+    "ahead3In": 7.4
    },
    {
     "from": "2026-11-21",
@@ -504,7 +504,7 @@
     "measuredIn": 0,
     "waterIn": 0.3,
     "ratio": 6,
-    "ahead1In": 2.2,
+    "ahead1In": 2.1,
     "ahead3In": 4.6
    },
    {
@@ -553,7 +553,7 @@
     "measuredIn": 9,
     "waterIn": 1.1,
     "ratio": 8.2,
-    "ahead1In": 7.5,
+    "ahead1In": 7.4,
     "ahead3In": 5.6
    },
    {
@@ -574,7 +574,7 @@
     "waterIn": 0.5,
     "ratio": 8,
     "ahead1In": 4.6,
-    "ahead3In": 3
+    "ahead3In": 2.9
    },
    {
     "from": "2026-11-23",
@@ -679,7 +679,7 @@
     "waterIn": 0.5,
     "ratio": 10,
     "ahead1In": 5.4,
-    "ahead3In": 5.8
+    "ahead3In": 5.7
    },
    {
     "from": "2026-11-17",
@@ -747,8 +747,8 @@
     "measuredIn": 11,
     "waterIn": 1.5,
     "ratio": 7.3,
-    "ahead1In": 11.1,
-    "ahead3In": 10.9
+    "ahead1In": 11,
+    "ahead3In": 10.8
    },
    {
     "from": "2026-11-17",
@@ -874,7 +874,7 @@
     "measuredIn": 11,
     "waterIn": 1.5,
     "ratio": 7.3,
-    "ahead1In": 10.9,
+    "ahead1In": 10.8,
     "ahead3In": null
    },
    {
@@ -902,7 +902,7 @@
     "waterIn": 1.3,
     "ratio": 9.2,
     "ahead1In": 10.7,
-    "ahead3In": 11.7
+    "ahead3In": 11.6
    },
    {
     "from": "2026-11-17",
@@ -997,7 +997,7 @@
     "measuredIn": 14,
     "waterIn": 2,
     "ratio": 7,
-    "ahead1In": 7.9,
+    "ahead1In": 7.8,
     "ahead3In": 8.6
    },
    {
@@ -1094,7 +1094,7 @@
     "waterIn": 3.5,
     "ratio": 6,
     "ahead1In": 19.4,
-    "ahead3In": 16.9
+    "ahead3In": 16.8
    },
    {
     "from": "2026-11-14",
@@ -1142,7 +1142,7 @@
     "measuredIn": 0,
     "waterIn": 0.5,
     "ratio": 6,
-    "ahead1In": 2.4,
+    "ahead1In": 2.3,
     "ahead3In": 2.2
    },
    {
