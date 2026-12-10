@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "stations": {
   "356:CA:SNTL": [
    {
@@ -26,7 +26,7 @@
     "measuredIn": 21,
     "waterIn": 3.6,
     "ratio": 6,
-    "ahead1In": 19.9,
+    "ahead1In": 20,
     "ahead3In": 17.3
    },
    {
@@ -73,7 +73,7 @@
     "measuredIn": 25,
     "waterIn": 4.6,
     "ratio": 6,
-    "ahead1In": 24.6,
+    "ahead1In": 24.7,
     "ahead3In": 20.3
    },
    {
@@ -147,9 +147,9 @@
     "from": "2026-12-03",
     "to": "2026-12-04",
     "measuredIn": 8,
-    "waterIn": 0.8,
-    "ratio": 10,
-    "ahead1In": 8.1,
+    "waterIn": 1,
+    "ratio": 8,
+    "ahead1In": 6.5,
     "ahead3In": null
    },
    {
@@ -185,7 +185,7 @@
     "measuredIn": 8,
     "waterIn": 2.1,
     "ratio": 6,
-    "ahead1In": 10.3,
+    "ahead1In": 10.4,
     "ahead3In": 10.9
    }
   ],
@@ -308,7 +308,7 @@
     "measuredIn": 27,
     "waterIn": 5.9,
     "ratio": 6,
-    "ahead1In": 31.1,
+    "ahead1In": 31.2,
     "ahead3In": 24.7
    },
    {
@@ -504,7 +504,7 @@
     "measuredIn": 0,
     "waterIn": 0.3,
     "ratio": 6,
-    "ahead1In": 2.1,
+    "ahead1In": 2.2,
     "ahead3In": 4.6
    },
    {
@@ -537,6 +537,15 @@
   ],
   "793:CO:SNTL": [
    {
+    "from": "2026-12-08",
+    "to": "2026-12-08",
+    "measuredIn": 0,
+    "waterIn": 0.3,
+    "ratio": 6,
+    "ahead1In": 0,
+    "ahead3In": 0
+   },
+   {
     "from": "2026-11-26",
     "to": "2026-11-29",
     "measuredIn": 4,
@@ -553,7 +562,7 @@
     "measuredIn": 9,
     "waterIn": 1.1,
     "ratio": 8.2,
-    "ahead1In": 7.4,
+    "ahead1In": 7.5,
     "ahead3In": 5.6
    },
    {
@@ -747,7 +756,7 @@
     "measuredIn": 11,
     "waterIn": 1.5,
     "ratio": 7.3,
-    "ahead1In": 11,
+    "ahead1In": 11.1,
     "ahead3In": 10.8
    },
    {
@@ -874,7 +883,7 @@
     "measuredIn": 11,
     "waterIn": 1.5,
     "ratio": 7.3,
-    "ahead1In": 10.8,
+    "ahead1In": 10.9,
     "ahead3In": null
    },
    {
@@ -997,7 +1006,7 @@
     "measuredIn": 14,
     "waterIn": 2,
     "ratio": 7,
-    "ahead1In": 7.8,
+    "ahead1In": 7.9,
     "ahead3In": 8.6
    },
    {
@@ -1142,7 +1151,7 @@
     "measuredIn": 0,
     "waterIn": 0.5,
     "ratio": 6,
-    "ahead1In": 2.3,
+    "ahead1In": 2.4,
     "ahead3In": 2.2
    },
    {
