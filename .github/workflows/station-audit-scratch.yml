@@ -17,21 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: |
-          cp -r pick pick0
-          sed -i 's/const d = addDay(n, -1);/const d = n, _p = addDay(n, -1);/; s/series\[2\]\[d\]/series[2][_p]/g; s/series\[3\]\[d\]/series[3][_p]/g' pick0/scripts/calibrate.cjs
-          grep -n "_p" pick0/scripts/calibrate.cjs > scratch/shift0.log
-          cd pick0 && CALIBRATE_IDS=mt-shasta,badger-pass,dodge-ridge node scripts/calibrate.cjs >> ../scratch/shift0.log 2>&1 || true
-          cp data/calibration.json ../scratch/calibration-shift0.json
-      - run: cd pick && CALIBRATE_IDS=mt-shasta,badger-pass,dodge-ridge,china-peak,june-mountain,mammoth-mountain node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
       - run: cd pick && timeout 900 node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
-      - run: cd pick && timeout 1200 node scripts/season-normals.cjs > ../scratch/normals.log 2>&1 || true
       - run: |
-          cp pick/data/calibration.json scratch/calibration.json || true
           cp pick/data/upcoming.json scratch/upcoming.json || true
           cp pick/data/cdec.json scratch/cdec.json || true
-          cp pick/data/cdec-history.json scratch/cdec-history.json || true
-          cp pick/data/season-normals.json scratch/season-normals.json || true
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -f scratch/
