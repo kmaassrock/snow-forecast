@@ -1,7 +1,67 @@
-Alpental                         raw 70% → calibrated 100% of observed
-Wrote /home/runner/work/snow-forecast/snow-forecast/data/calibration.json
-pass 1: calibrated 51 -> 52
-Bluewood: fetch failed
-Wrote /home/runner/work/snow-forecast/snow-forecast/data/calibration.json
-pass 2: calibrated 52 -> 52
-No progress on pass 2, stopping this batch.
+Bluewood                         raw 66% → calibrated 100% of observed
+pass 1: ok (53 calibrated)
+Crystal Mountain: fetch failed
+pass 2: crystal-mountain failed, retrying in a minute
+Crystal Mountain                 raw 69% → calibrated 98% of observed
+pass 3: ok (54 calibrated)
+Hurricane Ridge                  raw 89% → calibrated 100% of observed
+pass 4: ok (55 calibrated)
+Loup Loup Ski Bowl               raw 88% → calibrated 100% of observed
+pass 5: ok (56 calibrated)
+Mission Ridge: fetch failed
+pass 6: mission-ridge failed, retrying in a minute
+Mission Ridge                    raw 77% → calibrated 99% of observed
+pass 7: ok (57 calibrated)
+Mt. Baker: fetch failed
+pass 8: mt-baker failed, retrying in a minute
+Mt. Baker                        raw 122% → calibrated 100% of observed
+pass 9: ok (58 calibrated)
+Mt. Spokane: fetch failed
+pass 10: mt-spokane failed, retrying in a minute
+Mt. Spokane                      raw 67% → calibrated 99% of observed
+pass 11: ok (59 calibrated)
+Sitzmark Ski Hill: fetch failed
+pass 12: sitzmark-ski-hill failed, retrying in a minute
+Sitzmark Ski Hill                raw 58% → calibrated 98% of observed
+pass 13: ok (60 calibrated)
+Stevens Pass: fetch failed
+pass 14: stevens-pass failed, retrying in a minute
+Stevens Pass                     raw 85% → calibrated 101% of observed
+pass 15: ok (61 calibrated)
+Summit at Snoqualmie             raw 70% → calibrated 100% of observed
+pass 16: ok (62 calibrated)
+White Pass                       raw 76% → calibrated 100% of observed
+pass 17: ok (63 calibrated)
+Hoodoo: fetch failed
+pass 18: hoodoo failed, retrying in a minute
+Hoodoo                           raw 95% → calibrated 100% of observed
+pass 19: ok (64 calibrated)
+Mount Ashland                    raw 65% → calibrated 99% of observed
+pass 20: ok (65 calibrated)
+Mt. Bachelor: fetch failed
+pass 21: mt-bachelor failed, retrying in a minute
+Mt. Bachelor                     raw 105% → calibrated 99% of observed
+pass 22: ok (66 calibrated)
+Mt. Hood Meadows                 raw 81% → calibrated 100% of observed
+pass 23: ok (67 calibrated)
+Mt. Hood Skibowl: fetch failed
+pass 24: mt-hood-skibowl failed, retrying in a minute
+Mt. Hood Skibowl                 raw 91% → calibrated 99% of observed
+pass 25: ok (68 calibrated)
+Timberline: fetch failed
+pass 26: timberline failed, retrying in a minute
+Timberline                       raw 81% → calibrated 100% of observed
+pass 27: ok (69 calibrated)
+Willamette Pass                  raw 82% → calibrated 100% of observed
+pass 28: ok (70 calibrated)
+Bald Mountain: fetch failed
+pass 29: bald-mountain failed, retrying in a minute
+Bald Mountain                    raw 78% → calibrated 100% of observed
+pass 30: ok (71 calibrated)
+Blizzard Mountain                raw 95% → calibrated 101% of observed
+pass 31: ok (72 calibrated)
+Bogus Basin: fetch failed
+pass 32: bogus-basin failed, retrying in a minute
+Bogus Basin                      raw 65% → calibrated 100% of observed
+pass 33: ok (73 calibrated)
+batch done: 21 calibrated in 33 passes
