@@ -21,16 +21,17 @@ const TZ = {
   CO: 'America/Denver', UT: 'America/Denver', CA: 'America/Los_Angeles', WA: 'America/Los_Angeles',
   OR: 'America/Los_Angeles', MT: 'America/Denver', WY: 'America/Denver', ID: 'America/Boise',
 };
-// The Idaho panhandle (north of the Salmon River, about 45.6° N) is on Pacific time.
-const tzFor = (st, lat) => (st === 'ID' && lat > 45.6 ? 'America/Los_Angeles' : TZ[st]);
+// North Idaho is on Pacific time; Lost Trail (45.7° N, on the Montana line) and everything south is Mountain.
+const tzFor = (st, lat) => (st === 'ID' && lat > 46 ? 'America/Los_Angeles' : TZ[st]);
 const MIN_VERTICAL_M = 150;
 const MIN_RUNS = 8;
 // Not public ski resorts: private clubs, terrain park, training venue, sledding hill.
 const EXCLUDE = [
   'Wasatch Peaks Ranch', 'Woodward', 'Utah Olympic Park', 'Hoedown Hill', 'Cimarron Mountain Club',
   'Three Forks Ranch', 'Black Mountain (formerly Evergreen Basin, now private)', 'Yellowstone Club',
-  // Summer-only snowfield; Summit West is already part of the Summit at Snoqualmie ("Three Summits").
-  'Beartooth Basin Summer Ski Area', 'Summit West',
+  // Guest-ranch and school hills; a summer-only snowfield; Summit West is already part of the
+  // Summit at Snoqualmie ("Three Summits").
+  'Green Mountain', 'Bear Canyon', 'Beartooth Basin Summer Ski Area', 'Summit West',
 ];
 // Real public resorts whose mapped runs fall under the size filter (mostly ungroomed terrain).
 const INCLUDE = ['Silverton Mountain', 'Echo Mountain'];
@@ -174,7 +175,7 @@ const RESORTS = [
 ${lines}
 ];
 
-const STATE_NAMES = ${JSON.stringify({ ...STATES, BC: 'British Columbia' }).replace(/"/g, "'").replace(/,/g, ', ').replace(/:/g, ': ')};
+const STATE_NAMES = { ${Object.entries({ ...STATES, BC: 'British Columbia' }).map(([k, v]) => `${k}: '${v}'`).join(', ')} };
 const DEFAULT_RESORT = 'purgatory';
 
 // Lift hours used for the overnight / lifts-open snow split.

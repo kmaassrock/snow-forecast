@@ -7,7 +7,7 @@ const ALERT_TIERS = [4, 8, 12]; // inches: biggest day in the next 3 (tomorrow c
 const alertTopic = (resortId, tier) => `${ALERT_TOPIC_PREFIX}-${resortId}-${tier}in`;
 // Thursday weekend outlook (scripts/weekend-alert.cjs): one channel per region, keyed by
 // the resort's state code lowercased, plus one for every region.
-const WEEKEND_REGIONS = ['co', 'ut', 'ca', 'bc', 'all'];
+const WEEKEND_REGIONS = ['co', 'ut', 'ca', 'wa', 'or', 'id', 'mt', 'wy', 'bc', 'all'];
 const weekendTopic = (region) => `${ALERT_TOPIC_PREFIX}-weekend-${region}`;
 
 if (typeof module !== 'undefined') module.exports = { ALERT_TOPIC_PREFIX, ALERT_TIERS, alertTopic, WEEKEND_REGIONS, weekendTopic };

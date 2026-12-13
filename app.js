@@ -106,18 +106,181 @@ function savedForecast(r, elev) {
 
 // ---------- header ----------
 
-function renderPicker() {
-  const onResort = state.view === 'resort';
-  const opt = (r) => `<option value="${r.id}" ${onResort && r.id === state.resortId ? 'selected' : ''}>${r.name}</option>`;
-  const favs = state.favorites.map((id) => RESORTS.find((r) => r.id === id)).filter(Boolean);
-  let html = onResort ? '' : '<option value="" selected disabled>Choose a resort</option>';
-  if (favs.length) html += `<optgroup label="★ Favorites">${favs.map(opt).join('')}</optgroup>`;
-  for (const [code, label] of Object.entries(STATE_NAMES)) {
-    const rs = RESORTS.filter((r) => r.state === code && !state.favorites.includes(r.id));
-    if (rs.length) html += `<optgroup label="${label}">${rs.map(opt).join('')}</optgroup>`;
-  }
-  $('resortSel').innerHTML = html;
+// ---------- mountain picker ----------
+// A searchable sheet instead of one long dropdown: favorites and recent mountains first,
+// then every state as its own group; filter by state or pass, sort by name, snow or drive.
+// It also picks mountains for Compare (openPicker({ onPick })).
+
+const pickNorm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/\bmt\b\.?/g, 'mount').replace(/\bst\b\.?/g, 'saint').replace(/[^a-z0-9]+/g, ' ').trim();
+const pickText = Object.fromEntries(RESORTS.map((r) => [r.id,
+  pickNorm(`${r.name} ${r.region} ${STATE_NAMES[r.state]} ${r.state} ${passesFor(r.id).map((k) => PASSES[k].name).join(' ')}`)]));
+const picker = { onPick: null, region: 'all', pass: 'any', sort: 'name', query: '', active: -1, exclude: [] };
+
+function recentResorts() {
+  try { return (JSON.parse(store.get('recent')) || []).filter((id) => RESORTS.some((r) => r.id === id)); } catch { return []; }
 }
+function noteRecent(id) {
+  store.set('recent', JSON.stringify([id, ...recentResorts().filter((x) => x !== id)].slice(0, 5)));
+}
+
+// How well a mountain matches the search: every word must appear; name hits rank first.
+function pickScore(r, words) {
+  const name = pickNorm(r.name), text = pickText[r.id];
+  if (!words.every((w) => text.includes(w))) return 0;
+  const q = words.join(' ');
+  return name.startsWith(q) ? 4 : name.split(' ').some((w) => w.startsWith(words[0])) ? 3 : name.includes(q) ? 2 : 1;
+}
+
+function pickRow(r) {
+  const e = state.upcoming?.resorts?.[r.id];
+  const dt = driveTo(r.id);
+  const snow = e?.next7 != null
+    ? `<span class="pk-snow ${e.next7 >= POWDER_DAY_IN ? 'big' : ''}"><b>${fmtIn(e.next7)}</b><small>next 7 days</small></span>` : '';
+  const starred = state.favorites.includes(r.id);
+  const current = !picker.onPick && state.view === 'resort' && r.id === state.resortId;
+  return `<div class="pk-item${current ? ' current' : ''}">
+    <button class="pk-row" role="option" data-pick="${r.id}" aria-selected="${current}">
+      <span class="pk-name"><b>${r.name}</b>${passBadges(r.id)}
+        <small>${r.region.replace(/, [A-Z]{2}$/, '') === STATE_NAMES[r.state] ? STATE_NAMES[r.state] : r.region} · ${ftLabel(r.elevations.summit)} summit${dt != null ? ` · 🚗 ${fmtDrive(dt)}` : ''}</small></span>
+      ${snow}
+    </button>
+    <button class="pk-star ${starred ? 'on' : ''}" data-star="${r.id}" aria-pressed="${starred}" aria-label="${starred ? 'Remove' : 'Add'} ${r.name} ${starred ? 'from' : 'to'} favorites">${starred ? '★' : '☆'}</button>
+  </div>`;
+}
+
+function renderPickerList() {
+  const words = pickNorm(picker.query).split(' ').filter(Boolean);
+  let rs = RESORTS.filter((r) => !picker.exclude.includes(r.id))
+    .filter((r) => picker.region === 'all' || (picker.region === 'fav' ? state.favorites.includes(r.id) : r.state === picker.region))
+    .filter((r) => picker.pass === 'any' || PASSES[picker.pass].resorts.includes(r.id));
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const sorts = {
+    name: byName,
+    snow: (a, b) => (state.upcoming?.resorts?.[b.id]?.next7 ?? -1) - (state.upcoming?.resorts?.[a.id]?.next7 ?? -1) || byName(a, b),
+    drive: (a, b) => (driveTo(a.id) ?? Infinity) - (driveTo(b.id) ?? Infinity) || byName(a, b),
+  };
+  const sort = sorts[picker.sort] || byName;
+  const group = (label, list, note = '') => (list.length
+    ? `<section class="pk-group" aria-label="${label}"><h3>${label}<span>${note || list.length}</span></h3>${list.map(pickRow).join('')}</section>` : '');
+  let html;
+  if (words.length) {
+    const hits = rs.map((r) => [r, pickScore(r, words)]).filter(([, n]) => n)
+      .sort((a, b) => b[1] - a[1] || sort(a[0], b[0])).map(([r]) => r);
+    html = group(`${hits.length} match${hits.length === 1 ? '' : 'es'}`, hits, ' ')
+      || `<p class="pk-empty">No mountain matches “${picker.query.replace(/[<>&"]/g, '')}”.${picker.region !== 'all' || picker.pass !== 'any' ? ' <button class="link-btn" id="pkReset">Search everywhere</button>' : ''}</p>`;
+  } else if (picker.sort !== 'name' || picker.region === 'fav') {
+    html = group(picker.region === 'fav' ? '★ Favorites' : picker.sort === 'snow' ? 'Most snow, next 7 days' : 'Closest drive', [...rs].sort(sort))
+      || '<p class="pk-empty">No favorites yet. Tap ☆ next to a mountain to add it.</p>';
+  } else {
+    // Favorites and recent mountains on top (unfiltered view only), then a group per state.
+    const top = picker.region === 'all' && picker.pass === 'any';
+    const favs = top ? state.favorites.map((id) => rs.find((r) => r.id === id)).filter(Boolean) : [];
+    const recent = top ? recentResorts().map((id) => rs.find((r) => r.id === id)).filter((r) => r && !state.favorites.includes(r.id)).slice(0, 3) : [];
+    html = group('★ Favorites', favs) + group('Recently viewed', recent, ' ')
+      + Object.entries(STATE_NAMES).map(([code, label]) => group(label, rs.filter((r) => r.state === code).sort(byName))).join('');
+    if (!html) html = '<p class="pk-empty">No mountains match these filters.</p>';
+  }
+  $('pkList').innerHTML = html;
+  picker.active = -1;
+}
+
+function renderPickerFilters() {
+  const chip = (attr, k, label, on, count) => `<button data-${attr}="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${label}${count != null ? ` <small>${count}</small>` : ''}</button>`;
+  const regions = [['all', 'All', RESORTS.length], ['fav', '★ Favorites', null],
+    ...Object.entries(STATE_NAMES).map(([k, l]) => [k, l, RESORTS.filter((r) => r.state === k).length])]
+    .map(([k, l, n]) => chip('pk-region', k, l, picker.region === k, n)).join('');
+  const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
+    .map(([k, l]) => chip('pk-pass', k, l, picker.pass === k)).join('');
+  const sorts = [['name', 'A–Z'], ...(state.upcoming ? [['snow', '❄ Most snow']] : []), ...(state.drive ? [['drive', '🚗 Closest']] : [])]
+    .map(([k, l]) => chip('pk-sort', k, l, picker.sort === k)).join('');
+  $('pkFilters').innerHTML = `<div class="chips pk-regions" role="group" aria-label="State">${regions}</div>
+    <div class="pk-row2"><div class="chips" role="group" aria-label="Pass">${passes}</div>
+    <div class="chips" role="group" aria-label="Sort">${sorts}</div></div>`;
+}
+
+function openPicker({ onPick = null, title = 'Mountains', exclude = [] } = {}) {
+  Object.assign(picker, { onPick, exclude, query: '' });
+  if (picker.sort === 'drive' && !state.drive) picker.sort = 'name';
+  $('pkTitle').textContent = title;
+  $('pkSearch').value = '';
+  $('pkSearch').placeholder = `Search ${RESORTS.length} mountains, towns, states`;
+  renderPickerFilters();
+  renderPickerList();
+  const dlg = $('picker');
+  if (!dlg.open) dlg.showModal();
+  document.documentElement.classList.add('picker-open');
+  $('pkList').scrollTop = 0;
+  // Phones: don't pop the keyboard over the list; with a keyboard, type right away.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $('pkSearch').focus();
+  else $('pkClose').focus();
+  // The snow numbers come from the published ranking; fetch it once if it isn't here yet.
+  if (!state.upcoming) loadUpcoming().then((d) => { if (d && dlg.open) { renderPickerFilters(); renderPickerList(); } });
+}
+function closePicker() {
+  if ($('picker').open) $('picker').close();
+}
+$('picker').addEventListener('close', () => {
+  document.documentElement.classList.remove('picker-open');
+  picker.onPick = null;
+});
+// Tap on the dimmed backdrop closes it.
+$('picker').addEventListener('click', (e) => { if (e.target === $('picker')) closePicker(); });
+$('pkClose').addEventListener('click', closePicker);
+$('pkSearch').addEventListener('input', (e) => { picker.query = e.target.value; renderPickerList(); $('pkList').scrollTop = 0; });
+$('pkFilters').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.pkRegion) picker.region = b.dataset.pkRegion;
+  else if (b.dataset.pkPass) picker.pass = b.dataset.pkPass;
+  else if (b.dataset.pkSort) picker.sort = b.dataset.pkSort;
+  else return;
+  renderPickerFilters();
+  renderPickerList();
+  $('pkList').scrollTop = 0;
+  b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+});
+$('pkList').addEventListener('click', (e) => {
+  if (e.target.id === 'pkReset') { picker.region = 'all'; picker.pass = 'any'; renderPickerFilters(); renderPickerList(); return; }
+  const star = e.target.closest('[data-star]');
+  if (star) {
+    const id = star.dataset.star;
+    state.favorites = state.favorites.includes(id) ? state.favorites.filter((x) => x !== id) : [...state.favorites, id];
+    store.set('favorites', JSON.stringify(state.favorites));
+    const on = state.favorites.includes(id);
+    star.classList.toggle('on', on);
+    star.textContent = on ? '★' : '☆';
+    star.setAttribute('aria-pressed', on);
+    if (state.view !== 'favorites') renderHeader();
+    return;
+  }
+  const row = e.target.closest('[data-pick]');
+  if (!row) return;
+  const id = row.dataset.pick, cb = picker.onPick;
+  closePicker();
+  if (cb) cb(id); else switchResort(id);
+});
+// Arrow keys move through the list, Enter opens the highlighted (or first) mountain.
+$('picker').addEventListener('keydown', (e) => {
+  const rows = [...$('pkList').querySelectorAll('.pk-row')];
+  if (!rows.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    picker.active = Math.max(0, Math.min(rows.length - 1, picker.active + (e.key === 'ArrowDown' ? 1 : -1)));
+    rows.forEach((r, i) => r.classList.toggle('active', i === picker.active));
+    rows[picker.active].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && e.target.id === 'pkSearch') {
+    e.preventDefault();
+    rows[Math.max(0, picker.active)].click();
+  }
+});
+// "/" (or Ctrl/⌘-K) opens the picker from anywhere, unless you're typing in a field.
+document.addEventListener('keydown', (e) => {
+  if ($('picker').open || e.target.closest('input, select, textarea')) return;
+  if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openPicker(); }
+});
+$('pickBtn').addEventListener('click', () => openPicker());
+$('nameBtn').addEventListener('click', () => { if (state.view === 'resort') openPicker(); });
 
 // ---------- season dates (data/seasons.json, kept by hand from resort announcements) ----------
 
@@ -175,7 +338,9 @@ function renderHeader() {
   $('seasonLine').textContent = season ? `📅 ${season.long}` : '';
   $('elevSeg').innerHTML = ['base', 'mid', 'summit'].map((k) =>
     `<button data-elev="${k}" class="${k === state.elev ? 'on' : ''}" title="${fav ? '' : ftLabel(r.elevations[k])}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
-  renderPicker();
+  $('pickBtn').classList.toggle('on', state.view === 'resort');
+  $('nameBtn').disabled = state.view !== 'resort';
+  $('nameBtn').title = state.view === 'resort' ? 'Choose another mountain' : '';
 }
 
 function renderStatus() {
@@ -645,6 +810,11 @@ const ROAD_SITES = {
   CO: [['COtrip (CDOT)', 'https://www.cotrip.org/'], ['Colorado traction law', 'https://www.codot.gov/travel/winter-driving/tractionlaw']],
   UT: [['UDOT Traffic', 'https://udottraffic.utah.gov/']],
   CA: [['Caltrans QuickMap', 'https://quickmap.dot.ca.gov/'], ['Highway conditions by number', 'https://roads.dot.ca.gov/']],
+  WA: [['WSDOT mountain passes', 'https://wsdot.com/travel/real-time/mountainpasses'], ['WSDOT travel map', 'https://wsdot.com/travel/real-time/map/']],
+  OR: [['TripCheck (ODOT)', 'https://www.tripcheck.com/']],
+  ID: [['Idaho 511', 'https://511.idaho.gov/']],
+  MT: [['Montana 511', 'https://www.511mt.net/']],
+  WY: [['WYDOT road conditions', 'https://map.wyoroad.info/']],
   BC: [['DriveBC', 'https://www.drivebc.ca/']],
 };
 // Canyon roads with their own status page (closures for avalanche control, traction rules).
@@ -1579,7 +1749,7 @@ function renderUpcoming() {
   const d = state.upcoming;
   if (!d) { $('upcomingView').innerHTML = '<p class="card hint">Loading every resort…</p>'; return; }
   const chip = (attr, k, label, on) => `<button data-${attr}="${k}" class="${on ? 'on' : ''}">${label}</button>`;
-  const regions = [['all', 'All'], ['fav', '★ Favorites'], ['CO', 'Colorado'], ['UT', 'Utah'], ['CA', 'California']]
+  const regions = [['all', 'All'], ['fav', '★ Favorites'], ...Object.entries(STATE_NAMES)]
     .map(([k, l]) => chip('filter', k, l, state.upFilter === k)).join('');
   const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
     .map(([k, l]) => chip('pass', k, l, state.upPass === k)).join('');
@@ -1833,14 +2003,7 @@ async function loadCompareView() {
 
 function renderCompare() {
   const picks = state.compare.map((id) => RESORTS.find((r) => r.id === id)).filter(Boolean);
-  const options = (sel) => {
-    const opt = (r) => `<option value="${r.id}" ${r.id === sel ? 'selected' : ''}>${r.name}</option>`;
-    const favs = state.favorites.map((id) => RESORTS.find((r) => r.id === id)).filter(Boolean);
-    let html = favs.length ? `<optgroup label="★ Favorites">${favs.map(opt).join('')}</optgroup>` : '';
-    for (const [code, label] of Object.entries(STATE_NAMES)) html += `<optgroup label="${label}">${RESORTS.filter((r) => r.state === code).map(opt).join('')}</optgroup>`;
-    return html;
-  };
-  const pickers = picks.map((r, i) => `<div class="cmp-pick"><select data-slot="${i}" aria-label="Resort ${i + 1}">${options(r.id)}</select>
+  const pickers = picks.map((r, i) => `<div class="cmp-pick"><button class="cmp-pick-btn" data-slot="${i}" aria-haspopup="dialog" aria-label="Mountain ${i + 1}: ${r.name}. Change">${r.name}<small>${r.state}</small><svg class="name-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       ${picks.length > 2 ? `<button class="link-btn" data-remove="${i}" aria-label="Remove">✕</button>` : ''}</div>`).join('')
     + (picks.length < 3 ? '<button class="loc-btn" id="cmpAdd">+ Add a third</button>' : '');
 
@@ -2085,6 +2248,7 @@ function switchResort(id) {
   state.elev = 'mid';
   state.view = 'resort';
   state.resortId = id;
+  noteRecent(id);
   state.selected = null;
   state.mapIdx = 0;
   history.replaceState(null, '', id === DEFAULT_RESORT ? location.pathname : '#' + id);
@@ -2094,7 +2258,6 @@ function switchResort(id) {
   loadResortExtras();
 }
 
-$('resortSel').addEventListener('change', (e) => switchResort(e.target.value));
 $('topnav').addEventListener('click', (e) => {
   const v = e.target.closest('button[data-view]')?.dataset.view;
   if (v) switchResort(v);
@@ -2164,18 +2327,23 @@ $('upcomingView').addEventListener('submit', async (e) => {
     out.innerHTML = places.map((p) => `<button type="button" data-place='${JSON.stringify(p).replace(/'/g, '&#39;')}'>${p.label}</button>`).join('');
   } catch (err) { out.textContent = `Search failed: ${err.message}`; }
 });
-$('compareView').addEventListener('change', (e) => {
-  const slot = e.target.dataset.slot;
-  if (slot == null) return;
-  state.compare[+slot] = e.target.value;
-  store.set('compare', JSON.stringify(state.compare));
-  loadCompareView();
-});
 $('compareView').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.slot != null) {
+    const slot = +b.dataset.slot;
+    openPicker({
+      title: `Compare: mountain ${slot + 1}`, exclude: state.compare.filter((_, i) => i !== slot),
+      onPick: (id) => { state.compare[slot] = id; store.set('compare', JSON.stringify(state.compare)); loadCompareView(); },
+    });
+    return;
+  }
   if (b.id === 'cmpAdd') {
-    state.compare.push(RESORTS.find((r) => !state.compare.includes(r.id) && state.favorites.includes(r.id))?.id || RESORTS.find((r) => !state.compare.includes(r.id)).id);
+    openPicker({
+      title: 'Add a mountain to compare', exclude: state.compare,
+      onPick: (id) => { state.compare.push(id); store.set('compare', JSON.stringify(state.compare)); loadCompareView(); },
+    });
+    return;
   } else if (b.dataset.remove != null) state.compare.splice(+b.dataset.remove, 1);
   else return;
   store.set('compare', JSON.stringify(state.compare));

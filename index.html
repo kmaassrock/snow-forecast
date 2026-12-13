@@ -30,16 +30,14 @@
     <div class="hero-inner">
       <nav class="topnav" id="topnav" aria-label="Views">
         <button data-view="favorites"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span><span class="nav-lbl">Favorites</span></button>
-        <label class="nav-pick" data-view="resort"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-12 4 7 2.5-4 6 9z"/><path d="M7.2 11l1.8 1.6 1.8-1.6"/></svg></span><span class="nav-lbl"><span class="wide-only">All </span>Resorts<span class="caret" aria-hidden="true"> ▾</span></span>
-          <select id="resortSel" aria-label="All resorts"></select>
-        </label>
+        <button class="nav-pick" id="pickBtn" aria-haspopup="dialog" aria-keyshortcuts="/"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-12 4 7 2.5-4 6 9z"/><path d="M7.2 11l1.8 1.6 1.8-1.6"/></svg></span><span class="nav-lbl">Mountains</span></button>
         <button data-view="upcoming"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg></span><span class="nav-lbl">Upcoming<span class="wide-only"> Snow</span></span></button>
         <button data-view="compare"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span class="nav-lbl">Compare</span></button>
         <button data-view="alerts"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span><span class="nav-lbl">Alerts</span></button>
-        <button id="themeBtn" class="hero-btn theme-btn" aria-label="Theme"><span class="nav-ico" aria-hidden="true">◐</span><span class="nav-lbl">Auto</span></button>
       </nav>
+      <button id="themeBtn" class="theme-btn" aria-label="Theme"><span class="nav-ico" aria-hidden="true">◐</span><span class="nav-lbl">Auto</span></button>
       <div class="picker-row">
-        <h1 id="resortName">Snow Forecast</h1>
+        <h1><button id="nameBtn" class="name-btn" aria-haspopup="dialog"><span id="resortName">Snow Forecast</span><svg class="name-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h1>
         <button id="favBtn" class="fav" aria-label="Favorite">☆</button>
         <button id="shareBtn" class="fav share" aria-label="Share this forecast" title="Share this forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M8 10.5H5.5v10h13v-10H16"/></svg></button>
         <span id="shareMsg" class="share-msg" role="status" aria-live="polite"></span>
@@ -197,6 +195,22 @@
 
     <p class="footer-link">📱 <a href="widget.html">Add a Home Screen widget</a></p>
   </main>
+
+  <!-- Mountain picker: search, filter by state or pass, grouped list. -->
+  <dialog id="picker" class="picker" aria-labelledby="pkTitle">
+    <div class="pk-top">
+      <div class="pk-title-row">
+        <h2 id="pkTitle">Mountains</h2>
+        <button class="pk-close" id="pkClose" aria-label="Close">Close</button>
+      </div>
+      <label class="pk-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <input id="pkSearch" type="search" placeholder="Search by mountain, town or state" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-controls="pkList">
+      </label>
+      <div class="pk-filters" id="pkFilters"></div>
+    </div>
+    <div class="pk-list" id="pkList" role="listbox" aria-labelledby="pkTitle"></div>
+  </dialog>
 
   <script src="resorts.js?v=__V__"></script>
   <script src="cams.js?v=__V__"></script>
