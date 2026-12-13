@@ -10,17 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: claude/station-picker
-          path: pick
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: node scratch/cdec-probe3.cjs > scratch/cdec-probe3.log 2>&1 || true
       - run: |
-                    git config user.name "github-actions"
+          git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -f scratch/
-          git diff --cached --quiet || git commit -m "Scratch station picker test output"
+          git diff --cached --quiet || git commit -m "Scratch CDEC probe output"
           git push
