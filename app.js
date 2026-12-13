@@ -1706,11 +1706,12 @@ function overnightBadge(r, c) {
   const w = overnightWindow(r.tz);
   const st = state.upcoming?.resorts?.[r.id]?.overnight;
   const hours = c?.days ? c.days.flatMap((d) => d.hours || []) : [];
-  const modeled = (from, to) => sum(hours.filter((h) => h.time >= from && h.time < to).map((h) => h.snow));
+  // Forecast hours carry the snow of the hour before their label; `after` skips the hour a station reading already covers.
+  const modeled = (from, to, after = false) => sum(hours.filter((h) => (after ? h.time > from : h.time >= from) && h.time < to).map((h) => h.snow));
   let inches = null, est = false, src = '';
   if (st && st.start === w.start) {
     // Station numbers are refreshed every few hours; fill any gap since its last reading with the models.
-    const gap = st.asOf < w.end && hours.length ? modeled(st.asOf, w.end) : 0;
+    const gap = st.asOf < w.end && hours.length ? modeled(st.asOf, w.end, true) : 0;
     inches = st.inches + gap; est = gap >= 0.5;
     src = `${st.source}, 4 pm to 9 am${est ? ', plus the forecast since its last reading' : ''}`;
   } else if (hours.some((h) => h.time >= w.start && h.time < w.end)) {
