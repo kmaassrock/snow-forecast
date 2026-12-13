@@ -28,7 +28,9 @@ const MIN_RUNS = 8;
 // Not public ski resorts: private clubs, terrain park, training venue, sledding hill.
 const EXCLUDE = [
   'Wasatch Peaks Ranch', 'Woodward', 'Utah Olympic Park', 'Hoedown Hill', 'Cimarron Mountain Club',
-  'Three Forks Ranch', 'Black Mountain (formerly Evergreen Basin, now private)',
+  'Three Forks Ranch', 'Black Mountain (formerly Evergreen Basin, now private)', 'Yellowstone Club',
+  // Summer-only snowfield; Summit West is already part of the Summit at Snoqualmie ("Three Summits").
+  'Beartooth Basin Summer Ski Area', 'Summit West',
 ];
 // Real public resorts whose mapped runs fall under the size filter (mostly ungroomed terrain).
 const INCLUDE = ['Silverton Mountain', 'Echo Mountain'];
@@ -48,6 +50,16 @@ const OVERRIDES = {
   'Aspen Snowmass': { name: 'Snowmass' },
   'Howelson Hill Ski Area': { name: 'Howelsen Hill' },
   'Northstar at Tahoe Resort': { name: 'Northstar' },
+  'Three Summits': { name: 'Summit at Snoqualmie' },
+  'Sun Valley - Bald Mountain': { name: 'Sun Valley' },
+  'Sun Valley - Dollar Mountain': { name: 'Dollar Mountain' },
+  'Bogus Basin Mountain Recreation Area': { name: 'Bogus Basin' },
+  'Silver Mountain Resort': { name: 'Silver Mountain' },
+  'Magic Mountain Resort': { name: 'Magic Mountain' },
+  'Mt Baker': { name: 'Mt. Baker' },
+  'Timberline Lodge Ski Area': { name: 'Timberline' },
+  'Sleeping Giant Winter Sports Area': { name: 'Sleeping Giant' },
+  'Snow King Mountain': { name: 'Snow King' },
 };
 
 const WHISTLER = {
