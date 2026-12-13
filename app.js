@@ -1778,17 +1778,25 @@ function applyStationPicks() {
     Object.assign(e, d.byDefault[r.id]);
     const st = pickedStation(r);
     if (!st || st.id === r.stations[0]?.id) continue;
-    const v = d.stations?.[st.id];
+    const v = d.stations?.[st.id] || {};
     const fromStation = (k) => !e[k] || e[k].est || / station$/.test(e[k].source || '');
+    const swap = Object.fromEntries(keys.map((k) => [k, fromStation(k)]));
     const src = `${st.name} station`;
-    if (!v) { for (const k of ['recent24', 'recent48', 'recent7', 'overnight']) if (e[k] && fromStation(k)) delete e[k]; continue; }
-    if (fromStation('recent24')) e.recent24 = { inches: v.g24 ?? 0, source: src };
-    if (fromStation('recent48')) e.recent48 = { inches: v.g48 ?? 0, source: src };
-    if (fromStation('recent7')) { if (v.g7 != null) e.recent7 = { inches: v.g7, source: src }; else delete e.recent7; }
-    if (v.night) e.overnight = { ...v.night, source: src }; else delete e.overnight;
-    if (fromStation('season') && v.season != null) e.season = { inches: v.season, source: src };
-    if (fromStation('depth') && v.depth != null) e.depth = { inches: v.depth, source: src };
-    if (v.pctNormal != null) e.pctNormal = v.pctNormal;
+    // Field by field: a resort's own report wins, a missing reading never becomes a measured zero,
+    // and a labeled model estimate stays rather than the default station's number.
+    const put = (k, val, make) => {
+      if (!swap[k]) return;
+      if (val != null) e[k] = make(val);
+      else if (!e[k]?.est) delete e[k];
+    };
+    const inches = (x) => ({ inches: x, source: src });
+    put('recent24', v.g24, inches);
+    put('recent48', v.g48, inches);
+    put('recent7', v.g7, inches);
+    put('overnight', v.night, (n) => ({ ...n, source: src }));
+    put('season', v.season, inches);
+    put('depth', v.depth, inches);
+    if (swap.season) { if (v.pctNormal != null) e.pctNormal = v.pctNormal; else delete e.pctNormal; }
   }
 }
 
@@ -2366,8 +2374,10 @@ async function loadStation() {
   const r = resort();
   state.station = null;
   try {
+    const sid = pickedStation(r)?.id;
     const st = await stationReport(r);
-    if (r.id !== state.resortId) return;
+    // A newer resort or station pick may have started while this one was loading.
+    if (r.id !== state.resortId || pickedStation(r)?.id !== sid) return;
     state.station = st && { ...st, id: r.id };
     renderSnowReport();
     renderRightNow();
