@@ -85,8 +85,9 @@ visitor switch stations for a mountain (saved on that device). A pick changes th
 (Snow Report, last 24 hours, History, overnight and recent snow on cards) but not the forecast, which stays
 calibrated to the default. `data/upcoming.json` carries each station's own numbers under `stations` for this.
 
-The audit moved four defaults: Mt. Baker (Wells Creek to Marten Ridge), Kirkwood (Carson Pass to Forestdale
-Creek), Bear Valley (Blue Lakes to Forestdale Creek) and Soldier Mountain (Soldier R.S. to Couch Summit).
+The audit moved five defaults: Mt. Baker (Wells Creek to Marten Ridge), Kirkwood (Carson Pass to Forestdale
+Creek), Bear Valley (Blue Lakes to Forestdale Creek), Soldier Mountain (Soldier R.S. to Couch Summit) and
+Aspen Highlands (Chapman Tunnel to Castle Peak, in the Castle Creek valley next to the ski area).
 After changing a default, recalibrate with `CALIBRATE_IDS=<resort ids> node scripts/calibrate.cjs`.
 
 ## Resort snow reports
