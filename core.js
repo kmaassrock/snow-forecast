@@ -290,6 +290,7 @@ function buildDays(hours, ens, todayStr) {
     days.push({
       date, hours: hs, past: date < todayStr, snow, swe, rainIn, slr,
       overnight: sum(overnight.map((h) => h.snow)), lifts: sum(lifts.map((h) => h.snow)),
+      fallen: sum(hs.filter((h) => h.past).map((h) => h.snow)), // already fell, as of the fetch
       hi: Math.max(...temps), lo: Math.min(...temps),
       feelsHi: Math.max(...cal.map((h) => h.feelsF)), feelsLo: Math.min(...cal.map((h) => h.feelsF)),
       rh: avg(open.map((h) => h.rh)) ?? avg(cal.map((h) => h.rh)),
@@ -440,7 +441,7 @@ function correctForLead(days, ens, todayStr, leadBias) {
     const k = target / d.snow;
     d.rawSnow = d.snow;
     d.leadFactor = k;
-    for (const key of ['snow', 'overnight', 'lifts', 'swe']) d[key] *= k;
+    for (const key of ['snow', 'overnight', 'lifts', 'swe', 'fallen']) d[key] *= k;
     for (const h of d.hours) { h.snow *= k; h.swe *= k; }
     d.range = scaledRange(d.snow, ens[d.date]);
   });

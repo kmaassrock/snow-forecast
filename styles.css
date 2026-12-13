@@ -1071,3 +1071,45 @@ button.col { cursor: pointer; }
   .pk-list { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
   .cmp-pick-btn { flex: 1; justify-content: space-between; }
 }
+
+/* ============================================================
+   LAST 24 HOURS + TODAY'S FALLEN SNOW
+   ============================================================ */
+.l24 {
+  display: flex; align-items: stretch; gap: var(--s4); margin-bottom: var(--s4); padding: var(--s3) var(--s4);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.l24.big { background: color-mix(in srgb, var(--big) 9%, var(--panel-2)); border-color: color-mix(in srgb, var(--big) 35%, var(--line)); }
+.l24-main { flex: 0 0 auto; min-width: 150px; display: flex; flex-direction: column; justify-content: center; }
+.l24-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.l24-val { font-size: 2.6rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 2px 0 4px; }
+.l24.big .l24-val { color: var(--big-text); }
+.l24-src { font-size: var(--fs-xs); color: var(--muted); max-width: 220px; }
+.l24-chart { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.l24-bars { display: flex; align-items: flex-end; gap: 2px; height: 48px; border-bottom: 1px solid var(--line); }
+.l24-b { flex: 1; height: 100%; display: flex; align-items: flex-end; border-radius: 2px 2px 0 0; }
+.l24-b.night { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.l24-b i { display: block; width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; opacity: 0.85; }
+.l24-axis { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+.l24-cap { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+.l24-side { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: var(--s2); padding-left: var(--s4); border-left: 1px solid var(--line); }
+.l24-side b { display: block; font-size: var(--fs-lg); font-weight: 800; line-height: 1.1; }
+.l24-side small { font-size: 0.7rem; color: var(--muted); }
+
+/* Today's bar: the striped bottom already fell; the solid top is still to come. */
+.b.split {
+  background:
+    linear-gradient(to top, transparent 0 var(--fell), var(--q, var(--q-med)) var(--fell)),
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--q, var(--q-med)) 60%, transparent) 0 3px, color-mix(in srgb, var(--q, var(--q-med)) 22%, transparent) 3px 6px);
+}
+.b-val small.b-fell { display: block; font-size: 0.62rem; font-weight: 600; color: var(--muted); margin-top: 2px; letter-spacing: 0; line-height: 1.1; text-align: center; }
+.strip-now { flex: 0 0 auto; align-self: stretch; display: flex; align-items: flex-start; justify-content: center; width: 28px; margin: 0 4px; border-left: 1px dashed var(--line); }
+.strip-now span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.65rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 8px; }
+
+@media (max-width: 620px) {
+  .l24 { flex-wrap: wrap; gap: var(--s3); padding: var(--s3); }
+  .l24-main { min-width: 0; flex: 1 1 auto; }
+  .l24-val { font-size: 2.2rem; }
+  .l24-chart { order: 3; flex-basis: 100%; }
+  .l24-side { padding-left: var(--s3); }
+}

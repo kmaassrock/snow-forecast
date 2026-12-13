@@ -117,8 +117,13 @@ async function inBatches(items, size, fn) {
       const f = await withRetry(() => getForecast(r, r.elevations.mid, calibration[r.id], { ensemble: false, lean: true, leadBias }));
       const ti = f.days.findIndex((d) => d.date === f.todayStr);
       const days = f.days.slice(ti, ti + 7);
-      entry.days = days.map((d) => ({ date: d.date, snow: r1(d.snow), q: d.slr && d.snow >= 0.5 ? snowType(d.slr).cls : null }));
-      entry.next7 = r1(days.reduce((s, d) => s + d.snow, 0));
+      // Today's snow that already fell (since 4 pm yesterday) is listed apart, so totals count only what's still coming.
+      const ahead = (d) => Math.max(0, d.snow - (d.fallen || 0));
+      entry.days = days.map((d) => ({
+        date: d.date, snow: r1(ahead(d)), q: d.slr && d.snow >= 0.5 ? snowType(d.slr).cls : null,
+        ...(d.fallen >= 0.1 ? { fell: r1(d.fallen) } : {}),
+      }));
+      entry.next7 = r1(days.reduce((s, d) => s + ahead(d), 0));
       entry.tomorrowBy9 = days[1] ? r1(days[1].overnight) : null;
       entry.todayStr = f.todayStr;
     } catch (e) {

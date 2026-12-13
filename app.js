@@ -76,6 +76,10 @@ if (!RESORTS.some((r) => r.id === state.resortId)) state.resortId = DEFAULT_RESO
 const resort = () => RESORTS.find((r) => r.id === state.resortId);
 const todayIndex = () => state.days.findIndex((d) => d.date === state.todayStr);
 const upcoming = () => state.days.slice(Math.max(0, todayIndex()));
+// Snow that already fell in today's ski day (4 pm yesterday to now) vs. still to come.
+// Old saved forecasts have no fallen field, so it is summed from the past hours.
+const fallenOf = (d) => d?.fallen ?? sum((d?.hours || []).filter((h) => h.past).map((h) => h.snow));
+const aheadOf = (d) => Math.max(0, d.snow - fallenOf(d));
 
 // ---------- saved forecasts (instant open) ----------
 
@@ -363,10 +367,14 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
   const up = days.slice(Math.max(0, ti), Math.max(0, ti) + 15);
   const periods = [[0, 4, 'Next 1–5 Days'], [5, 9, 'Next 6–10 Days'], [10, 14, 'Next 11–15 Days']].map(([a, b, label]) => {
     const p = periodTotal(days, ens, ti + a, ti + b);
+    // Only snow still to come: today's already-fallen part is shown on its bar instead.
+    const fell = a === 0 && up[0]?.date === todayStr ? fallenOf(up[0]) : 0;
+    const total = p ? Math.max(0, p.snow - fell) : null;
+    const range = p?.range && { lo: Math.max(0, p.range.lo - fell), hi: Math.max(0, p.range.hi - fell) };
     return `<div class="period" style="flex:${Math.max(1, Math.min(b, up.length - 1) - a + 1)}">
       <div class="p-label">${label}</div>
-      <div class="p-total"><span>${p ? fmtIn(p.snow) : '–'}</span></div>
-      <div class="p-range">${p?.range ? `range ${fmtRange(p.range.lo, p.range.hi)}` : '&nbsp;'}</div>
+      <div class="p-total"><span>${total != null ? fmtIn(total) : '–'}</span></div>
+      <div class="p-range">${range ? `range ${fmtRange(range.lo, range.hi)}` : '&nbsp;'}</div>
     </div>`;
   }).join('');
   const max = Math.max(3, ...up.map((d) => d.snow));
@@ -379,6 +387,18 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
     const quality = d.slr ? QUALITY[snowType(d.slr).cls] : 'q-med';
     const cls = d.snow < 0.05 ? 'none' : `${quality}${powder ? ' pow' : ''}`;
     const type = d.slr && d.snow >= 0.5 ? `, ${snowType(d.slr).label.toLowerCase()}` : '';
+    // Today: the striped bottom of the bar already fell; the number on top is what's still coming.
+    const fell = d.date === todayStr ? fallenOf(d) : 0;
+    if (fell >= 0.5 && h) {
+      const ahead = aheadOf(d), pct = Math.min(100, (100 * fell) / d.snow).toFixed(0);
+      const say = `${lbl.long}: ${fmtIn(fell)} already fell since 4 pm yesterday${ahead >= 0.5 ? `, ${fmtIn(ahead)} more to come by 4 pm` : ', nothing more expected'}${type}`;
+      return `<${tag} class="col ${d.date === selected ? 'sel' : ''}" data-date="${d.date}" aria-label="${say}" title="${say}">
+      <span class="b-track"><span class="b-val ${ahead >= POWDER_DAY_IN ? 'pow' : ''}">${ahead >= 1 ? `+${fmtIn(ahead)}` : ''}<small class="b-fell">${fmtIn(fell)}<br>fell</small></span><span class="b split ${cls.replace(' pow', '')}" style="height:${h}px;--fell:${pct}%"></span></span>
+      <span class="b-wk ${lbl.weekend ? 'wknd' : ''}">${lbl.weekend ? lbl.wk.slice(0, 2) : lbl.wk[0]}</span>
+      <span class="b-dt ${lbl.weekend ? 'wknd' : ''} today">${+d.date.slice(8)}</span>
+      ${qualityMark(d)}
+    </${tag}>`;
+    }
     return `<${tag} class="col ${d.date === selected ? 'sel' : ''}" data-date="${d.date}" aria-label="${lbl.long}: ${fmtIn(d.snow)}${type}">
       <span class="b-track"><span class="b-val ${powder ? 'pow' : ''}">${d.snow >= 1 ? fmtIn(d.snow) : ''}</span><span class="b ${cls}" style="height:${h}px"></span></span>
       <span class="b-wk ${lbl.weekend ? 'wknd' : ''}">${lbl.weekend ? lbl.wk.slice(0, 2) : lbl.wk[0]}</span>
@@ -427,8 +447,15 @@ function renderBanner() {
   const el = $('alertBanner');
   if (!next.length) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = '❄️ <b>Powder alert:</b> ' + next.map((d) =>
-    `${dayLabel(d.date, state.todayStr).long}: ${fmtIn(d.snow)} (${fmtIn(d.overnight)} by 9 am)`).join(' · ');
+  el.innerHTML = '❄️ <b>Powder alert:</b> ' + next.map((d) => {
+    const label = dayLabel(d.date, state.todayStr).long, fell = d.date === state.todayStr ? fallenOf(d) : 0;
+    // Once today's snow is down, say so instead of counting it as still coming.
+    if (fell >= 1) {
+      const ahead = aheadOf(d);
+      return `${label}: ${fmtIn(fell)} fell since 4 pm yesterday${ahead >= 1 ? `, ${fmtIn(ahead)} more by 4 pm` : ''}`;
+    }
+    return `${label}: ${fmtIn(d.snow)} (${fmtIn(d.overnight)} by 9 am)`;
+  }).join(' · ');
 }
 
 // The resort's own report, if read within the last 36 hours (data/reports.json).
@@ -458,14 +485,46 @@ function pastHTML(past) {
   return `<div class="periods">${periods}</div><div class="bars">${bars}</div>`;
 }
 
-// "Last 24 Hours": the resort's report when we have one, otherwise the station.
-function nowBoxHTML(kind) {
+// "Last 24 hours": the measured number (resort report, else the nearest snow station),
+// with the models' hour-by-hour estimate of when it fell. With no measurement, the
+// models' total stands in, marked as an estimate.
+function last24HTML() {
   const rep = currentReport(), st = currentStation();
-  let v = null, src = 'No recent measurement', when = '';
+  const hours = state.days.flatMap((d) => d.hours || []).filter((h) => h.past).sort((a, b) => (a.time < b.time ? -1 : 1)).slice(-24);
+  const model = hours.length >= 12 ? sum(hours.map((h) => h.snow)) : null;
+  let v = null, src = '', when = '';
   if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`; }
-  else if (st?.h24 != null) { v = st.h24; src = `${st.station} station`; when = fmtWhen(st.asOf); }
-  return `<div class="now-box ${kind}"><div class="nb-label">Last 24 Hours</div><div class="nb-val">${v == null ? '–' : fmtIn(v)}</div>
-    <div class="nb-src">${src}${when ? `<span class="nb-sep"> · </span><br class="nb-br">${when}` : ''}</div></div>`;
+  else if (st?.h24 != null) { v = st.h24; src = `${st.station} snow station`; when = `as of ${fmtWhen(st.asOf)}`; }
+  const estimate = v == null && model != null;
+  const shown = v ?? model;
+  const big = shown != null && shown >= POWDER_DAY_IN;
+  const max = Math.max(0.4, ...hours.map((h) => h.snow));
+  const bars = hours.map((h) => {
+    const ht = h.snow < 0.02 ? 0 : Math.max(3, (h.snow / max) * 44);
+    const t = new Date(`${h.time}:00`).toLocaleTimeString('en-US', { hour: 'numeric' }).replace(' ', '').toLowerCase();
+    return `<span class="l24-b ${h.hour < 9 || h.hour >= 16 ? 'night' : ''}" title="${t}: ${h.snow >= 0.05 ? fmtIn(h.snow) : 'none'}"><i style="height:${ht}px"></i></span>`;
+  }).join('');
+  const tick = (h) => new Date(`${h.time}:00`).toLocaleTimeString('en-US', { hour: 'numeric' }).replace(':00', '').replace(' ', '').toLowerCase();
+  const chart = hours.length >= 12 ? `<div class="l24-chart" aria-hidden="true">
+      <div class="l24-bars">${bars}</div>
+      <div class="l24-axis"><span>${tick(hours[0])}</span><span>${tick(hours[Math.floor(hours.length / 2)])}</span><span>now</span></div>
+      <div class="l24-cap">When it fell${model != null && !estimate ? ` · models had ${fmtIn(model)}` : ' (model estimate)'}</div>
+    </div>` : '';
+  const extra = [
+    st?.depth != null ? `<div><b>${fmtIn(st.depth)}</b><small>snow depth</small></div>` : '',
+    st?.tempF != null ? `<div><b>${Math.round(st.tempF)}°F</b><small>at the station now</small></div>` : '',
+  ].join('');
+  const label = shown == null ? 'No recent measurement'
+    : estimate ? 'Estimated from the forecast models; no station reading' : `${src}${when ? ` · ${when}` : ''}`;
+  return `<div class="l24 ${big ? 'big' : ''}" role="group" aria-label="Last 24 hours">
+    <div class="l24-main">
+      <div class="l24-label">Last 24 hours</div>
+      <div class="l24-val">${shown == null ? '–' : `${estimate ? '~' : ''}${fmtIn(shown)}`}</div>
+      <div class="l24-src">${label}</div>
+    </div>
+    ${chart}
+    ${extra ? `<div class="l24-side">${extra}</div>` : ''}
+  </div>`;
 }
 
 // A short written outlook built from the forecast (no AI, no cost).
@@ -490,15 +549,18 @@ function outlookHTML() {
   } else {
     const s = storms[0];
     if (s.start >= 2) parts.push(`Dry through ${dayName(win[s.start - 1])}.`);
-    const total = sum(s.days.map((d) => d.snow));
+    // Today's snow that already fell is told as fallen, not as part of what's coming.
+    const fell = s.start === 0 ? fallenOf(win[0]) : 0;
+    if (fell >= 1) parts.push(`${fmtIn(fell)} has fallen since 4 pm yesterday.`);
+    const total = Math.max(0, sum(s.days.map((d) => d.snow)) - fell);
     // Range over the whole storm from ensemble members (adding daily extremes would overstate it).
     const ti = todayIndex();
     const pr = periodTotal(state.days, state.ens, ti + s.start, ti + s.end)?.range;
-    const lo = pr?.lo ?? total, hi = pr?.hi ?? total;
+    const lo = Math.max(0, (pr?.lo ?? total + fell) - fell), hi = Math.max(0, (pr?.hi ?? total + fell) - fell);
     const swe = sum(s.days.map((d) => d.swe));
     const quality = swe > 0.25 ? snowType(total / mmToIn(swe)).label.toLowerCase() : null;
     const span = s.days.length === 1 ? dayName(s.days[0]) : `${dayName(s.days[0])} through ${dayName(s.days[s.days.length - 1])}`;
-    parts.push(`Snow ${span}: about ${fmtIn(total)}${hi - lo >= 1 ? ` (${fmtRange(lo, hi)})` : ''}${quality ? `, ${quality}` : ''}.`);
+    if (total >= 0.5) parts.push(`${fell >= 1 ? 'More snow' : 'Snow'} ${span}: about ${fmtIn(total)}${hi - lo >= 1 ? ` (${fmtRange(lo, hi)})` : ''}${quality ? `, ${quality}` : ''}.`);
     const best = s.days.reduce((a, d) => (d.overnight > a.overnight ? d : a));
     if (best.overnight >= 2) parts.push(`Best powder: ${dayName(best)} morning, ${fmtIn(best.overnight)} by 9 am.`);
     const windyPowder = win.find((d) => d.snow >= POWDER_DAY_IN && windHold(d));
@@ -527,11 +589,11 @@ function renderSnowSummary() {
   const keep = stripScroll.resort === state.resortId ? stripScroll.left : null;
   const past = st ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
   // The box sits between past and forecast on wide screens; phones show it as a banner above.
-  $('snowSummary').innerHTML = nowBoxHTML('banner')
-    + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${nowBoxHTML('inline')}
+  $('snowSummary').innerHTML = last24HTML()
+    + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
         <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected })}</div></div></div>`
     + QUALITY_LEGEND + bestDayHTML() + outlookHTML()
-    + `<p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 15 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>`;
+    + `<p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 15 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>`;
   $('snowSummary').querySelectorAll('button.col').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
   // On narrow screens the strip scrolls sideways; start at the forecast (past days are a swipe left).
   const wrap = $('snowSummary').querySelector('.strip-wrap');
@@ -540,8 +602,7 @@ function renderSnowSummary() {
   }, { passive: true });
   if (keep != null) wrap.scrollLeft = keep;
   else if (wrap.scrollWidth > wrap.clientWidth) {
-    const target = getComputedStyle(wrap.querySelector('.now-box.inline')).display === 'none'
-      ? wrap.querySelector('.future') : wrap.querySelector('.now-box.inline');
+    const target = wrap.querySelector('.future');
     wrap.scrollLeft = target.offsetLeft - 2; // .strip-wrap is position: relative
   }
 }
@@ -2016,7 +2077,7 @@ function renderCompare() {
     const best = wk.slice(1).reduce((a, d) => (!a || d.overnight + 0.5 * d.lifts > a.overnight + 0.5 * a.lifts ? d : a), null);
     return {
       r, days, wk, todayStr: f?.todayStr, loaded: days.length > 0,
-      snow7: sum(wk.map((d) => d.snow)), snow15: sum(days.map((d) => d.snow)),
+      snow7: sum(wk.map(aheadOf)), snow15: sum(days.map(aheadOf)),
       by9: days[1]?.overnight ?? null, best,
       wind: next3.length ? avg(next3.map((d) => d.wind)) : null, gust: next3.length ? Math.max(...next3.map((d) => d.gust)) : null,
       hiLo: next3.length ? [Math.min(...next3.map((d) => d.lo)), Math.max(...next3.map((d) => d.hi))] : null,
