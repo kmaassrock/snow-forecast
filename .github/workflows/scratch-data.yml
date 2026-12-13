@@ -1,4 +1,6 @@
-name: Scratch data build (temporary, not for main)
+name: Scratch calibration batch (temporary, not for main)
+# Calibrates the new mountains a few at a time, spaced out so the weather API
+# stays well under its free per-minute, per-hour and per-day limits.
 on:
   push:
     branches: [claude/data-build-scratch]
@@ -6,34 +8,21 @@ permissions:
   contents: write
 concurrency:
   group: scratch-data
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  build:
+  calibrate:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: curl -sSfLo /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
-      - run: curl -sSfLo /tmp/lifts.geojson https://tiles.openskimap.org/geojson/lifts.geojson
-      - run: node scratch/candidates.cjs /tmp/ski_areas.geojson | sort > scratch/candidates.tsv
-      - run: node scripts/build-resorts.cjs /tmp/ski_areas.geojson /tmp/lifts.geojson > scratch/build.log
-      - name: Trail maps for the new mountains
-        if: ${{ hashFiles('scratch/run-extras') != '' }}
-        run: ONLY=$(node -e "console.log(require('./resorts.js').RESORTS.filter(r=>['WA','OR','ID','MT','WY'].includes(r.state)).map(r=>r.id).join(','))") node scripts/trail-maps.cjs
-        continue-on-error: true
-      - name: Upcoming snow sample
-        if: ${{ hashFiles('scratch/run-extras') != '' }}
-        run: |
-          node scripts/reports.cjs || true
-          node scripts/upcoming.cjs || true
-          cp data/upcoming.json scratch/upcoming.json || true
-        continue-on-error: true
+      - name: Calibrate the next batch of never-calibrated mountains
+        run: bash scratch/calib-batch.sh "$(cat scratch/batch-size)" 2>&1 | tee scratch/calib.log
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f resorts.js data/trail-maps.json scratch
-          git commit -m "Scratch build output" || true
+          git add -f data/calibration.json scratch
+          git commit -m "Scratch calibration output" || true
           git push
