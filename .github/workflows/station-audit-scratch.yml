@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: cd pick && CALIBRATE_IDS=mt-baker,kirkwood,bear-valley,soldier-mountain node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
+      - run: cd pick && CALIBRATE_IDS=aspen-highlands node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
       - run: cd pick && node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
       - run: |
           cp pick/data/calibration.json scratch/calibration.json
