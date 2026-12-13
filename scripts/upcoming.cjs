@@ -21,8 +21,10 @@ const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA
 // New snow over the last 48 hours at every resort's primary SNOTEL station, in one request.
 async function stationSnow() {
   const ids = [...new Set(RESORTS.map((r) => r.stations[0]).filter((s) => s?.source === 'snotel').map((s) => s.id))];
-  // SNOTEL hours are local standard time: Pacific for CA/NV stations, Mountain otherwise.
-  const offset = (id) => (/:(CA|NV):/.test(id) ? -8 : -7);
+  // SNOTEL hours are local standard time: Pacific or Mountain, from the resort that uses the station
+  // (Idaho has both).
+  const tzOf = Object.fromEntries(RESORTS.flatMap((r) => r.stations.map((s) => [s.id, r.tz])));
+  const offset = (id) => (tzOf[id] === 'America/Los_Angeles' ? -8 : -7);
   const stamp = (ms) => new Date(ms - 7 * H).toISOString().slice(0, 16).replace('T', ' ');
   const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 56 * H), endDate: stamp(Date.now() + H) });
   const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
