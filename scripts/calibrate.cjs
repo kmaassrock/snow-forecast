@@ -162,7 +162,8 @@ function blendCheck(rows, models) {
 
   // Never-calibrated resorts first, then the stalest.
   const max = +(process.env.CALIBRATE_MAX || Infinity);
-  const todo = RESORTS.filter((r) => r.stations.length)
+  const skip = (process.env.SKIP || '').split(',').filter(Boolean); // scratch only
+  const todo = RESORTS.filter((r) => r.stations.length && !skip.includes(r.id))
     .sort((a, b) => (out.resorts[a.id]?.updated || '').localeCompare(out.resorts[b.id]?.updated || ''))
     .slice(0, max);
   for (const r of todo) {
@@ -172,6 +173,7 @@ function blendCheck(rows, models) {
       console.log(`${r.name.padEnd(32)} raw ${k.rawPctOfObserved}% → calibrated ${k.calibratedPctOfObserved}% of observed`);
     } catch (e) {
       console.error(`${r.name}: ${e.message.split('\n')[0]}`);
+      if (process.env.FAILED_FILE) fs.appendFileSync(process.env.FAILED_FILE, r.id + '\n');
     }
   }
 
