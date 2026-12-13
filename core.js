@@ -110,12 +110,12 @@ async function fetchJSON(url, { tries = 3, timeoutMs = 30e3 } = {}) {
 // quarter of the API cost, for ranking every resort in the background job.
 const LEAN_VARS = ['temperature_2m', 'precipitation', 'snowfall', 'temperature_700hPa', 'wind_speed_10m'];
 // only: limit the request to these model ids (see MODEL_GROUPS).
-function fetchDeterministic(resort, elevM, lean = false, leanDays = 8, only = null) {
+function fetchDeterministic(resort, elevM, lean = false, leanDays = 8, only = null, leanPast = 1) {
   const q = new URLSearchParams({
     latitude: resort.lat, longitude: resort.lon, elevation: elevM,
     hourly: (lean ? LEAN_VARS : HOURLY_VARS).join(','),
     models: MODELS.filter((m) => (!lean || !m.ref) && !m.hideAt?.includes(resort.id) && (!only || only.includes(m.id))).map((m) => m.id).join(','),
-    forecast_days: lean ? leanDays : FORECAST_DAYS, past_days: lean ? 1 : PAST_DAYS, timezone: resort.tz, wind_speed_unit: 'mph',
+    forecast_days: lean ? leanDays : FORECAST_DAYS, past_days: lean ? leanPast : PAST_DAYS, timezone: resort.tz, wind_speed_unit: 'mph',
   });
   return fetchJSON(`https://api.open-meteo.com/v1/forecast?${q}`);
 }
@@ -366,13 +366,13 @@ function buildForecast(resort, det, ensRaw, calib, { leadBias, correct }) {
 // correct: false for the raw blend (used when logging forecasts to score them).
 // onPartial(forecast) gets an early forecast when some model groups are still loading
 // after a few seconds; forecast.missing names the models that aren't in it.
-async function getForecast(resort, elevM, calib, { ensemble = true, lean = false, leanDays, leadBias = null, correct = true, onPartial = null } = {}) {
+async function getForecast(resort, elevM, calib, { ensemble = true, lean = false, leanDays, leanPast, leadBias = null, correct = true, onPartial = null } = {}) {
   const opts = { leadBias, correct };
   // Background jobs and overview cards (no onPartial) keep one request per resort, so
   // they don't multiply concurrent requests (Open-Meteo answers 429 when there are too many).
   if (lean || !onPartial) {
     const [det, ensRaw] = await Promise.all([
-      fetchDeterministic(resort, elevM, lean, leanDays),
+      fetchDeterministic(resort, elevM, lean, leanDays, null, leanPast),
       ensemble ? fetchEnsemble(resort, elevM).catch((e) => { console.warn('Ensemble failed', e); return null; }) : null,
     ]);
     return { ...buildForecast(resort, det, ensRaw, calib, opts), missing: [] };

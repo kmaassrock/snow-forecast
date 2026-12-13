@@ -11,14 +11,14 @@
 const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
-const { getForecast, snowType } = require('../core.js');
+const { getForecast, snowType, sum, nowLocalHour } = require('../core.js');
 
 const DATA = path.join(__dirname, '..', 'data');
 const H = 3600e3;
 const r1 = (x) => Math.round(x * 10) / 10;
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return null; } };
 
-// New snow over the last 48 hours at every resort's primary SNOTEL station, in one request.
+// New snow over the last 24 hours, 48 hours and 7 days at every resort's primary SNOTEL station, in one request.
 async function stationSnow() {
   const ids = [...new Set(RESORTS.map((r) => r.stations[0]).filter((s) => s?.source === 'snotel').map((s) => s.id))];
   // SNOTEL hours are local standard time: Pacific or Mountain, from the resort that uses the station
@@ -26,7 +26,7 @@ async function stationSnow() {
   const tzOf = Object.fromEntries(RESORTS.flatMap((r) => r.stations.map((s) => [s.id, r.tz])));
   const offset = (id) => (tzOf[id] === 'America/Los_Angeles' ? -8 : -7);
   const stamp = (ms) => new Date(ms - 7 * H).toISOString().slice(0, 16).replace('T', ' ');
-  const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 56 * H), endDate: stamp(Date.now() + H) });
+  const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 176 * H), endDate: stamp(Date.now() + H) });
   const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
   if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
   const out = {};
@@ -35,11 +35,38 @@ async function stationSnow() {
     const vals = (st.data?.[0]?.values || []).filter((v) => v.value != null);
     const last = vals.at(-1);
     if (!last || Date.now() - toMs(last.date) > 8 * H) continue;
-    const from = vals.find((v) => toMs(v.date) >= toMs(last.date) - 48 * H);
-    const g = from ? last.value - from.value : 0;
-    out[st.stationTriplet] = g >= 1 ? g : 0; // depth sensors jitter by about an inch
+    // Depth gained since a time; the sensors jitter by about an inch, so smaller gains count as none.
+    const gain = (hrs) => {
+      const from = vals.find((v) => toMs(v.date) >= toMs(last.date) - hrs * H);
+      const g = from ? last.value - from.value : 0;
+      return g >= 1 ? g : 0;
+    };
+    // A week of snow: add up each day's gain, so a storm early in the week still counts after it settles.
+    let g7 = 0;
+    for (let d = 0; d < 7; d++) {
+      const at = (hrs) => vals.findLast((v) => toMs(v.date) <= toMs(last.date) - hrs * H);
+      const a = at((d + 1) * 24), b = d ? at(d * 24) : last;
+      if (a && b && b.value - a.value >= 1 && b.value - a.value <= 36) g7 += b.value - a.value;
+    }
+    const oldest = vals[0] && toMs(last.date) - toMs(vals[0].date) >= 6.5 * 24 * H;
+    out[st.stationTriplet] = { g24: gain(24), g48: gain(48), g7: oldest ? g7 : null, night: overnight(vals, offset(st.stationTriplet)) };
   }
   return out;
+}
+
+// Overnight new snow the way a resort reports it: lift close (4 pm) to opening (9 am),
+// in the station's local standard time, from the same hourly depth readings.
+// Before 9 am it's the night so far; 9 am to 4 pm, last night's total; after 4 pm, tonight so far.
+function overnight(vals, offsetH) {
+  const nowL = new Date(Date.now() + offsetH * H).toISOString().slice(0, 16).replace('T', ' ');
+  const today = nowL.slice(0, 10), hr = +nowL.slice(11, 13);
+  const yday = new Date(Date.parse(today + 'T00:00Z') - 24 * H).toISOString().slice(0, 10);
+  const start = hr >= 16 ? `${today} 16:00` : `${yday} 16:00`;
+  const end = hr >= 16 ? null : `${today} 09:00`;
+  const inWin = vals.filter((v) => v.date >= start && (!end || v.date <= end));
+  if (inWin.length < 2 || inWin[0].date.slice(11, 13) !== '16') return null;
+  const g = inWin.at(-1).value - inWin[0].value;
+  return { inches: g >= 1 ? g : 0, start: start.replace(' ', 'T'), done: hr >= 9 && hr < 16, asOf: inWin.at(-1).date.replace(' ', 'T') };
 }
 
 // Season so far at every station, in one request: new snow (sum of daily depth
@@ -105,8 +132,13 @@ async function inBatches(items, size, fn) {
   await inBatches(RESORTS, 3, async (r) => {
     const entry = {};
     const rep = reports[r.id], st = r.stations[0];
+    const sn = st && stations[st.id];
+    if (rep?.new24 != null) entry.recent24 = { inches: rep.new24, source: 'resort report' };
+    else if (sn) entry.recent24 = { inches: r1(sn.g24), source: `${st.name} station` };
     if (rep?.new48 != null) entry.recent48 = { inches: rep.new48, source: 'resort report' };
-    else if (st && st.id in stations) entry.recent48 = { inches: r1(stations[st.id]), source: `${st.name} station` };
+    else if (sn) entry.recent48 = { inches: r1(sn.g48), source: `${st.name} station` };
+    if (sn?.g7 != null) entry.recent7 = { inches: r1(sn.g7), source: `${st.name} station` };
+    if (st && stations[st.id]?.night) entry.overnight = { ...stations[st.id].night, inches: r1(stations[st.id].night.inches), source: `${st.name} station` };
     const ss = st && seasons[st.id];
     if (rep?.season != null) entry.season = { inches: rep.season, source: 'resort report' };
     else if (ss) entry.season = { inches: r1(ss.season), source: `${st.name} station` };
@@ -114,7 +146,15 @@ async function inBatches(items, size, fn) {
     else if (ss?.depth != null) entry.depth = { inches: ss.depth, source: `${st.name} station` };
     if (ss?.pctNormal != null) entry.pctNormal = ss.pctNormal;
     try {
-      const f = await withRetry(() => getForecast(r, r.elevations.mid, calibration[r.id], { ensemble: false, lean: true, leadBias }));
+      // Mountains without a station get the models' estimate of recent snow, so they need a week (plus a day) of past hours.
+      const needPast = !entry.recent24 || !entry.recent48 || !entry.recent7;
+      const f = await withRetry(() => getForecast(r, r.elevations.mid, calibration[r.id], { ensemble: false, lean: true, leadBias, leanPast: needPast ? 8 : 1 }));
+      const nowH = nowLocalHour(r.tz), hours = f.days.flatMap((d) => d.hours || []);
+      const since = (hrs) => new Date(Date.parse(nowH + ':00Z') - hrs * H).toISOString().slice(0, 16);
+      const modeled = (hrs) => ({ inches: r1(sum(hours.filter((h) => h.time >= since(hrs) && h.time < nowH).map((h) => h.snow))), source: 'forecast models (no station)', est: true });
+      if (!entry.recent24) entry.recent24 = modeled(24);
+      if (!entry.recent48) entry.recent48 = modeled(48);
+      if (!entry.recent7 && needPast && hours[0]?.time <= since(168)) entry.recent7 = modeled(168);
       const ti = f.days.findIndex((d) => d.date === f.todayStr);
       const days = f.days.slice(ti, ti + 7);
       // Today's snow that already fell (since 4 pm yesterday) is listed apart, so totals count only what's still coming.

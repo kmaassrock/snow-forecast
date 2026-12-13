@@ -341,13 +341,13 @@ function renderHeader() {
   else if (alr) $('resortSub').textContent = 'Free phone notifications when a powder day is coming';
   else $('resortSub').textContent = fav
     ? `${state.favorites.length} mountain${state.favorites.length === 1 ? '' : 's'} · tap one to open it`
-    : up ? `Next 7 days at mid-mountain, every resort · most snow first`
+    : up ? `Every resort at mid-mountain, sorted by ${(UP_SORTS[state.upSort]?.label || 'Next 7 days').toLowerCase()}`
     : `${ftLabel(r.elevations.base)}–${ftLabel(r.elevations.summit)} · ${r.region}${driveTo(r.id) != null ? ` · 🚗 ${fmtDrive(driveTo(r.id))} drive` : ''}`;
   const season = state.view === 'resort' ? seasonInfo(r.id, nowLocalHour(r.tz).slice(0, 10)) : null;
   $('seasonLine').hidden = !season;
   $('seasonLine').textContent = season ? `📅 ${season.long}` : '';
-  $('elevSeg').innerHTML = ['base', 'mid', 'summit'].map((k) =>
-    `<button data-elev="${k}" class="${k === state.elev ? 'on' : ''}" title="${fav ? '' : ftLabel(r.elevations[k])}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
+  $('elevSeg').innerHTML = `<span class="seg-lbl">Elevation</span>` + ['base', 'mid', 'summit'].map((k) =>
+    `<button data-elev="${k}" class="${k === state.elev ? 'on' : ''}" aria-pressed="${k === state.elev}">${k[0].toUpperCase() + k.slice(1)}${fav ? '' : `<small>${ftLabel(r.elevations[k])}</small>`}</button>`).join('');
   $('pickBtn').classList.toggle('on', state.view === 'resort');
   $('nameBtn').disabled = state.view !== 'resort';
   $('nameBtn').title = state.view === 'resort' ? 'Choose another mountain' : '';
@@ -1651,9 +1651,10 @@ function favCard(r, c) {
   const when = c?.failed ? "couldn't refresh" : c?.savedAt ? ago(c.savedAt) : '';
   return `<div class="card fav-card" role="button" tabindex="0" data-id="${r.id}">
     <div class="fc-head">
-      <span><b class="fc-name">${r.name}</b> <span class="muted">${ftLabel(r.elevations[state.elev])} · ${r.state}</span>${recentBadge(r.id)}</span>
+      <span><b class="fc-name">${r.name}</b> <span class="muted">${ftLabel(r.elevations[state.elev])} · ${r.state}</span></span>
       <span class="muted fc-when">${when}</span>
     </div>
+    <div class="fc-new">${overnightBadge(r, c)}${recentBadge(r.id)}</div>
     ${body}
   </div>`;
 }
@@ -1695,7 +1696,37 @@ async function loadFavView() {
 function recentBadge(id) {
   const rec = state.upcoming?.resorts?.[id]?.recent48;
   if (!rec) return '';
-  return `<span class="fc-recent ${rec.inches >= 1 ? 'has' : ''}" title="${rec.source}">❄ ${fmtIn(rec.inches)} last 48 hrs</span>`;
+  return `<span class="fc-recent ${rec.inches >= 1 ? 'has' : ''}" title="${rec.source}">${fmtRecent(rec)} last 48 hrs</span>`;
+}
+
+// Overnight new snow the way a resort reports it: lift close (4 pm) to opening (9 am),
+// mountain time. Before 9 am it's the night so far, 9 am to 4 pm last night's total,
+// after 4 pm tonight so far. Measured at the station when its numbers cover this same
+// night (data/upcoming.json); otherwise the models' estimate from the card, marked "~".
+function overnightWindow(tz) {
+  const now = nowLocalHour(tz), today = now.slice(0, 10), hr = +now.slice(11, 13);
+  const start = hr >= 16 ? `${today}T16:00` : `${addDays(today, -1)}T16:00`;
+  const end = hr >= 16 ? now : `${today}T09:00`;
+  return { start, end: end < now ? end : now, label: hr >= 16 ? 'since 4 pm' : hr < 9 ? 'overnight so far' : 'overnight' };
+}
+function overnightBadge(r, c) {
+  const w = overnightWindow(r.tz);
+  const st = state.upcoming?.resorts?.[r.id]?.overnight;
+  const hours = c?.days ? c.days.flatMap((d) => d.hours || []) : [];
+  const modeled = (from, to) => sum(hours.filter((h) => h.time >= from && h.time < to).map((h) => h.snow));
+  let inches = null, est = false, src = '';
+  if (st && st.start === w.start) {
+    // Station numbers are refreshed every few hours; fill any gap since its last reading with the models.
+    const gap = st.asOf < w.end && hours.length ? modeled(st.asOf, w.end) : 0;
+    inches = st.inches + gap; est = gap >= 0.5;
+    src = `${st.source}, 4 pm to 9 am${est ? ', plus the forecast since its last reading' : ''}`;
+  } else if (hours.some((h) => h.time >= w.start && h.time < w.end)) {
+    inches = modeled(w.start, w.end); est = true;
+    src = 'Forecast models\' estimate, 4 pm to 9 am (no station reading for this night)';
+  }
+  if (inches == null) return '';
+  const shown = est ? (inches < 0.5 ? '0"' : `~${fmtIn(inches)}`) : fmtIn(inches);
+  return `<span class="fc-night ${inches >= 1 ? 'has' : ''}" title="${src}">❄ <b>${shown}</b> ${w.label}</span>`;
 }
 
 // ---------- upcoming snow (every resort, ranked) ----------
@@ -1802,25 +1833,55 @@ function findStorms(ids) {
   return storms.filter((s) => s.hits.length >= 2 || s.hits[0].total >= 12).slice(0, 2);
 }
 
+// "Thu Dec 17" style, so a banner can't be read as last week.
+const fullDay = (dt) => new Date(dt + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+state.stormOpen = new Set(); // storms whose full list is open, by start date
 function stormsHTML(ids) {
   return findStorms(ids).map((s) => {
-    const day = (dt) => dayLabel(dt, s.today).short;
-    const when = s.start === s.end ? day(s.start) : `${day(s.start)}–${day(s.end)}`;
-    const names = s.hits.slice(0, 5).map((h) => `<a href="#${h.id}" data-open="${h.id}">${RESORTS.find((r) => r.id === h.id).name} <b>${fmtIn(h.total)}</b></a>`).join(' · ');
-    const more = s.hits.length > 5 ? ` · +${s.hits.length - 5} more` : '';
-    return `<div class="storm">🌨️ <b>Storm ${when}:</b> ${names}${more}</div>`;
+    const diff = Math.round((Date.parse(s.start) - Date.parse(s.today)) / 86400e3);
+    const soon = diff <= 0 ? 'starting today' : diff === 1 ? 'starting tomorrow' : `starting in ${diff} days`;
+    const when = s.start === s.end ? fullDay(s.start) : `${fullDay(s.start)} to ${fullDay(s.end)}`;
+    const name = (id) => RESORTS.find((r) => r.id === id);
+    const top = s.hits.slice(0, 5).map((h) => `<a href="#${h.id}" data-open="${h.id}">${name(h.id).name} <b>${fmtIn(h.total)}</b></a>`).join(' · ');
+    const rows = s.hits.map((h, i) => {
+      const r = name(h.id);
+      const span = h.start === h.end ? fullDay(h.start) : `${fullDay(h.start)} to ${fullDay(h.end)}`;
+      return `<a class="storm-row" href="#${h.id}" data-open="${h.id}"><span class="up-rank">${i + 1}</span>
+        <span><b>${r.name}</b> <small class="muted">${r.state}${span !== when ? ` · ${span}` : ''}</small></span><b class="storm-in">${fmtIn(h.total)}</b></a>`;
+    }).join('');
+    const open = state.stormOpen.has(s.start);
+    return `<details class="storm" data-storm="${s.start}" ${open ? 'open' : ''}>
+      <summary><span class="storm-title">🌨️ <b>Storm forecast:</b> ${when} <span class="muted">(${soon})</span></span>
+        <span class="storm-top">${top}</span>
+        <span class="storm-more">${open ? 'Hide list' : `See all ${s.hits.length} mountains`} <span aria-hidden="true">▾</span></span></summary>
+      <div class="storm-list"><p class="hint">Forecast snow over the storm's three snowiest days, most first. Tap a mountain for its forecast.</p>${rows}</div>
+    </details>`;
   }).join('');
 }
+// Keep a storm's list open when the page redraws.
+document.addEventListener('toggle', (e) => {
+  const d = e.target.closest?.('details[data-storm]');
+  if (!d) return;
+  if (d.open) state.stormOpen.add(d.dataset.storm); else state.stormOpen.delete(d.dataset.storm);
+  const m = d.querySelector('.storm-more');
+  if (m) m.firstChild.textContent = d.open ? 'Hide list ' : `See all ${d.querySelectorAll('.storm-row').length} mountains `;
+}, true);
 
 // ---------- upcoming snow page ----------
 
 const UP_SORTS = {
-  next7: { label: 'Next 7 days', value: (e) => e.next7 ?? -1 },
-  tomorrow: { label: 'By 9 am tomorrow', value: (e) => e.tomorrowBy9 ?? -1 },
-  recent48: { label: 'Last 48 hours', value: (e) => e.recent48?.inches ?? -1 },
-  season: { label: 'Season so far', value: (e) => e.season?.inches ?? -1 },
-  drive: { label: 'Drive time', value: (e, id) => -(driveTo(id) ?? Infinity) },
+  next7: { label: 'Next 7 days', group: 'coming', value: (e) => e.next7 ?? -1 },
+  tomorrow: { label: 'By 9 am tomorrow', group: 'coming', value: (e) => e.tomorrowBy9 ?? -1 },
+  recent24: { label: 'Last 24 hours', group: 'fell', value: (e) => e.recent24?.inches ?? -1 },
+  recent48: { label: 'Last 48 hours', group: 'fell', value: (e) => e.recent48?.inches ?? -1 },
+  recent7: { label: 'Last 7 days', group: 'fell', value: (e) => e.recent7?.inches ?? -1 },
+  season: { label: 'Season so far', group: 'fell', value: (e) => e.season?.inches ?? -1 },
+  drive: { label: 'Drive time', group: 'other', value: (e, id) => -(driveTo(id) ?? Infinity) },
 };
+const UP_GROUPS = { coming: 'Snow coming (forecast)', fell: 'Snow that already fell', other: 'Other' };
+const PAST_COL = { recent24: 'Past 24h', recent48: 'Past 48h', recent7: 'Past 7d' };
+// Measured snow, with "~" when it's the models' estimate (no station nearby).
+const fmtRecent = (rec) => (rec ? `${rec.est ? '~' : ''}${fmtIn(rec.inches)}` : '–');
 state.upPass = 'any';
 state.upDrive = 0; // max drive hours, 0 = any
 state.upMode = 'list'; // or 'map'
@@ -1848,8 +1909,13 @@ function renderUpcoming() {
     .map(([k, l]) => chip('filter', k, l, state.upFilter === k)).join('');
   const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
     .map(([k, l]) => chip('pass', k, l, state.upPass === k)).join('');
-  const sorts = Object.entries(UP_SORTS).filter(([k]) => k !== 'drive' || state.drive)
-    .map(([k, v]) => `<option value="${k}" ${state.upSort === k ? 'selected' : ''}>${v.label}</option>`).join('');
+  const sorts = Object.entries(UP_GROUPS).map(([g, gl]) => {
+    const opts = Object.entries(UP_SORTS).filter(([k, v]) => v.group === g && (k !== 'drive' || state.drive))
+      .map(([k, v]) => `<option value="${k}" ${state.upSort === k ? 'selected' : ''}>${v.label}</option>`).join('');
+    return opts ? `<optgroup label="${gl}">${opts}</optgroup>` : '';
+  }).join('');
+  // The middle measured column follows the chosen window: 24 hours, 48 hours or 7 days.
+  const pastKey = PAST_COL[state.upSort] ? state.upSort : 'recent48';
   const drive = state.drive
     ? `<label class="up-sort">🚗 Within <select id="upDrive">${[[0, 'any time'], [1, '1 hour'], [2, '2 hours'], [3, '3 hours'], [5, '5 hours'], [8, '8 hours']]
       .map(([h, l]) => `<option value="${h}" ${state.upDrive === h ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
@@ -1884,7 +1950,8 @@ function renderUpcoming() {
     // Phones show one extra column: whatever the list is sorted by (or last 48h).
     const extraKey = state.upSort === 'next7' ? 'recent48' : state.upSort;
     const extra = (r, e) => ({
-      tomorrow: [fmtIn(e.tomorrowBy9), 'by 9am'], recent48: [e.recent48 ? fmtIn(e.recent48.inches) : '–', 'last 48h'],
+      tomorrow: [fmtIn(e.tomorrowBy9), 'by 9am'], recent24: [fmtRecent(e.recent24), 'last 24h'],
+      recent48: [fmtRecent(e.recent48), 'last 48h'], recent7: [fmtRecent(e.recent7), 'last 7 days'],
       season: [e.season ? fmtIn(e.season.inches) : '–', 'season'], drive: [fmtDrive(driveTo(r.id)), 'drive'],
     })[extraKey];
     const list = rows.map(({ r, e }, i) => {
@@ -1900,15 +1967,15 @@ function renderUpcoming() {
         <span class="up-name"><b>${state.favorites.includes(r.id) ? '★ ' : ''}${r.name}</b>
           <small>${r.state} · ${ftLabel(r.elevations.mid)}${dt != null ? ` · 🚗 ${fmtDrive(dt)}` : ''} ${passBadges(r.id)}</small>${season ? `<small class="up-season">${season}</small>` : ''}</span>
         <span class="up-bars">${bars}</span>
-        <span class="up-num ${state.upSort === 'next7' ? 'sorted' : ''}"><b>${fmtIn(e.next7)}</b><small>7 days</small></span>
+        <span class="up-num ${state.upSort === 'next7' ? 'sorted' : ''}"><b>${fmtIn(e.next7)}</b><small>next 7 days</small></span>
         <span class="up-num wide ${state.upSort === 'tomorrow' ? 'sorted' : ''}"><b>${fmtIn(e.tomorrowBy9)}</b><small>by 9am tmw</small></span>
-        <span class="up-num wide ${state.upSort === 'recent48' ? 'sorted' : ''}"><b>${e.recent48 ? fmtIn(e.recent48.inches) : '–'}</b><small>last 48h</small></span>
+        <span class="up-num wide ${state.upSort === pastKey ? 'sorted' : ''}"><b>${fmtRecent(e[pastKey])}</b><small>${{ recent24: 'last 24h', recent48: 'last 48h', recent7: 'last 7 days' }[pastKey]}</small></span>
         <span class="up-num wide ${state.upSort === 'season' ? 'sorted' : ''}"><b>${e.season ? fmtIn(e.season.inches) : '–'}</b><small>${e.pctNormal != null ? `${e.pctNormal}% of normal` : 'season'}</small></span>
         <span class="up-num narrow sorted"><b>${xv}</b><small>${xl}</small></span>
       </button>`;
     }).join('');
-    body = `<div class="up-head"><span></span><span>Resort</span><span class="up-bars">${dayHead}</span><span>7 days</span>
-        <span class="wide">Tmw 9am</span><span class="wide">48h</span><span class="wide">Season</span><span class="narrow"></span></div>
+    body = `<div class="up-head"><span></span><span>Resort</span><span class="up-bars">${dayHead}</span><span>Next 7d</span>
+        <span class="wide">Tmw 9am</span><span class="wide">${PAST_COL[pastKey]}</span><span class="wide">Season</span><span class="narrow"></span></div>
       <div class="up-list">${list || '<p class="hint">No resorts match.</p>'}</div>`;
   }
 
@@ -1923,7 +1990,7 @@ function renderUpcoming() {
       <div class="up-tools-right">${drive}<label class="up-sort">${state.upMode === 'map' ? 'Show' : 'Sort by'} <select id="upSort">${sorts}</select></label></div>
     </div>
     ${body}
-    <p class="hint">Forecasts are the model blend at each resort's mid-mountain, updated ${ago(Date.parse(d.generated))}. Last 48 hours and season are measured: the resort's own report where available, otherwise the nearest snow station (station season totals count early snow that has since melted). Passes are 2025–26 lineups; check the pass site before you go. Drive times are estimates that ignore winter road closures.</p>
+    <p class="hint">Forecasts are the model blend at each resort's mid-mountain, updated ${ago(Date.parse(d.generated))}. Snow that already fell is measured: the resort's own report where available, otherwise the nearest snow station (station season totals count early snow that has since melted). A ~ marks mountains with no station, where it's the forecast models' estimate. Passes are 2025–26 lineups; check the pass site before you go. Drive times are estimates that ignore winter road closures.</p>
   </section>`;
   if (state.upMode === 'map') renderSnowMap(rows);
 }
@@ -1935,7 +2002,7 @@ let snowMap = null, snowLayer = null;
 async function renderSnowMap(rows) {
   try { await loadLeaflet(); } catch { $('snowMap').innerHTML = '<p class="hint">The map couldn\'t load.</p>'; return; }
   const metric = state.upSort === 'drive' ? 'next7' : state.upSort;
-  const value = (e) => ({ next7: e.next7, tomorrow: e.tomorrowBy9, recent48: e.recent48?.inches, season: e.season?.inches })[metric];
+  const value = (e) => ({ next7: e.next7, tomorrow: e.tomorrowBy9, recent24: e.recent24?.inches, recent48: e.recent48?.inches, recent7: e.recent7?.inches, season: e.season?.inches })[metric];
   const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
   // The container is re-created on each render, so the map is too.
   if (snowMap) snowMap.remove();
@@ -1954,7 +2021,7 @@ async function renderSnowMap(rows) {
     }).addTo(snowLayer);
     m.bindTooltip(`${r.name} ${fmtIn(v)}`, { direction: 'top', permanent: v >= max * 0.35 && v >= 2, className: 'map-label' });
     m.bindPopup(`<b>${r.name}</b><br>Next 7 days: ${fmtIn(e.next7)}<br>By 9 am tomorrow: ${fmtIn(e.tomorrowBy9)}<br>
-      Last 48 hours: ${e.recent48 ? fmtIn(e.recent48.inches) : '–'}<br>Season: ${e.season ? fmtIn(e.season.inches) : '–'}
+      Last 24 hours: ${fmtRecent(e.recent24)}<br>Last 7 days: ${fmtRecent(e.recent7)}<br>Season: ${e.season ? fmtIn(e.season.inches) : '–'}
       ${driveTo(r.id) != null ? `<br>Drive: ${fmtDrive(driveTo(r.id))}` : ''}<br><a href="#${r.id}" data-open="${r.id}">Open forecast →</a>`);
   }
   if (state.drive) L.circleMarker([state.drive.lat, state.drive.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#16a34a', fillOpacity: 1 }).addTo(snowLayer).bindTooltip('You');
@@ -2471,7 +2538,7 @@ $('upcomingView').addEventListener('change', (e) => {
     return;
   }
   if (e.target.id === 'upSort' || e.target.id === 'upDrive') state.mapFocus = null;
-  if (e.target.id === 'upSort') { state.upSort = e.target.value; renderUpcoming(); }
+  if (e.target.id === 'upSort') { state.upSort = e.target.value; renderHeader(); renderUpcoming(); }
   if (e.target.id === 'upDrive') { state.upDrive = +e.target.value; renderUpcoming(); }
 });
 $('skiToday').addEventListener('click', (e) => {

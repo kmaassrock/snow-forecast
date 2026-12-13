@@ -325,6 +325,22 @@ select {
 .best-day { border-color: color-mix(in srgb, var(--good) 35%, var(--panel)); background: color-mix(in srgb, var(--good) 10%, var(--panel)); }
 .storm { background: var(--panel); box-shadow: var(--shadow); margin-bottom: var(--s4); }
 .storm a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); white-space: nowrap; }
+.storm { padding: 0; }
+.storm summary { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); }
+.storm summary::-webkit-details-marker { display: none; }
+.storm-title { flex: 1 1 100%; }
+.storm-title .muted { white-space: nowrap; }
+.storm-top { flex: 1 1 320px; }
+.storm-more { margin-left: auto; font-size: var(--fs-sm); font-weight: 700; color: var(--accent); white-space: nowrap; }
+.storm-more span { display: inline-block; transition: transform .15s; }
+.storm[open] .storm-more span { transform: rotate(180deg); }
+@media (hover: hover) { .storm summary:hover .storm-more { text-decoration: underline; } }
+.storm-list { border-top: 1px solid var(--line); padding: var(--s2) 14px var(--s3); max-height: 420px; overflow-y: auto; }
+.storm-list .hint { margin: 0 0 var(--s2); }
+.storm-list a.storm-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: baseline; gap: var(--s2); padding: 8px 4px; border-bottom: 1px solid var(--line); white-space: normal; min-height: 44px; }
+.storm-list a.storm-row:last-child { border-bottom: 0; }
+@media (hover: hover) { .storm-list a.storm-row:hover { background: var(--panel-2); } }
+.storm-in { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .drive-from { font-size: var(--fs-sm); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); padding: 4px 14px; min-height: var(--ctl); }
 .drive-from.warn { border-color: var(--warm); }
 
@@ -514,6 +530,13 @@ tr:last-child > td, tr:last-child > th { border-bottom: 0; }
 .hero-seg button { color: var(--hero-soft); }
 .hero-seg button.on { background: var(--white); color: var(--hero-1); }
 @media (hover: hover) { .hero-seg button:not(.on):hover { color: var(--white); background: var(--hero-glass); } }
+/* Elevation picker: a labeled control with a big, bright selected bubble so it's easy to spot. */
+.hero-seg { align-items: center; gap: 2px; padding: 4px; border-width: 1.5px; }
+.hero-seg .seg-lbl { padding: 0 10px 0 12px; color: var(--hero-text); font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.hero-seg button { min-height: 48px; padding: 0 20px; font-size: 1rem; font-weight: 700; border-radius: var(--r-pill); display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.1; transition: transform .15s, box-shadow .15s; }
+.hero-seg button small { font-size: .72rem; font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
+.hero-seg button.on { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.28); }
+.hero-seg button.on small { opacity: 1; }
 
 /* ---- top nav: pills on wide screens, an icon tab bar on phones (section 7) ---- */
 .topnav { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s4); flex-wrap: wrap; }
@@ -720,7 +743,14 @@ button.col { cursor: pointer; }
 .fc-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: var(--s3); }
 .fc-name { font-size: var(--fs-lg); }
 .fc-when { font-size: var(--fs-xs); white-space: nowrap; }
-.fc-recent { margin-left: var(--s3); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* New snow on Favorites cards: overnight (resort-style, 4 pm to 9 am) first, last 48 hrs beside it. */
+.fc-new { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: calc(-1 * var(--s1)) 0 var(--s3); }
+.fc-new:empty { display: none; }
+.fc-night { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: var(--r-pill); background: var(--panel-2); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fc-night b { font-size: 1.15rem; color: var(--text); }
+.fc-night.has { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.fc-night.has b { color: var(--on-accent); }
+.fc-recent { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); white-space: nowrap; }
 .fc-recent.has { color: var(--text); }
 .fav-card .b-track { height: 84px; }
 .fav-card .p-total { font-size: var(--fs-xl); }
@@ -941,7 +971,6 @@ button.col { cursor: pointer; }
   .chips { gap: 6px; }
   .chips button { padding: 0 var(--s3); }
   .loc-form input { flex: 1 1 180px; min-width: 0; width: auto; }
-  .fc-recent { display: block; margin: 2px 0 0; }
 
   /* Compare, alerts */
   .cmp-pick { width: 100%; }
