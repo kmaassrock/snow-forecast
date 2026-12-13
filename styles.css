@@ -866,31 +866,27 @@ button.col { cursor: pointer; }
   main { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   .card { margin-bottom: var(--s3); }
 
-  /* Top nav becomes an app-style tab bar pinned to the bottom of the screen, in thumb reach. */
+  /* Top nav becomes a five-slot icon bar at the top of the header: everything visible, nothing to scroll. */
   .topnav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--panel) 82%, transparent); border-top: 1px solid var(--line);
-    backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 3px; margin: 0 52px var(--s3) 0;
+    background: var(--hero-glass); border: 1px solid var(--hero-glass-line); border-radius: var(--r-lg);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   }
   .topnav > button, .nav-pick {
-    flex-direction: column; gap: 3px; min-height: 48px; padding: 0 1px; border: 0; border-radius: 12px; background: none;
-    color: var(--muted); font-size: 0.6875rem; font-weight: 600; letter-spacing: -0.01em; overflow: hidden;
+    flex-direction: column; gap: 2px; min-height: 48px; padding: 0 1px; border: 0; border-radius: 13px; background: none;
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: -0.01em; overflow: hidden;
     backdrop-filter: none; -webkit-backdrop-filter: none;
   }
-  .topnav .on { background: none; color: var(--accent); border: 0; }
-  .topnav .on .nav-ico { background: color-mix(in srgb, var(--accent) 14%, transparent); }
-  .nav-ico { font-size: 1.05rem; height: 26px; width: 48px; justify-content: center; align-items: center; border-radius: var(--r-pill); transition: background-color 0.15s; }
-  .nav-ico svg { width: 20px; height: 20px; }
-  .theme-btn { top: 2px; right: var(--gutter); width: 40px; min-height: 40px; padding: 0; }
+  .topnav .on { background: var(--white); color: var(--hero-1); border: 0; }
+  .nav-ico { font-size: 1.05rem; height: 20px; justify-content: center; align-items: center; }
+  .nav-ico svg { width: 19px; height: 19px; }
+  .theme-btn { top: 9px; right: var(--gutter); width: 44px; min-height: 44px; padding: 0; }
   .theme-btn .nav-lbl { display: none; }
   .theme-btn .nav-ico { width: auto; height: auto; background: none; font-size: 1.35rem; }
-  .picker-row { padding-right: 44px; }
+
   .up-regions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
   .up-regions > button { flex: none; }
   .up-regions::-webkit-scrollbar { display: none; }
-  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
 
   .hero { padding-bottom: 96px; }
   .list-mode .hero { padding-bottom: 96px; }
