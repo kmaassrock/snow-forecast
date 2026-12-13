@@ -1,8 +1,11 @@
 # Snow Forecast
 
 A static website (no build step, no API key) with calibrated 15-day snow forecasts for every
-Colorado, Utah and California ski resort, plus Whistler. Purgatory is the default. Installable on iPhone from Safari
-(Share → Add to Home Screen).
+ski resort in Colorado, Utah, California, Washington, Oregon, Idaho, Montana and Wyoming, plus Whistler. Purgatory is
+the default. Installable on iPhone from Safari (Share → Add to Home Screen).
+
+To switch mountains, tap Mountains (or the mountain's name, or press `/`): a searchable list grouped by state, with
+filters for state and pass, favorites and recent picks at the top, and each mountain's next-7-day snow.
 
 ## Run it locally
 
@@ -57,7 +60,7 @@ across every resort can come close.
 `scripts/weekend-alert.cjs` (`.github/workflows/weekend-alert.yml`, Thursday ~6 pm MST) ranks resorts for the coming
 Saturday and Sunday from the published `data/upcoming.json`. Friday's snow counts toward Saturday (it's there for first
 chair), Saturday's counts half toward Sunday. It posts to one public channel per region (Colorado, Utah, California,
-British Columbia) plus one for all regions (`weekendTopic` in `alert-topics.js`, Subscribe buttons at the top of the
+Washington, Oregon, Idaho, Montana, Wyoming, British Columbia) plus one for all regions (`weekendTopic` in `alert-topics.js`, Subscribe buttons at the top of the
 Alerts page): the top 5 with Sat/Sun amounts and the single best day, e.g. `Best: Wolf Creek Sat, 11" + 4" Fri`. When
 nothing in a region gets 2"+ Fri–Sun it sends a short "quiet weekend" note with the best bet and its base depth. If
 `NTFY_TOPIC` is set, the same outlook for just the `ALERT_RESORTS` mountains goes to your private topic.

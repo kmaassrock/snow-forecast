@@ -1820,7 +1820,7 @@ function renderUpcoming() {
   $('upcomingView').innerHTML = stormsHTML(ids) + `<section class="card">
     ${from}${locForm}
     <div class="up-tools">
-      <div class="chips">${regions}</div>
+      <div class="chips up-regions" role="group" aria-label="State">${regions}</div>
       <div class="seg mode-seg"><button data-mode="list" class="${state.upMode === 'list' ? 'on' : ''}">List</button><button data-mode="map" class="${state.upMode === 'map' ? 'on' : ''}">Map</button></div>
     </div>
     <div class="up-tools">
