@@ -18,10 +18,10 @@ jobs:
         with:
           node-version: 20
       - run: cd pick && CALIBRATE_IDS=aspen-highlands node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
-      - run: cd pick && node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
+      - run: cd pick && timeout 900 node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
       - run: |
           cp pick/data/calibration.json scratch/calibration.json
-          cp pick/data/upcoming.json scratch/upcoming.json
+          cp pick/data/upcoming.json scratch/upcoming.json || true
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -f scratch/
