@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scratch/cdec-probe3.cjs > scratch/cdec-probe3.log 2>&1 || true
+      - run: node scratch/cdec-probe4.cjs > scratch/cdec-probe4.log 2>&1 || true
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
