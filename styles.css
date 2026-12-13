@@ -868,7 +868,7 @@ button.col { cursor: pointer; }
 
   /* Top nav becomes an app-style tab bar pinned to the bottom of the screen, in thumb reach. */
   .topnav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; margin: 0;
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--panel) 82%, transparent); border-top: 1px solid var(--line);

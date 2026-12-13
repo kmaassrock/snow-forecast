@@ -2353,6 +2353,19 @@ function switchResort(id) {
   loadResortExtras();
 }
 
+// On phones the view bar is pinned to the bottom of the screen. Move it out of the
+// header there, so nothing in the header (its clipping or layering) can hide it or
+// let page content cover it; put it back in the header on wider screens.
+const navHome = $('topnav').parentNode, navNext = $('topnav').nextElementSibling;
+const phoneNav = matchMedia('(max-width: 620px)');
+function placeNav() {
+  const n = $('topnav');
+  if (phoneNav.matches) { if (n.parentNode !== document.body) document.body.appendChild(n); }
+  else if (n.parentNode !== navHome) navHome.insertBefore(n, navNext);
+}
+placeNav();
+phoneNav.addEventListener('change', placeNav);
+
 $('topnav').addEventListener('click', (e) => {
   const v = e.target.closest('button[data-view]')?.dataset.view;
   if (v) switchResort(v);
