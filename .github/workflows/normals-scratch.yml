@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/season-normals.cjs 2>&1 | tee scratch/normals.log
+      - run: mkdir -p scratch && node scripts/season-normals.cjs 2>&1 | tee scratch/normals.log
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
