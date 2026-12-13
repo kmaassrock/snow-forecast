@@ -1,4 +1,4 @@
-132 resorts, 110 with a station
+129 resorts, 108 with a station
 CO Arapahoe Basin                   arapahoe-basin                 Grizzly Peak
 CO Aspen Highlands                  aspen-highlands                Chapman Tunnel
 CO Aspen Mountain                   aspen-mountain                 Chapman Tunnel
@@ -70,12 +70,11 @@ WA Crystal Mountain                 crystal-mountain               Morse Lake
 WA Hurricane Ridge                  hurricane-ridge                Waterhole
 WA Loup Loup Ski Bowl               loup-loup-ski-bowl             Muckamuck
 WA Mission Ridge                    mission-ridge                  Upper Wheeler
-WA Mt Baker                         mt-baker                       Wells Creek
+WA Mt. Baker                        mt-baker                       Wells Creek
 WA Mt. Spokane                      mt-spokane                     Quartz Peak
 WA Sitzmark Ski Hill                sitzmark-ski-hill              Gold Axe Camp
 WA Stevens Pass                     stevens-pass                   Stevens Pass
-WA Summit West                      summit-west                    Olallie Meadows
-WA Three Summits                    three-summits                  Olallie Meadows
+WA Summit at Snoqualmie             summit-at-snoqualmie           Olallie Meadows
 WA White Pass                       white-pass                     Pigtail Peak
 OR Anthony Lakes                    anthony-lakes                  —
 OR Ferguson Ridge                   ferguson-ridge                 —
@@ -84,24 +83,24 @@ OR Mount Ashland                    mount-ashland                  Big Red Mount
 OR Mt. Bachelor                     mt-bachelor                    Three Creeks Meadow
 OR Mt. Hood Meadows                 mt-hood-meadows                Mt Hood Test Site
 OR Mt. Hood Skibowl                 mt-hood-skibowl                Mud Ridge
-OR Timberline Lodge                 timberline-lodge               Mt Hood Test Site
+OR Timberline                       timberline                     Mt Hood Test Site
 OR Warner Canyon                    warner-canyon                  —
 OR Willamette Pass                  willamette-pass                Cascade Summit
 ID Bald Mountain                    bald-mountain                  Shanghi Summit
 ID Blizzard Mountain                blizzard-mountain              Fish Ck
-ID Bogus Basin Mountain Recreation Area bogus-basin-mountain-recreation-area Bogus Basin
+ID Bogus Basin                      bogus-basin                    Bogus Basin
 ID Brundage Mountain                brundage-mountain              Brundage Reservoir
+ID Dollar Mountain                  dollar-mountain                Chocolate Gulch
 ID Kelly Canyon                     kelly-canyon                   —
 ID Lookout Pass                     lookout-pass                   Lookout
 ID Lost Trail                       lost-trail                     Saddle Mtn.
-ID Magic                            magic                          Magic Mountain
+ID Magic Mountain                   magic-mountain                 Magic Mountain
 ID Pebble Creek                     pebble-creek                   Pebble Creek
 ID Pomerelle                        pomerelle                      Howell Canyon
 ID Schweitzer                       schweitzer                     Schweitzer Basin
-ID Silver                           silver                         Sunset
+ID Silver Mountain                  silver-mountain                Sunset
 ID Soldier Mountain                 soldier-mountain               Soldier R.S.
-ID Sun Valley - Bald Mountain       sun-valley-bald-mountain       Chocolate Gulch
-ID Sun Valley - Dollar Mountain     sun-valley-dollar-mountain     Chocolate Gulch
+ID Sun Valley                       sun-valley                     Chocolate Gulch
 ID Tamarack                         tamarack                       Puhi Flat
 MT Bear Canyon                      bear-canyon                    —
 MT Bear Paw Ski Bowl                bear-paw-ski-bowl              Rocky Boy
@@ -117,17 +116,15 @@ MT Showdown                         showdown                       Deadman Creek
 MT Teton Pass                       teton-pass                     Mount Lockhart
 MT Turner Mountain                  turner-mountain                Banfield Mountain
 MT Whitefish                        whitefish                      —
-MT Yellowstone Club                 yellowstone-club               Lone Mountain
 WY Antelope Butte                   antelope-butte                 Bone Springs Div
-WY Beartooth Basin Summer           beartooth-basin-summer         —
 WY Grand Targhee                    grand-targhee                  Grand Targhee
 WY Green Mountain                   green-mountain                 Webber Springs
 WY Hogadon Basin                    hogadon-basin                  Casper Mtn.
 WY Jackson Hole                     jackson-hole                   Phillips Bench
 WY Meadowlark                       meadowlark                     Powder River Pass
 WY Pine Creek                       pine-creek                     Hams Fork
-WY Sleeping Giant Winter Sports Area sleeping-giant-winter-sports-area Sylvan Road
-WY Snow King Mountain               snow-king-mountain             Phillips Bench
+WY Sleeping Giant                   sleeping-giant                 Sylvan Road
+WY Snow King                        snow-king                      Phillips Bench
 WY Snowy Range                      snowy-range                    Cinnabar Park
 WY White Pine                       white-pine                     Elkhart Park G.S.
 BC Whistler                         whistler                       Whistler Roundhouse
