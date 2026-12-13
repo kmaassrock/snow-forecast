@@ -85,7 +85,7 @@ async function eccc(id) {
       const hist = { generated: out.generated, stations: {} };
       const data = await cdec(cdecIds, [18], 'D', '1990-10-01', `${lastSeason + 1}-06-30`);
       for (const id of cdecIds) {
-        const vals = cleanDepth(data[id]?.[18] || []).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+        const vals = cleanDepth(data[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
         out.stations[id] = normals(vals);
         hist.stations[id] = Object.fromEntries(vals.filter((v) => seasonOf(v.date) >= lastSeason - 7).map((v) => [v.date, v.value]));
       }

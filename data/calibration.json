@@ -5919,83 +5919,82 @@
     "dodge-ridge": {
       "updated": "2026-12-13",
       "stations": [
-        "Forestdale Creek"
+        "Gianelli Meadow"
       ],
       "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
       "models": {
         "ncep_hrrr_conus": {
-          "ratio": 1.307,
-          "r": 0.962,
-          "maeMm": 5.55,
-          "days": 766,
-          "weight": 1,
-          "measuredRatio": 1.235
+          "ratio": 1.539,
+          "r": 0.698,
+          "maeMm": 14.66,
+          "days": 762,
+          "weight": 0.997,
+          "measuredRatio": 1.562
         },
         "ncep_nbm_conus": {
-          "ratio": 0.884,
-          "r": 0.948,
-          "maeMm": 4.97,
+          "ratio": 1.129,
+          "r": 0.699,
+          "maeMm": 12.18,
           "days": 403,
-          "weight": 0.971
+          "weight": 1
         },
         "ecmwf_ifs": {
-          "ratio": 1.346,
-          "r": 0.953,
-          "maeMm": 5.94,
-          "days": 766,
-          "weight": 0.981
+          "ratio": 1.753,
+          "r": 0.69,
+          "maeMm": 14.13,
+          "days": 762,
+          "weight": 0.974
         },
         "gfs_global": {
-          "ratio": 1.018,
-          "r": 0.947,
-          "maeMm": 5.66,
-          "days": 751,
-          "weight": 0.969
+          "ratio": 1.449,
+          "r": 0.682,
+          "maeMm": 13.72,
+          "days": 747,
+          "weight": 0.952
         },
         "gem_seamless": {
-          "ratio": 1.64,
-          "r": 0.932,
-          "maeMm": 6.57,
-          "days": 744,
-          "weight": 0.939
+          "ratio": 1.332,
+          "r": 0.663,
+          "maeMm": 14.18,
+          "days": 740,
+          "weight": 0.9
         },
         "icon_seamless": {
-          "ratio": 0.956,
-          "r": 0.954,
-          "maeMm": 5.57,
-          "days": 751,
-          "weight": 0.983
+          "ratio": 1.571,
+          "r": 0.677,
+          "maeMm": 13.86,
+          "days": 747,
+          "weight": 0.938
         },
         "ukmo_seamless": {
           "ratio": 2,
-          "r": 0.904,
-          "maeMm": 8.14,
-          "days": 766,
-          "weight": 0.883
+          "r": 0.664,
+          "maeMm": 14.36,
+          "days": 762,
+          "weight": 0.902
         },
         "ecmwf_aifs025_single": {
-          "ratio": 1.174,
-          "r": 0.829,
-          "maeMm": 9.09,
+          "ratio": 1.788,
+          "r": 0.641,
+          "maeMm": 12.89,
           "days": 295,
-          "weight": 0.743
+          "weight": 0.841
         },
         "ncep_aigfs025": {
-          "ratio": 1.015,
-          "r": 0.69,
-          "maeMm": 10.46,
+          "ratio": 1.231,
+          "r": 0.527,
+          "maeMm": 12.49,
           "days": 155,
-          "weight": 0.514
+          "weight": 0.568
         }
       },
       "check": {
-        "wetDays": 322,
-        "rawPctOfObserved": 79,
-        "calibratedPctOfObserved": 99,
-        "rawMaeMm": 5.63,
-        "calibratedMaeMm": 4.89
-      },
-      "borrowedFrom": "Bear Valley"
+        "wetDays": 522,
+        "rawPctOfObserved": 64,
+        "calibratedPctOfObserved": 100,
+        "rawMaeMm": 10.36,
+        "calibratedMaeMm": 13.61
+      }
     },
     "hesperus": {
       "updated": "2026-12-07",
@@ -6238,6 +6237,408 @@
         "calibratedPctOfObserved": 101,
         "rawMaeMm": 4.02,
         "calibratedMaeMm": 4.02
+      }
+    },
+    "mt-shasta": {
+      "updated": "2026-12-13",
+      "stations": [
+        "Sand Flat"
+      ],
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 0.956,
+          "r": 0.469,
+          "maeMm": 10.49,
+          "days": 766,
+          "weight": 0.959,
+          "measuredRatio": 0.737
+        },
+        "ncep_nbm_conus": {
+          "ratio": 0.6,
+          "r": 0.471,
+          "maeMm": 9.74,
+          "days": 403,
+          "weight": 0.967
+        },
+        "ecmwf_ifs": {
+          "ratio": 0.669,
+          "r": 0.479,
+          "maeMm": 9.14,
+          "days": 766,
+          "weight": 1
+        },
+        "gfs_global": {
+          "ratio": 0.918,
+          "r": 0.45,
+          "maeMm": 9.64,
+          "days": 751,
+          "weight": 0.883
+        },
+        "gem_seamless": {
+          "ratio": 2,
+          "r": 0.401,
+          "maeMm": 11.66,
+          "days": 744,
+          "weight": 0.701
+        },
+        "icon_seamless": {
+          "ratio": 0.95,
+          "r": 0.477,
+          "maeMm": 9.79,
+          "days": 751,
+          "weight": 0.992
+        },
+        "ukmo_seamless": {
+          "ratio": 0.6,
+          "r": 0.465,
+          "maeMm": 9.05,
+          "days": 766,
+          "weight": 0.942
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 0.805,
+          "r": 0.364,
+          "maeMm": 11.23,
+          "days": 295,
+          "weight": 0.577
+        },
+        "ncep_aigfs025": {
+          "ratio": 1.217,
+          "r": 0.373,
+          "maeMm": 11.13,
+          "days": 155,
+          "weight": 0.606
+        }
+      },
+      "check": {
+        "wetDays": 506,
+        "rawPctOfObserved": 119,
+        "calibratedPctOfObserved": 97,
+        "rawMaeMm": 9.74,
+        "calibratedMaeMm": 8.75
+      }
+    },
+    "badger-pass": {
+      "updated": "2026-12-13",
+      "stations": [
+        "Ostrander Lake"
+      ],
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 1.167,
+          "r": 0.853,
+          "maeMm": 9.45,
+          "days": 766,
+          "weight": 0.995,
+          "measuredRatio": 1.418
+        },
+        "ncep_nbm_conus": {
+          "ratio": 0.888,
+          "r": 0.759,
+          "maeMm": 7.9,
+          "days": 403,
+          "weight": 0.788
+        },
+        "ecmwf_ifs": {
+          "ratio": 1.611,
+          "r": 0.855,
+          "maeMm": 8.63,
+          "days": 766,
+          "weight": 1
+        },
+        "gfs_global": {
+          "ratio": 1.112,
+          "r": 0.813,
+          "maeMm": 8.78,
+          "days": 751,
+          "weight": 0.904
+        },
+        "gem_seamless": {
+          "ratio": 0.992,
+          "r": 0.804,
+          "maeMm": 9.39,
+          "days": 744,
+          "weight": 0.884
+        },
+        "icon_seamless": {
+          "ratio": 1.092,
+          "r": 0.822,
+          "maeMm": 8.87,
+          "days": 751,
+          "weight": 0.924
+        },
+        "ukmo_seamless": {
+          "ratio": 1.304,
+          "r": 0.841,
+          "maeMm": 9.08,
+          "days": 766,
+          "weight": 0.968
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 1.276,
+          "r": 0.74,
+          "maeMm": 9.27,
+          "days": 295,
+          "weight": 0.749
+        },
+        "ncep_aigfs025": {
+          "ratio": 0.88,
+          "r": 0.539,
+          "maeMm": 10.32,
+          "days": 155,
+          "weight": 0.397
+        }
+      },
+      "check": {
+        "wetDays": 468,
+        "rawPctOfObserved": 86,
+        "calibratedPctOfObserved": 100,
+        "rawMaeMm": 7.49,
+        "calibratedMaeMm": 8.3
+      }
+    },
+    "china-peak": {
+      "updated": "2026-12-13",
+      "stations": [
+        "Huntington Lake"
+      ],
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 0.994,
+          "r": 0.57,
+          "maeMm": 11.97,
+          "days": 766,
+          "weight": 0.724,
+          "measuredRatio": 1.37
+        },
+        "ncep_nbm_conus": {
+          "ratio": 1.005,
+          "r": 0.67,
+          "maeMm": 10.07,
+          "days": 403,
+          "weight": 1
+        },
+        "ecmwf_ifs": {
+          "ratio": 1.178,
+          "r": 0.625,
+          "maeMm": 9.93,
+          "days": 766,
+          "weight": 0.87
+        },
+        "gfs_global": {
+          "ratio": 0.85,
+          "r": 0.59,
+          "maeMm": 10.17,
+          "days": 751,
+          "weight": 0.775
+        },
+        "gem_seamless": {
+          "ratio": 0.921,
+          "r": 0.536,
+          "maeMm": 11.09,
+          "days": 744,
+          "weight": 0.64
+        },
+        "icon_seamless": {
+          "ratio": 0.916,
+          "r": 0.582,
+          "maeMm": 10.45,
+          "days": 751,
+          "weight": 0.755
+        },
+        "ukmo_seamless": {
+          "ratio": 1.096,
+          "r": 0.581,
+          "maeMm": 11.44,
+          "days": 766,
+          "weight": 0.752
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 1.277,
+          "r": 0.586,
+          "maeMm": 10.45,
+          "days": 295,
+          "weight": 0.765
+        },
+        "ncep_aigfs025": {
+          "ratio": 1.06,
+          "r": 0.49,
+          "maeMm": 11.76,
+          "days": 155,
+          "weight": 0.535
+        }
+      },
+      "check": {
+        "wetDays": 413,
+        "rawPctOfObserved": 103,
+        "calibratedPctOfObserved": 102,
+        "rawMaeMm": 10.31,
+        "calibratedMaeMm": 10.15
+      }
+    },
+    "june-mountain": {
+      "updated": "2026-12-13",
+      "stations": [
+        "Devils Postpile",
+        "Mammoth Pass"
+      ],
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 1.451,
+          "r": 0.731,
+          "maeMm": 12.95,
+          "days": 709,
+          "weight": 0.981,
+          "measuredRatio": 1.426
+        },
+        "ncep_nbm_conus": {
+          "ratio": 1.041,
+          "r": 0.716,
+          "maeMm": 10.43,
+          "days": 403,
+          "weight": 0.941
+        },
+        "ecmwf_ifs": {
+          "ratio": 1.49,
+          "r": 0.737,
+          "maeMm": 11.98,
+          "days": 709,
+          "weight": 0.997
+        },
+        "gfs_global": {
+          "ratio": 1.231,
+          "r": 0.738,
+          "maeMm": 11.76,
+          "days": 694,
+          "weight": 1
+        },
+        "gem_seamless": {
+          "ratio": 1.473,
+          "r": 0.711,
+          "maeMm": 12.37,
+          "days": 687,
+          "weight": 0.928
+        },
+        "icon_seamless": {
+          "ratio": 1.482,
+          "r": 0.73,
+          "maeMm": 12.14,
+          "days": 694,
+          "weight": 0.978
+        },
+        "ukmo_seamless": {
+          "ratio": 1.988,
+          "r": 0.71,
+          "maeMm": 14.13,
+          "days": 709,
+          "weight": 0.926
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 1.569,
+          "r": 0.597,
+          "maeMm": 12.73,
+          "days": 295,
+          "weight": 0.654
+        },
+        "ncep_aigfs025": {
+          "ratio": 1.862,
+          "r": 0.314,
+          "maeMm": 19.6,
+          "days": 155,
+          "weight": 0.25
+        }
+      },
+      "check": {
+        "wetDays": 385,
+        "rawPctOfObserved": 68,
+        "calibratedPctOfObserved": 99,
+        "rawMaeMm": 9.36,
+        "calibratedMaeMm": 11.64
+      }
+    },
+    "mammoth-mountain": {
+      "updated": "2026-12-13",
+      "stations": [
+        "Devils Postpile",
+        "Mammoth Pass"
+      ],
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 1.451,
+          "r": 0.731,
+          "maeMm": 12.95,
+          "days": 709,
+          "weight": 0.981,
+          "measuredRatio": 1.426
+        },
+        "ncep_nbm_conus": {
+          "ratio": 1.041,
+          "r": 0.716,
+          "maeMm": 10.43,
+          "days": 403,
+          "weight": 0.941
+        },
+        "ecmwf_ifs": {
+          "ratio": 1.49,
+          "r": 0.737,
+          "maeMm": 11.98,
+          "days": 709,
+          "weight": 0.997
+        },
+        "gfs_global": {
+          "ratio": 1.231,
+          "r": 0.738,
+          "maeMm": 11.76,
+          "days": 694,
+          "weight": 1
+        },
+        "gem_seamless": {
+          "ratio": 1.473,
+          "r": 0.711,
+          "maeMm": 12.37,
+          "days": 687,
+          "weight": 0.928
+        },
+        "icon_seamless": {
+          "ratio": 1.482,
+          "r": 0.73,
+          "maeMm": 12.14,
+          "days": 694,
+          "weight": 0.978
+        },
+        "ukmo_seamless": {
+          "ratio": 1.988,
+          "r": 0.71,
+          "maeMm": 14.13,
+          "days": 709,
+          "weight": 0.926
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 1.569,
+          "r": 0.597,
+          "maeMm": 12.73,
+          "days": 295,
+          "weight": 0.654
+        },
+        "ncep_aigfs025": {
+          "ratio": 1.862,
+          "r": 0.314,
+          "maeMm": 19.6,
+          "days": 155,
+          "weight": 0.25
+        }
+      },
+      "check": {
+        "wetDays": 385,
+        "rawPctOfObserved": 68,
+        "calibratedPctOfObserved": 99,
+        "rawMaeMm": 9.36,
+        "calibratedMaeMm": 11.64
       }
     }
   }

@@ -83,7 +83,12 @@ async function cdecReport(st) {
   const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') + 8 * H;
   const hours = (data.hourly || []).map(([date, value]) => ({ date, value }));
   const temp = data.temp && { date: data.temp[0], value: data.temp[1] };
-  return buildReport(st, { depthByDate: data.daily || {}, hours, temp, toMs, today: new Date(Date.now() - 8 * H).toISOString().slice(0, 10), pctNormal: null });
+  const today = new Date(Date.now() - 8 * H).toISOString().slice(0, 10);
+  const r = buildReport(st, { depthByDate: data.daily || {}, hours, temp, toMs, today, pctNormal: null });
+  // A depth reading more than 3 days old is a sensor that's out, not today's snowpack.
+  const lastDay = Object.keys(data.daily || {}).sort().at(-1);
+  if (!r.asOf && (!lastDay || lastDay < addDays(today, -3))) r.depth = null;
+  return r;
 }
 
 // The parts of the report every network shares. depthByDate: daily depth (in) by date;

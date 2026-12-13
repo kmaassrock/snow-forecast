@@ -135,13 +135,15 @@ async function cdecStations() {
     cdec(CDEC_IDS, [18, 3], 'D', `${y - 1}-09-30`, pstDay(now + 24 * H)),
   ]);
   for (const id of CDEC_IDS) {
-    const hrs = cleanDepth(hourly[id]?.[18] || []).filter((v) => toMs(v.date) <= now);
-    const days = cleanDepth(daily[id]?.[18] || []).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+    const hrs = cleanDepth(hourly[id]?.[18] || [], 8).filter((v) => toMs(v.date) <= now);
+    const days = cleanDepth(daily[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
     const tz = 'America/Los_Angeles';
     const s = snowFrom(hrs, toMs, tz);
     if (s) snow[id] = s;
     const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
-    if (thisSeason.length) season[id] = { ...seasonFrom(thisSeason), pctNormal: null };
+    // A depth reading more than 3 days old is a sensor that's out, not today's snowpack.
+    const fresh = thisSeason.length && thisSeason.at(-1).date >= pstDay(now - 3 * 24 * H);
+    if (thisSeason.length) season[id] = { ...seasonFrom(thisSeason), ...(fresh ? {} : { depth: null }), pctNormal: null };
     const temp = (hourly[id]?.[4] || []).filter((v) => v.value > -60 && v.value < 120).at(-1);
     pub[id] = {
       hourly: hrs.filter((v) => toMs(v.date) >= now - 30 * H).map((v) => [v.date, v.value]),

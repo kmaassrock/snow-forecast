@@ -45,12 +45,27 @@ async function cdec(ids, sensors, dur, start, end) {
   return out;
 }
 
-// Depth sensors here throw lone spikes (2,880") and go negative when they fail, so drop
-// impossible values and take the median of each reading and its two neighbors either side.
-function cleanDepth(vals) {
+// Depth sensors here throw spikes (156" in a 39" snowpack, 2,880") and read negative when they
+// fail. maxStep is the most depth can change between readings (inches): a reading further than
+// that from the last good one counts only once the next two readings agree with it, so a lone
+// spike at the end of the record is dropped too. A sensor that read negative for over a third
+// of its recent readings is treated as out of order. Then each reading becomes the median of
+// itself and two neighbors either side, which smooths the inch-or-two jitter.
+function cleanDepth(vals, maxStep) {
+  const recent = vals.slice(-48);
+  if (recent.length && recent.filter((v) => v.value < 0).length > recent.length / 3) return [];
   const ok = vals.filter((v) => v.value >= 0 && v.value <= 400);
-  return ok.map((v, i) => {
-    const w = ok.slice(Math.max(0, i - 2), i + 3).map((x) => x.value).sort((a, b) => a - b);
+  if (!ok.length) return [];
+  const sorted = ok.slice(0, 5).map((v) => v.value).sort((a, b) => a - b);
+  let ref = sorted[Math.floor(sorted.length / 2)];
+  const kept = [];
+  for (let i = 0; i < ok.length; i++) {
+    const v = ok[i].value;
+    const agrees = (j) => ok[j] && Math.abs(ok[j].value - v) <= 3;
+    if (Math.abs(v - ref) <= maxStep || (agrees(i + 1) && agrees(i + 2))) { kept.push(ok[i]); ref = v; }
+  }
+  return kept.map((v, i) => {
+    const w = kept.slice(Math.max(0, i - 2), i + 3).map((x) => x.value).sort((a, b) => a - b);
     return { date: v.date, value: w[Math.floor(w.length / 2)] };
   });
 }

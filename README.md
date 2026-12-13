@@ -90,6 +90,15 @@ Creek), Bear Valley (Blue Lakes to Forestdale Creek), Soldier Mountain (Soldier 
 Aspen Highlands (Chapman Tunnel to Castle Peak, in the Castle Creek valley next to the ski area).
 After changing a default, recalibrate with `CALIBRATE_IDS=<resort ids> node scripts/calibrate.cjs`.
 
+California mountains with no SNOTEL station use the state's snow sensors (CDEC, run by the
+California Department of Water Resources; free public data, provisional). CDEC can't be read from a
+browser, so `scripts/upcoming.cjs` publishes current readings in `data/cdec.json` on each deploy, and
+`scripts/season-normals.cjs` keeps past seasons in `data/cdec-history.json` once a month. Shared code
+is in `scripts/cdec.cjs`, which also drops sensor spikes and sensors that have failed. Covered:
+Badger Pass (Ostrander Lake), China Peak (Huntington Lake), Dodge Ridge (Gianelli Meadow), Mammoth
+and June (Devils Postpile; Mammoth Pass also feeds calibration while its depth sensor is out) and
+Mt. Shasta (Sand Flat). The six Southern California mountains still have no sensor within 180 km.
+
 ## Resort snow reports
 
 `scripts/reports.cjs` reads official snow reports (last 24 hours, base, season, terrain open) from resort
