@@ -2,7 +2,7 @@ name: Scratch station audit (temporary, not for main)
 on:
   push:
     branches: [claude/station-audit-scratch]
-    paths: [scratch/station-audit.cjs, .github/workflows/station-audit-scratch.yml]
+    paths: [scratch/cdec-probe.cjs]
 permissions:
   contents: write
 jobs:
@@ -13,11 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: mkdir -p scratch && node scratch/station-audit.cjs 2>&1 | tee scratch/station-audit.log
-      - if: always()
-        run: |
+      - run: node scratch/cdec-probe.cjs > scratch/cdec-probe.log 2>&1 || true
+      - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/station-audit.json scratch/station-obs.json scratch/station-audit.log || true
-          git diff --cached --quiet || git commit -m "Scratch station audit output"
+          git add -f scratch/
+          git diff --cached --quiet || git commit -m "Scratch CDEC probe output"
           git push
