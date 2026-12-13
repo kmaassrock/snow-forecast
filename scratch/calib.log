@@ -1,0 +1,7 @@
+Alpental                         raw 70% → calibrated 100% of observed
+Wrote /home/runner/work/snow-forecast/snow-forecast/data/calibration.json
+pass 1: calibrated 51 -> 52
+Bluewood: fetch failed
+Wrote /home/runner/work/snow-forecast/snow-forecast/data/calibration.json
+pass 2: calibrated 52 -> 52
+No progress on pass 2, stopping this batch.
