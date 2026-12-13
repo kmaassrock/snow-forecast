@@ -69,7 +69,7 @@ const state = {
   calibration: null,
   days: [], ens: {}, todayStr: '', selected: null,
   fetchedAt: null, refreshing: false, hasEnsemble: true,
-  station: null, // measured snapshot from the resort's SNOTEL station (stationReport)
+  station: null, // measured snapshot from the resort's snow station (stationReport)
   reports: null, // resort snow reports (data/reports.json)
 };
 if (!RESORTS.some((r) => r.id === state.resortId)) state.resortId = DEFAULT_RESORT;
@@ -643,7 +643,7 @@ function renderSnowReport() {
   const notes = [];
   if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, checked ${fmtWhen(Date.parse(rep.fetchedAt))}`);
   const ps = pickedStation(r);
-  if (st) notes.push(`${st.station} SNOTEL station (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
+  if (st) notes.push(`${st.station} ${ps.source === 'cdec' ? 'state snow sensor' : 'SNOTEL station'} (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
   $('snowReport').innerHTML = (cells.length
     ? `<div class="report-grid">${cells.join('')}</div><p class="hint">Sources: ${notes.join(' · ')}.</p>`
     : `<p class="hint">${ps?.source === 'eccc'
@@ -667,7 +667,7 @@ function kmBetween(a, b, c, d) {
   return 12742 * Math.asin(Math.sqrt(x));
 }
 function stationPickerHTML(r) {
-  const all = stationChoices(r).filter((s) => s.source === 'snotel');
+  const all = stationChoices(r).filter((s) => s.source === 'snotel' || s.source === 'cdec');
   if (all.length < 2) return '';
   const cur = pickedStation(r), [bl, bo] = r.base || [r.lat, r.lon];
   const opt = (s, i) => {
@@ -1473,7 +1473,7 @@ function renderCalibration() {
   }).join('');
   const k = c.check;
   const src = c.borrowedFrom
-    ? `${r.name} has no station of its own, so it uses the calibration for <b>${c.borrowedFrom}</b> (${c.stations.join(' + ')}).`
+    ? `${r.name} has no station ${r.stations.length ? 'with enough history' : 'of its own'}, so it uses the calibration for <b>${c.borrowedFrom}</b> (${c.stations.join(' + ')}).`
     : `Calibration for ${r.name} against ${c.stations.join(' + ')}, ${c.period}.`;
   $('calib').innerHTML = `<p class="hint">${src}
     Raw models forecast <b>${k.rawPctOfObserved}%</b> of the precipitation that fell; after calibration, <b>${k.calibratedPctOfObserved}%</b>.</p>

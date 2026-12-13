@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { getForecast, snowType, sum, nowLocalHour, stationChoices } = require('../core.js');
+const { cdec, cleanDepth, toMs, pstDay } = require('./cdec.cjs');
 
 const DATA = path.join(__dirname, '..', 'data');
 const H = 3600e3;
@@ -44,28 +45,33 @@ async function stationSnow() {
   const out = {};
   for (const st of data) {
     const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') - offset(st.stationTriplet) * H;
-    const vals = (st.data?.[0]?.values || []).filter((v) => v.value != null);
-    const last = vals.at(-1);
-    if (!last || Date.now() - toMs(last.date) > 8 * H) continue;
-    // Depth gained since a time; the sensors jitter by about an inch, so smaller gains count as none.
-    const gain = (hrs) => {
-      const from = vals.find((v) => toMs(v.date) >= toMs(last.date) - hrs * H);
-      const g = from ? last.value - from.value : 0;
-      return g >= 1 ? g : 0;
-    };
-    // A week of snow: add up each day's gain, so a storm early in the week still counts after it settles.
-    let g7 = 0;
-    for (let d = 0; d < 7; d++) {
-      const at = (hrs) => vals.findLast((v) => toMs(v.date) <= toMs(last.date) - hrs * H);
-      const a = at((d + 1) * 24), b = d ? at(d * 24) : last;
-      if (a && b && b.value - a.value >= 1 && b.value - a.value <= 36) g7 += b.value - a.value;
-    }
-    const oldest = vals[0] && toMs(last.date) - toMs(vals[0].date) >= 6.5 * 24 * H;
-    // Overnight is judged by the resort's clock (daylight time included), like the cards in the app.
-    const civil = vals.map((v) => ({ date: civilTime(toMs(v.date), tzOf[st.stationTriplet]), value: v.value }));
-    out[st.stationTriplet] = { g24: gain(24), g48: gain(48), g7: oldest ? g7 : null, night: overnight(civil, tzOf[st.stationTriplet]) };
+    const snow = snowFrom((st.data?.[0]?.values || []).filter((v) => v.value != null), toMs, tzOf[st.stationTriplet]);
+    if (snow) out[st.stationTriplet] = snow;
   }
   return out;
+}
+
+// New snow from one station's hourly depth readings (oldest first), or null when they've gone stale.
+function snowFrom(vals, toMs, tz) {
+  const last = vals.at(-1);
+  if (!last || Date.now() - toMs(last.date) > 8 * H) return null;
+  // Depth gained since a time; the sensors jitter by about an inch, so smaller gains count as none.
+  const gain = (hrs) => {
+    const from = vals.find((v) => toMs(v.date) >= toMs(last.date) - hrs * H);
+    const g = from ? last.value - from.value : 0;
+    return g >= 1 ? g : 0;
+  };
+  // A week of snow: add up each day's gain, so a storm early in the week still counts after it settles.
+  let g7 = 0;
+  for (let d = 0; d < 7; d++) {
+    const at = (hrs) => vals.findLast((v) => toMs(v.date) <= toMs(last.date) - hrs * H);
+    const a = at((d + 1) * 24), b = d ? at(d * 24) : last;
+    if (a && b && b.value - a.value >= 1 && b.value - a.value <= 36) g7 += b.value - a.value;
+  }
+  const oldest = vals[0] && toMs(last.date) - toMs(vals[0].date) >= 6.5 * 24 * H;
+  // Overnight is judged by the resort's clock (daylight time included), like the cards in the app.
+  const civil = vals.map((v) => ({ date: civilTime(toMs(v.date), tz), value: v.value }));
+  return { g24: gain(24), g48: gain(48), g7: oldest ? g7 : null, night: overnight(civil, tz) };
 }
 
 // Overnight new snow the way a resort reports it: lift close (4 pm) to opening (9 am) on the
@@ -98,17 +104,54 @@ async function stationSeason() {
   const out = {};
   for (const st of data) {
     const el = (code) => (st.data || []).find((e) => e.stationElement.elementCode === code)?.values.filter((v) => v.value != null) || [];
-    const depth = el('SNWD'), swe = el('WTEQ');
-    let season = 0;
-    // Daily values are end-of-day; jitter under 1" and jumps over 36" are ignored.
-    for (let i = 1; i < depth.length; i++) { const g = depth[i].value - depth[i - 1].value; if (g >= 1 && g <= 36) season += g; }
-    const last = swe.at(-1);
+    const swe = el('WTEQ').at(-1);
     out[st.stationTriplet] = {
-      season, depth: depth.at(-1)?.value ?? null,
-      pctNormal: last?.median > 0.1 ? Math.round((100 * last.value) / last.median) : null,
+      ...seasonFrom(el('SNWD')),
+      pctNormal: swe?.median > 0.1 ? Math.round((100 * swe.value) / swe.median) : null,
     };
   }
   return out;
+}
+
+// Season new snow (sum of daily depth gains) and current depth, from daily readings since Sep 30.
+function seasonFrom(depth) {
+  let season = 0;
+  // Daily values are end-of-day; jitter under 1" and jumps over 36" are ignored.
+  for (let i = 1; i < depth.length; i++) { const g = depth[i].value - depth[i - 1].value; if (g >= 1 && g <= 36) season += g; }
+  return { season, depth: depth.at(-1)?.value ?? null };
+}
+
+// California's state snow sensors (see scripts/cdec.cjs): the same numbers as SNOTEL's above, plus
+// data/cdec.json, which the browser reads for the Snow Report and History (it can't ask CDEC itself).
+const CDEC_IDS = [...new Set(RESORTS.flatMap(stationChoices).filter((s) => s.source === 'cdec').map((s) => s.id))];
+async function cdecStations() {
+  const snow = {}, season = {}, pub = {};
+  if (!CDEC_IDS.length) return { snow, season };
+  const now = Date.now();
+  const y = new Date(now).getUTCMonth() >= 7 ? new Date(now).getUTCFullYear() : new Date(now).getUTCFullYear() - 1;
+  const [hourly, daily] = await Promise.all([
+    cdec(CDEC_IDS, [18, 4], 'H', pstDay(now - 176 * H), pstDay(now + 24 * H)),
+    // Last season too, so History can draw it next to this one.
+    cdec(CDEC_IDS, [18, 3], 'D', `${y - 1}-09-30`, pstDay(now + 24 * H)),
+  ]);
+  for (const id of CDEC_IDS) {
+    const hrs = cleanDepth(hourly[id]?.[18] || []).filter((v) => toMs(v.date) <= now);
+    const days = cleanDepth(daily[id]?.[18] || []).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+    const tz = 'America/Los_Angeles';
+    const s = snowFrom(hrs, toMs, tz);
+    if (s) snow[id] = s;
+    const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
+    if (thisSeason.length) season[id] = { ...seasonFrom(thisSeason), pctNormal: null };
+    const temp = (hourly[id]?.[4] || []).filter((v) => v.value > -60 && v.value < 120).at(-1);
+    pub[id] = {
+      hourly: hrs.filter((v) => toMs(v.date) >= now - 30 * H).map((v) => [v.date, v.value]),
+      daily: Object.fromEntries(days.map((d) => [d.date, d.value])),
+      swe: daily[id]?.[3]?.at(-1)?.value ?? null,
+      temp: temp ? [temp.date, temp.value] : null,
+    };
+  }
+  fs.writeFileSync(path.join(DATA, 'cdec.json'), JSON.stringify({ generated: new Date(now).toISOString(), timeZone: 'PST (UTC-8) all year', stations: pub }) + '\n');
+  return { snow, season };
 }
 
 // Network hiccups on the build server are common; retry a few times before giving up.
@@ -138,11 +181,14 @@ async function inBatches(items, size, fn) {
   const calibration = readJSON('calibration.json')?.resorts || {};
   const reports = readJSON('reports.json')?.resorts || {};
   const leadBias = readJSON('lead-bias.json');
-  const [stations, seasons, previous] = await Promise.all([
+  const [stations, seasons, previous, ca] = await Promise.all([
     withRetry(stationSnow).catch((e) => { console.error(e.message); return {}; }),
     withRetry(stationSeason).catch((e) => { console.error(e.message); return {}; }),
     publishedUpcoming(),
+    withRetry(cdecStations).catch((e) => { console.error(`CDEC: ${e.message}`); return { snow: {}, season: {} }; }),
   ]);
+  Object.assign(stations, ca.snow);
+  Object.assign(seasons, ca.season);
   const out = { generated: new Date().toISOString(), resorts: {} };
 
   await inBatches(RESORTS, 3, async (r) => {
@@ -194,7 +240,7 @@ async function inBatches(items, size, fn) {
   if (!ok) throw new Error('No forecasts');
   // Each station's own numbers, so a visitor who picks another station for a mountain sees that station's snow.
   out.stations = {};
-  for (const id of SNOTEL_IDS) {
+  for (const id of [...SNOTEL_IDS, ...CDEC_IDS]) {
     const sn = stations[id], ss = seasons[id];
     if (!sn && !ss) continue;
     out.stations[id] = {

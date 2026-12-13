@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { MODELS } = require('../core.js');
+const { cdec } = require('./cdec.cjs');
 
 const START = '2022-11-01';
 const END = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10); // archive lags a day or two
@@ -44,6 +45,18 @@ async function observed(st) {
       const n = d, pv = addDay(d, -1);
       const g = series.PREC[pv] != null ? series.PREC[n] - series.PREC[pv] : null;
       const p = series.WTEQ?.[n] != null && series.WTEQ?.[pv] != null ? series.WTEQ[n] - series.WTEQ[pv] : null;
+      if (g == null || g < 0 || g > 5) continue; // gauge resets / bad readings
+      out[d] = Math.max(g, p > 0 && p < 5 ? p : 0) * 25.4;
+    }
+  } else if (st.source === 'cdec') {
+    // California's state snow sensors: 2 = precipitation since Oct 1, 3 = snow water. A daily value
+    // dated D is the midnight reading that starts D, so it closes out day D-1.
+    const data = await cdec([st.id], [2, 3], 'D', START, addDay(END, 1));
+    const series = Object.fromEntries([2, 3].map((n) => [n, Object.fromEntries((data[st.id]?.[n] || []).map((v) => [v.date.slice(0, 10), v.value]))]));
+    for (const n of Object.keys(series[2])) {
+      const d = addDay(n, -1);
+      const g = series[2][d] != null ? series[2][n] - series[2][d] : null;
+      const p = series[3][n] != null && series[3][d] != null ? series[3][n] - series[3][d] : null;
       if (g == null || g < 0 || g > 5) continue; // gauge resets / bad readings
       out[d] = Math.max(g, p > 0 && p < 5 ? p : 0) * 25.4;
     }
@@ -113,6 +126,7 @@ async function calibrateResort(resort) {
     const mae = wet.reduce((s, i) => s + Math.abs(obs[i] - corrected[i]), 0) / wet.length;
     models[m.id] = { ratio: +ratio.toFixed(3), r: +pearson(obs, mod).toFixed(3), maeMm: +mae.toFixed(2), days: p.length };
   }
+  if (!Object.keys(models).length) throw new Error('not enough measured days at its stations');
   // Skill weight: r² relative to the best model at this resort, floored so no model is ignored.
   const best = Math.max(...Object.values(models).map((x) => x.r ** 2));
   for (const x of Object.values(models)) x.weight = +Math.max(0.25, (x.r ** 2) / best).toFixed(3);
@@ -177,8 +191,9 @@ function blendCheck(rows, models) {
     }
   }
 
+  // Any resort without numbers of its own (no station, or none with enough data) borrows.
   for (const r of RESORTS) {
-    if (r.stations.length) continue;
+    if (out.resorts[r.id] && !out.resorts[r.id].borrowedFrom) continue;
     let best = null;
     for (const o of RESORTS) {
       const c = out.resorts[o.id];

@@ -3,14 +3,15 @@ name: Season averages
 # Average snow depth through the season at each resort's station, over every past
 # season on record, for the History chart. Past seasons don't change, so once a month
 # is plenty (and right away when the script changes). Uses only the free station
-# networks (SNOTEL, Environment Canada), never Open-Meteo.
+# networks (SNOTEL, California's CDEC, Environment Canada), never Open-Meteo.
+# Also keeps past seasons of California's state snow sensors in data/cdec-history.json.
 on:
   schedule:
     - cron: '0 10 2 * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/season-normals.cjs]
+    paths: [scripts/season-normals.cjs, scripts/cdec.cjs]
 
 permissions:
   contents: write
@@ -28,6 +29,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add data/season-normals.json
+          if [ -f data/cdec-history.json ]; then git add data/cdec-history.json; fi
           git diff --cached --quiet || git commit -m "Update season averages"
           git pull --rebase
           git push

@@ -162,10 +162,10 @@
         <li><b>Snow ratio:</b> snow water is turned into inches of snow using a temperature-based ratio (Kuchera method), reduced for strong winds.</li>
         <li><b>Over-forecast correction:</b> forecasts of snowy days tend to promise more than falls, so each day is reduced by a factor for how far ahead it is (−10 to −16% from backtests), and from day 8 the forecast leans toward the ensemble median. A daily job scores every forecast against the snow stations and updates the factors (see Forecast check).</li>
         <li><b>Range:</b> 82 ensemble runs (GFS + ECMWF ensembles) give the 10th–90th percentile spread, scaled to the blend.</li>
-        <li><b>History:</b> station snow depth from NRCS SNOTEL (US) or Environment Canada (Whistler). New snow is estimated from depth gains, which runs a little low because fresh snow settles.</li>
+        <li><b>History:</b> station snow depth from NRCS SNOTEL (US), California's state snow sensors (CDEC, for California mountains with no SNOTEL station) or Environment Canada (Whistler). New snow is estimated from depth gains, which runs a little low because fresh snow settles.</li>
       </ul>
       <div id="calib" class="table-wrap"></div>
-      <p class="hint">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, NRCS SNOTEL, Environment Canada, <a href="https://openskimap.org/" target="_blank" rel="noopener">OpenSkiMap</a>. These are computer model numbers, not a human forecaster's call.</p>
+      <p class="hint">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, NRCS SNOTEL, California DWR (CDEC), Environment Canada, <a href="https://openskimap.org/" target="_blank" rel="noopener">OpenSkiMap</a>. These are computer model numbers, not a human forecaster's call.</p>
     </details>
 
     <!-- History -->

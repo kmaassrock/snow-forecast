@@ -1,5 +1,6 @@
 // Season snow depth and new-snow history from the resort's primary station
-// (NRCS SNOTEL in the US, Environment Canada for Whistler).
+// (NRCS SNOTEL in the US, California's state snow sensors where SNOTEL has none,
+// Environment Canada for Whistler).
 
 const histState = { season: null, resortId: null, seq: 0 };
 
@@ -17,6 +18,12 @@ async function stationDepths(st, from, to) {
     if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
     const data = await r.json();
     for (const v of data[0]?.data?.[0]?.values || []) if (v.value != null) out[v.date] = v.value;
+  } else if (st.source === 'cdec') {
+    // Past seasons from the monthly file, this and last season from the 3-hourly one.
+    const [hist, now] = await Promise.all([loadCdecHistory(), loadCdec()]);
+    for (const src of [hist?.stations?.[st.id], now?.stations?.[st.id]?.daily]) {
+      for (const [d, v] of Object.entries(src || {})) if (d >= from && d <= to) out[d] = v;
+    }
   } else {
     const q = new URLSearchParams({ f: 'json', CLIMATE_IDENTIFIER: st.id, datetime: `${from}/${to}`, limit: '1000', properties: 'LOCAL_DATE,SNOW_ON_GROUND' });
     const r = await fetch(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`);
@@ -30,12 +37,13 @@ async function stationDepths(st, from, to) {
   return out;
 }
 
-// Measured snapshot from the resort's SNOTEL station: new snow for each of the
-// past 15 days, the last 24 hours, current depth, season total, and snowpack
-// (snow water) vs. the 1991–2020 normal. Null when there's no SNOTEL station
-// (Environment Canada data lags about a month).
+// Measured snapshot from the resort's station: new snow for each of the past 15 days,
+// the last 24 hours, current depth, season total, and snowpack (snow water) vs. the
+// 1991–2020 normal (SNOTEL only). Null when there's no current station (Environment
+// Canada data lags about a month).
 async function stationReport(resort) {
   const st = pickedStation(resort);
+  if (st?.source === 'cdec') return cdecReport(st);
   if (!st || st.source !== 'snotel') return null;
   const H = 3600e3, now = Date.now();
   // SNOTEL timestamps are local standard time (no daylight saving).
@@ -54,7 +62,35 @@ async function stationReport(resort) {
 
   const series = {};
   for (const el of daily[0]?.data || []) series[el.stationElement.elementCode] = el.values.filter((v) => v.value != null);
-  const depthByDate = Object.fromEntries((series.SNWD || []).map((v) => [v.date, v.value]));
+  const hourlyEl = (code) => (hourly?.[0]?.data || []).find((e) => e.stationElement.elementCode === code)?.values.filter((v) => v.value != null) || [];
+  const swe = (series.WTEQ || []).at(-1);
+  return buildReport(st, {
+    depthByDate: Object.fromEntries((series.SNWD || []).map((v) => [v.date, v.value])),
+    hours: hourlyEl('SNWD'), temp: hourlyEl('TOBS').at(-1), toMs, today,
+    pctNormal: swe?.median > 0.1 ? Math.round((100 * swe.value) / swe.median) : null,
+  });
+}
+
+// California's state snow sensors (CDEC): the build job publishes their readings in
+// data/cdec.json, since browsers can't ask CDEC directly. Times are PST all year.
+let cdecReq = null, cdecHistReq = null;
+const loadCdec = () => (cdecReq ??= fetch('data/cdec.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+const loadCdecHistory = () => (cdecHistReq ??= fetch('data/cdec-history.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+async function cdecReport(st) {
+  const data = (await loadCdec())?.stations?.[st.id];
+  if (!data) return null;
+  const H = 3600e3;
+  const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') + 8 * H;
+  const hours = (data.hourly || []).map(([date, value]) => ({ date, value }));
+  const temp = data.temp && { date: data.temp[0], value: data.temp[1] };
+  return buildReport(st, { depthByDate: data.daily || {}, hours, temp, toMs, today: new Date(Date.now() - 8 * H).toISOString().slice(0, 10), pctNormal: null });
+}
+
+// The parts of the report every network shares. depthByDate: daily depth (in) by date;
+// hours: the last ~30 hours of depth readings, oldest first; toMs reads their time stamps.
+function buildReport(st, { depthByDate, hours, temp, toMs, today, pctNormal }) {
+  const H = 3600e3, now = Date.now();
+  const seasonStart = `${currentSeason()}-10-01`;
   // Daily values are end-of-day readings; jitter under 1" and jumps over 36" are ignored.
   const newSnow = (d) => {
     const a = depthByDate[addDays(d, -1)], b = depthByDate[d];
@@ -65,9 +101,6 @@ async function stationReport(resort) {
   let season = 0;
   for (let d = seasonStart; d <= today; d = addDays(d, 1)) season += newSnow(d);
 
-  const hourlyEl = (code) => (hourly?.[0]?.data || []).find((e) => e.stationElement.elementCode === code)?.values.filter((v) => v.value != null) || [];
-  const hours = hourlyEl('SNWD');
-  const temp = hourlyEl('TOBS').at(-1);
   const last = hours[hours.length - 1];
   const fresh = last && now - toMs(last.date) < 8 * H;
   let h24 = null;
@@ -76,18 +109,18 @@ async function stationReport(resort) {
     const g = start ? last.value - start.value : 0;
     h24 = g >= 1 ? g : 0;
   }
-  const swe = (series.WTEQ || []).at(-1);
   // Hourly snow depth over the last 24 hours, for the "when it fell" chart.
   const hourlyDepth = fresh ? hours.map((v) => ({ t: toMs(v.date), depth: v.value })).filter((v) => v.t >= toMs(last.date) - 24 * H) : null;
+  const lastDay = Object.keys(depthByDate).sort().at(-1);
   return {
     station: st.name,
     past,
     h24,
     hourlyDepth,
     asOf: fresh ? toMs(last.date) : null,
-    depth: fresh ? last.value : (series.SNWD || []).at(-1)?.value ?? null,
+    depth: fresh ? last.value : lastDay ? depthByDate[lastDay] : null,
     season,
-    pctNormal: swe?.median > 0.1 ? Math.round((100 * swe.value) / swe.median) : null,
+    pctNormal,
     tempF: temp && now - toMs(temp.date) < 3 * H ? temp.value : null, // air temperature, °F
   };
 }

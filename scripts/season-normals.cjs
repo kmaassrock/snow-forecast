@@ -2,11 +2,12 @@
 // past season on record, for the History chart's "average" line. Writes
 // data/season-normals.json. Past seasons don't change, so this runs once a month
 // (and when this script changes), not on page views or the 3-hourly deploy. It only
-// asks the station networks (SNOTEL, Environment Canada), never Open-Meteo.
+// asks the station networks (SNOTEL, California's CDEC, Environment Canada), never Open-Meteo.
 const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { stationChoices } = require('../core.js');
+const { cdec, cleanDepth } = require('./cdec.cjs');
 
 const OUT = path.join(__dirname, '..', 'data', 'season-normals.json');
 const MIN_SEASONS = 5; // fewer than this and an "average" is mostly one or two winters
@@ -76,6 +77,21 @@ async function eccc(id) {
   const stations = [...new Map(RESORTS.flatMap(stationChoices).map((s) => [s.id, s])).values()];
   const out = { generated: new Date().toISOString(), lastSeason, minSeasons: MIN_SEASONS, keys: 'Oct 1 to Jun 30, Feb 29 included', stations: {} };
   Object.assign(out.stations, await snotel(stations.filter((s) => s.source === 'snotel').map((s) => s.id)));
+  // California's state snow sensors: the average, plus each station's daily depth for the past
+  // eight seasons (data/cdec-history.json), since browsers can't ask CDEC for History.
+  const cdecIds = stations.filter((s) => s.source === 'cdec').map((s) => s.id);
+  if (cdecIds.length) {
+    try {
+      const hist = { generated: out.generated, stations: {} };
+      const data = await cdec(cdecIds, [18], 'D', '1990-10-01', `${lastSeason + 1}-06-30`);
+      for (const id of cdecIds) {
+        const vals = cleanDepth(data[id]?.[18] || []).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+        out.stations[id] = normals(vals);
+        hist.stations[id] = Object.fromEntries(vals.filter((v) => seasonOf(v.date) >= lastSeason - 7).map((v) => [v.date, v.value]));
+      }
+      fs.writeFileSync(path.join(path.dirname(OUT), 'cdec-history.json'), JSON.stringify(hist) + '\n');
+    } catch (e) { console.error(`CDEC: ${e.message}`); }
+  }
   for (const s of stations.filter((x) => x.source === 'eccc')) {
     try { out.stations[s.id] = await eccc(s.id); } catch (e) { console.error(`${s.id}: ${e.message}`); }
   }
