@@ -77,9 +77,15 @@ const resort = () => RESORTS.find((r) => r.id === state.resortId);
 const todayIndex = () => state.days.findIndex((d) => d.date === state.todayStr);
 const upcoming = () => state.days.slice(Math.max(0, todayIndex()));
 // Snow that already fell in today's ski day (4 pm yesterday to now) vs. still to come.
-// Old saved forecasts have no fallen field, so it is summed from the past hours.
-const fallenOf = (d) => d?.fallen ?? sum((d?.hours || []).filter((h) => h.past).map((h) => h.snow));
-const aheadOf = (d) => Math.max(0, d.snow - fallenOf(d));
+// Worked out from the clock each time it's drawn, so snow moves from "coming" to "fallen"
+// through the day without a new forecast. An hour's snow counts once that hour is over.
+const nowKeyFor = (tz) => nowLocalHour(tz || resort()?.tz || 'America/Denver');
+const fallenOf = (d, tz) => {
+  if (!d?.hours?.length) return d?.fallen ?? 0;
+  const now = nowKeyFor(tz);
+  return sum(d.hours.filter((h) => h.time < now).map((h) => h.snow));
+};
+const aheadOf = (d, tz) => Math.max(0, d.snow - fallenOf(d, tz));
 
 // ---------- saved forecasts (instant open) ----------
 
@@ -485,12 +491,39 @@ function pastHTML(past) {
   return `<div class="periods">${periods}</div><div class="bars">${bars}</div>`;
 }
 
+// The station's hourly snow depth over the last 24 hours, as a filled line: where it
+// climbs is when the snow fell. Hourly depth readings wobble by an inch or so, so the
+// line is smoothed over 3 hours. Null when the station has too few readings.
+function stationDepthChart(st) {
+  const pts = st?.hourlyDepth;
+  if (!pts || pts.length < 8) return '';
+  const W = 600, H = 56, t1 = pts[pts.length - 1].t, t0 = t1 - 24 * 3600e3;
+  const smooth = pts.map((p, i) => {
+    const w = pts.slice(Math.max(0, i - 1), i + 2);
+    return { t: p.t, depth: w.reduce((s, x) => s + x.depth, 0) / w.length };
+  });
+  const lo = Math.min(...smooth.map((p) => p.depth)), hi = Math.max(lo + 4, ...smooth.map((p) => p.depth));
+  const x = (t) => (((t - t0) / (t1 - t0)) * W).toFixed(1);
+  const y = (v) => (H - 4 - ((v - lo) / (hi - lo)) * (H - 10)).toFixed(1);
+  const line = smooth.map((p) => `${x(p.t)},${y(p.depth)}`).join(' ');
+  const area = `${x(smooth[0].t)},${H} ${line} ${x(t1)},${H}`;
+  const tz = resort().tz;
+  const hr = (t) => new Date(t).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric' }).replace(' ', '').toLowerCase();
+  const first = pts[0].depth, last = pts[pts.length - 1].depth;
+  return `<div class="l24-chart" aria-hidden="true">
+      <svg class="l24-depth" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polygon points="${area}"/><polyline points="${line}"/></svg>
+      <div class="l24-axis"><span>${hr(t0)}</span><span>${hr(t0 + 12 * 3600e3)}</span><span>${hr(t1)}</span></div>
+      <div class="l24-cap">Snow depth at ${st.station} station: ${fmtIn(first)} → ${fmtIn(last)}</div>
+    </div>`;
+}
+
 // "Last 24 hours": the measured number (resort report, else the nearest snow station),
 // with the models' hour-by-hour estimate of when it fell. With no measurement, the
 // models' total stands in, marked as an estimate.
 function last24HTML() {
   const rep = currentReport(), st = currentStation();
-  const hours = state.days.flatMap((d) => d.hours || []).filter((h) => h.past).sort((a, b) => (a.time < b.time ? -1 : 1)).slice(-24);
+  const now = nowKeyFor();
+  const hours = state.days.flatMap((d) => d.hours || []).filter((h) => h.time < now).sort((a, b) => (a.time < b.time ? -1 : 1)).slice(-24);
   const model = hours.length >= 12 ? sum(hours.map((h) => h.snow)) : null;
   let v = null, src = '', when = '';
   if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`; }
@@ -505,11 +538,12 @@ function last24HTML() {
     return `<span class="l24-b ${h.hour < 9 || h.hour >= 16 ? 'night' : ''}" title="${t}: ${h.snow >= 0.05 ? fmtIn(h.snow) : 'none'}"><i style="height:${ht}px"></i></span>`;
   }).join('');
   const tick = (h) => new Date(`${h.time}:00`).toLocaleTimeString('en-US', { hour: 'numeric' }).replace(':00', '').replace(' ', '').toLowerCase();
-  const chart = hours.length >= 12 ? `<div class="l24-chart" aria-hidden="true">
+  const depthChart = stationDepthChart(st);
+  const chart = depthChart || (hours.length >= 12 ? `<div class="l24-chart" aria-hidden="true">
       <div class="l24-bars">${bars}</div>
       <div class="l24-axis"><span>${tick(hours[0])}</span><span>${tick(hours[Math.floor(hours.length / 2)])}</span><span>now</span></div>
       <div class="l24-cap">When it fell${model != null && !estimate ? ` · models had ${fmtIn(model)}` : ' (model estimate)'}</div>
-    </div>` : '';
+    </div>` : '');
   const extra = [
     st?.depth != null ? `<div><b>${fmtIn(st.depth)}</b><small>snow depth</small></div>` : '',
     st?.tempF != null ? `<div><b>${Math.round(st.tempF)}°F</b><small>at the station now</small></div>` : '',
@@ -2077,7 +2111,7 @@ function renderCompare() {
     const best = wk.slice(1).reduce((a, d) => (!a || d.overnight + 0.5 * d.lifts > a.overnight + 0.5 * a.lifts ? d : a), null);
     return {
       r, days, wk, todayStr: f?.todayStr, loaded: days.length > 0,
-      snow7: sum(wk.map(aheadOf)), snow15: sum(days.map(aheadOf)),
+      snow7: sum(wk.map((d) => aheadOf(d, r.tz))), snow15: sum(days.map((d) => aheadOf(d, r.tz))),
       by9: days[1]?.overnight ?? null, best,
       wind: next3.length ? avg(next3.map((d) => d.wind)) : null, gust: next3.length ? Math.max(...next3.map((d) => d.gust)) : null,
       hiLo: next3.length ? [Math.min(...next3.map((d) => d.lo)), Math.max(...next3.map((d) => d.hi))] : null,
@@ -2576,5 +2610,15 @@ loadCalibration().then(() => (state.view === 'favorites' ? loadFavView() : state
 loadSeasons().then(() => { renderHeader(); if (state.view === 'upcoming' && state.upcoming) renderUpcoming(); });
 loadReports().then(() => { if (state.view === 'resort') { renderSnowReport(); if (state.days.length) renderSnowSummary(); } });
 if (state.view === 'resort') loadResortExtras();
+
+// Keep today's fallen/still-coming split current while the page stays open: redraw once an
+// hour has passed (no new requests; the forecast already holds the hours).
+let drawnHour = null;
+setInterval(() => {
+  if (state.view !== 'resort' || !state.days.length || document.hidden) return;
+  const key = nowLocalHour(resort().tz);
+  if (drawnHour && key !== drawnHour && key.slice(0, 10) === state.todayStr) { renderBanner(); renderSnowSummary(); }
+  drawnHour = key;
+}, 5 * 60e3);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

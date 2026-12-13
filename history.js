@@ -77,10 +77,13 @@ async function stationReport(resort) {
     h24 = g >= 1 ? g : 0;
   }
   const swe = (series.WTEQ || []).at(-1);
+  // Hourly snow depth over the last 24 hours, for the "when it fell" chart.
+  const hourlyDepth = fresh ? hours.map((v) => ({ t: toMs(v.date), depth: v.value })).filter((v) => v.t >= toMs(last.date) - 24 * H) : null;
   return {
     station: st.name,
     past,
     h24,
+    hourlyDepth,
     asOf: fresh ? toMs(last.date) : null,
     depth: fresh ? last.value : (series.SNWD || []).at(-1)?.value ?? null,
     season,

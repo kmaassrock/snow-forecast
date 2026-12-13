@@ -1090,6 +1090,9 @@ button.col { cursor: pointer; }
 .l24-b { flex: 1; height: 100%; display: flex; align-items: flex-end; border-radius: 2px 2px 0 0; }
 .l24-b.night { background: color-mix(in srgb, var(--text) 4%, transparent); }
 .l24-b i { display: block; width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; opacity: 0.85; }
+.l24-depth { display: block; width: 100%; height: 56px; border-bottom: 1px solid var(--line); }
+.l24-depth polygon { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+.l24-depth polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .l24-axis { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
 .l24-cap { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 .l24-side { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: var(--s2); padding-left: var(--s4); border-left: 1px solid var(--line); }
@@ -1111,5 +1114,5 @@ button.col { cursor: pointer; }
   .l24-main { min-width: 0; flex: 1 1 auto; }
   .l24-val { font-size: 2.2rem; }
   .l24-chart { order: 3; flex-basis: 100%; }
-  .l24-side { padding-left: var(--s3); }
+  .l24-side { order: 2; flex: 1 1 100%; flex-direction: row; justify-content: flex-start; gap: var(--s5); padding-left: 0; border-left: 0; }
 }
