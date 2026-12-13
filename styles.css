@@ -678,6 +678,7 @@ button.col { cursor: pointer; }
 .st-pick label { font-size: .85rem; font-weight: 600; color: var(--muted); }
 .st-pick select { flex: 1 1 220px; min-width: 0; max-width: 100%; }
 .st-pick-note { margin-top: var(--s2); }
+@media (max-width: 480px) { .st-pick select { flex-basis: 100%; } }
 .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--s2); text-align: center; }
 .rp { padding: var(--s3) 6px; }
 .rp-v { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }

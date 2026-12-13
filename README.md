@@ -75,6 +75,20 @@ refreshed about monthly while staying inside Open-Meteo's free limits.
 copy button are on the site at `widget.html`. It reads `data/summary.json`, which
 `scripts/summary.cjs` builds during each deploy for the mountains in `WIDGET_RESORTS` (`.github/workflows/deploy.yml`, every 3 hours).
 
+## Snow stations and the station picker
+
+Each mountain's `stations[0]` in `resorts.js` is its default SNOTEL station: it calibrates the forecast
+and supplies measured snow. `alts` lists other good SNOTEL stations within 30 km, chosen in a December 2026
+audit that compared each station's measured winter precipitation (Nov 2025 to Mar 2026) with its neighbors
+and with what the models put on the mountain's mid height. The Snow Report's "Measured at" menu lets a
+visitor switch stations for a mountain (saved on that device). A pick changes the measured snow everywhere
+(Snow Report, last 24 hours, History, overnight and recent snow on cards) but not the forecast, which stays
+calibrated to the default. `data/upcoming.json` carries each station's own numbers under `stations` for this.
+
+The audit moved four defaults: Mt. Baker (Wells Creek to Marten Ridge), Kirkwood (Carson Pass to Forestdale
+Creek), Bear Valley (Blue Lakes to Forestdale Creek) and Soldier Mountain (Soldier R.S. to Couch Summit).
+After changing a default, recalibrate with `CALIBRATE_IDS=<resort ids> node scripts/calibrate.cjs`.
+
 ## Resort snow reports
 
 `scripts/reports.cjs` reads official snow reports (last 24 hours, base, season, terrain open) from resort

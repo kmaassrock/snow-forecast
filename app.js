@@ -672,7 +672,7 @@ function stationPickerHTML(r) {
   const cur = pickedStation(r), [bl, bo] = r.base || [r.lat, r.lon];
   const opt = (s, i) => {
     const mi = Math.round(kmBetween(bl, bo, s.lat, s.lon) * 0.621);
-    return `<option value="${s.id}" ${s.id === cur?.id ? 'selected' : ''}>${s.name} · ${mi} mi away · ${Math.round(mToFt(s.elev)).toLocaleString()} ft${i === 0 ? ' (default)' : ''}</option>`;
+    return `<option value="${s.id}" ${s.id === cur?.id ? 'selected' : ''}>${s.name} · ${mi} mi · ${Math.round(mToFt(s.elev)).toLocaleString()} ft${i === 0 ? ' (default)' : ''}</option>`;
   };
   return `<div class="st-pick"><label for="stationPick">Measured at</label><select id="stationPick">${all.map(opt).join('')}</select></div>
     <p class="hint st-pick-note">Stations off the hill can read high or low. Your pick changes the measured snow on this device; the forecast stays tuned to the default.</p>`;
