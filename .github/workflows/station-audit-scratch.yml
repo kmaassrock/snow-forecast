@@ -17,12 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: cd pick && CALIBRATE_IDS=aspen-highlands node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
-      - run: cd pick && timeout 900 node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
+      - run: node scratch/cdec-probe3.cjs > scratch/cdec-probe3.log 2>&1 || true
       - run: |
-          cp pick/data/calibration.json scratch/calibration.json
-          cp pick/data/upcoming.json scratch/upcoming.json || true
-          git config user.name "github-actions"
+                    git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -f scratch/
           git diff --cached --quiet || git commit -m "Scratch station picker test output"
