@@ -107,12 +107,22 @@ function seasonSeries(depths, startYear) {
   return days;
 }
 
-function renderHistoryChart(cur, prev, startYear) {
+// Average depth through the season over every past season on record, worked out once a
+// month by scripts/season-normals.cjs, so a page view costs one small file, not decades of data.
+let normalsReq = null;
+const loadNormals = () => (normalsReq ??= fetch('data/season-normals.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+const NORMAL_KEYS = [];
+for (let d = '2023-10-01'; d <= '2024-06-30'; d = addDays(d, 1)) NORMAL_KEYS.push(d.slice(5));
+function avgSeries(avg, days) {
+  return days.map((d) => ({ date: d.date, depth: avg[NORMAL_KEYS.indexOf(d.date.slice(5))] ?? null }));
+}
+
+function renderHistoryChart(cur, prev, startYear, avg = []) {
   const W = 760, padL = 34, padR = 10, depthH = 170, snowH = 70, gap = 26, top = 12;
   const H = top + depthH + gap + snowH + 22;
   const n = cur.length;
   const x = (i) => padL + ((W - padL - padR) * i) / (n - 1);
-  const maxDepth = Math.max(24, ...cur.map((d) => d.depth ?? 0), ...prev.map((d) => d.depth ?? 0));
+  const maxDepth = Math.max(24, ...cur.map((d) => d.depth ?? 0), ...prev.map((d) => d.depth ?? 0), ...avg.map((d) => d.depth ?? 0));
   const dStep = maxDepth > 120 ? 40 : maxDepth > 60 ? 20 : 12;
   const dTop = Math.ceil(maxDepth / dStep) * dStep;
   const yd = (v) => top + depthH * (1 - v / dTop);
@@ -143,13 +153,12 @@ function renderHistoryChart(cur, prev, startYear) {
       s += `<line class="grid" x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${sTop + snowH}" stroke-dasharray="2 4"/><text x="${x(i) + 3}" y="${H - 6}">${mon}</text>`;
     }
   });
+  if (avg.length) s += `<path class="depth-avg" d="${line(avg)}"/>`;
   s += `<path class="depth-prev" d="${line(prev)}"/><path class="depth" d="${line(cur)}"/>`;
   const bw = Math.max(1.5, (W - padL - padR) / n - 0.6);
   cur.forEach((d, i) => {
     if (d.newSnow > 0) s += `<rect class="newsnow" x="${x(i) - bw / 2}" y="${ys(d.newSnow)}" width="${bw}" height="${ys(0) - ys(d.newSnow)}"><title>${d.date}: +${Math.round(d.newSnow)}"</title></rect>`;
   });
-  s += `<g class="hist-legend"><line class="depth" x1="${W - 250}" x2="${W - 230}" y1="${top + 6}" y2="${top + 6}"/><text x="${W - 226}" y="${top + 10}">${startYear}–${String(startYear + 1).slice(2)}</text>`;
-  s += `<line class="depth-prev" x1="${W - 150}" x2="${W - 130}" y1="${top + 6}" y2="${top + 6}"/><text x="${W - 126}" y="${top + 10}">Prior season</text></g>`;
   return s + '</svg>';
 }
 
@@ -175,29 +184,40 @@ async function loadHistory(resort) {
   }
   document.getElementById('history').innerHTML = '<p class="hint">Loading station history…</p>';
   try {
-    const depths = await stationDepths(st, `${y - 1}-09-30`, `${y + 1}-06-30`);
+    const [depths, normals] = await Promise.all([stationDepths(st, `${y - 1}-09-30`, `${y + 1}-06-30`), loadNormals()]);
     if (seq !== histState.seq) return;
     const cur = seasonSeries(depths, y), prev = seasonSeries(depths, y - 1);
+    const norm = normals?.stations?.[st.id];
+    const avg = norm?.avg ? avgSeries(norm.avg, cur) : [];
     const total = sum(cur.map((d) => d.newSnow));
     const known = cur.filter((d) => d.depth != null);
     const last = known[known.length - 1];
     const peak = known.reduce((m, d) => (d.depth > (m?.depth ?? -1) ? d : m), null);
     const biggest = cur.reduce((m, d) => (d.newSnow > (m?.newSnow ?? 0) ? d : m), null);
     const sameDayPrev = last ? prev[cur.indexOf(last)] : null;
+    const sameDayAvg = last ? avg[cur.indexOf(last)] : null;
     const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const cells = [
       { k: 'Season new snow', v: `${Math.round(total)}"`, r: 'from depth gains' },
-      { k: last ? `Depth ${fmtDate(last.date)}` : 'Depth', v: last ? `${Math.round(last.depth)}"` : '–', r: sameDayPrev?.depth != null ? `prior season: ${Math.round(sameDayPrev.depth)}"` : '' },
+      { k: last ? `Depth ${fmtDate(last.date)}` : 'Depth', v: last ? `${Math.round(last.depth)}"` : '–', r: [sameDayPrev?.depth != null && `last season ${Math.round(sameDayPrev.depth)}"`, sameDayAvg?.depth != null && `avg ${Math.round(sameDayAvg.depth)}"`].filter(Boolean).join(' · ') },
       { k: 'Peak depth', v: peak ? `${Math.round(peak.depth)}"` : '–', r: peak ? fmtDate(peak.date) : '' },
       { k: 'Biggest day', v: biggest ? `${Math.round(biggest.newSnow)}"` : '–', r: biggest ? fmtDate(biggest.date) : '' },
     ];
     document.getElementById('historyStats').innerHTML = cells.map((c) =>
       `<div class="stat"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="r">${c.r}</div></div>`).join('');
-    document.getElementById('history').innerHTML = renderHistoryChart(cur, prev, y);
+    const yy = (n) => `${n}–${String(n + 1).slice(2)}`;
+    const isNow = y === currentSeason();
+    const key = [
+      `<span><i class="k-cur"></i>${isNow ? 'This season' : yy(y)}</span>`,
+      `<span><i class="k-prev"></i>${isNow ? 'Last season' : yy(y - 1)}</span>`,
+      avg.length ? `<span><i class="k-avg"></i>Avg of ${norm.seasons} seasons</span>`
+        : `<span class="k-none">${norm ? `Only ${norm.seasons} full season${norm.seasons === 1 ? '' : 's'} on record, too few for an average` : 'No long-term average for this station yet'}</span>`,
+    ].join('');
+    document.getElementById('history').innerHTML = `<div class="hist-key">${key}</div>` + renderHistoryChart(cur, prev, y, avg);
     const latest = Object.keys(depths).sort().at(-1);
     const stale = latest && (Date.now() - Date.parse(latest)) / 86400000 > 3 ? ` Latest station reading: ${fmtDate(latest)} ${latest.slice(0, 4)}.` : '';
     document.getElementById('historyNote').textContent =
-      `Station: ${st.name} (${Math.round(mToFt(st.elev)).toLocaleString()} ft).${stale} Resorts measure new snow on a cleared board several times a day, so their reported totals usually run higher than this.`;
+      `Station: ${st.name} (${Math.round(mToFt(st.elev)).toLocaleString()} ft).${avg.length ? ` Average covers ${norm.seasons} seasons, ${yy(norm.first)} to ${yy(norm.last)}.` : ''}${stale} Resorts measure new snow on a cleared board several times a day, so their reported totals usually run higher than this.`;
   } catch (e) {
     console.error(e);
     if (seq === histState.seq) document.getElementById('history').innerHTML = `<p class="status err">Couldn't load station history: ${e.message}</p>`;
