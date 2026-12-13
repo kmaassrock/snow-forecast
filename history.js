@@ -114,7 +114,12 @@ const loadNormals = () => (normalsReq ??= fetch('data/season-normals.json').then
 const NORMAL_KEYS = [];
 for (let d = '2023-10-01'; d <= '2024-06-30'; d = addDays(d, 1)) NORMAL_KEYS.push(d.slice(5));
 function avgSeries(avg, days) {
-  return days.map((d) => ({ date: d.date, depth: avg[NORMAL_KEYS.indexOf(d.date.slice(5))] ?? null }));
+  const raw = days.map((d) => avg[NORMAL_KEYS.indexOf(d.date.slice(5))] ?? null);
+  // A 7-day running mean keeps the line smooth; single-day sensor jitter isn't the story.
+  return days.map((d, i) => {
+    const near = raw.slice(Math.max(0, i - 3), i + 4).filter((v) => v != null);
+    return { date: d.date, depth: raw[i] == null || !near.length ? null : near.reduce((a, v) => a + v, 0) / near.length };
+  });
 }
 
 function renderHistoryChart(cur, prev, startYear, avg = []) {

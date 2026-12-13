@@ -29,7 +29,7 @@ function normals(values) {
     bySeason.get(s).set(v.date.slice(5, 10), v.value);
   }
   const seasons = [...bySeason.entries()].filter(([, m]) => m.size >= COVERAGE * 273).sort((a, b) => a[0] - b[0]);
-  if (seasons.length < MIN_SEASONS) return { seasons: seasons.length, first: seasons[0]?.[0] ?? null, avg: null };
+  if (seasons.length < MIN_SEASONS) return { seasons: seasons.length, first: seasons[0]?.[0] ?? null, last: seasons.at(-1)?.[0] ?? null, avg: null };
   const avg = KEYS.map((k) => {
     const vals = seasons.map(([, m]) => m.get(k)).filter((v) => v != null);
     return vals.length >= Math.min(MIN_SEASONS, seasons.length) ? Math.round((10 * vals.reduce((a, b) => a + b, 0)) / vals.length) / 10 : null;

@@ -1102,7 +1102,7 @@ function bestDay() {
   else if (best.snow < 1) parts.push(best.cloud < 30 ? 'sunny' : best.cloud < 70 ? 'partly cloudy' : 'cloudy');
   const bg = liftGust(best);
   const hold = windHold(best);
-  parts.push(hold ? `but ${hold.likely ? 'wind holds likely' : 'wind holds possible'} (gusts to ${Math.round(bg)} mph)` : bg < 20 ? 'light winds' : `gusts to ${Math.round(bg)} mph`);
+  parts.push(hold ? `but wind ${hold.likely ? 'will likely' : 'may'} close some lifts (gusts to ${Math.round(bg)} mph)` : bg < 20 ? 'light winds' : `gusts to ${Math.round(bg)} mph`);
   parts.push(`high ${Math.round(best.hi)}°F`);
   if (crowdOf(best).level) parts.push(`likely ${crowdOf(best).label.toLowerCase()}`);
   return { d: best, why: parts.join(', ') };
