@@ -19,9 +19,8 @@ jobs:
           node-version: 20
       - run: |
           cp -r pick pick0
-          sed -i 's/const d = addDay(n, -1);/const d = n; const _n = addDay(n, 1); if (series[2][_n] == null) continue;/' pick0/scripts/calibrate.cjs
-          sed -i 's/? series\[2\]\[n\] - series\[2\]\[d\]/? series[2][_n] - series[2][d]/; s/series\[3\]\[n\] != null \&\& series\[3\]\[d\] != null ? series\[3\]\[n\] - series\[3\]\[d\]/series[3][_n] != null \&\& series[3][d] != null ? series[3][_n] - series[3][d]/' pick0/scripts/calibrate.cjs
-          grep -n "_n" pick0/scripts/calibrate.cjs > scratch/shift0.log
+          sed -i 's/const d = addDay(n, -1);/const d = n, _p = addDay(n, -1);/; s/series\[2\]\[d\]/series[2][_p]/g; s/series\[3\]\[d\]/series[3][_p]/g' pick0/scripts/calibrate.cjs
+          grep -n "_p" pick0/scripts/calibrate.cjs > scratch/shift0.log
           cd pick0 && CALIBRATE_IDS=mt-shasta,badger-pass,dodge-ridge node scripts/calibrate.cjs >> ../scratch/shift0.log 2>&1 || true
           cp data/calibration.json ../scratch/calibration-shift0.json
       - run: cd pick && CALIBRATE_IDS=mt-shasta,badger-pass,dodge-ridge,china-peak,june-mountain,mammoth-mountain node scripts/calibrate.cjs > ../scratch/calib.log 2>&1 || true
