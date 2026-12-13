@@ -2883,83 +2883,83 @@
       }
     },
     "aspen-highlands": {
-      "updated": "2026-11-30",
+      "updated": "2026-12-13",
       "stations": [
-        "Chapman Tunnel"
+        "Castle Peak"
       ],
-      "period": "2022-11-01 to 2026-11-28 (Nov\u2013Apr)",
+      "period": "2022-11-01 to 2026-12-11 (Nov\u2013Apr)",
       "models": {
         "ncep_hrrr_conus": {
-          "ratio": 1.082,
-          "r": 0.766,
-          "maeMm": 4.06,
-          "days": 753,
-          "weight": 0.871,
+          "ratio": 1.7,
+          "r": 0.84,
+          "maeMm": 4.69,
+          "days": 403,
+          "weight": 0.867,
           "measuredRatio": 2
         },
         "ncep_nbm_conus": {
-          "ratio": 1.195,
-          "r": 0.821,
-          "maeMm": 3.03,
-          "days": 390,
-          "weight": 1
+          "ratio": 1.243,
+          "r": 0.899,
+          "maeMm": 3.47,
+          "days": 403,
+          "weight": 0.993
         },
         "ecmwf_ifs": {
-          "ratio": 1.112,
-          "r": 0.754,
-          "maeMm": 3.08,
-          "days": 753,
-          "weight": 0.843
+          "ratio": 1.927,
+          "r": 0.902,
+          "maeMm": 3.72,
+          "days": 403,
+          "weight": 1
         },
         "gfs_global": {
-          "ratio": 1.058,
-          "r": 0.767,
-          "maeMm": 3.06,
-          "days": 738,
-          "weight": 0.873
+          "ratio": 1.87,
+          "r": 0.876,
+          "maeMm": 4.1,
+          "days": 403,
+          "weight": 0.943
         },
         "gem_seamless": {
-          "ratio": 0.834,
-          "r": 0.733,
-          "maeMm": 3.19,
-          "days": 731,
-          "weight": 0.797
+          "ratio": 1.819,
+          "r": 0.859,
+          "maeMm": 4,
+          "days": 403,
+          "weight": 0.907
         },
         "icon_seamless": {
-          "ratio": 0.965,
-          "r": 0.723,
-          "maeMm": 3.29,
-          "days": 737,
-          "weight": 0.776
+          "ratio": 1.344,
+          "r": 0.895,
+          "maeMm": 3.72,
+          "days": 403,
+          "weight": 0.985
         },
         "ukmo_seamless": {
-          "ratio": 1.328,
-          "r": 0.777,
-          "maeMm": 3.42,
-          "days": 753,
-          "weight": 0.896
+          "ratio": 2,
+          "r": 0.817,
+          "maeMm": 4.25,
+          "days": 403,
+          "weight": 0.82
         },
         "ecmwf_aifs025_single": {
-          "ratio": 1.351,
-          "r": 0.678,
-          "maeMm": 3.27,
-          "days": 282,
-          "weight": 0.682
+          "ratio": 2,
+          "r": 0.797,
+          "maeMm": 4.31,
+          "days": 295,
+          "weight": 0.781
         },
         "ncep_aigfs025": {
-          "ratio": 1.925,
-          "r": 0.594,
-          "maeMm": 4.01,
-          "days": 142,
-          "weight": 0.523
+          "ratio": 2,
+          "r": 0.688,
+          "maeMm": 4.78,
+          "days": 155,
+          "weight": 0.582
         }
       },
       "check": {
-        "wetDays": 434,
-        "rawPctOfObserved": 96,
-        "calibratedPctOfObserved": 100,
-        "rawMaeMm": 2.82,
-        "calibratedMaeMm": 2.88
+        "wetDays": 237,
+        "rawPctOfObserved": 59,
+        "calibratedPctOfObserved": 97,
+        "rawMaeMm": 3.21,
+        "calibratedMaeMm": 2.97
       }
     },
     "aspen-mountain": {
