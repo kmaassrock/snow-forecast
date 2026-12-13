@@ -49,16 +49,23 @@ async function stationSnow() {
       if (a && b && b.value - a.value >= 1 && b.value - a.value <= 36) g7 += b.value - a.value;
     }
     const oldest = vals[0] && toMs(last.date) - toMs(vals[0].date) >= 6.5 * 24 * H;
-    out[st.stationTriplet] = { g24: gain(24), g48: gain(48), g7: oldest ? g7 : null, night: overnight(vals, offset(st.stationTriplet)) };
+    // Overnight is judged by the resort's clock (daylight time included), like the cards in the app.
+    const civil = vals.map((v) => ({ date: civilTime(toMs(v.date), tzOf[st.stationTriplet]), value: v.value }));
+    out[st.stationTriplet] = { g24: gain(24), g48: gain(48), g7: oldest ? g7 : null, night: overnight(civil, tzOf[st.stationTriplet]) };
   }
   return out;
 }
 
-// Overnight new snow the way a resort reports it: lift close (4 pm) to opening (9 am),
-// in the station's local standard time, from the same hourly depth readings.
+// Overnight new snow the way a resort reports it: lift close (4 pm) to opening (9 am) on the
+// resort's own clock, from the same hourly depth readings (already converted to that clock).
 // Before 9 am it's the night so far; 9 am to 4 pm, last night's total; after 4 pm, tonight so far.
-function overnight(vals, offsetH) {
-  const nowL = new Date(Date.now() + offsetH * H).toISOString().slice(0, 16).replace('T', ' ');
+const civilFmt = {};
+function civilTime(ms, tz) {
+  civilFmt[tz] ??= new Intl.DateTimeFormat('sv-SE', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return civilFmt[tz].format(ms).replace(',', '');
+}
+function overnight(vals, tz) {
+  const nowL = civilTime(Date.now(), tz);
   const today = nowL.slice(0, 10), hr = +nowL.slice(11, 13);
   const yday = new Date(Date.parse(today + 'T00:00Z') - 24 * H).toISOString().slice(0, 10);
   const start = hr >= 16 ? `${today} 16:00` : `${yday} 16:00`;
