@@ -533,10 +533,17 @@ tr:last-child > td, tr:last-child > th { border-bottom: 0; }
 /* Elevation picker: a labeled control with a big, bright selected bubble so it's easy to spot. */
 .hero-seg { align-items: center; gap: 2px; padding: 4px; border-width: 1.5px; }
 .hero-seg .seg-lbl { padding: 0 10px 0 12px; color: var(--hero-text); font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-.hero-seg button { min-height: 48px; padding: 0 20px; font-size: 1rem; font-weight: 700; border-radius: var(--r-pill); display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.1; transition: transform .15s, box-shadow .15s; }
-.hero-seg button small { font-size: .72rem; font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
-.hero-seg button.on { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.28); }
-.hero-seg button.on small { opacity: 1; }
+/* Only the chosen elevation is big: it pops above and below the pill, the others stay small and plain. */
+.hero-seg { margin-block: 10px; }
+.hero-seg button { min-height: 40px; padding: 0 14px; font-size: .9rem; font-weight: 600; border-radius: var(--r-pill); display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.1; transition: font-size .15s, padding .15s, box-shadow .15s; }
+.hero-seg button small { font-size: .68rem; font-weight: 600; opacity: .75; font-variant-numeric: tabular-nums; }
+.hero-seg button.on { min-height: 62px; margin-block: -11px; padding: 0 26px; font-size: 1.35rem; font-weight: 800; box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 8px 22px rgba(0,0,0,.35); }
+.hero-seg button.on small { font-size: .8rem; font-weight: 700; opacity: 1; }
+@media (max-width: 380px) {
+  .hero-seg .seg-lbl { display: none; }
+  .hero-seg button { padding: 0 12px; }
+  .hero-seg button.on { padding: 0 18px; font-size: 1.2rem; }
+}
 
 /* ---- top nav: pills on wide screens, an icon tab bar on phones (section 7) ---- */
 .topnav { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s4); flex-wrap: wrap; }
@@ -650,7 +657,8 @@ button.col { cursor: pointer; }
 .sum-help > summary::-webkit-details-marker { display: none; }
 .sum-help .q-btn { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); font-weight: 800; color: var(--text); }
 .sum-help[open] .q-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.sum-help .q-legend { margin-top: var(--s2); }
+.sum-help .hint { margin: var(--s2) 0 0; }
+#snowSummary > .q-legend { margin-top: var(--s3, 14px); }
 .strip-part.past { flex: 5 5 0; min-width: 150px; }
 .strip-part.future { flex: 15 15 0; }
 .summary-card .q-legend:last-of-type { margin-bottom: var(--s4); }

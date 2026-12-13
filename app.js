@@ -609,8 +609,8 @@ function renderSnowSummary() {
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
         <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected })}</div></div></div>`
     + summaryLineHTML()
-    + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="What the colors and stars mean"><span class="q-btn">?</span> What the colors mean</summary>
-        ${QUALITY_LEGEND}
+    + QUALITY_LEGEND
+    + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="How these numbers work"><span class="q-btn">?</span> How these numbers work</summary>
         <p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 5 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>
       </details>`;
   $('snowSummary').querySelector('.sum-help').addEventListener('toggle', (e) => { state.helpOpen = e.target.open; });
