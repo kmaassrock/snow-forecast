@@ -1,22 +1,54 @@
-Aspen Highlands                  raw 59% → calibrated 97% of observed
+Badger Pass                      raw 86% → calibrated 100% of observed
+China Peak                       raw 103% → calibrated 102% of observed
+Dodge Ridge                      raw 64% → calibrated 100% of observed
+June Mountain                    raw 68% → calibrated 99% of observed
+Mammoth Mountain                 raw 68% → calibrated 99% of observed
+Mt. Shasta                       raw 119% → calibrated 97% of observed
 Hesperus                         borrows Purgatory (42 km)
 Sunlight                         borrows Snowmass (40 km)
-Badger Pass                      no station within 80 km: uncalibrated
 Bear Mountain                    no station within 80 km: uncalibrated
-China Peak                       no station within 80 km: uncalibrated
-Dodge Ridge                      borrows Bear Valley (34 km)
-June Mountain                    no station within 80 km: uncalibrated
-Mammoth Mountain                 no station within 80 km: uncalibrated
 Mount Waterman                   no station within 80 km: uncalibrated
 Mountain High                    no station within 80 km: uncalibrated
 Mt. Baldy                        no station within 80 km: uncalibrated
-Mt. Shasta                       no station within 80 km: uncalibrated
 Snow Summit                      no station within 80 km: uncalibrated
 Snow Valley                      no station within 80 km: uncalibrated
 49° North                        borrows Mt. Spokane (53 km)
 Anthony Lakes                    no station within 80 km: uncalibrated
 Ferguson Ridge                   no station within 80 km: uncalibrated
 Warner Canyon                    no station within 80 km: uncalibrated
+Brundage Mountain                no station within 80 km: uncalibrated
+Dollar Mountain                  borrows Soldier Mountain (45 km)
 Kelly Canyon                     no station within 80 km: uncalibrated
+Lookout Pass                     no station within 80 km: uncalibrated
+Lost Trail                       no station within 80 km: uncalibrated
+Magic Mountain                   no station within 80 km: uncalibrated
+Pebble Creek                     no station within 80 km: uncalibrated
+Pomerelle                        no station within 80 km: uncalibrated
+Schweitzer                       borrows Mt. Spokane (63 km)
+Silver Mountain                  no station within 80 km: uncalibrated
+Sun Valley                       borrows Soldier Mountain (41 km)
+Tamarack                         no station within 80 km: uncalibrated
+Bear Paw Ski Bowl                no station within 80 km: uncalibrated
+Big Sky                          no station within 80 km: uncalibrated
+Blacktail Mountain               no station within 80 km: uncalibrated
+Bridger Bowl                     no station within 80 km: uncalibrated
+Discovery                        no station within 80 km: uncalibrated
+Great Divide                     no station within 80 km: uncalibrated
+Maverick Mountain                no station within 80 km: uncalibrated
+Montana Snowbowl                 no station within 80 km: uncalibrated
+Red Lodge Mountain               no station within 80 km: uncalibrated
+Showdown                         no station within 80 km: uncalibrated
+Teton Pass                       no station within 80 km: uncalibrated
+Turner Mountain                  no station within 80 km: uncalibrated
 Whitefish                        no station within 80 km: uncalibrated
+Antelope Butte                   no station within 80 km: uncalibrated
+Grand Targhee                    no station within 80 km: uncalibrated
+Hogadon Basin                    no station within 80 km: uncalibrated
+Jackson Hole                     no station within 80 km: uncalibrated
+Meadowlark                       no station within 80 km: uncalibrated
+Pine Creek                       borrows Beaver Mountain (61 km)
+Sleeping Giant                   no station within 80 km: uncalibrated
+Snow King                        no station within 80 km: uncalibrated
+Snowy Range                      no station within 80 km: uncalibrated
+White Pine                       no station within 80 km: uncalibrated
 Wrote /home/runner/work/snow-forecast/snow-forecast/pick/data/calibration.json
