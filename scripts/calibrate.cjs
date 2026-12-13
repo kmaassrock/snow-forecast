@@ -6,6 +6,7 @@
 //
 //   node scripts/calibrate.cjs                  # every resort
 //   CALIBRATE_MAX=15 node scripts/calibrate.cjs  # only the 15 stalest (stays within free API limits)
+//   CALIBRATE_IDS=mt-baker,kirkwood node scripts/calibrate.cjs  # just these resorts (after a station change)
 
 const fs = require('fs');
 const path = require('path');
@@ -162,7 +163,8 @@ function blendCheck(rows, models) {
 
   // Never-calibrated resorts first, then the stalest.
   const max = +(process.env.CALIBRATE_MAX || Infinity);
-  const todo = RESORTS.filter((r) => r.stations.length)
+  const only = process.env.CALIBRATE_IDS?.split(',').filter(Boolean);
+  const todo = RESORTS.filter((r) => r.stations.length && (!only || only.includes(r.id)))
     .sort((a, b) => (out.resorts[a.id]?.updated || '').localeCompare(out.resorts[b.id]?.updated || ''))
     .slice(0, max);
   for (const r of todo) {

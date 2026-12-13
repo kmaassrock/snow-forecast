@@ -11,26 +11,38 @@
 const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
-const { getForecast, snowType, sum, nowLocalHour } = require('../core.js');
+const { getForecast, snowType, sum, nowLocalHour, stationChoices } = require('../core.js');
 
 const DATA = path.join(__dirname, '..', 'data');
 const H = 3600e3;
 const r1 = (x) => Math.round(x * 10) / 10;
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return null; } };
 
-// New snow over the last 24 hours, 48 hours and 7 days at every resort's primary SNOTEL station, in one request.
+// Every SNOTEL station a mountain can be measured at (its default and the alternates visitors can pick).
+const SNOTEL_IDS = [...new Set(RESORTS.flatMap(stationChoices).filter((s) => s.source === 'snotel').map((s) => s.id))];
+
+// AWDB answers for many stations, fetched 60 at a time so no request gets too large.
+async function awdb(params, ids = SNOTEL_IDS) {
+  const all = [];
+  for (let i = 0; i < ids.length; i += 60) {
+    const q = new URLSearchParams({ ...params, stationTriplets: ids.slice(i, i + 60).join(',') });
+    const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
+    if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
+    all.push(...(await r.json()));
+  }
+  return all;
+}
+
+// New snow over the last 24 hours, 48 hours and 7 days at every station.
 async function stationSnow() {
-  const ids = [...new Set(RESORTS.map((r) => r.stations[0]).filter((s) => s?.source === 'snotel').map((s) => s.id))];
   // SNOTEL hours are local standard time: Pacific or Mountain, from the resort that uses the station
   // (Idaho has both).
-  const tzOf = Object.fromEntries(RESORTS.flatMap((r) => r.stations.map((s) => [s.id, r.tz])));
+  const tzOf = Object.fromEntries(RESORTS.flatMap((r) => stationChoices(r).map((s) => [s.id, r.tz])));
   const offset = (id) => (tzOf[id] === 'America/Los_Angeles' ? -8 : -7);
   const stamp = (ms) => new Date(ms - 7 * H).toISOString().slice(0, 16).replace('T', ' ');
-  const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 176 * H), endDate: stamp(Date.now() + H) });
-  const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
-  if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
+  const data = await awdb({ elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 176 * H), endDate: stamp(Date.now() + H) });
   const out = {};
-  for (const st of await r.json()) {
+  for (const st of data) {
     const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') - offset(st.stationTriplet) * H;
     const vals = (st.data?.[0]?.values || []).filter((v) => v.value != null);
     const last = vals.at(-1);
@@ -79,15 +91,12 @@ function overnight(vals, tz) {
 // Season so far at every station, in one request: new snow (sum of daily depth
 // gains since Oct 1), current depth, and snow water vs. the 1991–2020 median.
 async function stationSeason() {
-  const ids = [...new Set(RESORTS.map((r) => r.stations[0]).filter((s) => s?.source === 'snotel').map((s) => s.id))];
   const day = (ms) => new Date(ms).toISOString().slice(0, 10);
   const now = new Date();
   const seasonStart = `${now.getUTCMonth() >= 7 ? now.getUTCFullYear() : now.getUTCFullYear() - 1}-09-30`;
-  const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD,WTEQ', duration: 'DAILY', beginDate: seasonStart, endDate: day(Date.now()), centralTendencyType: 'MEDIAN' });
-  const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
-  if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
+  const data = await awdb({ elements: 'SNWD,WTEQ', duration: 'DAILY', beginDate: seasonStart, endDate: day(Date.now()), centralTendencyType: 'MEDIAN' });
   const out = {};
-  for (const st of await r.json()) {
+  for (const st of data) {
     const el = (code) => (st.data || []).find((e) => e.stationElement.elementCode === code)?.values.filter((v) => v.value != null) || [];
     const depth = el('SNWD'), swe = el('WTEQ');
     let season = 0;
@@ -183,6 +192,16 @@ async function inBatches(items, size, fn) {
 
   const ok = Object.values(out.resorts).filter((e) => e.days).length;
   if (!ok) throw new Error('No forecasts');
+  // Each station's own numbers, so a visitor who picks another station for a mountain sees that station's snow.
+  out.stations = {};
+  for (const id of SNOTEL_IDS) {
+    const sn = stations[id], ss = seasons[id];
+    if (!sn && !ss) continue;
+    out.stations[id] = {
+      ...(sn ? { g24: r1(sn.g24), g48: r1(sn.g48), g7: sn.g7 == null ? null : r1(sn.g7), ...(sn.night ? { night: { ...sn.night, inches: r1(sn.night.inches) } } : {}) } : {}),
+      ...(ss ? { season: r1(ss.season), depth: ss.depth, pctNormal: ss.pctNormal } : {}),
+    };
+  }
   fs.writeFileSync(path.join(DATA, 'upcoming.json'), JSON.stringify(out) + '\n');
   const stale = Object.values(out.resorts).filter((e) => e.stale).length;
   console.log(`Wrote data/upcoming.json: ${ok} forecasts (${stale} reused from the last run), ${Object.values(out.resorts).filter((e) => e.recent48).length} with recent snow data`);

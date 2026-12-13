@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
+const { stationChoices } = require('../core.js');
 
 const OUT = path.join(__dirname, '..', 'data', 'season-normals.json');
 const MIN_SEASONS = 5; // fewer than this and an "average" is mostly one or two winters
@@ -71,7 +72,8 @@ async function eccc(id) {
 }
 
 (async () => {
-  const stations = [...new Map(RESORTS.map((r) => r.stations[0]).filter(Boolean).map((s) => [s.id, s])).values()];
+  // Every station a mountain can be measured at (default and alternates), so a picked station has its average too.
+  const stations = [...new Map(RESORTS.flatMap(stationChoices).map((s) => [s.id, s])).values()];
   const out = { generated: new Date().toISOString(), lastSeason, minSeasons: MIN_SEASONS, keys: 'Oct 1 to Jun 30, Feb 29 included', stations: {} };
   Object.assign(out.stations, await snotel(stations.filter((s) => s.source === 'snotel').map((s) => s.id)));
   for (const s of stations.filter((x) => x.source === 'eccc')) {

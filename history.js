@@ -35,7 +35,7 @@ async function stationDepths(st, from, to) {
 // (snow water) vs. the 1991–2020 normal. Null when there's no SNOTEL station
 // (Environment Canada data lags about a month).
 async function stationReport(resort) {
-  const st = resort.stations[0];
+  const st = pickedStation(resort);
   if (!st || st.source !== 'snotel') return null;
   const H = 3600e3, now = Date.now();
   // SNOTEL timestamps are local standard time (no daylight saving).
@@ -179,7 +179,7 @@ async function loadHistory(resort) {
     .map((y) => `<option value="${y}" ${y === histState.season ? 'selected' : ''}>${y}–${String(y + 1).slice(2)} season</option>`).join('');
   sel.onchange = () => { histState.season = +sel.value; loadHistory(resort); };
 
-  const st = resort.stations[0];
+  const st = pickedStation(resort);
   const y = histState.season;
   document.getElementById('historyStats').innerHTML = '';
   document.getElementById('historyNote').textContent = '';

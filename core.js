@@ -447,6 +447,28 @@ function correctForLead(days, ens, todayStr, leadBias) {
   });
 }
 
+// Snow stations a mountain can be measured at: its default first, then nearby alternates
+// (resorts.js "alts", picked in a station audit). The forecast's calibration always uses
+// the default; a visitor's pick only changes which station the measured snow comes from.
+function stationChoices(r) {
+  const seen = new Set();
+  return [...(r.stations || []), ...(r.alts || [])].filter((s) => !seen.has(s.id) && seen.add(s.id));
+}
+const STATION_PICK_KEY = 'stationPick';
+function stationPicks() {
+  try { return JSON.parse(localStorage.getItem(STATION_PICK_KEY)) || {}; } catch { return {}; }
+}
+// The station a visitor picked for this mountain, else its default (null when it has none).
+function pickedStation(r) {
+  const id = stationPicks()[r.id];
+  return (id && stationChoices(r).find((s) => s.id === id)) || r.stations[0] || null;
+}
+function setPickedStation(r, id) {
+  const p = stationPicks();
+  if (!id || id === r.stations[0]?.id) delete p[r.id]; else p[r.id] = id;
+  try { localStorage.setItem(STATION_PICK_KEY, JSON.stringify(p)); } catch {}
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
+  module.exports = { stationChoices, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
 }

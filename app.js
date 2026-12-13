@@ -642,12 +642,40 @@ function renderSnowReport() {
   if (rep?.pctOpen != null) cells.push(cell(`${rep.pctOpen}%`, 'Terrain open', rep.liftsOpen != null ? `${rep.liftsOpen} lifts` : 'resort report'));
   const notes = [];
   if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, checked ${fmtWhen(Date.parse(rep.fetchedAt))}`);
-  if (st) notes.push(`${st.station} SNOTEL station (${Math.round(mToFt(r.stations[0].elev)).toLocaleString()} ft)`);
-  $('snowReport').innerHTML = cells.length
+  const ps = pickedStation(r);
+  if (st) notes.push(`${st.station} SNOTEL station (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
+  $('snowReport').innerHTML = (cells.length
     ? `<div class="report-grid">${cells.join('')}</div><p class="hint">Sources: ${notes.join(' · ')}.</p>`
-    : `<p class="hint">${r.stations[0]?.source === 'eccc'
-      ? `${r.stations[0].name} (Environment Canada) publishes about a month late, so there's no current report. Its season history is below.`
-      : `No snow report or nearby snow station for ${r.name}.`}</p>`;
+    : `<p class="hint">${ps?.source === 'eccc'
+      ? `${ps.name} (Environment Canada) publishes about a month late, so there's no current report. Its season history is below.`
+      : ps ? `No current reading from the ${ps.name} station.` : `No snow report or nearby snow station for ${r.name}.`}</p>`) + stationPickerHTML(r);
+  const sel = $('stationPick');
+  if (sel) sel.onchange = () => {
+    setPickedStation(r, sel.value);
+    applyStationPicks();
+    state.station = null;
+    renderSnowReport();
+    loadStation();
+    loadHistory(r);
+  };
+}
+
+// Which snow station the measured numbers come from, when a mountain has more than one
+// good one nearby. Saved on this device; the forecast stays tuned to the default station.
+function kmBetween(a, b, c, d) {
+  const p = Math.PI / 180, x = Math.sin(((c - a) * p) / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin(((d - b) * p) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+function stationPickerHTML(r) {
+  const all = stationChoices(r).filter((s) => s.source === 'snotel');
+  if (all.length < 2) return '';
+  const cur = pickedStation(r), [bl, bo] = r.base || [r.lat, r.lon];
+  const opt = (s, i) => {
+    const mi = Math.round(kmBetween(bl, bo, s.lat, s.lon) * 0.621);
+    return `<option value="${s.id}" ${s.id === cur?.id ? 'selected' : ''}>${s.name} · ${mi} mi away · ${Math.round(mToFt(s.elev)).toLocaleString()} ft${i === 0 ? ' (default)' : ''}</option>`;
+  };
+  return `<div class="st-pick"><label for="stationPick">Measured at</label><select id="stationPick">${all.map(opt).join('')}</select></div>
+    <p class="hint st-pick-note">Stations off the hill can read high or low. Your pick changes the measured snow on this device; the forecast stays tuned to the default.</p>`;
 }
 
 // ---------- hourly charts ----------
@@ -1729,10 +1757,39 @@ let upcomingLoad = null;
 function loadUpcoming(force) {
   if (!upcomingLoad || force) {
     upcomingLoad = fetch('data/upcoming.json', { cache: 'no-cache' }).then((r) => r.json())
-      .then((d) => { state.upcoming = d; return d; })
+      .then((d) => { state.upcoming = d; applyStationPicks(); return d; })
       .catch((e) => { console.warn('No upcoming snow data', e); upcomingLoad = null; return null; });
   }
   return upcomingLoad;
+}
+
+// Where a visitor picked another snow station for a mountain, swap that station's own
+// numbers into the mountain's entry. Resort-reported numbers stay as they are.
+function applyStationPicks() {
+  const d = state.upcoming;
+  if (!d?.resorts) return;
+  d.byDefault ||= {};
+  for (const r of RESORTS) {
+    const e = d.resorts[r.id];
+    if (!e) continue;
+    const keys = ['recent24', 'recent48', 'recent7', 'overnight', 'season', 'depth', 'pctNormal'];
+    // Start from the published (default station) numbers each time, so switching back works.
+    if (!d.byDefault[r.id]) d.byDefault[r.id] = Object.fromEntries(keys.map((k) => [k, e[k]]));
+    Object.assign(e, d.byDefault[r.id]);
+    const st = pickedStation(r);
+    if (!st || st.id === r.stations[0]?.id) continue;
+    const v = d.stations?.[st.id];
+    const fromStation = (k) => !e[k] || e[k].est || / station$/.test(e[k].source || '');
+    const src = `${st.name} station`;
+    if (!v) { for (const k of ['recent24', 'recent48', 'recent7', 'overnight']) if (e[k] && fromStation(k)) delete e[k]; continue; }
+    if (fromStation('recent24')) e.recent24 = { inches: v.g24 ?? 0, source: src };
+    if (fromStation('recent48')) e.recent48 = { inches: v.g48 ?? 0, source: src };
+    if (fromStation('recent7')) { if (v.g7 != null) e.recent7 = { inches: v.g7, source: src }; else delete e.recent7; }
+    if (v.night) e.overnight = { ...v.night, source: src }; else delete e.overnight;
+    if (fromStation('season') && v.season != null) e.season = { inches: v.season, source: src };
+    if (fromStation('depth') && v.depth != null) e.depth = { inches: v.depth, source: src };
+    if (v.pctNormal != null) e.pctNormal = v.pctNormal;
+  }
 }
 
 // ---------- drive times (from the viewer's location) ----------

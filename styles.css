@@ -674,6 +674,10 @@ button.col { cursor: pointer; }
 .rn-temp { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .rn-desc { font-size: var(--fs-md); line-height: 1.35; }
 #rightNow .hint, #snowReport .hint { margin-top: var(--s3); }
+.st-pick { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3, 14px); }
+.st-pick label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.st-pick select { flex: 1 1 220px; min-width: 0; max-width: 100%; }
+.st-pick-note { margin-top: var(--s2); }
 .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--s2); text-align: center; }
 .rp { padding: var(--s3) 6px; }
 .rp-v { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
