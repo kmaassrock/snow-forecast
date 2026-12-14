@@ -1,0 +1,3943 @@
+{
+ "generated": "2026-12-14T04:52:33.920Z",
+ "res": [
+  {
+   "id": "hesperus",
+   "name": "Hesperus",
+   "state": "CO",
+   "lat": 37.2967,
+   "lon": -108.0573,
+   "base": 2523,
+   "mid": 2618,
+   "summit": 2713,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "904:CO:SNTL",
+     "name": "Columbus Basin",
+     "lat": 37.4415,
+     "lon": -108.0247,
+     "elev": 3286,
+     "since": "1994-08-30 00:00",
+     "km": 16.4,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 15.1,
+     "obsDays": 151,
+     "gainIn": 51,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      28
+     ],
+     "model": {
+      "p": 4,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "905:CO:SNTL",
+     "name": "Mancos",
+     "lat": 37.4311,
+     "lon": -108.1701,
+     "elev": 3054,
+     "since": "1994-08-30 00:00",
+     "km": 18,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 10.4,
+     "obsDays": 151,
+     "gainIn": 32,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      13
+     ],
+     "model": {
+      "p": 2.3,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1060:CO:SNTL",
+     "name": "Sharkstooth",
+     "lat": 37.5036,
+     "lon": -108.1141,
+     "elev": 3271,
+     "since": "2004-10-01 00:00",
+     "km": 23.5,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 13.9,
+     "obsDays": 151,
+     "gainIn": 51,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      19
+     ],
+     "model": {
+      "p": 2.8,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "739:CO:SNTL",
+     "name": "Scotch Creek",
+     "lat": 37.6456,
+     "lon": -108.0083,
+     "elev": 2792,
+     "since": "1985-10-01 00:00",
+     "km": 39,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 9.3,
+     "obsDays": 151,
+     "gainIn": 23,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      12
+     ],
+     "model": {
+      "p": 2.4,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "797:CO:SNTL",
+     "name": "Stump Lakes",
+     "lat": 37.4765,
+     "lon": -107.6335,
+     "elev": 3423,
+     "since": "1985-10-01 00:00",
+     "km": 42.4,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 11.3,
+     "obsDays": 151,
+     "gainIn": 41,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-10",
+      30
+     ],
+     "model": {
+      "p": 2.5,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "387:CO:SNTL",
+     "name": "Cascade #2",
+     "lat": 37.6575,
+     "lon": -107.8029,
+     "elev": 2740,
+     "since": "1990-09-30 00:00",
+     "km": 46,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 9.2,
+     "obsDays": 151,
+     "gainIn": 21,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      7
+     ],
+     "model": {
+      "p": 1.7,
+      "sn": 3
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "780:CO:SNTL",
+     "name": "Spud Mountain",
+     "lat": 37.6988,
+     "lon": -107.7784,
+     "elev": 3249,
+     "since": "1985-10-01 00:00",
+     "km": 51,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 15.4,
+     "obsDays": 151,
+     "gainIn": 66,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      30
+     ],
+     "model": {
+      "p": 3.1,
+      "sn": 6
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "843:CO:SNTL",
+     "name": "Vallecito",
+     "lat": 37.4852,
+     "lon": -107.5075,
+     "elev": 3274,
+     "since": "1985-10-01 00:00",
+     "km": 52.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 10.2,
+     "obsDays": 150,
+     "gainIn": 43,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      20
+     ],
+     "model": {
+      "p": 1.9,
+      "sn": 3
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "053016 2",
+     "sids": [
+      "053016 2",
+      "USC00053016 6",
+      "HSPC2 7"
+     ],
+     "name": "FORT LEWIS",
+     "lat": 37.2309,
+     "lon": -108.0514,
+     "elev": 2321,
+     "range": [
+      [
+       "1915-01-01",
+       "2026-11-30"
+      ]
+     ],
+     "km": 7.3,
+     "winterSnowIn": 25.1,
+     "snowDays": 151,
+     "winterPcpnIn": 4.7,
+     "pcpnDays": 151,
+     "seasonSnowIn": 0,
+     "seasonDays": 61,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.1,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0072 6",
+     "sids": [
+      "US1COLP0072 6",
+      "COLP0072 10"
+     ],
+     "name": "HESPERUS 4.9 SE",
+     "lat": 37.22684,
+     "lon": -107.97228,
+     "elev": 2195,
+     "range": [
+      [
+       "2013-07-26",
+       "2026-12-13"
+      ]
+     ],
+     "km": 10.8,
+     "winterSnowIn": 23.6,
+     "snowDays": 137,
+     "winterPcpnIn": 4.2,
+     "pcpnDays": 149,
+     "seasonSnowIn": 1.6,
+     "seasonDays": 53,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 0.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0131 6",
+     "sids": [
+      "US1COLP0131 6",
+      "COLP0131 10"
+     ],
+     "name": "HESPERUS 5.9 S",
+     "lat": 37.19448,
+     "lon": -108.03732,
+     "elev": 2269,
+     "range": [
+      [
+       "2024-01-01",
+       "2026-12-13"
+      ]
+     ],
+     "km": 11.5,
+     "winterSnowIn": 21.8,
+     "snowDays": 139,
+     "winterPcpnIn": 3.3,
+     "pcpnDays": 151,
+     "seasonSnowIn": 0,
+     "seasonDays": 51,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 0.9,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COMZ0077 6",
+     "sids": [
+      "US1COMZ0077 6",
+      "COMZ0077 10"
+     ],
+     "name": "MANCOS 6.7 ESE",
+     "lat": 37.29261,
+     "lon": -108.19166,
+     "elev": 2278,
+     "range": [
+      [
+       "2020-08-06",
+       "2026-12-13"
+      ]
+     ],
+     "km": 11.9,
+     "winterSnowIn": 27.5,
+     "snowDays": 139,
+     "winterPcpnIn": null,
+     "pcpnDays": 141,
+     "seasonSnowIn": 3.5,
+     "seasonDays": 74,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.4,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0078 6",
+     "sids": [
+      "US1COLP0078 6",
+      "COLP0078 10"
+     ],
+     "name": "HESPERUS 6.9 S",
+     "lat": 37.18044,
+     "lon": -108.03632,
+     "elev": 2218,
+     "range": [
+      [
+       "2013-07-31",
+       "2026-12-13"
+      ]
+     ],
+     "km": 13.1,
+     "winterSnowIn": 0,
+     "snowDays": 106,
+     "winterPcpnIn": null,
+     "pcpnDays": 131,
+     "seasonSnowIn": 0,
+     "seasonDays": 47,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 0.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0059 6",
+     "sids": [
+      "US1COLP0059 6",
+      "COLP0059 10"
+     ],
+     "name": "DURANGO 1.5 SW",
+     "lat": 37.27143,
+     "lon": -107.89038,
+     "elev": 2006,
+     "range": [
+      [
+       "2011-10-03",
+       "2026-12-13"
+      ]
+     ],
+     "km": 15,
+     "winterSnowIn": 0.3,
+     "snowDays": 131,
+     "winterPcpnIn": 3.6,
+     "pcpnDays": 149,
+     "seasonSnowIn": 0,
+     "seasonDays": 50,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 0.8,
+      "sn": 0
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0117 6",
+     "sids": [
+      "US1COLP0117 6",
+      "COLP0117 10"
+     ],
+     "name": "DURANGO 0.9 W",
+     "lat": 37.28624,
+     "lon": -107.88605,
+     "elev": 2044,
+     "range": [
+      [
+       "2020-11-29",
+       "2026-12-13"
+      ]
+     ],
+     "km": 15.2,
+     "winterSnowIn": 0,
+     "snowDays": 105,
+     "winterPcpnIn": null,
+     "pcpnDays": 135,
+     "seasonSnowIn": 0,
+     "seasonDays": 48,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 0.8,
+      "sn": 0
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COLP0083 6",
+     "sids": [
+      "US1COLP0083 6",
+      "COLP0083 10"
+     ],
+     "name": "HESPERUS 9.8 SW",
+     "lat": 37.177,
+     "lon": -108.152,
+     "elev": 2144,
+     "range": [
+      [
+       "2016-02-01",
+       "2026-02-21"
+      ]
+     ],
+     "km": 15.7,
+     "winterSnowIn": 19.9,
+     "snowDays": 30,
+     "winterPcpnIn": 3.4,
+     "pcpnDays": 39,
+     "seasonSnowIn": 0,
+     "seasonDays": 0,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.1,
+      "sn": 1
+     }
+    }
+   ],
+   "model": {
+    "p": 1.3,
+    "sn": 2
+   }
+  },
+  {
+   "id": "sunlight",
+   "name": "Sunlight",
+   "state": "CO",
+   "lat": 39.3936,
+   "lon": -107.339,
+   "base": 2480,
+   "mid": 2741,
+   "summit": 3002,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "618:CO:SNTL",
+     "name": "Mc Clure Pass",
+     "lat": 39.129,
+     "lon": -107.2883,
+     "elev": 2670,
+     "since": "1979-10-01 00:00",
+     "km": 29.7,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 13.2,
+     "obsDays": 151,
+     "gainIn": 27,
+     "gainDays": 61,
+     "depthNow": [
+      "2026-12-12",
+      12
+     ],
+     "model": {
+      "p": 3.6,
+      "sn": 7
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "669:CO:SNTL",
+     "name": "North Lost Trail",
+     "lat": 39.0782,
+     "lon": -107.1439,
+     "elev": 2801,
+     "since": "1984-10-01 00:00",
+     "km": 38.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 14.1,
+     "obsDays": 151,
+     "gainIn": 34,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      20
+     ],
+     "model": {
+      "p": 3.2,
+      "sn": 6
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "345:CO:SNTL",
+     "name": "Bison Lake",
+     "lat": 39.7646,
+     "lon": -107.3563,
+     "elev": 3338,
+     "since": "1985-09-30 00:00",
+     "km": 41.3,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 15.8,
+     "obsDays": 151,
+     "gainIn": 46,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      27
+     ],
+     "model": {
+      "p": 6.2,
+      "sn": 12
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "675:CO:SNTL",
+     "name": "Overland Res.",
+     "lat": 39.0904,
+     "lon": -107.6358,
+     "elev": 3014,
+     "since": "1988-10-01 00:00",
+     "km": 42.3,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 9.5,
+     "obsDays": 151,
+     "gainIn": 19,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      7
+     ],
+     "model": {
+      "p": 3.8,
+      "sn": 7
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "737:CO:SNTL",
+     "name": "Schofield Pass",
+     "lat": 39.0147,
+     "lon": -107.0493,
+     "elev": 3243,
+     "since": "1984-10-01 00:00",
+     "km": 49,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 22.6,
+     "obsDays": 151,
+     "gainIn": 63,
+     "gainDays": 72,
+     "depthNow": [
+      "2026-12-11",
+      39
+     ],
+     "model": {
+      "p": 6,
+      "sn": 9
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "378:CO:SNTL",
+     "name": "Burro Mountain",
+     "lat": 39.875,
+     "lon": -107.599,
+     "elev": 2832,
+     "since": "1978-10-01 00:00",
+     "km": 58,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 10,
+     "obsDays": 151,
+     "gainIn": 39,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      18
+     ],
+     "model": {
+      "p": 2.9,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "682:CO:SNTL",
+     "name": "Park Reservoir",
+     "lat": 39.0443,
+     "lon": -107.8795,
+     "elev": 3045,
+     "since": "1978-10-01 00:00",
+     "km": 60.6,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 14.7,
+     "obsDays": 151,
+     "gainIn": 39,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      24
+     ],
+     "model": {
+      "p": 2.9,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1326:CO:SNTL",
+     "name": "Castle Peak",
+     "lat": 39.0007,
+     "lon": -106.8391,
+     "elev": 3508,
+     "since": "2024-09-18 00:00",
+     "km": 61.4,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 18.1,
+     "obsDays": 151,
+     "gainIn": 55,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      30
+     ],
+     "model": {
+      "p": 5.5,
+      "sn": 11
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1COGF0073 6",
+     "sids": [
+      "US1COGF0073 6",
+      "COGF0073 10"
+     ],
+     "name": "GLENWOOD SPRINGS 7.2 S",
+     "lat": 39.44083,
+     "lon": -107.31488,
+     "elev": 2107,
+     "range": [
+      [
+       "2015-09-09",
+       "2026-11-02"
+      ]
+     ],
+     "km": 5.6,
+     "winterSnowIn": 33.7,
+     "snowDays": 130,
+     "winterPcpnIn": null,
+     "pcpnDays": 132,
+     "seasonSnowIn": 0,
+     "seasonDays": 33,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.7,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0088 6",
+     "sids": [
+      "US1COGF0088 6",
+      "COGF0088 10"
+     ],
+     "name": "GLENWOOD SPRINGS 5.9 S",
+     "lat": 39.46035,
+     "lon": -107.31573,
+     "elev": 1975,
+     "range": [
+      [
+       "2020-05-10",
+       "2026-12-13"
+      ]
+     ],
+     "km": 7.7,
+     "winterSnowIn": 24.4,
+     "snowDays": 127,
+     "winterPcpnIn": null,
+     "pcpnDays": 137,
+     "seasonSnowIn": 2.7,
+     "seasonDays": 62,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.4,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0047 6",
+     "sids": [
+      "US1COGF0047 6",
+      "COGF0047 10"
+     ],
+     "name": "CARBONDALE 0.5 W",
+     "lat": 39.39782,
+     "lon": -107.2227,
+     "elev": 1881,
+     "range": [
+      [
+       "2007-09-27",
+       "2026-12-12"
+      ]
+     ],
+     "km": 10,
+     "winterSnowIn": 20.1,
+     "snowDays": 147,
+     "winterPcpnIn": 2.6,
+     "pcpnDays": 151,
+     "seasonSnowIn": 3.5,
+     "seasonDays": 52,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.1,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0033 6",
+     "sids": [
+      "US1COGF0033 6",
+      "COGF0033 10"
+     ],
+     "name": "GLENWOOD SPRINGS 5.3 SSE",
+     "lat": 39.4779,
+     "lon": -107.2923,
+     "elev": 1811,
+     "range": [
+      [
+       "2004-05-13",
+       "2026-12-13"
+      ]
+     ],
+     "km": 10.2,
+     "winterSnowIn": 24.9,
+     "snowDays": 142,
+     "winterPcpnIn": 2.8,
+     "pcpnDays": 149,
+     "seasonSnowIn": 1.1,
+     "seasonDays": 51,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0085 6",
+     "sids": [
+      "US1COGF0085 6",
+      "COGF0085 10"
+     ],
+     "name": "CARBONDALE 0.7 NNW",
+     "lat": 39.4074,
+     "lon": -107.2168,
+     "elev": 1880,
+     "range": [
+      [
+       "2020-07-04",
+       "2025-11-26"
+      ]
+     ],
+     "km": 10.6,
+     "winterSnowIn": 0,
+     "snowDays": 22,
+     "winterPcpnIn": 0.5,
+     "pcpnDays": 26,
+     "seasonSnowIn": 0,
+     "seasonDays": 0,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.1,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0101 6",
+     "sids": [
+      "US1COGF0101 6",
+      "COGF0101 10"
+     ],
+     "name": "GLENWOOD SPRINGS 6.5 SE",
+     "lat": 39.47531,
+     "lon": -107.24672,
+     "elev": 2136,
+     "range": [
+      [
+       "2023-05-27",
+       "2026-12-11"
+      ]
+     ],
+     "km": 12.1,
+     "winterSnowIn": 0,
+     "snowDays": 101,
+     "winterPcpnIn": 1.4,
+     "pcpnDays": 121,
+     "seasonSnowIn": 1.1,
+     "seasonDays": 42,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.7,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0060 6",
+     "sids": [
+      "US1COGF0060 6",
+      "COGF0060 10"
+     ],
+     "name": "GLENWOOD SPRINGS 2.7 SSE",
+     "lat": 39.5072,
+     "lon": -107.31621,
+     "elev": 1813,
+     "range": [
+      [
+       "2013-01-01",
+       "2026-12-13"
+      ]
+     ],
+     "km": 12.8,
+     "winterSnowIn": 27.4,
+     "snowDays": 121,
+     "winterPcpnIn": null,
+     "pcpnDays": 140,
+     "seasonSnowIn": 4,
+     "seasonDays": 46,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1COGF0049 6",
+     "sids": [
+      "US1COGF0049 6",
+      "COGF0049 10"
+     ],
+     "name": "CARBONDALE 4.6 NNE",
+     "lat": 39.45815,
+     "lon": -107.18387,
+     "elev": 1988,
+     "range": [
+      [
+       "2009-06-27",
+       "2026-12-13"
+      ]
+     ],
+     "km": 15.1,
+     "winterSnowIn": 28.2,
+     "snowDays": 150,
+     "winterPcpnIn": 4,
+     "pcpnDays": 150,
+     "seasonSnowIn": 5.7,
+     "seasonDays": 74,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 1.5,
+      "sn": 2
+     }
+    }
+   ],
+   "model": {
+    "p": 3.5,
+    "sn": 6
+   }
+  },
+  {
+   "id": "49-north",
+   "name": "49° North",
+   "state": "WA",
+   "lat": 48.2937,
+   "lon": -117.5617,
+   "base": 1190,
+   "mid": 1473,
+   "summit": 1756,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "376:WA:SNTL",
+     "name": "Bunchgrass Mdw",
+     "lat": 48.6869,
+     "lon": -117.1763,
+     "elev": 1530,
+     "since": "1979-10-01 00:00",
+     "km": 52.1,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 29.2,
+     "obsDays": 151,
+     "gainIn": 28,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      17
+     ],
+     "model": {
+      "p": 17.5,
+      "sn": 21
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1356:ID:SNTLT",
+     "name": "Benton Meadow",
+     "lat": 48.3514,
+     "lon": -116.8355,
+     "elev": 722,
+     "since": "2026-07-07 08:00",
+     "km": 54.1,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 1,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      0
+     ],
+     "model": {
+      "p": 10.4,
+      "sn": 6
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "707:WA:SNTL",
+     "name": "Quartz Peak",
+     "lat": 47.8793,
+     "lon": -117.0894,
+     "elev": 1436,
+     "since": "1985-10-01 00:00",
+     "km": 57.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 28.6,
+     "obsDays": 151,
+     "gainIn": 6,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      0
+     ],
+     "model": {
+      "p": 15.1,
+      "sn": 16
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1081:ID:SNTL",
+     "name": "Ragged Mountain",
+     "lat": 47.8558,
+     "lon": -117.0367,
+     "elev": 1283,
+     "since": "2006-08-22 00:00",
+     "km": 62.4,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 28.4,
+     "obsDays": 151,
+     "gainIn": 11,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      3
+     ],
+     "model": {
+      "p": 14.1,
+      "sn": 11
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1256:WA:SNTL",
+     "name": "Gold Mountain",
+     "lat": 48.1925,
+     "lon": -118.4571,
+     "elev": 1372,
+     "since": "2010-10-08 00:00",
+     "km": 67.3,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 13.2,
+     "obsDays": 151,
+     "gainIn": 7,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      0
+     ],
+     "model": {
+      "p": 7.6,
+      "sn": 7
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "738:ID:SNTL",
+     "name": "Schweitzer Basin",
+     "lat": 48.3743,
+     "lon": -116.6392,
+     "elev": 1856,
+     "since": "1979-10-01 00:00",
+     "km": 68.8,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 45.6,
+     "obsDays": 151,
+     "gainIn": 44,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      31
+     ],
+     "model": {
+      "p": 22.8,
+      "sn": 19
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1WASP0091 6",
+     "sids": [
+      "US1WASP0091 6",
+      "WASP0091 10"
+     ],
+     "name": "DEER PARK 4.0 NNE",
+     "lat": 48.01706,
+     "lon": -117.40213,
+     "elev": 683,
+     "range": [
+      [
+       "2024-05-25",
+       "2026-12-06"
+      ]
+     ],
+     "km": 33,
+     "winterSnowIn": 0,
+     "snowDays": 70,
+     "winterPcpnIn": null,
+     "pcpnDays": 143,
+     "seasonSnowIn": 0,
+     "seasonDays": 38,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.9,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1WASP0036 6",
+     "sids": [
+      "US1WASP0036 6",
+      "WASP0036 10"
+     ],
+     "name": "ELK 2.6 WNW",
+     "lat": 48.0366,
+     "lon": -117.32413,
+     "elev": 645,
+     "range": [
+      [
+       "2012-01-20",
+       "2026-12-12"
+      ]
+     ],
+     "km": 33.6,
+     "winterSnowIn": 0,
+     "snowDays": 81,
+     "winterPcpnIn": 11.8,
+     "pcpnDays": 141,
+     "seasonSnowIn": 0,
+     "seasonDays": 43,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.7,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1WAST0001 6",
+     "sids": [
+      "US1WAST0001 6",
+      "WAST0001 10"
+     ],
+     "name": "CLAYTON 2.6 SW",
+     "lat": 47.97524,
+     "lon": -117.60608,
+     "elev": 702,
+     "range": [
+      [
+       "2008-06-05",
+       "2026-12-13"
+      ]
+     ],
+     "km": 35.6,
+     "winterSnowIn": 31.5,
+     "snowDays": 149,
+     "winterPcpnIn": 16.5,
+     "pcpnDays": 150,
+     "seasonSnowIn": 4.5,
+     "seasonDays": 55,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.3,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1WAST0022 6",
+     "sids": [
+      "US1WAST0022 6",
+      "WAST0022 10"
+     ],
+     "name": "COLVILLE 0.9 SE",
+     "lat": 48.53603,
+     "lon": -117.879,
+     "elev": 561,
+     "range": [
+      [
+       "2022-04-23",
+       "2026-12-13"
+      ]
+     ],
+     "km": 35.7,
+     "winterSnowIn": 19.3,
+     "snowDays": 142,
+     "winterPcpnIn": null,
+     "pcpnDays": 146,
+     "seasonSnowIn": 3,
+     "seasonDays": 62,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 4,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1WAPO0001 6",
+     "sids": [
+      "US1WAPO0001 6",
+      "WAPO0001 10"
+     ],
+     "name": "ELK 5.6 NE",
+     "lat": 48.07572,
+     "lon": -117.19261,
+     "elev": 791,
+     "range": [
+      [
+       "2008-06-02",
+       "2026-12-13"
+      ]
+     ],
+     "km": 36.6,
+     "winterSnowIn": 31.9,
+     "snowDays": 133,
+     "winterPcpnIn": null,
+     "pcpnDays": 148,
+     "seasonSnowIn": 5.6,
+     "seasonDays": 42,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 9.6,
+      "sn": 5
+     }
+    },
+    {
+     "source": "acis",
+     "id": "94199 1",
+     "sids": [
+      "94199 1",
+      "451630 2",
+      "USC00451630 6",
+      "CQV 7"
+     ],
+     "name": "COLVILLE 5 NE",
+     "lat": 48.58333,
+     "lon": -117.8,
+     "elev": 505,
+     "range": [
+      [
+       "1899-09-01",
+       "2026-10-31"
+      ]
+     ],
+     "km": 36.7,
+     "winterSnowIn": 12,
+     "snowDays": 139,
+     "winterPcpnIn": null,
+     "pcpnDays": 126,
+     "seasonSnowIn": 0,
+     "seasonDays": 31,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5,
+      "sn": 0
+     }
+    },
+    {
+     "source": "acis",
+     "id": "455844 2",
+     "sids": [
+      "455844 2",
+      "USC00455844 6",
+      "NPTW1 7"
+     ],
+     "name": "NEWPORT",
+     "lat": 48.18433,
+     "lon": -117.04768,
+     "elev": 659,
+     "range": [
+      [
+       "1909-11-01",
+       "2026-10-31"
+      ]
+     ],
+     "km": 40,
+     "winterSnowIn": 2,
+     "snowDays": 50,
+     "winterPcpnIn": null,
+     "pcpnDays": 76,
+     "seasonSnowIn": 0,
+     "seasonDays": 31,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.4,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1WAST0016 6",
+     "sids": [
+      "US1WAST0016 6",
+      "WAST0016 10"
+     ],
+     "name": "FORD 0.8 SW",
+     "lat": 47.90276,
+     "lon": -117.81851,
+     "elev": 539,
+     "range": [
+      [
+       "2017-04-10",
+       "2026-12-11"
+      ]
+     ],
+     "km": 47.5,
+     "winterSnowIn": 0,
+     "snowDays": 72,
+     "winterPcpnIn": null,
+     "pcpnDays": 106,
+     "seasonSnowIn": 0,
+     "seasonDays": 46,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.7,
+      "sn": 2
+     }
+    }
+   ],
+   "model": {
+    "p": 9.6,
+    "sn": 10
+   }
+  },
+  {
+   "id": "anthony-lakes",
+   "name": "Anthony Lakes",
+   "state": "OR",
+   "lat": 44.9613,
+   "lon": -118.2407,
+   "base": 2174,
+   "mid": 2296,
+   "summit": 2418,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1245:OR:SNTLT",
+     "name": "Anthony Lake",
+     "lat": 44.9591,
+     "lon": -118.2267,
+     "elev": 2182,
+     "since": "2013-07-18 00:00",
+     "km": 1.1,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 42,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      30
+     ],
+     "model": {
+      "p": 12,
+      "sn": 21
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "873:OR:SNTL",
+     "name": "Wolf Creek",
+     "lat": 45.067,
+     "lon": -118.1518,
+     "elev": 1747,
+     "since": "1978-10-01 00:00",
+     "km": 13.7,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 15.6,
+     "obsDays": 151,
+     "gainIn": 16,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      12
+     ],
+     "model": {
+      "p": 9.7,
+      "sn": 12
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "464:OR:SNTL",
+     "name": "Eilertson Meadows",
+     "lat": 44.8689,
+     "lon": -118.1139,
+     "elev": 1679,
+     "since": "1979-10-01 00:00",
+     "km": 14.3,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 21.8,
+     "obsDays": 151,
+     "gainIn": 23,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      6
+     ],
+     "model": {
+      "p": 9.8,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "361:OR:SNTL",
+     "name": "Bourne",
+     "lat": 44.8305,
+     "lon": -118.1879,
+     "elev": 1783,
+     "since": "1978-10-01 00:00",
+     "km": 15.1,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 17.9,
+     "obsDays": 151,
+     "gainIn": 17,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      11
+     ],
+     "model": {
+      "p": 6.1,
+      "sn": 7
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "331:OR:SNTL",
+     "name": "Beaver Reservoir",
+     "lat": 45.1453,
+     "lon": -118.219,
+     "elev": 1567,
+     "since": "1979-10-01 00:00",
+     "km": 20.5,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 16.9,
+     "obsDays": 151,
+     "gainIn": 12,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      2
+     ],
+     "model": {
+      "p": 7.6,
+      "sn": 6
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "494:OR:SNTL",
+     "name": "Gold Center",
+     "lat": 44.7638,
+     "lon": -118.3117,
+     "elev": 1646,
+     "since": "1979-10-01 00:00",
+     "km": 22.7,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 13.2,
+     "obsDays": 151,
+     "gainIn": 20,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      9
+     ],
+     "model": {
+      "p": 6.1,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "422:OR:SNTL",
+     "name": "County Line",
+     "lat": 45.1911,
+     "lon": -118.5502,
+     "elev": 1475,
+     "since": "1979-10-01 00:00",
+     "km": 35.3,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 11.3,
+     "obsDays": 151,
+     "gainIn": 3,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      0
+     ],
+     "model": {
+      "p": 7.3,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "821:OR:SNTL",
+     "name": "Tipton",
+     "lat": 44.6557,
+     "lon": -118.4262,
+     "elev": 1570,
+     "since": "1978-10-01 00:00",
+     "km": 37,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 14,
+     "obsDays": 151,
+     "gainIn": 14,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      5
+     ],
+     "model": {
+      "p": 4.3,
+      "sn": 4
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1ORBK0008 6",
+     "sids": [
+      "US1ORBK0008 6",
+      "ORBK0008 10"
+     ],
+     "name": "BAKER CITY 8.8 NNW",
+     "lat": 44.897,
+     "lon": -117.87416,
+     "elev": 1022,
+     "range": [
+      [
+       "2013-07-01",
+       "2026-12-12"
+      ]
+     ],
+     "km": 29.7,
+     "winterSnowIn": 8.9,
+     "snowDays": 59,
+     "winterPcpnIn": null,
+     "pcpnDays": 82,
+     "seasonSnowIn": 0.8,
+     "seasonDays": 43,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 2.6,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORBK0020 6",
+     "sids": [
+      "US1ORBK0020 6",
+      "ORBK0020 10"
+     ],
+     "name": "BAKER 0.5 ENE",
+     "lat": 44.77581,
+     "lon": -117.82117,
+     "elev": 1050,
+     "range": [
+      [
+       "2021-10-19",
+       "2026-12-12"
+      ]
+     ],
+     "km": 39,
+     "winterSnowIn": 8.9,
+     "snowDays": 93,
+     "winterPcpnIn": 4.4,
+     "pcpnDays": 149,
+     "seasonSnowIn": 0.8,
+     "seasonDays": 52,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.2,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "358746 2",
+     "sids": [
+      "358746 2",
+      "USC00358746 6",
+      "UNIO3 7"
+     ],
+     "name": "UNION",
+     "lat": 45.19852,
+     "lon": -117.86484,
+     "elev": 846,
+     "range": [
+      [
+       "1911-11-01",
+       "2026-12-11"
+      ]
+     ],
+     "km": 39.6,
+     "winterSnowIn": 5,
+     "snowDays": 148,
+     "winterPcpnIn": null,
+     "pcpnDays": 147,
+     "seasonSnowIn": 0,
+     "seasonDays": 67,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.8,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORUN0005 6",
+     "sids": [
+      "US1ORUN0005 6",
+      "ORUN0005 10"
+     ],
+     "name": "LA GRANDE 1.0 S",
+     "lat": 45.31042,
+     "lon": -118.08487,
+     "elev": 858,
+     "range": [
+      [
+       "2016-12-20",
+       "2026-12-13"
+      ]
+     ],
+     "km": 40.7,
+     "winterSnowIn": 4.6,
+     "snowDays": 79,
+     "winterPcpnIn": null,
+     "pcpnDays": 150,
+     "seasonSnowIn": 1.2,
+     "seasonDays": 49,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 8.7,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "354622 2",
+     "sids": [
+      "354622 2",
+      "USC00354622 6",
+      "LGDO3 7"
+     ],
+     "name": "LA GRANDE",
+     "lat": 45.3167,
+     "lon": -118.0747,
+     "elev": 840,
+     "range": [
+      [
+       "1965-09-01",
+       "2026-12-07"
+      ]
+     ],
+     "km": 41.6,
+     "winterSnowIn": 2.1,
+     "snowDays": 96,
+     "winterPcpnIn": null,
+     "pcpnDays": 94,
+     "seasonSnowIn": 0,
+     "seasonDays": 19,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.2,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORUN0011 6",
+     "sids": [
+      "US1ORUN0011 6",
+      "ORUN0011 10"
+     ],
+     "name": "LA GRANDE 0.5 W",
+     "lat": 45.32593,
+     "lon": -118.09827,
+     "elev": 854,
+     "range": [
+      [
+       "2024-12-07",
+       "2026-12-02"
+      ]
+     ],
+     "km": 42.1,
+     "winterSnowIn": 0,
+     "snowDays": 82,
+     "winterPcpnIn": null,
+     "pcpnDays": 135,
+     "seasonSnowIn": 0,
+     "seasonDays": 38,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.2,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORUN0012 6",
+     "sids": [
+      "US1ORUN0012 6",
+      "ORUN0012 10"
+     ],
+     "name": "LA GRANDE 7.3 E",
+     "lat": 45.34268,
+     "lon": -117.93845,
+     "elev": 823,
+     "range": [
+      [
+       "2024-12-31",
+       "2026-12-08"
+      ]
+     ],
+     "km": 48.6,
+     "winterSnowIn": 7.8,
+     "snowDays": 76,
+     "winterPcpnIn": null,
+     "pcpnDays": 140,
+     "seasonSnowIn": 0,
+     "seasonDays": 43,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORGR0001 6",
+     "sids": [
+      "US1ORGR0001 6",
+      "ORGR0001 10"
+     ],
+     "name": "PRAIRIE CITY 0.2 NE",
+     "lat": 44.4636,
+     "lon": -118.706,
+     "elev": 1096,
+     "range": [
+      [
+       "2008-01-27",
+       "2026-12-06"
+      ]
+     ],
+     "km": 66.4,
+     "winterSnowIn": 2.6,
+     "snowDays": 82,
+     "winterPcpnIn": null,
+     "pcpnDays": 136,
+     "seasonSnowIn": 8.5,
+     "seasonDays": 13,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 2.5,
+      "sn": 0
+     }
+    }
+   ],
+   "model": {
+    "p": 11.7,
+    "sn": 20
+   }
+  },
+  {
+   "id": "ferguson-ridge",
+   "name": "Ferguson Ridge",
+   "state": "OR",
+   "lat": 45.2783,
+   "lon": -117.1133,
+   "base": 1561,
+   "mid": 1657,
+   "summit": 1752,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "653:OR:SNTL",
+     "name": "Mt. Howard",
+     "lat": 45.2651,
+     "lon": -117.1738,
+     "elev": 2390,
+     "since": "1979-10-01 00:00",
+     "km": 5,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 23.1,
+     "obsDays": 151,
+     "gainIn": 49,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      27
+     ],
+     "model": {
+      "p": 12,
+      "sn": 21
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "302:OR:SNTL",
+     "name": "Aneroid Lake #2",
+     "lat": 45.2133,
+     "lon": -117.1925,
+     "elev": 2265,
+     "since": "1980-10-01 00:00",
+     "km": 9.5,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 25.4,
+     "obsDays": 151,
+     "gainIn": 51,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      26
+     ],
+     "model": {
+      "p": 12.6,
+      "sn": 20
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1229:OR:SNTLT",
+     "name": "Big Sheep AM",
+     "lat": 45.1684,
+     "lon": -117.0863,
+     "elev": 1905,
+     "since": "2012-08-07 00:00",
+     "km": 12.4,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 41,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      17
+     ],
+     "model": {
+      "p": 11,
+      "sn": 15
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1230:OR:SNTLT",
+     "name": "TV Ridge AM",
+     "lat": 45.3961,
+     "lon": -117.3892,
+     "elev": 2167,
+     "since": "2012-08-07 00:00",
+     "km": 25.2,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 27,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      18
+     ],
+     "model": {
+      "p": 15.6,
+      "sn": 25
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "736:OR:SNTL",
+     "name": "Schneider Meadows",
+     "lat": 45.0011,
+     "lon": -117.1652,
+     "elev": 1646,
+     "since": "1980-10-01 00:00",
+     "km": 31.1,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 25.7,
+     "obsDays": 151,
+     "gainIn": 27,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-10",
+      20
+     ],
+     "model": {
+      "p": 11.8,
+      "sn": 16
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1288:OR:SNTLT",
+     "name": "West Eagle Meadows AM",
+     "lat": 45.0847,
+     "lon": -117.4817,
+     "elev": 1658,
+     "since": "2017-08-16 00:00",
+     "km": 36,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 26,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      20
+     ],
+     "model": {
+      "p": 11.6,
+      "sn": 9
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "812:OR:SNTL",
+     "name": "Taylor Green",
+     "lat": 45.0771,
+     "lon": -117.5507,
+     "elev": 1747,
+     "since": "1978-10-01 00:00",
+     "km": 40.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 23.7,
+     "obsDays": 151,
+     "gainIn": 17,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      null
+     ],
+     "model": {
+      "p": 9.8,
+      "sn": 14
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "647:OR:SNTL",
+     "name": "Moss Springs",
+     "lat": 45.2717,
+     "lon": -117.6875,
+     "elev": 1756,
+     "since": "1979-10-01 00:00",
+     "km": 44.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 29.6,
+     "obsDays": 151,
+     "gainIn": 29,
+     "gainDays": 72,
+     "depthNow": [
+      "2026-12-11",
+      18
+     ],
+     "model": {
+      "p": 13.5,
+      "sn": 19
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "354329 2",
+     "sids": [
+      "354329 2",
+      "USC00354329 6",
+      "JOSO3 7"
+     ],
+     "name": "JOSEPH",
+     "lat": 45.34982,
+     "lon": -117.22419,
+     "elev": 1275,
+     "range": [
+      [
+       "1893-01-13",
+       "2026-12-13"
+      ]
+     ],
+     "km": 11.8,
+     "winterSnowIn": 15.7,
+     "snowDays": 151,
+     "winterPcpnIn": 6.8,
+     "pcpnDays": 151,
+     "seasonSnowIn": 4.5,
+     "seasonDays": 71,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 4.1,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORWL0001 6",
+     "sids": [
+      "US1ORWL0001 6",
+      "ORWL0001 10"
+     ],
+     "name": "JOSEPH 0.2 SSE",
+     "lat": 45.3495,
+     "lon": -117.226,
+     "elev": 1290,
+     "range": [
+      [
+       "2014-04-08",
+       "2026-12-13"
+      ]
+     ],
+     "km": 11.8,
+     "winterSnowIn": 15.7,
+     "snowDays": 151,
+     "winterPcpnIn": 6.8,
+     "pcpnDays": 151,
+     "seasonSnowIn": 4.5,
+     "seasonDays": 73,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.4,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORWL0006 6",
+     "sids": [
+      "US1ORWL0006 6",
+      "ORWL0006 10"
+     ],
+     "name": "LOSTINE 2.4 ESE",
+     "lat": 45.47373,
+     "lon": -117.38261,
+     "elev": 1048,
+     "range": [
+      [
+       "2010-05-26",
+       "2026-12-13"
+      ]
+     ],
+     "km": 30.2,
+     "winterSnowIn": 10.6,
+     "snowDays": 138,
+     "winterPcpnIn": null,
+     "pcpnDays": 142,
+     "seasonSnowIn": 3.5,
+     "seasonDays": 59,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.7,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "355067 2",
+     "sids": [
+      "355067 2",
+      "USC00355067 6",
+      "LTNO3 7"
+     ],
+     "name": "LOSTINE 4 NE",
+     "lat": 45.523,
+     "lon": -117.3736,
+     "elev": 1152,
+     "range": [
+      [
+       "2002-04-01",
+       "2026-12-12"
+      ]
+     ],
+     "km": 34,
+     "winterSnowIn": 21.7,
+     "snowDays": 106,
+     "winterPcpnIn": null,
+     "pcpnDays": 107,
+     "seasonSnowIn": 4.8,
+     "seasonDays": 39,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 4.9,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "353604 2",
+     "sids": [
+      "353604 2",
+      "USC00353604 6",
+      "HWYO3 7"
+     ],
+     "name": "HALFWAY",
+     "lat": 44.8773,
+     "lon": -117.1095,
+     "elev": 809,
+     "range": [
+      [
+       "1936-05-01",
+       "2026-10-31"
+      ]
+     ],
+     "km": 44.6,
+     "winterSnowIn": 9.9,
+     "snowDays": 151,
+     "winterPcpnIn": 9.7,
+     "pcpnDays": 151,
+     "seasonSnowIn": 0,
+     "seasonDays": 31,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.2,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1ORWL0010 6",
+     "sids": [
+      "US1ORWL0010 6",
+      "ORWL0010 10"
+     ],
+     "name": "WALLOWA 2.6 SW",
+     "lat": 45.54009,
+     "lon": -117.55737,
+     "elev": 974,
+     "range": [
+      [
+       "2018-10-06",
+       "2026-12-13"
+      ]
+     ],
+     "km": 45.3,
+     "winterSnowIn": 22.8,
+     "snowDays": 151,
+     "winterPcpnIn": 12.7,
+     "pcpnDays": 151,
+     "seasonSnowIn": 3.8,
+     "seasonDays": 74,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.7,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "358997 2",
+     "sids": [
+      "358997 2",
+      "USC00358997 6",
+      "WLWO3 7"
+     ],
+     "name": "WALLOWA",
+     "lat": 45.5731,
+     "lon": -117.5312,
+     "elev": 892,
+     "range": [
+      [
+       "1903-03-02",
+       "2026-11-30"
+      ]
+     ],
+     "km": 46.2,
+     "winterSnowIn": 23.5,
+     "snowDays": 151,
+     "winterPcpnIn": 8.3,
+     "pcpnDays": 151,
+     "seasonSnowIn": 1,
+     "seasonDays": 61,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "107706 2",
+     "sids": [
+      "107706 2",
+      "USC00107706 6",
+      "RGGI1 7"
+     ],
+     "name": "RIGGINS",
+     "lat": 45.35419,
+     "lon": -116.39489,
+     "elev": 627,
+     "range": [
+      [
+       "1896-02-01",
+       "2026-12-11"
+      ]
+     ],
+     "km": 56.8,
+     "winterSnowIn": 2,
+     "snowDays": 149,
+     "winterPcpnIn": 9.1,
+     "pcpnDays": 151,
+     "seasonSnowIn": 0,
+     "seasonDays": 72,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.7,
+      "sn": 0
+     }
+    }
+   ],
+   "model": {
+    "p": 8.4,
+    "sn": 6
+   }
+  },
+  {
+   "id": "warner-canyon",
+   "name": "Warner Canyon",
+   "state": "OR",
+   "lat": 42.2336,
+   "lon": -120.2964,
+   "base": 1744,
+   "mid": 1859,
+   "summit": 1975,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1220:OR:SNTLT",
+     "name": "Rogger Meadow AM",
+     "lat": 42.1653,
+     "lon": -120.2475,
+     "elev": 1939,
+     "since": "2012-06-12 00:00",
+     "km": 8.6,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 21,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      5
+     ],
+     "model": {
+      "p": 14.8,
+      "sn": 14
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1219:OR:SNTLT",
+     "name": "Sherman Valley AM",
+     "lat": 42.3572,
+     "lon": -120.2252,
+     "elev": 2024,
+     "since": "2012-06-12 00:00",
+     "km": 14.9,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 11,
+     "gainDays": 72,
+     "depthNow": [
+      "2026-12-11",
+      1
+     ],
+     "model": {
+      "p": 9.7,
+      "sn": 9
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1291:OR:SNTLT",
+     "name": "Bear Flat Meadow AM",
+     "lat": 42.4166,
+     "lon": -120.4704,
+     "elev": 2006,
+     "since": "2018-05-17 00:00",
+     "km": 24.9,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 4,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      0
+     ],
+     "model": {
+      "p": 9.2,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1241:OR:SNTLT",
+     "name": "Patton Meadows AM",
+     "lat": 42.2452,
+     "lon": -120.6053,
+     "elev": 2067,
+     "since": "2013-06-25 00:00",
+     "km": 25.5,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 24,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      3
+     ],
+     "model": {
+      "p": 11.6,
+      "sn": 11
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1336:OR:SNTLT",
+     "name": "Barley Camp AM",
+     "lat": 42.0228,
+     "lon": -120.1093,
+     "elev": 2100,
+     "since": "2026-06-23 17:00",
+     "km": 28.1,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 19,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      8
+     ],
+     "model": {
+      "p": 13.7,
+      "sn": 10
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1273:OR:SNTLT",
+     "name": "Cox Flat AM",
+     "lat": 42.3619,
+     "lon": -120.6091,
+     "elev": 1743,
+     "since": "2015-07-22 13:00",
+     "km": 29.4,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 4,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      1
+     ],
+     "model": {
+      "p": 11.5,
+      "sn": 6
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1352:OR:SNTLT",
+     "name": "Chewaucan",
+     "lat": 42.5072,
+     "lon": -120.6282,
+     "elev": 1676,
+     "since": "2026-06-24 00:00",
+     "km": 40.8,
+     "elements": [
+      "SNWD"
+     ],
+     "obsIn": 0,
+     "obsDays": 0,
+     "gainIn": 13,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      2
+     ],
+     "model": {
+      "p": 8.1,
+      "sn": 4
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "706:OR:SNTL",
+     "name": "Quartz Mountain",
+     "lat": 42.3192,
+     "lon": -120.8253,
+     "elev": 1740,
+     "since": "1979-10-01 00:00",
+     "km": 44.5,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 10.8,
+     "obsDays": 151,
+     "gainIn": 4,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-10",
+      0
+     ],
+     "model": {
+      "p": 8.2,
+      "sn": 5
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1ORLK0011 6",
+     "sids": [
+      "US1ORLK0011 6",
+      "ORLK0011 10"
+     ],
+     "name": "LAKEVIEW 1.3 S",
+     "lat": 42.17053,
+     "lon": -120.34568,
+     "elev": 1451,
+     "range": [
+      [
+       "2024-04-01",
+       "2026-12-13"
+      ]
+     ],
+     "km": 8.1,
+     "winterSnowIn": 3.3,
+     "snowDays": 89,
+     "winterPcpnIn": null,
+     "pcpnDays": 136,
+     "seasonSnowIn": 1.5,
+     "seasonDays": 56,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "350036 2",
+     "sids": [
+      "350036 2",
+      "USC00350036 6",
+      "ADEO3 7"
+     ],
+     "name": "ADEL",
+     "lat": 42.1762,
+     "lon": -119.89571,
+     "elev": 1399,
+     "range": [
+      [
+       "1956-03-07",
+       "2026-10-31"
+      ]
+     ],
+     "km": 33.6,
+     "winterSnowIn": 0.7,
+     "snowDays": 112,
+     "winterPcpnIn": null,
+     "pcpnDays": 129,
+     "seasonSnowIn": 0,
+     "seasonDays": 31,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.8,
+      "sn": 0
+     }
+    },
+    {
+     "source": "acis",
+     "id": "043157 2",
+     "sids": [
+      "043157 2",
+      "USC00043157 6",
+      "FOBC1 7"
+     ],
+     "name": "FORT BIDWELL",
+     "lat": 41.8715,
+     "lon": -120.1574,
+     "elev": 1444,
+     "range": [
+      [
+       "1879-10-16",
+       "2026-11-20"
+      ]
+     ],
+     "km": 41.9,
+     "winterSnowIn": 7.4,
+     "snowDays": 151,
+     "winterPcpnIn": 12,
+     "pcpnDays": 151,
+     "seasonSnowIn": 8,
+     "seasonDays": 34,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 8.2,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "353692 2",
+     "sids": [
+      "353692 2",
+      "USC00353692 6",
+      "HMRO3 7"
+     ],
+     "name": "HART MOUNTAIN REFUGE",
+     "lat": 42.54874,
+     "lon": -119.65579,
+     "elev": 1712,
+     "range": [
+      [
+       "1939-05-01",
+       "2026-12-03"
+      ]
+     ],
+     "km": 63.2,
+     "winterSnowIn": 6.5,
+     "snowDays": 75,
+     "winterPcpnIn": 2.3,
+     "pcpnDays": 74,
+     "seasonSnowIn": 0,
+     "seasonDays": 47,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.7,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "350853 2",
+     "sids": [
+      "350853 2",
+      "USC00350853 6",
+      "BLYO3 7"
+     ],
+     "name": "BLY RANGER STATION",
+     "lat": 42.39964,
+     "lon": -121.04585,
+     "elev": 1336,
+     "range": [
+      [
+       "2023-10-18",
+       "2026-12-11"
+      ]
+     ],
+     "km": 64.3,
+     "winterSnowIn": 1,
+     "snowDays": 89,
+     "winterPcpnIn": null,
+     "pcpnDays": 110,
+     "seasonSnowIn": 0,
+     "seasonDays": 46,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.1,
+      "sn": 1
+     }
+    }
+   ],
+   "model": {
+    "p": 12.2,
+    "sn": 7
+   }
+  },
+  {
+   "id": "kelly-canyon",
+   "name": "Kelly Canyon",
+   "state": "ID",
+   "lat": 43.6409,
+   "lon": -111.6225,
+   "base": 1770,
+   "mid": 1903,
+   "summit": 2037,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "695:ID:SNTL",
+     "name": "Pine Creek Pass",
+     "lat": 43.57,
+     "lon": -111.2116,
+     "elev": 2045,
+     "since": "1988-10-01 00:00",
+     "km": 34,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 15.6,
+     "obsDays": 151,
+     "gainIn": 19,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      11
+     ],
+     "model": {
+      "p": 8.1,
+      "sn": 11
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "749:ID:SNTL",
+     "name": "Sheep Mtn.",
+     "lat": 43.2103,
+     "lon": -111.6879,
+     "elev": 2021,
+     "since": "1978-10-01 00:00",
+     "km": 48.2,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 10.9,
+     "obsDays": 151,
+     "gainIn": 18,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      9
+     ],
+     "model": {
+      "p": 6.4,
+      "sn": 10
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1082:WY:SNTL",
+     "name": "Grand Targhee",
+     "lat": 43.7793,
+     "lon": -110.9278,
+     "elev": 2822,
+     "since": "2006-08-21 00:00",
+     "km": 57.9,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 17.3,
+     "obsDays": 93,
+     "gainIn": 70,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      52
+     ],
+     "model": {
+      "p": 15.4,
+      "sn": 28
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "689:WY:SNTL",
+     "name": "Phillips Bench",
+     "lat": 43.5169,
+     "lon": -110.9126,
+     "elev": 2490,
+     "since": "1976-03-01 00:00",
+     "km": 58.8,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 23.5,
+     "obsDays": 151,
+     "gainIn": 39,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      30
+     ],
+     "model": {
+      "p": 13.9,
+      "sn": 24
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "770:ID:SNTL",
+     "name": "Somsen Ranch",
+     "lat": 42.9528,
+     "lon": -111.3593,
+     "elev": 2082,
+     "since": "1978-10-01 00:00",
+     "km": 79.4,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 12.7,
+     "obsDays": 151,
+     "gainIn": 17,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      10
+     ],
+     "model": {
+      "p": 8,
+      "sn": 9
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1IDBV0006 6",
+     "sids": [
+      "US1IDBV0006 6",
+      "IDBV0006 10"
+     ],
+     "name": "IDAHO FALLS 11.7 NE",
+     "lat": 43.61765,
+     "lon": -111.88403,
+     "elev": 1487,
+     "range": [
+      [
+       "2009-06-23",
+       "2026-12-13"
+      ]
+     ],
+     "km": 21.2,
+     "winterSnowIn": 10.2,
+     "snowDays": 143,
+     "winterPcpnIn": 4.5,
+     "pcpnDays": 151,
+     "seasonSnowIn": 6.3,
+     "seasonDays": 59,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1IDJF0001 6",
+     "sids": [
+      "US1IDJF0001 6",
+      "IDJF0001 10"
+     ],
+     "name": "RIGBY 1.8 NE",
+     "lat": 43.69143,
+     "lon": -111.88905,
+     "elev": 1486,
+     "range": [
+      [
+       "2020-05-13",
+       "2026-12-12"
+      ]
+     ],
+     "km": 22.2,
+     "winterSnowIn": 12.7,
+     "snowDays": 151,
+     "winterPcpnIn": 4,
+     "pcpnDays": 151,
+     "seasonSnowIn": 4.3,
+     "seasonDays": 70,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "107644 2",
+     "sids": [
+      "107644 2",
+      "USC00107644 6",
+      "RXBI1 7"
+     ],
+     "name": "REXBURG BYU IDAHO",
+     "lat": 43.8083,
+     "lon": -111.7892,
+     "elev": 1526,
+     "range": [
+      [
+       "1977-07-01",
+       "2026-11-30"
+      ]
+     ],
+     "km": 22.9,
+     "winterSnowIn": 5,
+     "snowDays": 144,
+     "winterPcpnIn": null,
+     "pcpnDays": 149,
+     "seasonSnowIn": 3,
+     "seasonDays": 57,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.6,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "107689 2",
+     "sids": [
+      "107689 2",
+      "USC00107689 6",
+      "RBYI1 7"
+     ],
+     "name": "RIGBY",
+     "lat": 43.67603,
+     "lon": -111.91241,
+     "elev": 1480,
+     "range": [
+      [
+       "2008-08-01",
+       "2026-12-09"
+      ]
+     ],
+     "km": 23.6,
+     "winterSnowIn": 4,
+     "snowDays": 67,
+     "winterPcpnIn": null,
+     "pcpnDays": 67,
+     "seasonSnowIn": 3,
+     "seasonDays": 50,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1IDMD0005 6",
+     "sids": [
+      "US1IDMD0005 6",
+      "IDMD0005 10"
+     ],
+     "name": "SUGAR CITY 1.9 S",
+     "lat": 43.84563,
+     "lon": -111.74568,
+     "elev": 1493,
+     "range": [
+      [
+       "2020-10-26",
+       "2026-12-13"
+      ]
+     ],
+     "km": 24.8,
+     "winterSnowIn": 16,
+     "snowDays": 128,
+     "winterPcpnIn": 4.3,
+     "pcpnDays": 149,
+     "seasonSnowIn": 8,
+     "seasonDays": 61,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.4,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "108818 2",
+     "sids": [
+      "108818 2",
+      "USC00108818 6",
+      "SGCI1 7"
+     ],
+     "name": "SUGAR CITY",
+     "lat": 43.8868,
+     "lon": -111.7367,
+     "elev": 1501,
+     "range": [
+      [
+       "1907-11-01",
+       "2026-11-30"
+      ]
+     ],
+     "km": 28.8,
+     "winterSnowIn": 22,
+     "snowDays": 151,
+     "winterPcpnIn": null,
+     "pcpnDays": 151,
+     "seasonSnowIn": 6,
+     "seasonDays": 58,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.2,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1IDMD0006 6",
+     "sids": [
+      "US1IDMD0006 6",
+      "IDMD0006 10"
+     ],
+     "name": "REXBURG 2.9 NW",
+     "lat": 43.85968,
+     "lon": -111.82092,
+     "elev": 1482,
+     "range": [
+      [
+       "2024-01-26",
+       "2026-01-05"
+      ]
+     ],
+     "km": 29.1,
+     "winterSnowIn": 6.5,
+     "snowDays": 11,
+     "winterPcpnIn": 1.4,
+     "pcpnDays": 12,
+     "seasonSnowIn": 0,
+     "seasonDays": 0,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.3,
+      "sn": 2
+     }
+    },
+    {
+     "source": "acis",
+     "id": "104455 2",
+     "sids": [
+      "104455 2",
+      "USC00104455 6",
+      "IFLI1 7"
+     ],
+     "name": "IDAHO FALLS - KIFI",
+     "lat": 43.514,
+     "lon": -112.0126,
+     "elev": 1445,
+     "range": [
+      [
+       "1952-05-20",
+       "2026-12-11"
+      ]
+     ],
+     "km": 34.4,
+     "winterSnowIn": 12.2,
+     "snowDays": 149,
+     "winterPcpnIn": null,
+     "pcpnDays": 151,
+     "seasonSnowIn": 2,
+     "seasonDays": 68,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 3.3,
+      "sn": 2
+     }
+    }
+   ],
+   "model": {
+    "p": 4.8,
+    "sn": 8
+   }
+  },
+  {
+   "id": "whitefish",
+   "name": "Whitefish",
+   "state": "MT",
+   "lat": 48.4943,
+   "lon": -114.3452,
+   "base": 1364,
+   "mid": 1713,
+   "summit": 2063,
+   "near": [
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "469:MT:SNTL",
+     "name": "Emery Creek",
+     "lat": 48.4341,
+     "lon": -113.9373,
+     "elev": 1323,
+     "since": "1975-10-01 00:00",
+     "km": 30.8,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 25.7,
+     "obsDays": 151,
+     "gainIn": 14,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      6
+     ],
+     "model": {
+      "p": 6.3,
+      "sn": 2
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1311:MT:SNTL",
+     "name": "Stryker Basin",
+     "lat": 48.6801,
+     "lon": -114.6637,
+     "elev": 1890,
+     "since": "2023-09-29 00:00",
+     "km": 31.2,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 32.9,
+     "obsDays": 151,
+     "gainIn": 51,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      32
+     ],
+     "model": {
+      "p": 10.9,
+      "sn": 15
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTLT",
+     "id": "1165:MT:SNTLT",
+     "name": "Ashley Divide",
+     "lat": 48.2016,
+     "lon": -114.5149,
+     "elev": 1469,
+     "since": "2010-01-09 00:00",
+     "km": 34.9,
+     "elements": [
+      "PREC",
+      "SNWD"
+     ],
+     "obsIn": 11.3,
+     "obsDays": 151,
+     "gainIn": 14,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      3
+     ],
+     "model": {
+      "p": 8,
+      "sn": 5
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "510:MT:SNTL",
+     "name": "Hand Creek",
+     "lat": 48.3075,
+     "lon": -114.8407,
+     "elev": 1533,
+     "since": "1976-10-01 00:00",
+     "km": 42.1,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 18.6,
+     "obsDays": 151,
+     "gainIn": 15,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      9
+     ],
+     "model": {
+      "p": 8.8,
+      "sn": 10
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "664:MT:SNTL",
+     "name": "Noisy Basin",
+     "lat": 48.1567,
+     "lon": -113.9463,
+     "elev": 1850,
+     "since": "1961-04-01 00:00",
+     "km": 47.7,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 39.4,
+     "obsDays": 151,
+     "gainIn": 53,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      35
+     ],
+     "model": {
+      "p": 19.3,
+      "sn": 29
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "482:MT:SNTL",
+     "name": "Flattop Mtn.",
+     "lat": 48.8023,
+     "lon": -113.8571,
+     "elev": 1914,
+     "since": "1969-10-01 00:00",
+     "km": 49.6,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 57.1,
+     "obsDays": 151,
+     "gainIn": 74,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      46
+     ],
+     "model": {
+      "p": 10.1,
+      "sn": 12
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "500:MT:SNTL",
+     "name": "Grave Creek",
+     "lat": 48.9145,
+     "lon": -114.7666,
+     "elev": 1326,
+     "since": "1968-10-01 00:00",
+     "km": 56,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 38.6,
+     "obsDays": 151,
+     "gainIn": 16,
+     "gainDays": 71,
+     "depthNow": [
+      "2026-12-12",
+      9
+     ],
+     "model": {
+      "p": 10.8,
+      "sn": 1
+     }
+    },
+    {
+     "source": "snotel",
+     "net": "SNTL",
+     "id": "1144:MT:SNTL",
+     "name": "Blacktail Mtn",
+     "lat": 47.9832,
+     "lon": -114.3544,
+     "elev": 1725,
+     "since": "2010-08-25 00:00",
+     "km": 56.8,
+     "elements": [
+      "PREC",
+      "SNWD",
+      "WTEQ"
+     ],
+     "obsIn": 14.3,
+     "obsDays": 151,
+     "gainIn": 22,
+     "gainDays": 73,
+     "depthNow": [
+      "2026-12-12",
+      10
+     ],
+     "model": {
+      "p": 8.8,
+      "sn": 13
+     }
+    }
+   ],
+   "coop": [
+    {
+     "source": "acis",
+     "id": "US1MTFH0040 6",
+     "sids": [
+      "US1MTFH0040 6",
+      "MTFH0040 10"
+     ],
+     "name": "WHITEFISH 4.9 W",
+     "lat": 48.4238,
+     "lon": -114.4511,
+     "elev": 943,
+     "range": [
+      [
+       "2025-04-20",
+       "2026-12-13"
+      ]
+     ],
+     "km": 11.1,
+     "winterSnowIn": 42.2,
+     "snowDays": 126,
+     "winterPcpnIn": null,
+     "pcpnDays": 131,
+     "seasonSnowIn": 7.2,
+     "seasonDays": 73,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.8,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "24146 1",
+     "sids": [
+      "24146 1",
+      "244558 2",
+      "GPI 3",
+      "FCA 3",
+      "72779 4",
+      "KGPI 5",
+      "KFCA 5",
+      "USC00244558 6",
+      "GPI 7",
+      "FCA 7",
+      "USW00024146 32"
+     ],
+     "name": "KALISPELL GLACIER AIRPORT",
+     "lat": 48.30408,
+     "lon": -114.26426,
+     "elev": 903,
+     "range": [
+      [
+       "1896-12-01",
+       "2026-12-12"
+      ]
+     ],
+     "km": 22,
+     "winterSnowIn": 41.2,
+     "snowDays": 149,
+     "winterPcpnIn": 9.1,
+     "pcpnDays": 151,
+     "seasonSnowIn": 3.3,
+     "seasonDays": 69,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 4.7,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "248809 2",
+     "sids": [
+      "248809 2",
+      "240662 2",
+      "USC00248809 6",
+      "USC00240662 6",
+      "WGLM8 7"
+     ],
+     "name": "W GLACIER",
+     "lat": 48.50028,
+     "lon": -113.98472,
+     "elev": 960,
+     "range": [
+      [
+       "1948-07-01",
+       "2026-12-09"
+      ]
+     ],
+     "km": 26.6,
+     "winterSnowIn": 61.3,
+     "snowDays": 151,
+     "winterPcpnIn": 20.2,
+     "pcpnDays": 151,
+     "seasonSnowIn": 7,
+     "seasonDays": 70,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 6.4,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "244328 2",
+     "sids": [
+      "244328 2",
+      "USC00244328 6",
+      "HGHM8 7"
+     ],
+     "name": "HUNGRY HORSE DAM",
+     "lat": 48.3426,
+     "lon": -114.0217,
+     "elev": 963,
+     "range": [
+      [
+       "1947-06-01",
+       "2026-12-01"
+      ]
+     ],
+     "km": 29.2,
+     "winterSnowIn": 64.7,
+     "snowDays": 151,
+     "winterPcpnIn": 23.6,
+     "pcpnDays": 151,
+     "seasonSnowIn": 8.1,
+     "seasonDays": 62,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 7.3,
+      "sn": 1
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1MTFH0017 6",
+     "sids": [
+      "US1MTFH0017 6",
+      "MTFH0017 10"
+     ],
+     "name": "COLUMBIA FALLS 7.7 S",
+     "lat": 48.2619,
+     "lon": -114.15561,
+     "elev": 932,
+     "range": [
+      [
+       "2009-11-05",
+       "2026-12-13"
+      ]
+     ],
+     "km": 29.4,
+     "winterSnowIn": 37.7,
+     "snowDays": 82,
+     "winterPcpnIn": 9.7,
+     "pcpnDays": 150,
+     "seasonSnowIn": 6.5,
+     "seasonDays": 40,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 4.7,
+      "sn": 4
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1MTFH0013 6",
+     "sids": [
+      "US1MTFH0013 6",
+      "MTFH0013 10"
+     ],
+     "name": "KALISPELL 1.7 NW",
+     "lat": 48.218,
+     "lon": -114.3398,
+     "elev": 920,
+     "range": [
+      [
+       "2008-06-08",
+       "2026-11-30"
+      ]
+     ],
+     "km": 30.7,
+     "winterSnowIn": 31.1,
+     "snowDays": 11,
+     "winterPcpnIn": 7.4,
+     "pcpnDays": 23,
+     "seasonSnowIn": 2.7,
+     "seasonDays": 1,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.9,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1MTFH0029 6",
+     "sids": [
+      "US1MTFH0029 6",
+      "MTFH0029 10"
+     ],
+     "name": "KALISPELL 2.6 NE",
+     "lat": 48.22069,
+     "lon": -114.27115,
+     "elev": 891,
+     "range": [
+      [
+       "2016-09-20",
+       "2026-12-13"
+      ]
+     ],
+     "km": 30.9,
+     "winterSnowIn": 23.4,
+     "snowDays": 129,
+     "winterPcpnIn": 7.4,
+     "pcpnDays": 142,
+     "seasonSnowIn": 3.9,
+     "seasonDays": 53,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.1,
+      "sn": 3
+     }
+    },
+    {
+     "source": "acis",
+     "id": "US1MTFH0030 6",
+     "sids": [
+      "US1MTFH0030 6",
+      "MTFH0030 10"
+     ],
+     "name": "KALISPELL 2.5 WNW",
+     "lat": 48.21083,
+     "lon": -114.36747,
+     "elev": 924,
+     "range": [
+      [
+       "2017-02-13",
+       "2026-12-13"
+      ]
+     ],
+     "km": 31.6,
+     "winterSnowIn": 50.3,
+     "snowDays": 136,
+     "winterPcpnIn": null,
+     "pcpnDays": 138,
+     "seasonSnowIn": 13.9,
+     "seasonDays": 72,
+     "last": [
+      "2026-12-14",
+      "M",
+      "M",
+      "M"
+     ],
+     "model": {
+      "p": 5.6,
+      "sn": 3
+     }
+    }
+   ],
+   "model": {
+    "p": 8,
+    "sn": 10
+   }
+  }
+ ]
+}
