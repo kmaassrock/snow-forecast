@@ -25,6 +25,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Use Xcode 26 (the App Store needs apps built with it)
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::No Xcode 26 on this runner"; exit 1; }
+          sudo xcode-select -s "$X" && xcodebuild -version
       - name: Mountain list
         run: node scripts/app-resorts.cjs
       - name: Make the Xcode project
