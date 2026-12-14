@@ -2485,6 +2485,12 @@ $('topnav').addEventListener('click', (e) => {
   const v = e.target.closest('button[data-view]')?.dataset.view;
   if (v) switchResort(v);
 });
+// A changed #mountain in the address (the iPhone app's Nearby list, its widget and alerts,
+// or a pasted link) opens that mountain without reloading the page.
+window.addEventListener('hashchange', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (LIST_VIEWS.includes(id) || RESORTS.some((r) => r.id === id)) switchResort(id);
+});
 // Links to a resort inside banners, map popups etc. (data-open="resortId").
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-open]');

@@ -69,7 +69,21 @@ final class WebModel: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
 
     func open(resort id: String) {
         guard loaded else { pendingResort = id; return }
-        webView.evaluateJavaScript("location.hash = \(jsString(id)); window.scrollTo(0, 0);")
+        // The site switches mountains with switchResort(); older copies of the page only
+        // read the #mountain at startup, so fall back to loading it fresh.
+        let js = """
+        (function (id) {
+          if (typeof switchResort === 'function') { switchResort(id); window.scrollTo(0, 0); return true; }
+          return false;
+        })(\(jsString(id)))
+        """
+        Task {
+            let switched = (try? await webView.evaluateJavaScript(js)) as? Bool
+            guard switched != true else { return }
+            var parts = URLComponents(url: AppConfig.siteURL, resolvingAgainstBaseURL: false)
+            parts?.fragment = id
+            if let url = parts?.url { loaded = false; webView.load(URLRequest(url: url)) }
+        }
     }
 
     private func jsString(_ s: String) -> String {

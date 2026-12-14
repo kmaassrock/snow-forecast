@@ -126,4 +126,24 @@ enum Format {
         f.dateFormat = "EEE"
         return f.string(from: d)
     }
+
+    /// The yyyy-MM-dd date of `date` in `zone`.
+    static func dayString(_ date: Date, in zone: TimeZone) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = zone
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
+    /// The yyyy-MM-dd date after `day`.
+    static func nextDay(_ day: String) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyy-MM-dd"
+        guard let d = f.date(from: day) else { return day }
+        return f.string(from: d.addingTimeInterval(86400))
+    }
 }

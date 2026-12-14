@@ -44,24 +44,37 @@ enum AlertChecker {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return 0 }
 
+        // A forecast saved on the phone more than 12 hours ago is too old to alert on
+        // (the site itself refreshes every 3 hours).
+        if let made = ISO8601DateFormatter.withFractions.date(from: up.generated) ?? ISO8601DateFormatter().date(from: up.generated),
+           Date().timeIntervalSince(made) > 12 * 3600 { return 0 }
+        let zones = Dictionary(DataStore.bundledResorts.map { ($0.id, $0.tz) }, uniquingKeysWith: { a, _ in a })
+
         var sent = Set(AppConfig.shared.stringArray(forKey: sentKey) ?? [])
         var posted = 0
         for rule in rules {
-            guard let f = up.resorts[rule.resortID], f.stale != true, let today = f.todayStr,
-                  let day = (f.days ?? []).filter({ $0.date > today }).prefix(3).first(where: { $0.snow >= Double(rule.inches) })
-            else { continue }
-            let key = "\(rule.resortID)|\(day.date)|\(rule.inches)"
-            if sent.contains(key) { continue }
-            let content = UNMutableNotificationContent()
-            content.title = "Powder at \(rule.resortName)"
-            let when = day.date == f.tomorrow?.date ? "tomorrow" : Format.weekday(day.date)
-            content.body = "\(Format.inches(day.snow)) forecast \(when). Tap for the full forecast."
-            content.sound = .default
-            content.userInfo = ["resort": rule.resortID]
-            let req = UNNotificationRequest(identifier: key, content: content, trigger: nil)
-            if (try? await UNUserNotificationCenter.current().add(req)) != nil {
-                sent.insert(key)
-                posted += 1
+            guard let f = up.resorts[rule.resortID], f.stale != true, let saved = f.todayStr else { continue }
+            // Today at the mountain by the phone's clock, in case the saved copy is from yesterday.
+            let zone = zones[rule.resortID].flatMap(TimeZone.init(identifier:)) ?? .current
+            let today = max(saved, Format.dayString(Date(), in: zone))
+            let tomorrow = Format.nextDay(today)
+            // Each ski day in the next 3 that reaches the size gets one alert, so a day already
+            // alerted on doesn't hide a bigger storm behind it.
+            let days = (f.days ?? []).filter { $0.date > today }.prefix(3).filter { $0.snow >= Double(rule.inches) }
+            for day in days {
+                let key = "\(rule.resortID)|\(day.date)|\(rule.inches)"
+                if sent.contains(key) { continue }
+                let content = UNMutableNotificationContent()
+                content.title = "Powder at \(rule.resortName)"
+                let when = day.date == tomorrow ? "tomorrow" : Format.weekday(day.date)
+                content.body = "\(Format.inches(day.snow)) forecast \(when). Tap for the full forecast."
+                content.sound = .default
+                content.userInfo = ["resort": rule.resortID]
+                let req = UNNotificationRequest(identifier: key, content: content, trigger: nil)
+                if (try? await UNUserNotificationCenter.current().add(req)) != nil {
+                    sent.insert(key)
+                    posted += 1
+                }
             }
         }
         // Forget alerts for days that have passed.
@@ -69,5 +82,14 @@ enum AlertChecker {
         sent = sent.filter { $0.split(separator: "|").dropFirst().first.map { String($0) >= oldest } ?? false }
         AppConfig.shared.set(Array(sent), forKey: sentKey)
         return posted
+    }
+}
+
+extension ISO8601DateFormatter {
+    /// Reads times like 2026-12-13T23:57:14.736Z, as the site writes them.
+    static var withFractions: ISO8601DateFormatter {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
     }
 }
