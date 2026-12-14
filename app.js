@@ -637,7 +637,7 @@ function renderSnowReport() {
   if (rep?.baseDepth != null) cells.push(cell(fmtIn(rep.baseDepth), 'Base depth', 'resort · mid-mountain'));
   else if (st?.depth != null) cells.push(cell(fmtIn(st.depth), 'Snow depth', 'station'));
   if (rep?.season != null) cells.push(cell(fmtIn(rep.season), 'Season snowfall', 'resort report'));
-  else if (st) cells.push(cell(fmtIn(st.season), 'Season snowfall', 'station, since Oct 1'));
+  else if (st?.season != null) cells.push(cell(fmtIn(st.season), 'Season snowfall', 'station, since Oct 1'));
   if (st?.pctNormal != null) cells.push(cell(`${st.pctNormal}%`, 'Snowpack vs. normal', 'snow water, 1991–2020'));
   if (rep?.pctOpen != null) cells.push(cell(`${rep.pctOpen}%`, 'Terrain open', rep.liftsOpen != null ? `${rep.liftsOpen} lifts` : 'resort report'));
   const notes = [];

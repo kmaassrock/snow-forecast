@@ -123,6 +123,22 @@ function seasonFrom(depth) {
 
 // California's state snow sensors (see scripts/cdec.cjs): the same numbers as SNOTEL's above, plus
 // data/cdec.json, which the browser reads for the Snow Report and History (it can't ask CDEC itself).
+// CDEC skips days now and then; fill gaps of up to 5 days in a straight line, so a storm that
+// fell during a gap still counts as new snow in the browser (which compares consecutive days).
+function fillGaps(days) {
+  const out = [];
+  for (const d of days) {
+    const prev = out.at(-1);
+    if (prev) {
+      const gap = Math.round((Date.parse(d.date) - Date.parse(prev.date)) / 864e5);
+      for (let k = 1; k < gap && gap <= 6; k++) {
+        out.push({ date: new Date(Date.parse(prev.date) + k * 864e5).toISOString().slice(0, 10), value: Math.round(prev.value + ((d.value - prev.value) * k) / gap), filled: true });
+      }
+    }
+    out.push(d);
+  }
+  return out;
+}
 const CDEC_IDS = [...new Set(RESORTS.flatMap(stationChoices).filter((s) => s.source === 'cdec').map((s) => s.id))];
 async function cdecStations() {
   const snow = {}, season = {}, pub = {};
@@ -136,14 +152,15 @@ async function cdecStations() {
   ]);
   for (const id of CDEC_IDS) {
     const hrs = cleanDepth(hourly[id]?.[18] || [], 8).filter((v) => toMs(v.date) <= now);
-    const days = cleanDepth(daily[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+    const days = fillGaps(cleanDepth(daily[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value })));
     const tz = 'America/Los_Angeles';
     const s = snowFrom(hrs, toMs, tz);
     if (s) snow[id] = s;
     const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
-    // A depth reading more than 3 days old is a sensor that's out, not today's snowpack.
+    // A depth reading more than 3 days old is a sensor that's out, so show no season or depth for it
+    // (Mammoth Pass's has sat at one value since October).
     const fresh = thisSeason.length && thisSeason.at(-1).date >= pstDay(now - 3 * 24 * H);
-    if (thisSeason.length) season[id] = { ...seasonFrom(thisSeason), ...(fresh ? {} : { depth: null }), pctNormal: null };
+    if (fresh) season[id] = { ...seasonFrom(thisSeason), pctNormal: null };
     const temp = (hourly[id]?.[4] || []).filter((v) => v.value > -60 && v.value < 120).at(-1);
     pub[id] = {
       hourly: hrs.filter((v) => toMs(v.date) >= now - 30 * H).map((v) => [v.date, v.value]),

@@ -85,9 +85,10 @@ async function cdecReport(st) {
   const temp = data.temp && { date: data.temp[0], value: data.temp[1] };
   const today = new Date(Date.now() - 8 * H).toISOString().slice(0, 10);
   const r = buildReport(st, { depthByDate: data.daily || {}, hours, temp, toMs, today, pctNormal: null });
-  // A depth reading more than 3 days old is a sensor that's out, not today's snowpack.
+  // A depth reading more than 3 days old is a sensor that's out, so its depth and season total
+  // aren't today's (Mammoth Pass's has sat at one value since October).
   const lastDay = Object.keys(data.daily || {}).sort().at(-1);
-  if (!r.asOf && (!lastDay || lastDay < addDays(today, -3))) r.depth = null;
+  if (!r.asOf && (!lastDay || lastDay < addDays(today, -3))) { r.depth = null; r.season = null; }
   return r;
 }
 
