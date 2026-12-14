@@ -479,6 +479,9 @@ function qualityMark(d) {
   return `<span class="pq" ${q ? `title="Powder quality: ${q.label}" aria-label="Powder quality: ${q.label}"` : 'aria-hidden="true"'}>${q ? flakesHTML(q.flakes) : ''}</span>`;
 }
 
+// When the resort published its report, or else when we last read it.
+const repWhen = (rep) => rep.reportedAt ? `reported ${fmtWhen(Date.parse(rep.reportedAt))}` : `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`;
+
 // The resort's own report, if read within the last 36 hours (data/reports.json).
 function currentReport() {
   const rep = state.reports?.resorts?.[state.resortId];
@@ -543,7 +546,7 @@ function last24Value() {
   const hours = state.days.flatMap((d) => d.hours || []).filter((h) => h.time < now).sort((a, b) => (a.time < b.time ? -1 : 1)).slice(-24);
   const model = hours.length >= 12 ? sum(hours.map((h) => h.snow)) : null;
   let v = null, src = '', when = '', kind = '';
-  if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`; kind = 'resort report'; }
+  if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = repWhen(rep); kind = 'resort report'; }
   else if (st?.h24 != null) { v = st.h24; src = `${st.station} snow station`; when = `as of ${fmtWhen(st.asOf)}`; kind = 'snow station'; }
   const estimate = v == null && model != null;
   return { rep, st, hours, model, src, when, kind: estimate ? 'model estimate' : kind, estimate, shown: v ?? model };
@@ -709,7 +712,7 @@ function renderSnowReport() {
   if (st?.pctNormal != null) cells.push(cell(`${st.pctNormal}%`, 'Snowpack vs. normal', 'snow water, 1991–2020'));
   if (rep?.pctOpen != null) cells.push(cell(`${rep.pctOpen}%`, 'Terrain open', rep.liftsOpen != null ? `${rep.liftsOpen} lifts` : 'resort report'));
   const notes = [];
-  if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, checked ${fmtWhen(Date.parse(rep.fetchedAt))}`);
+  if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, ${repWhen(rep)}`);
   const ps = pickedStation(r);
   if (st) notes.push(`${st.station} ${ps.source === 'cdec' ? 'state snow sensor' : 'SNOTEL station'} (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
   $('snowReport').innerHTML = (cells.length
