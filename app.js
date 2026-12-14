@@ -1099,7 +1099,7 @@ async function showRoadStatus(id) {
 // (built by scripts/about.cjs from OpenSkiMap, Wikipedia and OurAirports; every fact keeps its
 // source, and numbers the sources disagree on are left out).
 let aboutLoad = null;
-const ABOUT_SRC = { both: 'Wikipedia and OpenStreetMap', osm: 'OpenStreetMap', wikipedia: 'Wikipedia', ourairports: 'OurAirports' };
+const ABOUT_SRC = { both: 'Wikipedia + OpenStreetMap', osm: 'OpenStreetMap', wikipedia: 'Wikipedia', ourairports: 'OurAirports' };
 async function renderAbout() {
   if (state.view !== 'resort') return;
   const r = resort();
@@ -1111,7 +1111,7 @@ async function renderAbout() {
   if (!a) { aboutLoad = data ? aboutLoad : null; $('about').innerHTML = `<p class="hint">No details for ${escHtml(r.name)} yet.</p>`; return; }
   const f = a.facts || {};
   const ft = (v) => `${v.toLocaleString()} ft`;
-  const stat = (key, label, fmt) => (f[key] ? `<div class="rp"><div class="rp-v">${fmt(f[key].value)}</div><div class="rp-k">${label}</div><div class="rp-s">${ABOUT_SRC[f[key].source] || ''}</div></div>` : '');
+  const stat = (key, label, fmt) => (f[key] ? `<div class="rp"><div class="rp-v">${fmt(f[key].value)}</div><div class="rp-k">${label}</div><div class="rp-s">${ABOUT_SRC[f[key].source] || ''}${f[key].lifts ? ` · lifts reach ${ft(f[key].lifts)}` : ''}</div></div>` : '');
   const stats = [
     stat('top', 'Summit', ft), stat('base', 'Base', ft), stat('vertical', 'Vertical', ft),
     stat('acres', 'Skiable acres', (v) => v.toLocaleString()), stat('runs', 'Runs', String), stat('lifts', 'Lifts', String),
