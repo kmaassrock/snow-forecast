@@ -154,13 +154,16 @@ async function cdecStations() {
     const rawHours = hourly[id]?.[18] || [];
     const hrs = sensorOut(rawHours) ? [] : cleanDepth(rawHours, 8).filter((v) => toMs(v.date) <= now);
     const days = fillGaps(endOfDay(cleanDepth(daily[id]?.[18] || [], 36)));
+    // A sensor that's out now still has good past readings for History, so keep them but show
+    // no current depth or season total.
+    const down = sensorOut(daily[id]?.[18] || []) || sensorOut(rawHours);
     const tz = 'America/Los_Angeles';
     const s = snowFrom(hrs, toMs, tz);
     if (s) snow[id] = s;
     const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
     // A depth reading more than 3 days old is a sensor that's out, so show no season or depth for it
     // (Mammoth Pass's has sat at one value since October).
-    const fresh = thisSeason.length && thisSeason.at(-1).date >= pstDay(now - 3 * 24 * H);
+    const fresh = !down && thisSeason.length && thisSeason.at(-1).date >= pstDay(now - 3 * 24 * H);
     if (fresh) season[id] = { ...seasonFrom(thisSeason), pctNormal: null };
     const temp = (hourly[id]?.[4] || []).filter((v) => v.value > -60 && v.value < 120).at(-1);
     pub[id] = {
@@ -168,6 +171,7 @@ async function cdecStations() {
       daily: Object.fromEntries(days.map((d) => [d.date, d.value])),
       swe: daily[id]?.[3]?.at(-1)?.value ?? null,
       temp: temp ? [temp.date, temp.value] : null,
+      ...(down ? { down: true } : {}),
     };
   }
   fs.writeFileSync(path.join(DATA, 'cdec.json'), JSON.stringify({ generated: new Date(now).toISOString(), timeZone: 'PST (UTC-8) all year', stations: pub }) + '\n');

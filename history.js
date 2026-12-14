@@ -100,7 +100,7 @@ async function cdecReport(st) {
   // A depth reading more than 3 days old is a sensor that's out, so its depth and season total
   // aren't today's (Mammoth Pass's has sat at one value since October).
   const lastDay = Object.keys(data.daily || {}).sort().at(-1);
-  if (!r.asOf && (!lastDay || lastDay < addDays(today, -3))) { r.depth = null; r.season = null; }
+  if (data.down || (!r.asOf && (!lastDay || lastDay < addDays(today, -3)))) { r.depth = null; r.season = null; }
   return r;
 }
 
