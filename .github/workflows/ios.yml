@@ -39,8 +39,35 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project ios/SnowForecast.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO build | tail -n 60
+      # Opens the app in a simulated iPhone and saves a picture of each tab, so a change
+      # can be looked at without a Mac (Actions run > Artifacts > screenshots).
+      - name: Screenshots
+        run: |
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
+          APP=build/dd/Build/Products/Debug-iphonesimulator/App.app
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' $APP/Info.plist)
+          xcrun simctl boot $DEV && xcrun simctl bootstatus $DEV
+          xcrun simctl install $DEV $APP
+          xcrun simctl privacy $DEV grant location $ID || true
+          xcrun simctl location $DEV set 37.48,-106.80 || true
+          mkdir -p build/shots
+          for t in 0 1 2; do
+            xcrun simctl terminate $DEV $ID 2>/dev/null || true
+            xcrun simctl launch $DEV $ID -startTab $t
+            sleep 20
+            xcrun simctl io $DEV screenshot build/shots/tab-$t.png
+          done
+          xcrun simctl openurl $DEV "$(grep -E '^URL_SCHEME' ios/Config.xcconfig | sed 's/.*= *//')://resort/vail"
+          sleep 12
+          xcrun simctl io $DEV screenshot build/shots/vail.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build/shots
+          if-no-files-found: ignore
 
   # Needs these repository secrets, all from your own Apple developer account:
   #   APPLE_TEAM_ID       Team ID (developer.apple.com > Account > Membership)

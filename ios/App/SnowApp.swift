@@ -46,7 +46,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 @MainActor
 final class Router: ObservableObject {
     static let shared = Router()
-    @Published var tab = 0
+    /// Launch with `-startTab 1` to open on another tab (the build's screenshots use this).
+    @Published var tab = UserDefaults.standard.integer(forKey: "startTab")
     @Published var resortToOpen: String?
 
     func openResort(_ id: String) {
