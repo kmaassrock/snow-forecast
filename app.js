@@ -1095,6 +1095,59 @@ async function showRoadStatus(id) {
   box.hidden = !box.innerHTML;
 }
 
+// About: the mountain's vital stats, terrain, passes and nearest airports, from data/about.json
+// (built by scripts/about.cjs from OpenSkiMap, Wikipedia and OurAirports; every fact keeps its
+// source, and numbers the sources disagree on are left out).
+let aboutLoad = null;
+const ABOUT_SRC = { both: 'Wikipedia and OpenStreetMap', osm: 'OpenStreetMap', wikipedia: 'Wikipedia', ourairports: 'OurAirports' };
+async function renderAbout() {
+  if (state.view !== 'resort') return;
+  const r = resort();
+  $('aboutTitle').textContent = `About ${r.name}`;
+  aboutLoad ||= fetch('data/about.json', { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  const data = await aboutLoad;
+  if (resort().id !== r.id) return;
+  const a = data?.resorts?.[r.id];
+  if (!a) { aboutLoad = data ? aboutLoad : null; $('about').innerHTML = `<p class="hint">No details for ${escHtml(r.name)} yet.</p>`; return; }
+  const f = a.facts || {};
+  const ft = (v) => `${v.toLocaleString()} ft`;
+  const stat = (key, label, fmt) => (f[key] ? `<div class="rp"><div class="rp-v">${fmt(f[key].value)}</div><div class="rp-k">${label}</div><div class="rp-s">${ABOUT_SRC[f[key].source] || ''}</div></div>` : '');
+  const stats = [
+    stat('top', 'Summit', ft), stat('base', 'Base', ft), stat('vertical', 'Vertical', ft),
+    stat('acres', 'Skiable acres', (v) => v.toLocaleString()), stat('runs', 'Runs', String), stat('lifts', 'Lifts', String),
+    stat('snowfall', 'Average snowfall', (v) => `${v}"`), stat('opened', 'Opened', String),
+  ].join('');
+  const missing = [['acres', 'skiable acres'], ['runs', 'runs'], ['lifts', 'lifts'], ['snowfall', 'average snowfall']].filter(([k]) => !f[k]).map(([, l]) => l);
+  const t = f.terrain?.value;
+  const terrain = t ? `<h3 class="sub-head">Terrain</h3>
+    <div class="terrain-bar" role="img" aria-label="Beginner ${t.beginner}%, intermediate ${t.intermediate}%, advanced ${t.advanced}%, expert ${t.expert}%">
+      ${['beginner', 'intermediate', 'advanced', 'expert'].filter((k) => t[k] > 0).map((k) => `<span class="tb-${k}" style="flex:${t[k]}"></span>`).join('')}
+    </div>
+    <div class="terrain-key">${[['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced'], ['expert', 'Expert']].map(([k, l]) => `<span><i class="tb-${k}"></i>${l} ${t[k]}%</span>`).join('')}</div>
+    <p class="hint">Share of the runs mapped on OpenStreetMap, by difficulty.</p>` : '';
+  const passes = passesFor(r.id);
+  const ap = (x) => `${escHtml(x.name)} (${escHtml(x.iata)}), about ${x.miles} miles away`;
+  const where = [
+    f.town ? `<li><b>Nearest town:</b> ${escHtml(f.town.value)}</li>` : `<li><b>Area:</b> ${escHtml(r.region)}</li>`,
+    f.airport ? `<li><b>Nearest airport:</b> ${ap(f.airport.value)}</li>` : '',
+    f.bigAirport ? `<li><b>Nearest major airport:</b> ${ap(f.bigAirport.value)}</li>` : '',
+  ].join('');
+  const own = typeof REPORT_LINKS !== 'undefined' ? REPORT_LINKS[r.id] : null;
+  const links = [
+    r.website ? `<a class="road-btn primary" href="${escHtml(r.website)}" target="_blank" rel="noopener">${escHtml(r.name)} website →</a>` : '',
+    own ? `<a class="road-btn" href="${escHtml(own)}" target="_blank" rel="noopener">Their snow report →</a>` : '',
+    a.wiki ? `<a class="road-btn" href="${escHtml(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia →</a>` : '',
+  ].join('');
+  $('about').innerHTML = `
+    ${stats ? `<div class="report-grid">${stats}</div>` : ''}
+    ${missing.length ? `<p class="hint">Not listed in our sources: ${missing.join(', ')}.</p>` : ''}
+    ${terrain}
+    ${passes.length ? `<h3 class="sub-head">Passes</h3><p class="about-pass">${passBadges(r.id)} ${passes.length > 1 ? 'are' : 'is'} good here. Partner resorts can have blackout dates or day limits.</p>` : `<h3 class="sub-head">Passes</h3><p class="hint">Not on the Epic, Ikon or Indy pass.</p>`}
+    <h3 class="sub-head">Getting there</h3><ul class="about-list">${where}</ul>
+    <div class="road-links">${links}</div>
+    <p class="hint about-credit">Sources: ${a.wiki ? `the <a href="${escHtml(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia article</a> (CC BY-SA 4.0), ` : ''}OpenStreetMap contributors via OpenSkiMap (ODbL) and OurAirports. Airport distances are straight-line. Elevations and vertical from mapped lifts and runs, confirmed with Wikipedia where it has them.</p>`;
+}
+
 function renderGettingThere() {
   const r = resort();
   const [lat, lon] = r.base;
@@ -2808,6 +2861,7 @@ function loadResortExtras() {
   showTrailMap();
   renderGettingThere();
   loadRunTrend();
+  renderAbout();
 }
 
 // Draw the last saved forecast for the current resort, if any (no network).
@@ -3173,7 +3227,7 @@ $('themeBtn').addEventListener('click', () => {
   store.set('theme', theme);
   applyTheme();
 });
-// Tabs: Summary · Daily · Hourly · Models · History · Mountain (remembered per device).
+// Tabs: Summary · Daily · Hourly · Models · History · Mountain · About (remembered per device).
 function applyTab() {
   document.querySelectorAll('main [data-tab]').forEach((el) => el.classList.toggle('tab-off', el.dataset.tab !== state.tab));
   document.querySelectorAll('#tabs button').forEach((b) => {
@@ -3185,6 +3239,7 @@ function applyTab() {
   if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); }
   if (state.tab === 'history') showHistory();
   if (state.tab === 'models') loadRunTrend();
+  if (state.tab === 'about') renderAbout();
 }
 $('tabs').addEventListener('click', (e) => {
   const t = e.target.closest('button')?.dataset.tab;

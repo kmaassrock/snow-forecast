@@ -1366,3 +1366,17 @@ button.gl-best { cursor: pointer; transition: border-color 0.12s; }
   .smap-win { display: flex; }
   .smap-win button { flex: 1 1 auto; padding: 0 8px; }
 }
+
+/* About */
+.terrain-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; margin: var(--s2) 0; }
+.terrain-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--fs-sm); }
+.terrain-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.tb-beginner { background: #2e9e4f; }
+.tb-intermediate { background: #2f6fe0; }
+.tb-advanced { background: #1d2330; }
+.tb-expert { background: #b3261e; }
+:root[data-theme="dark"] .tb-advanced { background: #c9d1e0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb-advanced { background: #c9d1e0; } }
+.about-list { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: 6px; }
+.about-pass .pass { margin-right: 4px; }
+.about-credit { margin-top: var(--s3); }
