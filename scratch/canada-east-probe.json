@@ -1,0 +1,1332 @@
+{
+ "log": [
+  "CKAN ebe546aa-ac34-491c-a828-fdc87fb70610 Automated Snow Weather Station Locations Open Government Licence - British Columbia [{\"name\":\"BC Geographic Warehouse Custom Download\",\"format\":\"HTML\",\"url\":\"https://catalogue.data.gov.bc.ca/dataset/automated-snow-weather-station-locations/resource/5ef26635-c023-4881-960f-e149430fb8d2\"},{\"name\":\"Original metadata (https://catalogue.data.gov.bc.ca)\",\"format\":\"HTML\",\"url\":\"https://catalogue.data.gov.bc.ca/dataset/automated-snow-weather-station-locations\"},{\"name\":\"SSL_SNOW_ASWS_STNS_SP\",\"format\":\"KML\",\"url\":\"https://openmaps.gov.bc.ca/kml/geo/layers/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP_loader.kml\"},{\"name\":\"SSL_SNOW_ASWS_STNS_SP\",\"format\":\"WMS\",\"url\":\"https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP/ows?service=WMS&request=GetCapabilities&layers=pub:WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP&legend_format=image/png&feature_info_type=text/plain\"},{\"name\":\"SSL_SNOW_ASWS_STNS_SP\",\"format\":\"WMS\",\"url\":\"https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP/ows?service=WMS&request=GetCapabilities&layers=pub:WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP&legend_format=image/png&feature_info_type=text/plain\"}]",
+  "CKAN 3a34bdd1-61b2-4687-8b55-c5db5e13ff50 Current Season Automated Snow Weather Station Data Open Government Licence - British Columbia [{\"name\":\"snow water equivalent\",\"format\":\"CSV\",\"url\":\"https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SW.csv\"},{\"name\":\"snow depth\",\"format\":\"CSV\",\"url\":\"https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SD.csv\"},{\"name\":\"cumulative precipitation\",\"format\":\"CSV\",\"url\":\"https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/PC.csv\"},{\"name\":\"air temperature\",\"format\":\"CSV\",\"url\":\"https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/TA.csv\"},{\"name\":\"Original metadata (https://catalogue.data.gov.bc.ca)\",\"format\":\"HTML\",\"url\":\"https://catalogue.data.gov.bc.ca/dataset/current-season-automated-snow-weather-station-data\"}]",
+  "WFS features 183",
+  "ASWS station fields [\"SNOW_ASWS_STN_ID\",\"LOCATION_ID\",\"LOCATION_NAME\",\"ELEVATION\",\"STATUS\",\"LATITUDE\",\"LONGITUDE\",\"OPERATOR\",\"CAMERA_URL\",\"OBJECTID\",\"SE_ANNO_CAD_DATA\",\"lon\",\"lat\"]",
+  "ASWS near sun-peaks base 1200 summit 2087 [{\"d\":20.6,\"SNOW_ASWS_STN_ID\":57,\"LOCATION_ID\":\"1F07P\",\"LOCATION_NAME\":\"Turtle\",\"ELEVATION\":660,\"STATUS\":\"Active\",\"LATITUDE\":50.8036,\"LONGITUDE\":-119.6307,\"OBJECTID\":121646,\"lon\":-119.6307,\"lat\":50.80360004}]",
+  "ASWS near silverstar base 1146 summit 1886 [{\"d\":1,\"SNOW_ASWS_STN_ID\":96,\"LOCATION_ID\":\"2F10P\",\"LOCATION_NAME\":\"Silver Star Mountain\",\"ELEVATION\":1840,\"STATUS\":\"Active\",\"LATITUDE\":50.37136,\"LONGITUDE\":-119.06211,\"OBJECTID\":121685,\"lon\":-119.06211,\"lat\":50.37136004},{\"d\":32.1,\"SNOW_ASWS_STN_ID\":98,\"LOCATION_ID\":\"2F19P\",\"LOCATION_NAME\":\"Oyama Lake\",\"ELEVATION\":1360,\"STATUS\":\"Active\",\"LATITUDE\":50.11633,\"LONGITUDE\":-119.279,\"OBJECTID\":121687,\"lon\":-119.279,\"lat\":50.11633004},{\"d\":32.1,\"SNOW_ASWS_STN_ID\":53,\"LOCATION_ID\":\"1F03P\",\"LOCATION_NAME\":\"Park Mountain\",\"ELEVATION\":1890,\"STATUS\":\"Active\",\"LATITUDE\":50.44961,\"LONGITUDE\":-118.61856,\"OBJECTID\":121642,\"lon\":-118.61856,\"lat\":50.44961004},{\"d\":33.2,\"SNOW_ASWS_STN_ID\":54,\"LOCATION_ID\":\"1F04P\",\"LOCATION_NAME\":\"Enderby\",\"ELEVATION\":1950,\"STATUS\":\"Active\",\"LATITUDE\":50.653025,\"LONGITUDE\":-118.926903,\"OBJECTID\":121643,\"lon\":-118.926903,\"lat\":50.65302504}]",
+  "ASWS near nakiska base 1500 summit 2266 []",
+  "ASWS near revelstoke base 514 summit 2224 [{\"d\":8.5,\"SNOW_ASWS_STN_ID\":58,\"LOCATION_ID\":\"2A06P\",\"LOCATION_NAME\":\"Mount Revelstoke\",\"ELEVATION\":1850,\"STATUS\":\"Active\",\"LATITUDE\":51.036342,\"LONGITUDE\":-118.151603,\"OBJECTID\":121647,\"lon\":-118.1516028,\"lat\":51.03634174}]",
+  "ASWS near red-mountain base 1155 summit 2037 [{\"d\":27.8,\"SNOW_ASWS_STN_ID\":70,\"LOCATION_ID\":\"2B02AP\",\"LOCATION_NAME\":\"Farron\",\"ELEVATION\":1230,\"STATUS\":\"Active\",\"LATITUDE\":49.27017,\"LONGITUDE\":-118.13016,\"OBJECTID\":121659,\"lon\":-118.13016,\"lat\":49.27017004}]",
+  "ASWS near cypress-mountain base 824 summit 1426 [{\"d\":1.7,\"SNOW_ASWS_STN_ID\":111,\"LOCATION_ID\":\"3A30P\",\"LOCATION_NAME\":\"Mount Strachan\",\"ELEVATION\":1215,\"STATUS\":null,\"LATITUDE\":49.404316,\"LONGITUDE\":-123.191509,\"OBJECTID\":121700,\"lon\":-123.191509,\"lat\":49.40431604},{\"d\":13.5,\"SNOW_ASWS_STN_ID\":102,\"LOCATION_ID\":\"3A09P\",\"LOCATION_NAME\":\"Palisade Lake\",\"ELEVATION\":900,\"STATUS\":\"Active\",\"LATITUDE\":49.454444,\"LONGITUDE\":-123.031944,\"OBJECTID\":121691,\"lon\":-123.031944,\"lat\":49.45444404},{\"d\":19.1,\"SNOW_ASWS_STN_ID\":104,\"LOCATION_ID\":\"3A19P\",\"LOCATION_NAME\":\"Orchid Lake\",\"ELEVATION\":1180,\"STATUS\":\"Active\",\"LATITUDE\":49.535833,\"LONGITUDE\":-123.050834,\"OBJECTID\":121693,\"lon\":-123.050834,\"lat\":49.53583304},{\"d\":24.9,\"SNOW_ASWS_STN_ID\":110,\"LOCATION_ID\":\"3A29P\",\"LOCATION_NAME\":\"Loch Lomand\",\"ELEVATION\":1070,\"STATUS\":\"Active\",\"LATITUDE\":49.592,\"LONGITUDE\":-123.0444,\"OBJECTID\":121699,\"lon\":-123.0444,\"lat\":49.59200004}]",
+  "ASWS near panorama base 1152 summit 2368 [{\"d\":14.1,\"SNOW_ASWS_STN_ID\":69,\"LOCATION_ID\":\"2A36P\",\"LOCATION_NAME\":\"Toby Hub\",\"ELEVATION\":894,\"STATUS\":\"Active\",\"LATITUDE\":50.5128,\"LONGITUDE\":-116.0553,\"OBJECTID\":121658,\"lon\":-116.0553,\"lat\":50.51280004}]",
+  "ASWS near sunshine-village base 1661 summit 2686 [{\"d\":26.2,\"SNOW_ASWS_STN_ID\":77,\"LOCATION_ID\":\"2C14P\",\"LOCATION_NAME\":\"Floe Lake\",\"ELEVATION\":2090,\"STATUS\":\"Active\",\"LATITUDE\":51.059917,\"LONGITUDE\":-116.137117,\"OBJECTID\":121666,\"lon\":-116.1371167,\"lat\":51.05991674}]",
+  "ASWS near lake-louise base 1647 summit 2643 []",
+  "ASWS near mt-norquay base 1632 summit 2095 []",
+  "ASWS near fernie base 1059 summit 2098 [{\"d\":4.1,\"SNOW_ASWS_STN_ID\":79,\"LOCATION_ID\":\"2C21P\",\"LOCATION_NAME\":\"Fernie\",\"ELEVATION\":988,\"STATUS\":\"Active\",\"LATITUDE\":49.48825,\"LONGITUDE\":-115.072611,\"OBJECTID\":121668,\"lon\":-115.0726111,\"lat\":49.48825004},{\"d\":9.2,\"SNOW_ASWS_STN_ID\":75,\"LOCATION_ID\":\"2C09Q\",\"LOCATION_NAME\":\"Morrissey Ridge\",\"ELEVATION\":1860,\"STATUS\":\"Active\",\"LATITUDE\":49.447222,\"LONGITUDE\":-114.975,\"OBJECTID\":121664,\"lon\":-114.975,\"lat\":49.44722204},{\"d\":9.3,\"SNOW_ASWS_STN_ID\":74,\"LOCATION_ID\":\"2C09P\",\"LOCATION_NAME\":\"Morrissey Ridge\",\"ELEVATION\":1860,\"STATUS\":\"Inactive\",\"LATITUDE\":49.447028,\"LONGITUDE\":-114.973675,\"OBJECTID\":121663,\"lon\":-114.973675,\"lat\":49.44702784}]",
+  "ASWS near kicking-horse base 1262 summit 2424 [{\"d\":22.6,\"SNOW_ASWS_STN_ID\":64,\"LOCATION_ID\":\"2A31P\",\"LOCATION_NAME\":\"Caribou Creek\",\"ELEVATION\":2201,\"STATUS\":\"Active\",\"LATITUDE\":51.109028,\"LONGITUDE\":-117.228417,\"OBJECTID\":121653,\"lon\":-117.2284167,\"lat\":51.10902784},{\"d\":30.5,\"SNOW_ASWS_STN_ID\":67,\"LOCATION_ID\":\"2A34P\",\"LOCATION_NAME\":\"Glacier NP Rogers Pass Lower\",\"ELEVATION\":1182,\"STATUS\":\"Active\",\"LATITUDE\":51.270116,\"LONGITUDE\":-117.509425,\"OBJECTID\":121656,\"lon\":-117.509425,\"lat\":51.27011604}]",
+  "ASWS near kimberley base 1235 summit 1904 []",
+  "DATA snow water equivalent https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SW.csv rows 1798 header DATE(UTC),1A01P Yellowhead Lake,1A02P McBride Upper,1A03P Barkerville,1A05P Longworth Upper,1A12P Kaza Lake,1A14P Hedrick Lake,1A15P Knudsen Lake,1A17P Revolution Creek,1A19P Dome Mountain,1B01P Mount Wells,1B02P Tahtsa Lake,1B08P Mt. Pondosy,1C05P McGillivray Pass,1C12P Green Mountain,1C14P Bralorne,1C17P Mount Timothy,1C18P Mission Ridge,1C20P Boss Mountain Mine,1C22AP Puntzi Mountain,1C23P Penfold Creek,1C29P Shovelnose Mountain,1C32P Deadman River,1C38P Downton Lake Upper,1C40P North Tyaughton,1C41P Yanks Peak,1C43P Bridge Glacier Proglacial Lake,1C44P Paradise Lake,1C45P July Mountain,1D0 last 2026-12-14 19:00,,,,,148,,214,,,,,,,,,,158,,,,,,429,136,,,,,376,,111,,,,,,,,,108,,,,,238,269,,243,226,203,,,,116,270,,,189,,5,242,,,,,,,75,,204,,,,,,,,,,,,261,362,,82,147,,,,,,,107,,,,,,81,100,,,,96,1",
+  "DATA snow depth https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SD.csv rows 1798 header DATE(UTC),1A01P Yellowhead Lake,1A02P McBride Upper,1A03P Barkerville,1A05P Longworth Upper,1A12P Kaza Lake,1A14P Hedrick Lake,1A15P Knudsen Lake,1A17P Revolution Creek,1A19P Dome Mountain,1C14P Bralorne,1C17P Mount Timothy,1C20P Boss Mountain Mine,1C23P Penfold Creek,1C29P Shovelnose Mountain,1C32P Deadman River,1C41P Yanks Peak,1C43P Bridge Glacier Proglacial Lake,1C44P Paradise Lake,1C45P July Mountain,1C47P Afton,1C48P Alexis Creek,1C49P Lillooet,1C51P Darcy,1D06P Tenquille Lake,1D08P Lamont Creek Upper,1D16P Dickson Lake,1D17P Chilliwack River,1D18P Disappointment Lake,1D19P Spuzzum,1D20P last 2026-12-14 19:00,,,,,59.0,,97.0,,,,,,,,,,,,,,,,,150.0,,,,,,,,,,,53.0,,,,,,126.0,,112.0,88.0,,,,,11.0,,,71.0,,6.5,,,,3.0,,,3.0,8.0,,,,,,32.0,,70.0,,,,,,,,,,,,79.0,,,,18.0,55.0,1.0,0.0,0.0,0.0,,,,,,,,,,",
+  "DATA cumulative precipitation https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/PC.csv rows 1798 header DATE(UTC),1A01P Yellowhead Lake,1A02P McBride Upper,1A03P Barkerville,1A05P Longworth Upper,1A12P Kaza Lake,1A14P Hedrick Lake,1A15P Knudsen Lake,1A17P Revolution Creek,1A19P Dome Mountain,1B01P Mount Wells,1B02P Tahtsa Lake,1C05P McGillivray Pass,1C12P Green Mountain,1C14P Bralorne,1C17P Mount Timothy,1C18P Mission Ridge,1C20P Boss Mountain Mine,1C23P Penfold Creek,1C29P Shovelnose Mountain,1C32P Deadman River,1C38P Downton Lake Upper,1C40P North Tyaughton,1C41P Yanks Peak,1C43P Bridge Glacier Proglacial Lake,1C44P Paradise Lake,1C45P July Mountain,1D06P Tenquille Lake,1D08P Lamont Creek Uppe last 2026-12-14 19:00,,,,,,,489,,,,,,,,,,,,,,,,,,,,626,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,528,,580,,,,,,,,,,,,1298,,,,,838,164,382,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r",
+  "DATA air temperature https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/TA.csv rows 1798 header DATE(UTC),1A01P Yellowhead Lake,1A02P McBride Upper,1A03P Barkerville,1A05P Longworth Upper,1A12P Kaza Lake,1A14P Hedrick Lake,1A15P Knudsen Lake,1A17P Revolution Creek,1A19P Dome Mountain,1B01P Mount Wells,1B02P Tahtsa Lake,1B08P Mt. Pondosy,1C05P McGillivray Pass,1C12P Green Mountain,1C14P Bralorne,1C17P Mount Timothy,1C18P Mission Ridge,1C20P Boss Mountain Mine,1C23P Penfold Creek,1C29P Shovelnose Mountain,1C32P Deadman River,1C38P Downton Lake Upper,1C40P North Tyaughton,1C41P Yanks Peak,1C43P Bridge Glacier Proglacial Lake,1C44P Paradise Lake,1C45P July Mountain,1C47P Afton,1C48P Alexis C last 2026-12-14 19:00,,,,,,,0.0,,,,,,,,,,,,,,,,,,,,,,,,,0.6,,,,,,,,,,,,-3.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,-3.5,,-3.3,,,,,,,,,,,,0.5,,,,,2.9,1.9,8.3,7.5,7.6,9.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "FAIL https://prdoas6.pub-apps.th.gov.bc.ca/saw-paws/weatherstation HTTP 503",
+  "MOTI page null",
+  "ECCC sun-peaks base 1200 summit 2087 [{\"id\":\"116Q20D\",\"name\":\"SUN PEAKS LOWER\",\"elev\":1311,\"d\":0.7,\"last\":\"2026-04-04\",\"sogDays2026\":54},{\"id\":\"1168204\",\"name\":\"SUN PEAKS MOUNTAIN\",\"elev\":1847,\"d\":2.2,\"last\":\"2026-04-04\",\"sogDays2026\":60},{\"id\":\"116QK0M\",\"name\":\"SUN PEAKS UPPER\",\"elev\":2055,\"d\":2.5,\"last\":\"2026-04-06\",\"sogDays2026\":61}]",
+  "ECCC silverstar base 1146 summit 1886 [{\"id\":\"1128584\",\"name\":\"VERNON SILVER STAR LODGE\",\"elev\":1586,\"d\":0.8,\"last\":\"2026-12-12\",\"sogDays2026\":175},{\"id\":\"1128582\",\"name\":\"VERNON AUTO\",\"elev\":482,\"d\":18.7,\"last\":\"2026-12-12\",\"sogDays2026\":0}]",
+  "ECCC nakiska base 1500 summit 2266 [{\"id\":\"305MGFF\",\"name\":\"NAKISKA RIDGETOP\",\"elev\":2543,\"d\":1.6,\"last\":\"2026-12-12\",\"sogDays2026\":0},{\"id\":\"3053600\",\"name\":\"KANANASKIS\",\"elev\":1391,\"d\":12.9,\"last\":\"2026-11-15\",\"sogDays2026\":179},{\"id\":\"3050778\",\"name\":\"BOW VALLEY\",\"elev\":1298,\"d\":16.7,\"last\":\"2026-12-12\",\"sogDays2026\":0},{\"id\":\"3050519\",\"name\":\"BANFF CS\",\"elev\":1397,\"d\":38.3,\"last\":\"2026-12-12\"}]",
+  "ECCC revelstoke base 514 summit 2224 [{\"id\":\"1176755\",\"name\":\"REVELSTOKE AIRPORT AUTO\",\"elev\":445,\"d\":4,\"last\":\"2026-12-12\",\"sogDays2026\":116},{\"id\":\"1176745\",\"name\":\"REVELSTOKE A\",\"elev\":445,\"d\":4.5,\"last\":\"2026-12-12\",\"sogDays2026\":0}]",
+  "ECCC red-mountain base 1155 summit 2037 [{\"id\":\"1148705\",\"name\":\"WARFIELD RCS\",\"elev\":567,\"d\":7.4,\"last\":\"2026-12-12\",\"sogDays2026\":56},{\"id\":\"1141455\",\"name\":\"CASTLEGAR A\",\"elev\":496,\"d\":26,\"last\":\"2026-03-16\"},{\"id\":\"1141460\",\"name\":\"CASTLEGAR A\",\"elev\":496,\"d\":26,\"last\":\"2026-12-12\"},{\"id\":\"1141457\",\"name\":\"CASTLEGAR BCHPA DAM\",\"elev\":435,\"d\":26.8,\"last\":\"2026-12-12\"},{\"id\":\"1140876\",\"name\":\"BILLINGS\",\"elev\":519,\"d\":29.9,\"last\":\"2026-12-12\"}]",
+  "ECCC cypress-mountain base 824 summit 1426 [{\"id\":\"1108824\",\"name\":\"WEST VANCOUVER AUT\",\"elev\":170,\"d\":4.7,\"last\":\"2026-12-12\",\"sogDays2026\":14},{\"id\":\"1105658\",\"name\":\"N VANC GROUSE MTN RESORT\",\"elev\":1103,\"d\":8.1,\"last\":\"2026-12-10\",\"sogDays2026\":164},{\"id\":\"1106200\",\"name\":\"POINT ATKINSON\",\"elev\":14,\"d\":8.5,\"last\":\"2026-12-12\",\"sogDays2026\":0},{\"id\":\"1105669\",\"name\":\"N VANCOUVER WHARVES\",\"elev\":7,\"d\":9.9,\"last\":\"2026-12-12\",\"sogDays2026\":180},{\"id\":\"1108446\",\"name\":\"VANCOUVER HARBOUR CS\",\"elev\":3,\"d\":11.5,\"last\":\"2026-12-12\",\"sogDays2026\":0}]",
+  "ECCC panorama base 1152 summit 2368 []",
+  "ECCC sunshine-village base 1661 summit 2686 [{\"id\":\"3050519\",\"name\":\"BANFF CS\",\"elev\":1397,\"d\":18.8,\"last\":\"2026-12-12\",\"sogDays2026\":138}]",
+  "ECCC lake-louise base 1647 summit 2643 [{\"id\":\"11790J1\",\"name\":\"YOHO PARK\",\"elev\":1602,\"d\":14.8,\"last\":\"2026-12-12\",\"sogDays2026\":36}]",
+  "ECCC mt-norquay base 1632 summit 2095 [{\"id\":\"3050519\",\"name\":\"BANFF CS\",\"elev\":1397,\"d\":3.3,\"last\":\"2026-12-12\",\"sogDays2026\":138}]",
+  "ECCC fernie base 1059 summit 2098 [{\"id\":\"1152850\",\"name\":\"FERNIE\",\"elev\":1001,\"d\":4.1,\"last\":\"2026-08-26\",\"sogDays2026\":141},{\"id\":\"1153034\",\"name\":\"FT STEELE DANDY CRK\",\"elev\":856,\"d\":27,\"last\":\"2026-12-12\"}]",
+  "ECCC kicking-horse base 1262 summit 2424 [{\"id\":\"1173220\",\"name\":\"GOLDEN AIRPORT\",\"elev\":785,\"d\":6.3,\"last\":\"2026-12-12\",\"sogDays2026\":173},{\"id\":\"1173210\",\"name\":\"GOLDEN A\",\"elev\":785,\"d\":6.4,\"last\":\"2026-12-12\",\"sogDays2026\":181},{\"id\":\"1173214\",\"name\":\"GOLDEN A\",\"elev\":785,\"d\":6.4,\"last\":\"2026-12-12\",\"sogDays2026\":0}]",
+  "ECCC kimberley base 1235 summit 1904 [{\"id\":\"1154203\",\"name\":\"KIMBERLEY PCC\",\"elev\":889,\"d\":7.9,\"last\":\"2026-11-19\",\"sogDays2026\":113},{\"id\":\"1152106\",\"name\":\"CRANBROOK AIRPORT AUTO\",\"elev\":927,\"d\":19.1,\"last\":\"2026-12-12\",\"sogDays2026\":82},{\"id\":\"1152105\",\"name\":\"CRANBROOK A\",\"elev\":940,\"d\":19.8,\"last\":\"2026-12-12\",\"sogDays2026\":86}]",
+  "ECCC le-massif base 37 summit 792 [{\"id\":\"7041312\",\"name\":\"CHARLEVOIX (MRC)\",\"elev\":723,\"d\":3.4,\"last\":\"2026-12-12\",\"sogDays2026\":178},{\"id\":\"701LBPH\",\"name\":\"ILE AUX GRUES\",\"elev\":18,\"d\":23.4,\"last\":\"2026-12-12\",\"sogDays2026\":0},{\"id\":\"7041JG6\",\"name\":\"CAP-TOURMENTE\",\"elev\":6,\"d\":26.6,\"last\":\"2026-12-12\"},{\"id\":\"7045326\",\"name\":\"MONT STE-ANNE\",\"elev\":168,\"d\":33.1,\"last\":\"2026-12-11\"}]",
+  "ECCC mont-sainte-anne base 178 summit 803 [{\"id\":\"7045326\",\"name\":\"MONT STE-ANNE\",\"elev\":168,\"d\":2,\"last\":\"2026-12-11\",\"sogDays2026\":165},{\"id\":\"7041JG6\",\"name\":\"CAP-TOURMENTE\",\"elev\":6,\"d\":10.9,\"last\":\"2026-12-12\",\"sogDays2026\":181},{\"id\":\"70132G0\",\"name\":\"ILE D'ORLEANS - QUAI DE ST-JEAN\",\"elev\":5,\"d\":19.1,\"last\":\"2026-12-12\",\"sogDays2026\":0},{\"id\":\"701LBPH\",\"name\":\"ILE AUX GRUES\",\"elev\":18,\"d\":29.7,\"last\":\"2026-12-12\"},{\"id\":\"7041312\",\"name\":\"CHARLEVOIX (MRC)\",\"elev\":723,\"d\":30.9,\"last\":\"2026-12-12\"}]",
+  "ECCC tremblant base 257 summit 873 [{\"id\":\"7045335\",\"name\":\"MONT-TREMBLANT\",\"elev\":235,\"d\":15.3,\"last\":\"2026-12-12\",\"sogDays2026\":163}]",
+  "ECCC stoneham base 250 summit 594 [{\"id\":\"701S001\",\"name\":\"QUEBEC/JEAN LESAGE INTL\",\"elev\":60,\"d\":25.2,\"last\":\"2026-12-12\"},{\"id\":\"7010565\",\"name\":\"BEAUPORT\",\"elev\":10,\"d\":26.1,\"last\":\"2026-12-12\"},{\"id\":\"7016293\",\"name\":\"QUEBEC INTL A\",\"elev\":74,\"d\":26.5,\"last\":\"2026-12-12\"},{\"id\":\"701Q004\",\"name\":\"STE-FOY (U. LAVAL)\",\"elev\":91,\"d\":28.9,\"last\":\"2026-12-12\"}]",
+  "ACIS killington base 354 summit 1262 [{\"name\":\"SHREWSBURY 0.8 W\",\"sid\":\"US1VTRT0028 6\",\"elev\":446,\"d\":13.6,\"range\":[\"2022-11-17\",\"2026-12-14\"]},{\"name\":\"RUTLAND\",\"sid\":\"436995 2\",\"elev\":189,\"d\":14.8,\"range\":[\"1916-11-15\",\"2026-12-14\"]},{\"name\":\"CHITTENDEN\",\"sid\":\"431433 2\",\"elev\":354,\"d\":17,\"range\":[\"1947-11-17\",\"2026-10-31\"]},{\"name\":\"BARNARD 2.7 NW\",\"sid\":\"US1VTWR0036 6\",\"elev\":491,\"d\":18.8,\"range\":[\"2024-11-29\",\"2026-11-16\"]}]",
+  "ACIS sugarloaf base 425 summit 1269 [{\"name\":\"KINGFIELD\",\"sid\":\"174324 2\",\"elev\":182,\"d\":14.6,\"range\":[\"1978-06-01\",\"2026-12-14\"]}]",
+  "ACIS sugarbush base 461 summit 1238 [{\"name\":\"WARREN 2.8 E\",\"sid\":\"US1VTWS0041 6\",\"elev\":555,\"d\":9.6,\"range\":[\"2021-11-29\",\"2026-02-25\"]},{\"name\":\"SOUTH LINCOLN\",\"sid\":\"437612 2\",\"elev\":409,\"d\":9.9,\"range\":[\"1981-03-01\",\"2026-12-14\"]},{\"name\":\"HUNTINGTON 6.5 S\",\"sid\":\"US1VTCH0075 6\",\"elev\":334,\"d\":10.4,\"range\":[\"2025-11-11\",\"2026-03-12\"]},{\"name\":\"STARKSBORO 4.4 ENE\",\"sid\":\"US1VTAD0032 6\",\"elev\":332,\"d\":11.8,\"range\":[\"2023-01-07\",\"2026-12-12\"]}]",
+  "ACIS stowe base 400 summit 1112 [{\"name\":\"MOUNT MANSFIELD\",\"sid\":\"435416 2\",\"elev\":1204,\"d\":2.2,\"range\":[\"1954-11-23\",\"2026-12-13\"]},{\"name\":\"JEFFERSONVILLE\",\"sid\":\"434261 2\",\"elev\":354,\"d\":6,\"range\":[\"1999-05-01\",\"2026-12-14\"]},{\"name\":\"UNDERHILL 3.6 ESE\",\"sid\":\"US1VTCH0057 6\",\"elev\":337,\"d\":8.1,\"range\":[\"2022-11-18\",\"2026-12-14\"]},{\"name\":\"STOWE 0.2 SW\",\"sid\":\"US1VTLM0001 6\",\"elev\":223,\"d\":10.7,\"range\":[\"2009-04-01\",\"2026-12-14\"]}]",
+  "ACIS sunday-river base 249 summit 955 [{\"name\":\"BETHEL 6 SSE\",\"sid\":\"170583 2\",\"elev\":241,\"d\":18.8,\"range\":[\"2000-01-01\",\"2026-12-13\"]}]",
+  "ACIS loon-mountain base 262 summit 929 [{\"name\":\"LONESOME LAKE HUT\",\"sid\":\"274810 2\",\"elev\":837,\"d\":11.3,\"range\":[\"2023-11-01\",\"2026-05-31\"]},{\"name\":\"ZEALAND FALLS HUT\",\"sid\":\"279970 2\",\"elev\":823,\"d\":19.9,\"range\":[\"2023-11-01\",\"2026-05-31\"]},{\"name\":\"CRAWFORD NOTCH\",\"sid\":\"271800 2\",\"elev\":577,\"d\":26,\"range\":[\"2021-12-01\",\"2026-12-13\"]},{\"name\":\"WENTWORTH\",\"sid\":\"279091 2\",\"elev\":199,\"d\":30.2,\"range\":[\"1944-12-13\",\"2026-12-08\"]}]",
+  "ACIS okemo base 353 summit 1012 [{\"name\":\"ANDOVER 2.5 NW\",\"sid\":\"US1VTWR0040 6\",\"elev\":538,\"d\":12,\"range\":[\"2025-12-05\",\"2026-03-25\"]},{\"name\":\"LANDGROVE 1.1 NNE\",\"sid\":\"US1VTBN0003 6\",\"elev\":551,\"d\":15.4,\"range\":[\"2013-10-30\",\"2026-12-14\"]},{\"name\":\"SHREWSBURY 0.8 W\",\"sid\":\"US1VTRT0028 6\",\"elev\":446,\"d\":17.1,\"range\":[\"2022-11-17\",\"2026-12-14\"]},{\"name\":\"N SPRINGFIELD LAKE\",\"sid\":\"435982 2\",\"elev\":171,\"d\":19.2,\"range\":[\"2000-01-03\",\"2026-11-13\"]}]",
+  "ACIS wildcat base 593 summit 1211 [{\"name\":\"PINKHAM NOTCH\",\"sid\":\"276818 2\",\"elev\":617,\"d\":1.5,\"range\":[\"1930-01-18\",\"2026-12-14\"]},{\"name\":\"CARTER NOTCH HUT\",\"sid\":\"271190 2\",\"elev\":1011,\"d\":3.1,\"range\":[\"2023-05-01\",\"2026-05-31\"]},{\"name\":\"HARVARD CABIN SNOWPLOT\",\"sid\":\"273856 2\",\"elev\":1062,\"d\":3.5,\"range\":[\"2016-12-18\",\"2026-04-01\"]},{\"name\":\"HERMIT LAKE SNOWPLOT\",\"sid\":\"273860 2\",\"elev\":1143,\"d\":3.9,\"range\":[\"2016-12-11\",\"2026-05-31\"]}]",
+  "ACIS pico base 610 summit 1199 [{\"name\":\"CHITTENDEN\",\"sid\":\"431433 2\",\"elev\":354,\"d\":11.3,\"range\":[\"1947-11-17\",\"2026-10-31\"]},{\"name\":\"RUTLAND\",\"sid\":\"436995 2\",\"elev\":189,\"d\":11.5,\"range\":[\"1916-11-15\",\"2026-12-14\"]},{\"name\":\"PITTSFORD 2.2 SSE\",\"sid\":\"US1VTRT0008 6\",\"elev\":147,\"d\":14.3,\"range\":[\"2013-11-22\",\"2026-01-26\"]},{\"name\":\"SHREWSBURY 0.8 W\",\"sid\":\"US1VTRT0028 6\",\"elev\":446,\"d\":16.7,\"range\":[\"2022-11-17\",\"2026-12-14\"]}]",
+  "ACIS stratton base 607 summit 1183 [{\"name\":\"BONDVILLE 2.4 WNW\",\"sid\":\"US1VTBN0024 6\",\"elev\":522,\"d\":6.2,\"range\":[\"2025-11-11\",\"2026-12-12\"]},{\"name\":\"MANCHESTER 2.8 ENE\",\"sid\":\"US1VTBN0007 6\",\"elev\":283,\"d\":11.5,\"range\":[\"2016-10-23\",\"2026-03-18\"]},{\"name\":\"PERU 1.3 E\",\"sid\":\"US1VTBN0023 6\",\"elev\":458,\"d\":14.2,\"range\":[\"2026-02-07\",\"2026-03-09\"]},{\"name\":\"PERU\",\"sid\":\"436335 2\",\"elev\":518,\"d\":17.3,\"range\":[\"1941-03-03\",\"2026-12-14\"]}]",
+  "ACIS attitash base 190 summit 695 [{\"name\":\"NORTH CONWAY\",\"sid\":\"275995 2\",\"elev\":159,\"d\":8.8,\"range\":[\"1959-01-01\",\"2026-12-14\"]},{\"name\":\"NORTH CONWAY 1.4 SSW\",\"sid\":\"US1NHCR0011 6\",\"elev\":156,\"d\":8.9,\"range\":[\"2009-10-14\",\"2026-12-14\"]},{\"name\":\"NORTH CONWAY 1.8 SSE\",\"sid\":\"US1NHCR0046 6\",\"elev\":171,\"d\":10.9,\"range\":[\"2019-11-09\",\"2026-04-08\"]},{\"name\":\"JACKSON 3.7 NW\",\"sid\":\"US1NHCR0015 6\",\"elev\":355,\"d\":12.7,\"range\":[\"2010-04-17\",\"2026-12-11\"]}]",
+  "ACIS mount-snow base 591 summit 1093 [{\"name\":\"WILMINGTON 0.6 WNW\",\"sid\":\"US1VTWH0016 6\",\"elev\":457,\"d\":10.5,\"range\":[\"2014-11-20\",\"2026-12-10\"]},{\"name\":\"EAST DOVER 1.8 N\",\"sid\":\"US1VTWH0019 6\",\"elev\":520,\"d\":11,\"range\":[\"2016-10-05\",\"2026-01-19\"]},{\"name\":\"STAMFORD 5.0 NNE\",\"sid\":\"US1VTBN0012 6\",\"elev\":682,\"d\":18.2,\"range\":[\"2019-11-08\",\"2026-12-12\"]},{\"name\":\"MARLBORO\",\"sid\":\"434942 2\",\"elev\":452,\"d\":18.5,\"range\":[\"2011-01-12\",\"2026-12-14\"]}]",
+  "ACIS snowshoe base 994 summit 1470 [{\"name\":\"SNOWSHOE\",\"sid\":\"468308 2\",\"elev\":1464,\"d\":2.3,\"range\":[\"1975-02-01\",\"2026-12-12\"]},{\"name\":\"DUNMORE 1N\",\"sid\":\"462523 2\",\"elev\":760,\"d\":11.9,\"range\":[\"2023-01-01\",\"2026-09-17\"]},{\"name\":\"GREEN BANK 1.2 ESE\",\"sid\":\"US1WVPC0007 6\",\"elev\":831,\"d\":15.9,\"range\":[\"2024-11-22\",\"2026-12-11\"]},{\"name\":\"BARTOW 1S\",\"sid\":\"460509 2\",\"elev\":922,\"d\":22.8,\"range\":[\"1948-08-01\",\"2026-11-30\"]}]",
+  "ACIS hunter-mountain base 502 summit 969 [{\"name\":\"ELKA PARK 3.8 ESE\",\"sid\":\"US1NYGR0020 6\",\"elev\":616,\"d\":12.8,\"range\":[\"2024-11-22\",\"2026-01-19\"]},{\"name\":\"LEXINGTON 1.5 N\",\"sid\":\"US1NYGR0014 6\",\"elev\":583,\"d\":13.3,\"range\":[\"2019-11-12\",\"2026-12-12\"]},{\"name\":\"SAUGERTIES 4.7 NW\",\"sid\":\"US1NYUL0037 6\",\"elev\":115,\"d\":19.1,\"range\":[\"2021-04-22\",\"2026-11-29\"]},{\"name\":\"WOODSTOCK 0.8 ENE\",\"sid\":\"US1NYUL0019 6\",\"elev\":151,\"d\":20.6,\"range\":[\"2019-11-08\",\"2026-12-14\"]}]",
+  "ACIS mount-sunapee base 384 summit 827 [{\"name\":\"NEWPORT\",\"sid\":\"275868 2\",\"elev\":235,\"d\":10,\"range\":[\"1928-11-27\",\"2026-11-24\"]},{\"name\":\"BRADFORD 2\",\"sid\":\"270913 2\",\"elev\":248,\"d\":10,\"range\":[\"1998-07-01\",\"2025-12-02\"]},{\"name\":\"SUNAPEE 2.3 N\",\"sid\":\"US1NHSL0008 6\",\"elev\":418,\"d\":10,\"range\":[\"2011-01-03\",\"2026-03-07\"]},{\"name\":\"SUTTON MILLS 0.1 ENE\",\"sid\":\"US1NHMR0063 6\",\"elev\":227,\"d\":10,\"range\":[\"2019-05-14\",\"2026-12-14\"]}]"
+ ],
+ "ebe546aa-ac34-491c-a828-fdc87fb70610": [
+  {
+   "name": "BC Geographic Warehouse Custom Download",
+   "format": "HTML",
+   "url": "https://catalogue.data.gov.bc.ca/dataset/automated-snow-weather-station-locations/resource/5ef26635-c023-4881-960f-e149430fb8d2"
+  },
+  {
+   "name": "Original metadata (https://catalogue.data.gov.bc.ca)",
+   "format": "HTML",
+   "url": "https://catalogue.data.gov.bc.ca/dataset/automated-snow-weather-station-locations"
+  },
+  {
+   "name": "SSL_SNOW_ASWS_STNS_SP",
+   "format": "KML",
+   "url": "https://openmaps.gov.bc.ca/kml/geo/layers/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP_loader.kml"
+  },
+  {
+   "name": "SSL_SNOW_ASWS_STNS_SP",
+   "format": "WMS",
+   "url": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP/ows?service=WMS&request=GetCapabilities&layers=pub:WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP&legend_format=image/png&feature_info_type=text/plain"
+  },
+  {
+   "name": "SSL_SNOW_ASWS_STNS_SP",
+   "format": "WMS",
+   "url": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP/ows?service=WMS&request=GetCapabilities&layers=pub:WHSE_WATER_MANAGEMENT.SSL_SNOW_ASWS_STNS_SP&legend_format=image/png&feature_info_type=text/plain"
+  }
+ ],
+ "3a34bdd1-61b2-4687-8b55-c5db5e13ff50": [
+  {
+   "name": "snow water equivalent",
+   "format": "CSV",
+   "url": "https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SW.csv"
+  },
+  {
+   "name": "snow depth",
+   "format": "CSV",
+   "url": "https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SD.csv"
+  },
+  {
+   "name": "cumulative precipitation",
+   "format": "CSV",
+   "url": "https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/PC.csv"
+  },
+  {
+   "name": "air temperature",
+   "format": "CSV",
+   "url": "https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/TA.csv"
+  },
+  {
+   "name": "Original metadata (https://catalogue.data.gov.bc.ca)",
+   "format": "HTML",
+   "url": "https://catalogue.data.gov.bc.ca/dataset/current-season-automated-snow-weather-station-data"
+  }
+ ],
+ "asws": {
+  "sun-peaks": [
+   {
+    "d": 20.6,
+    "SNOW_ASWS_STN_ID": 57,
+    "LOCATION_ID": "1F07P",
+    "LOCATION_NAME": "Turtle",
+    "ELEVATION": 660,
+    "STATUS": "Active",
+    "LATITUDE": 50.8036,
+    "LONGITUDE": -119.6307,
+    "OBJECTID": 121646,
+    "lon": -119.6307,
+    "lat": 50.80360004
+   }
+  ],
+  "silverstar": [
+   {
+    "d": 1,
+    "SNOW_ASWS_STN_ID": 96,
+    "LOCATION_ID": "2F10P",
+    "LOCATION_NAME": "Silver Star Mountain",
+    "ELEVATION": 1840,
+    "STATUS": "Active",
+    "LATITUDE": 50.37136,
+    "LONGITUDE": -119.06211,
+    "OBJECTID": 121685,
+    "lon": -119.06211,
+    "lat": 50.37136004
+   },
+   {
+    "d": 32.1,
+    "SNOW_ASWS_STN_ID": 98,
+    "LOCATION_ID": "2F19P",
+    "LOCATION_NAME": "Oyama Lake",
+    "ELEVATION": 1360,
+    "STATUS": "Active",
+    "LATITUDE": 50.11633,
+    "LONGITUDE": -119.279,
+    "OBJECTID": 121687,
+    "lon": -119.279,
+    "lat": 50.11633004
+   },
+   {
+    "d": 32.1,
+    "SNOW_ASWS_STN_ID": 53,
+    "LOCATION_ID": "1F03P",
+    "LOCATION_NAME": "Park Mountain",
+    "ELEVATION": 1890,
+    "STATUS": "Active",
+    "LATITUDE": 50.44961,
+    "LONGITUDE": -118.61856,
+    "OBJECTID": 121642,
+    "lon": -118.61856,
+    "lat": 50.44961004
+   },
+   {
+    "d": 33.2,
+    "SNOW_ASWS_STN_ID": 54,
+    "LOCATION_ID": "1F04P",
+    "LOCATION_NAME": "Enderby",
+    "ELEVATION": 1950,
+    "STATUS": "Active",
+    "LATITUDE": 50.653025,
+    "LONGITUDE": -118.926903,
+    "OBJECTID": 121643,
+    "lon": -118.926903,
+    "lat": 50.65302504
+   }
+  ],
+  "nakiska": [],
+  "revelstoke": [
+   {
+    "d": 8.5,
+    "SNOW_ASWS_STN_ID": 58,
+    "LOCATION_ID": "2A06P",
+    "LOCATION_NAME": "Mount Revelstoke",
+    "ELEVATION": 1850,
+    "STATUS": "Active",
+    "LATITUDE": 51.036342,
+    "LONGITUDE": -118.151603,
+    "OBJECTID": 121647,
+    "lon": -118.1516028,
+    "lat": 51.03634174
+   }
+  ],
+  "red-mountain": [
+   {
+    "d": 27.8,
+    "SNOW_ASWS_STN_ID": 70,
+    "LOCATION_ID": "2B02AP",
+    "LOCATION_NAME": "Farron",
+    "ELEVATION": 1230,
+    "STATUS": "Active",
+    "LATITUDE": 49.27017,
+    "LONGITUDE": -118.13016,
+    "OBJECTID": 121659,
+    "lon": -118.13016,
+    "lat": 49.27017004
+   }
+  ],
+  "cypress-mountain": [
+   {
+    "d": 1.7,
+    "SNOW_ASWS_STN_ID": 111,
+    "LOCATION_ID": "3A30P",
+    "LOCATION_NAME": "Mount Strachan",
+    "ELEVATION": 1215,
+    "STATUS": null,
+    "LATITUDE": 49.404316,
+    "LONGITUDE": -123.191509,
+    "OBJECTID": 121700,
+    "lon": -123.191509,
+    "lat": 49.40431604
+   },
+   {
+    "d": 13.5,
+    "SNOW_ASWS_STN_ID": 102,
+    "LOCATION_ID": "3A09P",
+    "LOCATION_NAME": "Palisade Lake",
+    "ELEVATION": 900,
+    "STATUS": "Active",
+    "LATITUDE": 49.454444,
+    "LONGITUDE": -123.031944,
+    "OBJECTID": 121691,
+    "lon": -123.031944,
+    "lat": 49.45444404
+   },
+   {
+    "d": 19.1,
+    "SNOW_ASWS_STN_ID": 104,
+    "LOCATION_ID": "3A19P",
+    "LOCATION_NAME": "Orchid Lake",
+    "ELEVATION": 1180,
+    "STATUS": "Active",
+    "LATITUDE": 49.535833,
+    "LONGITUDE": -123.050834,
+    "OBJECTID": 121693,
+    "lon": -123.050834,
+    "lat": 49.53583304
+   },
+   {
+    "d": 24.9,
+    "SNOW_ASWS_STN_ID": 110,
+    "LOCATION_ID": "3A29P",
+    "LOCATION_NAME": "Loch Lomand",
+    "ELEVATION": 1070,
+    "STATUS": "Active",
+    "LATITUDE": 49.592,
+    "LONGITUDE": -123.0444,
+    "OBJECTID": 121699,
+    "lon": -123.0444,
+    "lat": 49.59200004
+   }
+  ],
+  "panorama": [
+   {
+    "d": 14.1,
+    "SNOW_ASWS_STN_ID": 69,
+    "LOCATION_ID": "2A36P",
+    "LOCATION_NAME": "Toby Hub",
+    "ELEVATION": 894,
+    "STATUS": "Active",
+    "LATITUDE": 50.5128,
+    "LONGITUDE": -116.0553,
+    "OBJECTID": 121658,
+    "lon": -116.0553,
+    "lat": 50.51280004
+   }
+  ],
+  "sunshine-village": [
+   {
+    "d": 26.2,
+    "SNOW_ASWS_STN_ID": 77,
+    "LOCATION_ID": "2C14P",
+    "LOCATION_NAME": "Floe Lake",
+    "ELEVATION": 2090,
+    "STATUS": "Active",
+    "LATITUDE": 51.059917,
+    "LONGITUDE": -116.137117,
+    "OBJECTID": 121666,
+    "lon": -116.1371167,
+    "lat": 51.05991674
+   }
+  ],
+  "lake-louise": [],
+  "mt-norquay": [],
+  "fernie": [
+   {
+    "d": 4.1,
+    "SNOW_ASWS_STN_ID": 79,
+    "LOCATION_ID": "2C21P",
+    "LOCATION_NAME": "Fernie",
+    "ELEVATION": 988,
+    "STATUS": "Active",
+    "LATITUDE": 49.48825,
+    "LONGITUDE": -115.072611,
+    "OBJECTID": 121668,
+    "lon": -115.0726111,
+    "lat": 49.48825004
+   },
+   {
+    "d": 9.2,
+    "SNOW_ASWS_STN_ID": 75,
+    "LOCATION_ID": "2C09Q",
+    "LOCATION_NAME": "Morrissey Ridge",
+    "ELEVATION": 1860,
+    "STATUS": "Active",
+    "LATITUDE": 49.447222,
+    "LONGITUDE": -114.975,
+    "OBJECTID": 121664,
+    "lon": -114.975,
+    "lat": 49.44722204
+   },
+   {
+    "d": 9.3,
+    "SNOW_ASWS_STN_ID": 74,
+    "LOCATION_ID": "2C09P",
+    "LOCATION_NAME": "Morrissey Ridge",
+    "ELEVATION": 1860,
+    "STATUS": "Inactive",
+    "LATITUDE": 49.447028,
+    "LONGITUDE": -114.973675,
+    "OBJECTID": 121663,
+    "lon": -114.973675,
+    "lat": 49.44702784
+   }
+  ],
+  "kicking-horse": [
+   {
+    "d": 22.6,
+    "SNOW_ASWS_STN_ID": 64,
+    "LOCATION_ID": "2A31P",
+    "LOCATION_NAME": "Caribou Creek",
+    "ELEVATION": 2201,
+    "STATUS": "Active",
+    "LATITUDE": 51.109028,
+    "LONGITUDE": -117.228417,
+    "OBJECTID": 121653,
+    "lon": -117.2284167,
+    "lat": 51.10902784
+   },
+   {
+    "d": 30.5,
+    "SNOW_ASWS_STN_ID": 67,
+    "LOCATION_ID": "2A34P",
+    "LOCATION_NAME": "Glacier NP Rogers Pass Lower",
+    "ELEVATION": 1182,
+    "STATUS": "Active",
+    "LATITUDE": 51.270116,
+    "LONGITUDE": -117.509425,
+    "OBJECTID": 121656,
+    "lon": -117.509425,
+    "lat": 51.27011604
+   }
+  ],
+  "kimberley": []
+ },
+ "eccc": {
+  "sun-peaks": [
+   {
+    "id": "116Q20D",
+    "name": "SUN PEAKS LOWER",
+    "elev": 1311,
+    "d": 0.7,
+    "last": "2026-04-04",
+    "sogDays2026": 54
+   },
+   {
+    "id": "1168204",
+    "name": "SUN PEAKS MOUNTAIN",
+    "elev": 1847,
+    "d": 2.2,
+    "last": "2026-04-04",
+    "sogDays2026": 60
+   },
+   {
+    "id": "116QK0M",
+    "name": "SUN PEAKS UPPER",
+    "elev": 2055,
+    "d": 2.5,
+    "last": "2026-04-06",
+    "sogDays2026": 61
+   }
+  ],
+  "silverstar": [
+   {
+    "id": "1128584",
+    "name": "VERNON SILVER STAR LODGE",
+    "elev": 1586,
+    "d": 0.8,
+    "last": "2026-12-12",
+    "sogDays2026": 175
+   },
+   {
+    "id": "1128582",
+    "name": "VERNON AUTO",
+    "elev": 482,
+    "d": 18.7,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   }
+  ],
+  "nakiska": [
+   {
+    "id": "305MGFF",
+    "name": "NAKISKA RIDGETOP",
+    "elev": 2543,
+    "d": 1.6,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   },
+   {
+    "id": "3053600",
+    "name": "KANANASKIS",
+    "elev": 1391,
+    "d": 12.9,
+    "last": "2026-11-15",
+    "sogDays2026": 179
+   },
+   {
+    "id": "3050778",
+    "name": "BOW VALLEY",
+    "elev": 1298,
+    "d": 16.7,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   },
+   {
+    "id": "3050519",
+    "name": "BANFF CS",
+    "elev": 1397,
+    "d": 38.3,
+    "last": "2026-12-12"
+   }
+  ],
+  "revelstoke": [
+   {
+    "id": "1176755",
+    "name": "REVELSTOKE AIRPORT AUTO",
+    "elev": 445,
+    "d": 4,
+    "last": "2026-12-12",
+    "sogDays2026": 116
+   },
+   {
+    "id": "1176745",
+    "name": "REVELSTOKE A",
+    "elev": 445,
+    "d": 4.5,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   }
+  ],
+  "red-mountain": [
+   {
+    "id": "1148705",
+    "name": "WARFIELD RCS",
+    "elev": 567,
+    "d": 7.4,
+    "last": "2026-12-12",
+    "sogDays2026": 56
+   },
+   {
+    "id": "1141455",
+    "name": "CASTLEGAR A",
+    "elev": 496,
+    "d": 26,
+    "last": "2026-03-16"
+   },
+   {
+    "id": "1141460",
+    "name": "CASTLEGAR A",
+    "elev": 496,
+    "d": 26,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "1141457",
+    "name": "CASTLEGAR BCHPA DAM",
+    "elev": 435,
+    "d": 26.8,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "1140876",
+    "name": "BILLINGS",
+    "elev": 519,
+    "d": 29.9,
+    "last": "2026-12-12"
+   }
+  ],
+  "cypress-mountain": [
+   {
+    "id": "1108824",
+    "name": "WEST VANCOUVER AUT",
+    "elev": 170,
+    "d": 4.7,
+    "last": "2026-12-12",
+    "sogDays2026": 14
+   },
+   {
+    "id": "1105658",
+    "name": "N VANC GROUSE MTN RESORT",
+    "elev": 1103,
+    "d": 8.1,
+    "last": "2026-12-10",
+    "sogDays2026": 164
+   },
+   {
+    "id": "1106200",
+    "name": "POINT ATKINSON",
+    "elev": 14,
+    "d": 8.5,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   },
+   {
+    "id": "1105669",
+    "name": "N VANCOUVER WHARVES",
+    "elev": 7,
+    "d": 9.9,
+    "last": "2026-12-12",
+    "sogDays2026": 180
+   },
+   {
+    "id": "1108446",
+    "name": "VANCOUVER HARBOUR CS",
+    "elev": 3,
+    "d": 11.5,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   }
+  ],
+  "panorama": [],
+  "sunshine-village": [
+   {
+    "id": "3050519",
+    "name": "BANFF CS",
+    "elev": 1397,
+    "d": 18.8,
+    "last": "2026-12-12",
+    "sogDays2026": 138
+   }
+  ],
+  "lake-louise": [
+   {
+    "id": "11790J1",
+    "name": "YOHO PARK",
+    "elev": 1602,
+    "d": 14.8,
+    "last": "2026-12-12",
+    "sogDays2026": 36
+   }
+  ],
+  "mt-norquay": [
+   {
+    "id": "3050519",
+    "name": "BANFF CS",
+    "elev": 1397,
+    "d": 3.3,
+    "last": "2026-12-12",
+    "sogDays2026": 138
+   }
+  ],
+  "fernie": [
+   {
+    "id": "1152850",
+    "name": "FERNIE",
+    "elev": 1001,
+    "d": 4.1,
+    "last": "2026-08-26",
+    "sogDays2026": 141
+   },
+   {
+    "id": "1153034",
+    "name": "FT STEELE DANDY CRK",
+    "elev": 856,
+    "d": 27,
+    "last": "2026-12-12"
+   }
+  ],
+  "kicking-horse": [
+   {
+    "id": "1173220",
+    "name": "GOLDEN AIRPORT",
+    "elev": 785,
+    "d": 6.3,
+    "last": "2026-12-12",
+    "sogDays2026": 173
+   },
+   {
+    "id": "1173210",
+    "name": "GOLDEN A",
+    "elev": 785,
+    "d": 6.4,
+    "last": "2026-12-12",
+    "sogDays2026": 181
+   },
+   {
+    "id": "1173214",
+    "name": "GOLDEN A",
+    "elev": 785,
+    "d": 6.4,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   }
+  ],
+  "kimberley": [
+   {
+    "id": "1154203",
+    "name": "KIMBERLEY PCC",
+    "elev": 889,
+    "d": 7.9,
+    "last": "2026-11-19",
+    "sogDays2026": 113
+   },
+   {
+    "id": "1152106",
+    "name": "CRANBROOK AIRPORT AUTO",
+    "elev": 927,
+    "d": 19.1,
+    "last": "2026-12-12",
+    "sogDays2026": 82
+   },
+   {
+    "id": "1152105",
+    "name": "CRANBROOK A",
+    "elev": 940,
+    "d": 19.8,
+    "last": "2026-12-12",
+    "sogDays2026": 86
+   }
+  ],
+  "le-massif": [
+   {
+    "id": "7041312",
+    "name": "CHARLEVOIX (MRC)",
+    "elev": 723,
+    "d": 3.4,
+    "last": "2026-12-12",
+    "sogDays2026": 178
+   },
+   {
+    "id": "701LBPH",
+    "name": "ILE AUX GRUES",
+    "elev": 18,
+    "d": 23.4,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   },
+   {
+    "id": "7041JG6",
+    "name": "CAP-TOURMENTE",
+    "elev": 6,
+    "d": 26.6,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "7045326",
+    "name": "MONT STE-ANNE",
+    "elev": 168,
+    "d": 33.1,
+    "last": "2026-12-11"
+   }
+  ],
+  "mont-sainte-anne": [
+   {
+    "id": "7045326",
+    "name": "MONT STE-ANNE",
+    "elev": 168,
+    "d": 2,
+    "last": "2026-12-11",
+    "sogDays2026": 165
+   },
+   {
+    "id": "7041JG6",
+    "name": "CAP-TOURMENTE",
+    "elev": 6,
+    "d": 10.9,
+    "last": "2026-12-12",
+    "sogDays2026": 181
+   },
+   {
+    "id": "70132G0",
+    "name": "ILE D'ORLEANS - QUAI DE ST-JEAN",
+    "elev": 5,
+    "d": 19.1,
+    "last": "2026-12-12",
+    "sogDays2026": 0
+   },
+   {
+    "id": "701LBPH",
+    "name": "ILE AUX GRUES",
+    "elev": 18,
+    "d": 29.7,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "7041312",
+    "name": "CHARLEVOIX (MRC)",
+    "elev": 723,
+    "d": 30.9,
+    "last": "2026-12-12"
+   }
+  ],
+  "tremblant": [
+   {
+    "id": "7045335",
+    "name": "MONT-TREMBLANT",
+    "elev": 235,
+    "d": 15.3,
+    "last": "2026-12-12",
+    "sogDays2026": 163
+   }
+  ],
+  "stoneham": [
+   {
+    "id": "701S001",
+    "name": "QUEBEC/JEAN LESAGE INTL",
+    "elev": 60,
+    "d": 25.2,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "7010565",
+    "name": "BEAUPORT",
+    "elev": 10,
+    "d": 26.1,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "7016293",
+    "name": "QUEBEC INTL A",
+    "elev": 74,
+    "d": 26.5,
+    "last": "2026-12-12"
+   },
+   {
+    "id": "701Q004",
+    "name": "STE-FOY (U. LAVAL)",
+    "elev": 91,
+    "d": 28.9,
+    "last": "2026-12-12"
+   }
+  ]
+ },
+ "acis": {
+  "killington": [
+   {
+    "name": "SHREWSBURY 0.8 W",
+    "sid": "US1VTRT0028 6",
+    "elev": 446,
+    "d": 13.6,
+    "range": [
+     "2022-11-17",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "RUTLAND",
+    "sid": "436995 2",
+    "elev": 189,
+    "d": 14.8,
+    "range": [
+     "1916-11-15",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "CHITTENDEN",
+    "sid": "431433 2",
+    "elev": 354,
+    "d": 17,
+    "range": [
+     "1947-11-17",
+     "2026-10-31"
+    ]
+   },
+   {
+    "name": "BARNARD 2.7 NW",
+    "sid": "US1VTWR0036 6",
+    "elev": 491,
+    "d": 18.8,
+    "range": [
+     "2024-11-29",
+     "2026-11-16"
+    ]
+   }
+  ],
+  "sugarloaf": [
+   {
+    "name": "KINGFIELD",
+    "sid": "174324 2",
+    "elev": 182,
+    "d": 14.6,
+    "range": [
+     "1978-06-01",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "sugarbush": [
+   {
+    "name": "WARREN 2.8 E",
+    "sid": "US1VTWS0041 6",
+    "elev": 555,
+    "d": 9.6,
+    "range": [
+     "2021-11-29",
+     "2026-02-25"
+    ]
+   },
+   {
+    "name": "SOUTH LINCOLN",
+    "sid": "437612 2",
+    "elev": 409,
+    "d": 9.9,
+    "range": [
+     "1981-03-01",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "HUNTINGTON 6.5 S",
+    "sid": "US1VTCH0075 6",
+    "elev": 334,
+    "d": 10.4,
+    "range": [
+     "2025-11-11",
+     "2026-03-12"
+    ]
+   },
+   {
+    "name": "STARKSBORO 4.4 ENE",
+    "sid": "US1VTAD0032 6",
+    "elev": 332,
+    "d": 11.8,
+    "range": [
+     "2023-01-07",
+     "2026-12-12"
+    ]
+   }
+  ],
+  "stowe": [
+   {
+    "name": "MOUNT MANSFIELD",
+    "sid": "435416 2",
+    "elev": 1204,
+    "d": 2.2,
+    "range": [
+     "1954-11-23",
+     "2026-12-13"
+    ]
+   },
+   {
+    "name": "JEFFERSONVILLE",
+    "sid": "434261 2",
+    "elev": 354,
+    "d": 6,
+    "range": [
+     "1999-05-01",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "UNDERHILL 3.6 ESE",
+    "sid": "US1VTCH0057 6",
+    "elev": 337,
+    "d": 8.1,
+    "range": [
+     "2022-11-18",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "STOWE 0.2 SW",
+    "sid": "US1VTLM0001 6",
+    "elev": 223,
+    "d": 10.7,
+    "range": [
+     "2009-04-01",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "sunday-river": [
+   {
+    "name": "BETHEL 6 SSE",
+    "sid": "170583 2",
+    "elev": 241,
+    "d": 18.8,
+    "range": [
+     "2000-01-01",
+     "2026-12-13"
+    ]
+   }
+  ],
+  "loon-mountain": [
+   {
+    "name": "LONESOME LAKE HUT",
+    "sid": "274810 2",
+    "elev": 837,
+    "d": 11.3,
+    "range": [
+     "2023-11-01",
+     "2026-05-31"
+    ]
+   },
+   {
+    "name": "ZEALAND FALLS HUT",
+    "sid": "279970 2",
+    "elev": 823,
+    "d": 19.9,
+    "range": [
+     "2023-11-01",
+     "2026-05-31"
+    ]
+   },
+   {
+    "name": "CRAWFORD NOTCH",
+    "sid": "271800 2",
+    "elev": 577,
+    "d": 26,
+    "range": [
+     "2021-12-01",
+     "2026-12-13"
+    ]
+   },
+   {
+    "name": "WENTWORTH",
+    "sid": "279091 2",
+    "elev": 199,
+    "d": 30.2,
+    "range": [
+     "1944-12-13",
+     "2026-12-08"
+    ]
+   }
+  ],
+  "okemo": [
+   {
+    "name": "ANDOVER 2.5 NW",
+    "sid": "US1VTWR0040 6",
+    "elev": 538,
+    "d": 12,
+    "range": [
+     "2025-12-05",
+     "2026-03-25"
+    ]
+   },
+   {
+    "name": "LANDGROVE 1.1 NNE",
+    "sid": "US1VTBN0003 6",
+    "elev": 551,
+    "d": 15.4,
+    "range": [
+     "2013-10-30",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "SHREWSBURY 0.8 W",
+    "sid": "US1VTRT0028 6",
+    "elev": 446,
+    "d": 17.1,
+    "range": [
+     "2022-11-17",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "N SPRINGFIELD LAKE",
+    "sid": "435982 2",
+    "elev": 171,
+    "d": 19.2,
+    "range": [
+     "2000-01-03",
+     "2026-11-13"
+    ]
+   }
+  ],
+  "wildcat": [
+   {
+    "name": "PINKHAM NOTCH",
+    "sid": "276818 2",
+    "elev": 617,
+    "d": 1.5,
+    "range": [
+     "1930-01-18",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "CARTER NOTCH HUT",
+    "sid": "271190 2",
+    "elev": 1011,
+    "d": 3.1,
+    "range": [
+     "2023-05-01",
+     "2026-05-31"
+    ]
+   },
+   {
+    "name": "HARVARD CABIN SNOWPLOT",
+    "sid": "273856 2",
+    "elev": 1062,
+    "d": 3.5,
+    "range": [
+     "2016-12-18",
+     "2026-04-01"
+    ]
+   },
+   {
+    "name": "HERMIT LAKE SNOWPLOT",
+    "sid": "273860 2",
+    "elev": 1143,
+    "d": 3.9,
+    "range": [
+     "2016-12-11",
+     "2026-05-31"
+    ]
+   }
+  ],
+  "pico": [
+   {
+    "name": "CHITTENDEN",
+    "sid": "431433 2",
+    "elev": 354,
+    "d": 11.3,
+    "range": [
+     "1947-11-17",
+     "2026-10-31"
+    ]
+   },
+   {
+    "name": "RUTLAND",
+    "sid": "436995 2",
+    "elev": 189,
+    "d": 11.5,
+    "range": [
+     "1916-11-15",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "PITTSFORD 2.2 SSE",
+    "sid": "US1VTRT0008 6",
+    "elev": 147,
+    "d": 14.3,
+    "range": [
+     "2013-11-22",
+     "2026-01-26"
+    ]
+   },
+   {
+    "name": "SHREWSBURY 0.8 W",
+    "sid": "US1VTRT0028 6",
+    "elev": 446,
+    "d": 16.7,
+    "range": [
+     "2022-11-17",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "stratton": [
+   {
+    "name": "BONDVILLE 2.4 WNW",
+    "sid": "US1VTBN0024 6",
+    "elev": 522,
+    "d": 6.2,
+    "range": [
+     "2025-11-11",
+     "2026-12-12"
+    ]
+   },
+   {
+    "name": "MANCHESTER 2.8 ENE",
+    "sid": "US1VTBN0007 6",
+    "elev": 283,
+    "d": 11.5,
+    "range": [
+     "2016-10-23",
+     "2026-03-18"
+    ]
+   },
+   {
+    "name": "PERU 1.3 E",
+    "sid": "US1VTBN0023 6",
+    "elev": 458,
+    "d": 14.2,
+    "range": [
+     "2026-02-07",
+     "2026-03-09"
+    ]
+   },
+   {
+    "name": "PERU",
+    "sid": "436335 2",
+    "elev": 518,
+    "d": 17.3,
+    "range": [
+     "1941-03-03",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "attitash": [
+   {
+    "name": "NORTH CONWAY",
+    "sid": "275995 2",
+    "elev": 159,
+    "d": 8.8,
+    "range": [
+     "1959-01-01",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "NORTH CONWAY 1.4 SSW",
+    "sid": "US1NHCR0011 6",
+    "elev": 156,
+    "d": 8.9,
+    "range": [
+     "2009-10-14",
+     "2026-12-14"
+    ]
+   },
+   {
+    "name": "NORTH CONWAY 1.8 SSE",
+    "sid": "US1NHCR0046 6",
+    "elev": 171,
+    "d": 10.9,
+    "range": [
+     "2019-11-09",
+     "2026-04-08"
+    ]
+   },
+   {
+    "name": "JACKSON 3.7 NW",
+    "sid": "US1NHCR0015 6",
+    "elev": 355,
+    "d": 12.7,
+    "range": [
+     "2010-04-17",
+     "2026-12-11"
+    ]
+   }
+  ],
+  "mount-snow": [
+   {
+    "name": "WILMINGTON 0.6 WNW",
+    "sid": "US1VTWH0016 6",
+    "elev": 457,
+    "d": 10.5,
+    "range": [
+     "2014-11-20",
+     "2026-12-10"
+    ]
+   },
+   {
+    "name": "EAST DOVER 1.8 N",
+    "sid": "US1VTWH0019 6",
+    "elev": 520,
+    "d": 11,
+    "range": [
+     "2016-10-05",
+     "2026-01-19"
+    ]
+   },
+   {
+    "name": "STAMFORD 5.0 NNE",
+    "sid": "US1VTBN0012 6",
+    "elev": 682,
+    "d": 18.2,
+    "range": [
+     "2019-11-08",
+     "2026-12-12"
+    ]
+   },
+   {
+    "name": "MARLBORO",
+    "sid": "434942 2",
+    "elev": 452,
+    "d": 18.5,
+    "range": [
+     "2011-01-12",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "snowshoe": [
+   {
+    "name": "SNOWSHOE",
+    "sid": "468308 2",
+    "elev": 1464,
+    "d": 2.3,
+    "range": [
+     "1975-02-01",
+     "2026-12-12"
+    ]
+   },
+   {
+    "name": "DUNMORE 1N",
+    "sid": "462523 2",
+    "elev": 760,
+    "d": 11.9,
+    "range": [
+     "2023-01-01",
+     "2026-09-17"
+    ]
+   },
+   {
+    "name": "GREEN BANK 1.2 ESE",
+    "sid": "US1WVPC0007 6",
+    "elev": 831,
+    "d": 15.9,
+    "range": [
+     "2024-11-22",
+     "2026-12-11"
+    ]
+   },
+   {
+    "name": "BARTOW 1S",
+    "sid": "460509 2",
+    "elev": 922,
+    "d": 22.8,
+    "range": [
+     "1948-08-01",
+     "2026-11-30"
+    ]
+   }
+  ],
+  "hunter-mountain": [
+   {
+    "name": "ELKA PARK 3.8 ESE",
+    "sid": "US1NYGR0020 6",
+    "elev": 616,
+    "d": 12.8,
+    "range": [
+     "2024-11-22",
+     "2026-01-19"
+    ]
+   },
+   {
+    "name": "LEXINGTON 1.5 N",
+    "sid": "US1NYGR0014 6",
+    "elev": 583,
+    "d": 13.3,
+    "range": [
+     "2019-11-12",
+     "2026-12-12"
+    ]
+   },
+   {
+    "name": "SAUGERTIES 4.7 NW",
+    "sid": "US1NYUL0037 6",
+    "elev": 115,
+    "d": 19.1,
+    "range": [
+     "2021-04-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "name": "WOODSTOCK 0.8 ENE",
+    "sid": "US1NYUL0019 6",
+    "elev": 151,
+    "d": 20.6,
+    "range": [
+     "2019-11-08",
+     "2026-12-14"
+    ]
+   }
+  ],
+  "mount-sunapee": [
+   {
+    "name": "NEWPORT",
+    "sid": "275868 2",
+    "elev": 235,
+    "d": 10,
+    "range": [
+     "1928-11-27",
+     "2026-11-24"
+    ]
+   },
+   {
+    "name": "BRADFORD 2",
+    "sid": "270913 2",
+    "elev": 248,
+    "d": 10,
+    "range": [
+     "1998-07-01",
+     "2025-12-02"
+    ]
+   },
+   {
+    "name": "SUNAPEE 2.3 N",
+    "sid": "US1NHSL0008 6",
+    "elev": 418,
+    "d": 10,
+    "range": [
+     "2011-01-03",
+     "2026-03-07"
+    ]
+   },
+   {
+    "name": "SUTTON MILLS 0.1 ENE",
+    "sid": "US1NHMR0063 6",
+    "elev": 227,
+    "d": 10,
+    "range": [
+     "2019-05-14",
+     "2026-12-14"
+    ]
+   }
+  ]
+ }
+}
