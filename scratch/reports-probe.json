@@ -1,0 +1,516 @@
+{
+ "out": [
+  {
+   "id": "vail",
+   "url": "https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 200,
+   "finalUrl": "https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "bytes": 461368,
+   "textHasSnow": true,
+   "textSample": "n see exactly what&rsquo;s waiting on the mountain: overnight snowfall, current base depth at Mid-Vail, which lifts are spinning, and how many of our 195+ trails are open and groomed. Check the daily snow repor",
+   "apiRefs": [
+    "https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyAxXNkJbAcHYKS75JSUtvcexCN7MquvXW8",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "FR.snowReportSettings = {",
+    "FR.snowReportData = {",
+    "FR.snowReportContext = {",
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "breckenridge",
+   "url": "https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 200,
+   "finalUrl": "https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "bytes": 416280,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyDG4BbdyEiAHxp4nXQhIGPueTemWIEvt5Y",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "FR.snowReportSettings = {",
+    "FR.snowReportData = {",
+    "FR.snowReportContext = {",
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "park-city",
+   "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 200,
+   "finalUrl": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx",
+   "bytes": 478270,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyDEIJJ52pudOry-kTtUUL_IeGtig4ilauo",
+    "https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "FR.snowReportSettings = {",
+    "FR.snowReportData = {",
+    "FR.snowReportContext = {",
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "crested-butte",
+   "url": "https://www.skicb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 404,
+   "finalUrl": "https://www.skicb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "bytes": 350150,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.skicb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyCAW62SUKoAGGRzQDPH2f75bxb0ZfWUMCg",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "kirkwood",
+   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 200,
+   "finalUrl": "https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "bytes": 416300,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyDEIJJ52pudOry-kTtUUL_IeGtig4ilauo",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "FR.snowReportSettings = {",
+    "FR.snowReportData = {",
+    "FR.snowReportContext = {",
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "stevens-pass",
+   "url": "https://www.stevenspass.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "status": 404,
+   "finalUrl": "https://www.stevenspass.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "bytes": 325619,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.stevenspass.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    "https://ddo.vailresorts.com/api/orchestrators/DDO-In-Orchestrator",
+    "https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyCd9Fzfqi96LsmLc5zp6AbD0cK6a7EIXE4",
+    "https://digital.snow.com/api/"
+   ],
+   "jsVars": [
+    "window.global.analytics.snowRequestCoordinates = {"
+   ],
+   "blocked": false
+  },
+  {
+   "id": "steamboat",
+   "url": "https://www.steamboat.com/the-mountain/mountain-report",
+   "status": 200,
+   "finalUrl": "https://www.steamboat.com/the-mountain/mountain-report",
+   "bytes": 75037,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://amc-p-001.sitecorecontenthub.cloud/api/public/content/65c7412386ba41e1ac0b603f4a5299d8?v=d1a1968b",
+    "https://amc-p-001.sitecorecontenthub.cloud:443/api/public/content/65c7412386ba41e1ac0b603f4a5299d8?v=d1a1968b&amp;t=w1024",
+    "https://amc-p-001.sitecorecontenthub.cloud/api/public/content/f8a54a0ff2ac4ec782a5857f8eaa2436?v=ed93dcda",
+    "https://v4.mtnfeed.com/",
+    "https://v4.mtnfeed.com/static/js/main.js",
+    "https://v4.mtnfeed.com/static/css/main.css"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "winter-park",
+   "url": "https://www.winterparkresort.com/the-mountain/mountain-report",
+   "status": 200,
+   "finalUrl": "https://www.winterparkresort.com/the-mountain/mountain-report",
+   "bytes": 70843,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://v4.mtnfeed.com/",
+    "https://v4.mtnfeed.com/static/js/main.js",
+    "https://v4.mtnfeed.com/static/css/main.css"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "palisades",
+   "url": "https://www.palisadestahoe.com/mountain-information/snow-and-weather-report",
+   "status": 404,
+   "finalUrl": "https://www.palisadestahoe.com/mountain-information/snow-and-weather-report",
+   "bytes": 73895,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "mammoth",
+   "url": "https://www.mammothmountain.com/mountain-information/mountain-report",
+   "status": 404,
+   "finalUrl": "https://www.mammothmountain.com/mountain-information/mountain-report",
+   "bytes": 279095,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.mtnpowder.com/feed?resortId=60",
+    "https://www.mtnpowder.com/feed?resortId=90",
+    "https://l34cmzawn2.execute-api.us-east-2.amazonaws.com/v1/Web_Forms_Payload?resort=mammoth_footer"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "big-bear",
+   "url": "https://www.bigbearmountainresort.com/mountain-information/mountain-report",
+   "status": 404,
+   "finalUrl": "https://www.bigbearmountainresort.com/mountain-information/mountain-report",
+   "bytes": 99309,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "crystal",
+   "url": "https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams",
+   "status": 200,
+   "finalUrl": "https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams",
+   "bytes": 78452,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "http://alerts.quicktrax.com/feed?resortId=80&format=json",
+    "https://v4.mtnfeed.com/",
+    "https://v4.mtnfeed.com/static/js/main.js",
+    "https://v4.mtnfeed.com/static/css/main.css"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "solitude",
+   "url": "https://www.solitudemountain.com/mountain-and-village/mountain-report",
+   "status": 404,
+   "finalUrl": "https://www.solitudemountain.com/mountain-and-village/mountain-report",
+   "bytes": 76403,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://amc-p-001.sitecorecontenthub.cloud/api/public/content/8302d31804a144c5a89301bd51adb733?v=abb7fc7b"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "schweitzer",
+   "url": "https://www.schweitzer.com/the-mountain/mountain-report/",
+   "status": 404,
+   "finalUrl": "https://www.schweitzer.com/the-mountain/mountain-report",
+   "bytes": 75872,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "snowbird",
+   "url": "https://www.snowbird.com/mountain-report/",
+   "status": 200,
+   "finalUrl": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
+   "bytes": 508716,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
+    "https://www.google.com/recaptcha/api.js?render=6LcVCz0uAAAAANOEEbjawtAvwCyFEyIj9idYLtzf",
+    "https://api.snowbird.com/api/v1/dor/agent-friendly/snow-reports",
+    "https://api.snowbird.com/api/v1/dor/agent-friendly/snow-reports</a>"
+   ],
+   "jsVars": [],
+   "blocked": true
+  },
+  {
+   "id": "alta",
+   "url": "https://www.alta.com/conditions/daily-mountain-report/snow-report",
+   "status": 200,
+   "finalUrl": "https://www.alta.com/weather",
+   "bytes": 185923,
+   "textHasSnow": true,
+   "textSample": "",
+   "apiRefs": [
+    "https://bots.getskitickets.com/api"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "arapahoe-basin",
+   "url": "https://www.arapahoebasin.com/snow-report/",
+   "status": 200,
+   "finalUrl": "https://www.arapahoebasin.com/snow-report/",
+   "bytes": 223807,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.arapahoebasin.com/snow-report/",
+    "https://v4.mtnfeed.com/",
+    "https://v4.mtnfeed.com/static/js/main.js",
+    "https://v4.mtnfeed.com/static/css/main.css"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "telluride",
+   "url": "https://tellurideskiresort.com/snow-report/",
+   "status": 200,
+   "finalUrl": "https://tellurideskiresort.com/snow-report/",
+   "bytes": 302492,
+   "textHasSnow": true,
+   "textSample": "pdated: December 13, 2026 at 10:23pm&nbsp; Click to refresh Snow Report 0\" last 24 hr Details Lifts Status 2 /17 lifts open Details Trail Status 15 /149 trails open Details Snow depth 29\" Season total 80\" ",
+   "apiRefs": [
+    "https://tellurideskiresort.com/snow-report/",
+    "https://tellurideskiresort.com/feed/",
+    "https://tellurideskiresort.com/comments/feed/",
+    "https://tellurideskiresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftellurideskiresort.com%2Fsnow-report%2F",
+    "https://tellurideskiresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftellurideskiresort.com%2Fsnow-report%2F&#038;format=xml",
+    "https://api.w.org/",
+    "https://opensnow.com/dailysnow/telluride/post/45598?utm_source=telluride-ski-resort&#038;utm_medium=external-api&#038;utm_campaign=2026-2027",
+    "https://tellurideskiresort.com/wp-content/plugins/telluride-snow-report/dist/js/shortcode.js?ver=20220608.0952"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "loveland",
+   "url": "https://skiloveland.com/snow-report/",
+   "status": 200,
+   "finalUrl": "https://skiloveland.com/snow-report/",
+   "bytes": 146742,
+   "textHasSnow": true,
+   "textSample": "veland Snow Report | Loveland Ski Area Web Cams Snow Report &amp; Forecast Time 24hr 48hr 72hr Total 6:00 0\" 2.5\" 2.5\" 31.5\" THE MOUNTAIN CONDITIONS SNOW REPORT &#038; WEATHER TRAIL &#038; LIFT REPORT TER",
+   "apiRefs": [
+    "https://skiloveland.com/snow-report/",
+    "https://skiloveland.com/wp-content/uploads/2024/01/Toyota-Loveland-snow-report-2024.jpg",
+    "https://skiloveland.com/feed/",
+    "https://skiloveland.com/comments/feed/",
+    "https://skiloveland.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskiloveland.com%2Fsnow-report%2F",
+    "https://skiloveland.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskiloveland.com%2Fsnow-report%2F&#038;format=xml",
+    "https://api.w.org/",
+    "https://skiloveland.com/wp-content/uploads/2024/08/Snow-Report-hero.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/08/Snow-Report-hero-300x113.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/08/Snow-Report-hero-1030x386.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/08/Snow-Report-hero-768x288.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/08/Snow-Report-hero-705x264.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/01/Toyota-Loveland-snow-report-2024-300x86.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/01/Toyota-Loveland-snow-report-2024-1030x296.jpg",
+    "https://skiloveland.com/wp-content/uploads/2024/01/Toyota-Loveland-snow-report-2024-768x221.jpg"
+   ],
+   "jsVars": [],
+   "blocked": true
+  },
+  {
+   "id": "jackson-hole",
+   "url": "https://www.jacksonhole.com/conditions",
+   "status": 404,
+   "finalUrl": "https://www.jacksonhole.com/conditions",
+   "bytes": 10206,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [
+    "https://www.jacksonhole.com/terms-and-conditions",
+    "https://bots.getskitickets.com/api"
+   ],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "big-sky",
+   "url": "https://www.bigskyresort.com/the-mountain/mountain-report",
+   "status": 404,
+   "finalUrl": "https://www.bigskyresort.com/the-mountain/mountain-report",
+   "bytes": 719413,
+   "textHasSnow": false,
+   "textSample": "",
+   "apiRefs": [],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "mt-bachelor",
+   "url": "https://www.mtbachelor.com/conditions-report/",
+   "status": 200,
+   "finalUrl": "https://www.mtbachelor.com/the-mountain/mountain-report/",
+   "bytes": 565529,
+   "textHasSnow": true,
+   "textSample": "own-formatted data for all configured sensors. &nbsp; VIEW WEATHER GRAPHIC VIEW 24 HOUR WEATHER TABLE &nbsp; MOUNTAIN SAFETY&nbsp; TREE WELL SAFETY LEARN MORE SKIER RESPONSIBILITY &amp; COLLISION AWARENESS L",
+   "apiRefs": [
+    "https://www.google.com/recaptcha/api.js?render=6LcVCz0uAAAAANOEEbjawtAvwCyFEyIj9idYLtzf",
+    "https://api.mtbachelor.com/api/v1/dor/agent-friendly/snow-reports",
+    "https://api.mtbachelor.com/api/v1/dor/agent-friendly/snow-reports</a>",
+    "https://api.mtbachelor.com/api/v1/cams/mtn/12",
+    "https://api.mtbachelor.com/api/v1/cams/mtn/14",
+    "https://api.mtbachelor.com/api/v1/dor/agent-friendly/sensors",
+    "https://api.mtbachelor.com/api/v1/cams/mtn/weather-server-image"
+   ],
+   "jsVars": [],
+   "blocked": true
+  },
+  {
+   "id": "snowbasin",
+   "url": "https://www.snowbasin.com/the-mountain/mountain-report/",
+   "status": 200,
+   "finalUrl": "https://www.snowbasin.com/the-mountain/mountain-report/",
+   "bytes": 694704,
+   "textHasSnow": true,
+   "textSample": "mmendation AMP Aurora Green Chrome (Ambit) Snowfall 1&#8221; Overnight 7&#8221; 24 hours 15&#8221; 7 days 36&#8221; Base 71&#8221; Season Last Updated: Dec 13 5:01 AM MT Current 10&#176;F Cloudy with Moderate",
+   "apiRefs": [],
+   "jsVars": [],
+   "blocked": false
+  },
+  {
+   "id": "sun-valley",
+   "url": "https://www.sunvalley.com/mountain-report",
+   "status": 200,
+   "finalUrl": "https://www.sunvalley.com/the-mountain/mountain-report",
+   "bytes": 924012,
+   "textHasSnow": true,
+   "textSample": "High 19&#176;F Low 0&#176;F Wind 14 mph NW Snowfall 0&#8221; Overnight 0&#8221; 24 hours 1&#8221; 7 days 28&#8221; Base 41&#8221; Season Last Updated: Dec 13, 5:01 AM MT Current Dollar 25&#176;F Mostly Cloudy",
+   "apiRefs": [],
+   "jsVars": [],
+   "blocked": false
+  }
+ ],
+ "robots": {
+  "www.vail.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.vail.com/sitemap.xml\n"
+  },
+  "www.breckenridge.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.breckenridge.com/sitemap.xml\n"
+  },
+  "www.parkcitymountain.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.parkcitymountain.com/sitemap.xml\n"
+  },
+  "www.skicb.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.skicb.com/sitemap.xml\n"
+  },
+  "www.kirkwood.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.kirkwood.com/sitemap.xml\n"
+  },
+  "www.stevenspass.com": {
+   "status": 200,
+   "text": "User-agent: *\nAllow: /\n\n# Error / utility pages\nDisallow: /404\nDisallow: /500\n\n# Cart / checkout\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /cart/\n\n# Account / authentication\nDisallow: /account/\n\n# Internal search results\nDisallow: /search/search-results$\nDisallow: /search/search-results/\nDisallow: /search/search-results?\n\n# Utility footer content\nDisallow: /footer/alert\n\nSitemap: https://www.stevenspass.com/sitemap.xml\n"
+  },
+  "www.steamboat.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.steamboat.com/sitemap.xml\r\n"
+  },
+  "www.winterparkresort.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.winterparkresort.com/sitemap.xml"
+  },
+  "www.palisadestahoe.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.palisadestahoe.com/sitemap.xml"
+  },
+  "www.mammothmountain.com": {
+   "status": 200,
+   "text": "User-agent: *\nDisallow: /about/contractor-access\nDisallow: /about/jobs/mmsa-eh-application\nDisallow: /about/jobs/mmsa-eh-application/housing-deposit\nDisallow: /b2b-survey\nDisallow: /cart\nDisallow: /costco-winter2627\nDisallow: /discover-mammoth/camps-teams/multi-day-clinics/high-performance-camps\nDisallow: /discover-mammoth/mammoth-blog/2026-policy-updates\nDisallow: /discover-mammoth/mammoth-blog/50-years-race\nDisallow: /discover-mammoth/mammoth-blog/access-mam\nDisallow: /discover-mammoth/mammoth-blog/all-lodging\nDisallow: /discover-mammoth/mammoth-blog/beanie\nDisallow: /discover-mammoth/mammoth-blog/bear-aware\nDisallow: /discover-mammoth/mammoth-blog/bike-park-addition\nDisallow: /discover-mammoth/mammoth-blog/broadway\nDisallow: /discover-mammoth/mammoth-blog/california-road-trip\nDisallow: /discover-mammoth/mammoth-blog/canyon-mural\nDisallow: /discover-mammoth/mammoth-blog/chains\nDisallow: /discover-mammoth/mammoth-blog/dave\nDisallow: /discover-mammoth/mammoth-blog/dog-guide\nDisallow: /discover-mammoth/mammoth-blog/fall\nDisallow: /discover-mammoth/mammoth-blog/giving-tues\nDisallow: /discover-mammoth/mammoth-blog/holiday\nDisallow: /discover-mammoth/mammoth-blog/holiday-gift\nDisallow: /discover-mammoth/mammoth-blog/holidays\nDisallow: /discover-mammoth/mammoth-blog/iconic-jumps\nDisallow: /discover-mammoth/mammoth-blog/insiders-on-hill-dining\nDisallow: /discover-mammoth/mammoth-blog/kid-summer-activities\nDisallow: /discover-mammoth/mammoth-blog/kid-winter-activities\nDisallow: /discover-mammoth/mammoth-blog/kids-ski-snowboard-programs\nDisallow: /discover-mammoth/mammoth-blog/landmark\nDisallow: /discover-mammoth/mammoth-blog/life-at-11k\nDisallow: /discover-mammoth/mammoth-blog/most-snowfall\nDisallow: /discover-mammoth/mammoth-blog/mtns-of-the-moon\nDisallow: /discover-mammoth/mammoth-blog/night-of-lights-tips-and-tricks\nDisallow: /discover-mammoth/mammoth-blog/oktuberfest\nDisallow: /discover-mammoth/mammoth-blog/operations-dec-26\nDisallow: /discover-mammoth/mammoth-blog/operations-feb-14\nDisallow: /discover-mammoth/mammoth-blog/operations-march-25\nDisallow: /discover-mammoth/mammoth-blog/pond-skim\nDisallow: /discover-mammoth/mammoth-blog/remote-avalanche\nDisallow: /discover-mammoth/mammoth-blog/ride-smart\nDisallow: /discover-mammoth/mammoth-blog/ripping-50\nDisallow: /discover-mammoth/mammoth-blog/scenics\nDisallow: /discover-mammoth/mammoth-blog/second-szn\nDisallow: /discover-mammoth/mammoth-blog/shift-summer\nDisallow: /discover-mammoth/mammoth-blog/silence-is-golden-txc\nDisallow: /discover-mammoth/mammoth-blog/snowsat\nDisallow: /discover-mammoth/mammoth-blog/spark\nDisallow: /discover-mammoth/mammoth-blog/spring\nDisallow: /discover-mammoth/mammoth-blog/spring-pro-training\nDisallow: /discover-mammoth/mammoth-blog/summer\nDisallow: /discover-mammoth/mammoth-blog/summer-drives\nDisallow: /discover-mammoth/mammoth-blog/summer-was\nDisallow: /discover-mammoth/mammoth-blog/sustainability\nDisallow: /discover-mammoth/mammoth-blog/thing-to-do-winter\nDisallow: /discov"
+  },
+  "www.bigbearmountainresort.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.bigbearmountainresort.com/sitemap.xml"
+  },
+  "www.crystalmountainresort.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.crystalmountainresort.com/sitemap.xml"
+  },
+  "www.solitudemountain.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nDisallow: /public/Shared/images/placeholder.png\r\nSitemap: https://www.solitudemountain.com/sitemap.xml"
+  },
+  "www.schweitzer.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /sitecore\r\nSitemap: https://www.schweitzer.com/sitemap.xml"
+  },
+  "www.snowbird.com": {
+   "status": 200,
+   "text": "User-agent: *\nDisallow:\n\nUser-agent: Caliperbot/1.0\nAllow: /\nSitemap: https://www.snowbird.com/sitemap-index.xml\nHost: https://www.snowbird.com\n"
+  },
+  "www.alta.com": {
+   "status": 200,
+   "text": "User-agent: *\nDisallow: /api/\nDisallow: /sumo/\nDisallow: /banzai/\n"
+  },
+  "www.arapahoebasin.com": {
+   "status": 200,
+   "text": "# here be robots\r\nUser-agent: *\r\nDisallow: \r\nSitemap: https://www.arapahoebasin.com/sitemap.xml"
+  },
+  "tellurideskiresort.com": {
+   "status": 200,
+   "text": "Crawl-delay: 10\nUser-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\n# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://tellurideskiresort.com/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK"
+  },
+  "skiloveland.com": {
+   "status": 200,
+   "text": "User-Agent: *\nDisallow:\n"
+  },
+  "www.jacksonhole.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /email/\r\nDisallow: /email-signup-footer\r\nDisallow: /employee\r\nDisallow: /adp-portal\r\nDisallow: /contact-summary\r\nDisallow: /cms-links\r\nDisallow: /email\r\nDisallow: /employee\r\nDisallow: /footer\r\nDisallow: /header\r\nDisallow: /navigation-crawl\r\nDisallow: /seo/blogs\r\nDisallow: /thank-you\r\n\r\nSitemap: https://www.jacksonhole.com/sitemap.xml\r\n\r\n"
+  },
+  "www.bigskyresort.com": {
+   "status": 200,
+   "text": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\nUser-Agent: *\n\nSitemap: https://www.bigskyresort.com/sitemap.xml\n"
+  },
+  "www.mtbachelor.com": {
+   "status": 200,
+   "text": "User-agent: *\nDisallow:\n\nUser-agent: Caliperbot/1.0\nAllow: /\nSitemap: https://www.mtbachelor.com/sitemap-index.xml\nHost: https://www.mtbachelor.com\n"
+  },
+  "www.snowbasin.com": {
+   "err": "fetch failed"
+  },
+  "www.sunvalley.com": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /cmsctx/\r\nDisallow: /Settings/\r\nDisallow: /?URL=*"
+  }
+ }
+}
