@@ -674,7 +674,15 @@ function renderSnowSummary() {
         <p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 5 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>
       </details>`;
   $('snowSummary').querySelector('.sum-help').addEventListener('toggle', (e) => { state.helpOpen = e.target.open; });
-  $('snowSummary').querySelectorAll('button.col, button.gl-best').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
+  $('snowSummary').querySelectorAll('button.col').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
+  // The Best day tile opens that day's details on the Daily tab.
+  $('snowSummary').querySelector('button.gl-best')?.addEventListener('click', (e) => {
+    const date = e.currentTarget.dataset.date;
+    state.tab = 'daily';
+    store.set('tab', 'daily');
+    applyTab();
+    selectDay(date, true);
+  });
   // On narrow screens the strip scrolls sideways; start at the forecast (past days are a swipe left).
   const wrap = $('snowSummary').querySelector('.strip-wrap');
   wrap.addEventListener('scroll', () => {
