@@ -2042,11 +2042,14 @@ state.planMore = false; // top 10 instead of top 5
 const viewerToday = () => new Date().toLocaleDateString('en-CA');
 
 // Days to choose from: today (mornings only, while it's still worth going) through 6 days out.
+// Dates come from all mountains together: a mountain whose forecast failed keeps its older days,
+// so no single entry is trusted to cover the whole week.
 function planDays() {
-  const first = Object.values(state.upcoming?.resorts || {}).find((e) => e.days?.length);
-  if (!first) return [];
-  const today = viewerToday();
-  return first.days.map((x) => x.date).filter((dt) => dt > today || (dt === today && new Date().getHours() < 12));
+  const dates = new Set();
+  for (const e of Object.values(state.upcoming?.resorts || {})) for (const x of e.days || []) dates.add(x.date);
+  const today = viewerToday(), last = addDays(today, 6);
+  const out = [...dates].sort().filter((dt) => dt <= last && (dt > today || (dt === today && new Date().getHours() < 12)));
+  return out.slice(-6); // six tiles fit one row on a phone; the coming Saturday always stays in
 }
 
 // Default: tomorrow on a Friday or Saturday, otherwise the coming Saturday.
