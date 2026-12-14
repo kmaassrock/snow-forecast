@@ -1,0 +1,1209 @@
+{
+ "report": [
+  "Alyeska: Mt. Alyeska 0.4km 457m | Turnagain Pass 20.8km 567m | Indian Pass 24.4km 732m",
+  "Taos: Taos Powderhorn 0.6km 3359m | Taos Pueblo 9.2km 3350m | Red River Pass #2 16.7km 2999m | Palo 21.7km 2844m",
+  "Sun Peaks 1168204 SUN PEAKS MOUNTAIN 1847.40m: snow-on-ground days by season {\"2025\":120,\"2026\":60} last 2026-04-04",
+  "Sun Peaks 116Q20D SUN PEAKS LOWER 1310.60m: snow-on-ground days by season {\"2025\":115,\"2026\":54} last 2026-04-04",
+  "Sun Peaks 116QK0M SUN PEAKS UPPER 2055.00m: snow-on-ground days by season {\"2025\":113,\"2026\":61} last 2026-04-06",
+  "SilverStar 1128584 VERNON SILVER STAR LODGE 1585.60m: snow-on-ground days by season {\"2024\":321,\"2025\":299,\"2026\":341,\"2027\":71} last 2026-12-12",
+  "Nakiska 305MGFF NAKISKA RIDGETOP 2543.00m: snow-on-ground days by season {} last undefined",
+  "Mt. Rose: Mt Rose Ski Area 1.1km 2685m | Big Meadow 15.7km 2512m | Marlette Lake 17.5km 2396m",
+  "Arizona Snowbowl: Snowslide Canyon 4.5km 2963m",
+  "Ski Santa Fe: Santa Fe 2.3km 3499m | Wesner Springs 22.4km 3386m",
+  "Ski Apache: Sierra Blanca 1.5km 3124m",
+  "Diamond Peak: Little Valley 3.4km 1981m | Mt Rose Ski Area 7.1km 2685m | Marlette Lake 10.1km 2396m | Big Meadow 22.5km 2512m",
+  "Red River: Red River Pass #2 6.0km 2999m | Shuree 17.9km 3069m",
+  "Angel Fire: Palo 7.9km 2844m | Tolby 11.4km 3112m | Taos Pueblo 20.3km 3350m"
+ ],
+ "resorts": [
+  {
+   "id": "alyeska",
+   "name": "Alyeska",
+   "region": "Anchorage, AK",
+   "state": "AK",
+   "lat": 60.9617,
+   "lon": -149.0863,
+   "base": [
+    60.9601,
+    -149.1115
+   ],
+   "tz": "America/Anchorage",
+   "website": "https://www.alyeskaresort.com/",
+   "skimapIds": [
+    552
+   ],
+   "elevations": {
+    "base": 80,
+    "mid": 459,
+    "summit": 838
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "1103:AK:SNTL",
+     "name": "Mt. Alyeska",
+     "lat": 60.9584,
+     "lon": -149.0886,
+     "elev": 457
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "954:AK:SNTL",
+     "name": "Turnagain Pass",
+     "lat": 60.7804,
+     "lon": -149.1832,
+     "elev": 567
+    },
+    {
+     "source": "snotel",
+     "id": "946:AK:SNTL",
+     "name": "Indian Pass",
+     "lat": 61.0658,
+     "lon": -149.4854,
+     "elev": 732
+    }
+   ]
+  },
+  {
+   "id": "taos",
+   "name": "Taos",
+   "region": "Taos Ski Valley, NM",
+   "state": "NM",
+   "lat": 36.5779,
+   "lon": -105.4511,
+   "base": [
+    36.5959,
+    -105.4534
+   ],
+   "tz": "America/Denver",
+   "website": "https://www.skitaos.com/",
+   "skimapIds": [
+    338
+   ],
+   "elevations": {
+    "base": 2850,
+    "mid": 3322,
+    "summit": 3794
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "1168:NM:SNTL",
+     "name": "Taos Powderhorn",
+     "lat": 36.582,
+     "lon": -105.4562,
+     "elev": 3359
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "1307:NM:SNTL",
+     "name": "Taos Pueblo",
+     "lat": 36.541,
+     "lon": -105.3594,
+     "elev": 3350
+    },
+    {
+     "source": "snotel",
+     "id": "715:NM:SNTL",
+     "name": "Red River Pass #2",
+     "lat": 36.6994,
+     "lon": -105.3414,
+     "elev": 2999
+    },
+    {
+     "source": "snotel",
+     "id": "1170:NM:SNTL",
+     "name": "Palo",
+     "lat": 36.4087,
+     "lon": -105.3304,
+     "elev": 2844
+    }
+   ]
+  },
+  {
+   "id": "sun-peaks",
+   "name": "Sun Peaks",
+   "region": "Sun Peaks Mountain Resort, BC",
+   "state": "BC",
+   "lat": 50.8871,
+   "lon": -119.8927,
+   "base": [
+    50.8846,
+    -119.8873
+   ],
+   "tz": "America/Vancouver",
+   "website": "https://www.sunpeaksresort.com/",
+   "skimapIds": [
+    36
+   ],
+   "elevations": {
+    "base": 1200,
+    "mid": 1644,
+    "summit": 2087
+   },
+   "stations": [
+    {
+     "source": "eccc",
+     "id": "1168204",
+     "name": "Sun Peaks Mountain",
+     "lat": 50.903,
+     "lon": -119.9113,
+     "elev": 1847
+    }
+   ],
+   "alts": [
+    {
+     "source": "eccc",
+     "id": "116Q20D",
+     "name": "Sun Peaks Lower",
+     "lat": 50.8871,
+     "lon": -119.8831,
+     "elev": 1311
+    },
+    {
+     "source": "eccc",
+     "id": "116QK0M",
+     "name": "Sun Peaks Upper",
+     "lat": 50.9021,
+     "lon": -119.9183,
+     "elev": 2055
+    }
+   ]
+  },
+  {
+   "id": "silverstar",
+   "name": "SilverStar",
+   "region": "British Columbia",
+   "state": "BC",
+   "lat": 50.3655,
+   "lon": -119.0519,
+   "base": [
+    50.3545,
+    -119.0418
+   ],
+   "tz": "America/Vancouver",
+   "website": "https://www.skisilverstar.com/",
+   "skimapIds": [
+    44
+   ],
+   "elevations": {
+    "base": 1146,
+    "mid": 1516,
+    "summit": 1886
+   },
+   "stations": [
+    {
+     "source": "eccc",
+     "id": "1128584",
+     "name": "Vernon Silver Star Lodge",
+     "lat": 50.359,
+     "lon": -119.0562,
+     "elev": 1586
+    }
+   ]
+  },
+  {
+   "id": "nakiska",
+   "name": "Nakiska",
+   "region": "Alberta",
+   "state": "AB",
+   "lat": 50.9475,
+   "lon": -115.1689,
+   "base": [
+    50.9424,
+    -115.153
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.skinakiska.com",
+   "skimapIds": [
+    9
+   ],
+   "elevations": {
+    "base": 1500,
+    "mid": 1883,
+    "summit": 2266
+   },
+   "stations": []
+  },
+  {
+   "id": "mt-rose",
+   "name": "Mt. Rose",
+   "region": "Nevada",
+   "state": "NV",
+   "lat": 39.3208,
+   "lon": -119.8844,
+   "base": [
+    39.328,
+    -119.8846
+   ],
+   "tz": "America/Los_Angeles",
+   "website": "https://skirose.com/",
+   "skimapIds": [
+    358
+   ],
+   "elevations": {
+    "base": 2419,
+    "mid": 2668,
+    "summit": 2916
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "652:NV:SNTL",
+     "name": "Mt Rose Ski Area",
+     "lat": 39.3157,
+     "lon": -119.8947,
+     "elev": 2685
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "340:NV:SNTL",
+     "name": "Big Meadow",
+     "lat": 39.455,
+     "lon": -119.9422,
+     "elev": 2512
+    },
+    {
+     "source": "snotel",
+     "id": "615:NV:SNTL",
+     "name": "Marlette Lake",
+     "lat": 39.164,
+     "lon": -119.8967,
+     "elev": 2396
+    }
+   ]
+  },
+  {
+   "id": "arizona-snowbowl",
+   "name": "Arizona Snowbowl",
+   "region": "Arizona",
+   "state": "AZ",
+   "lat": 35.3292,
+   "lon": -111.698,
+   "base": [
+    35.3319,
+    -111.7105
+   ],
+   "tz": "America/Phoenix",
+   "website": "http://www.arizonasnowbowl.com/",
+   "skimapIds": [
+    548
+   ],
+   "elevations": {
+    "base": 2791,
+    "mid": 3151,
+    "summit": 3510
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "927:AZ:SNTL",
+     "name": "Snowslide Canyon",
+     "lat": 35.3418,
+     "lon": -111.6508,
+     "elev": 2963
+    }
+   ]
+  },
+  {
+   "id": "ski-santa-fe",
+   "name": "Ski Santa Fe",
+   "region": "New Mexico",
+   "state": "NM",
+   "lat": 35.7918,
+   "lon": -105.7906,
+   "base": [
+    35.7953,
+    -105.8002
+   ],
+   "tz": "America/Denver",
+   "website": "https://www.skisantafe.com/",
+   "skimapIds": [
+    335
+   ],
+   "elevations": {
+    "base": 3151,
+    "mid": 3418,
+    "summit": 3686
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "922:NM:SNTL",
+     "name": "Santa Fe",
+     "lat": 35.7715,
+     "lon": -105.7849,
+     "elev": 3499
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "854:NM:SNTL",
+     "name": "Wesner Springs",
+     "lat": 35.7758,
+     "lon": -105.5434,
+     "elev": 3386
+    }
+   ]
+  },
+  {
+   "id": "ski-apache",
+   "name": "Ski Apache",
+   "region": "New Mexico",
+   "state": "NM",
+   "lat": 33.3943,
+   "lon": -105.8012,
+   "base": [
+    33.397,
+    -105.7883
+   ],
+   "tz": "America/Denver",
+   "website": "https://www.skiapache.com/",
+   "skimapIds": [
+    334
+   ],
+   "elevations": {
+    "base": 2943,
+    "mid": 3217,
+    "summit": 3490
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "1034:NM:SNTL",
+     "name": "Sierra Blanca",
+     "lat": 33.4068,
+     "lon": -105.7947,
+     "elev": 3124
+    }
+   ]
+  },
+  {
+   "id": "diamond-peak",
+   "name": "Diamond Peak",
+   "region": "Incline Village, NV",
+   "state": "NV",
+   "lat": 39.2536,
+   "lon": -119.9161,
+   "base": [
+    39.2536,
+    -119.9206
+   ],
+   "tz": "America/Los_Angeles",
+   "website": "https://www.diamondpeak.com/",
+   "skimapIds": [
+    359
+   ],
+   "elevations": {
+    "base": 2052,
+    "mid": 2325,
+    "summit": 2598
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "1242:NV:SNTL",
+     "name": "Little Valley",
+     "lat": 39.2526,
+     "lon": -119.8771,
+     "elev": 1981
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "652:NV:SNTL",
+     "name": "Mt Rose Ski Area",
+     "lat": 39.3157,
+     "lon": -119.8947,
+     "elev": 2685
+    },
+    {
+     "source": "snotel",
+     "id": "615:NV:SNTL",
+     "name": "Marlette Lake",
+     "lat": 39.164,
+     "lon": -119.8967,
+     "elev": 2396
+    },
+    {
+     "source": "snotel",
+     "id": "340:NV:SNTL",
+     "name": "Big Meadow",
+     "lat": 39.455,
+     "lon": -119.9422,
+     "elev": 2512
+    }
+   ]
+  },
+  {
+   "id": "red-river",
+   "name": "Red River",
+   "region": "Red River, NM",
+   "state": "NM",
+   "lat": 36.7008,
+   "lon": -105.4087,
+   "base": [
+    36.7088,
+    -105.4098
+   ],
+   "tz": "America/Denver",
+   "website": "https://www.redriverskiarea.com/",
+   "skimapIds": [
+    333
+   ],
+   "elevations": {
+    "base": 2635,
+    "mid": 2883,
+    "summit": 3132
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "715:NM:SNTL",
+     "name": "Red River Pass #2",
+     "lat": 36.6994,
+     "lon": -105.3414,
+     "elev": 2999
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "1169:NM:SNTL",
+     "name": "Shuree",
+     "lat": 36.7877,
+     "lon": -105.2392,
+     "elev": 3069
+    }
+   ]
+  },
+  {
+   "id": "angel-fire",
+   "name": "Angel Fire",
+   "region": "Angel Fire, NM",
+   "state": "NM",
+   "lat": 36.3817,
+   "lon": -105.249,
+   "base": [
+    36.3868,
+    -105.2731
+   ],
+   "tz": "America/Denver",
+   "website": "https://www.angelfireresort.com/",
+   "skimapIds": [
+    331
+   ],
+   "elevations": {
+    "base": 2617,
+    "mid": 2937,
+    "summit": 3256
+   },
+   "stations": [
+    {
+     "source": "snotel",
+     "id": "1170:NM:SNTL",
+     "name": "Palo",
+     "lat": 36.4087,
+     "lon": -105.3304,
+     "elev": 2844
+    }
+   ],
+   "alts": [
+    {
+     "source": "snotel",
+     "id": "934:NM:SNTL",
+     "name": "Tolby",
+     "lat": 36.475,
+     "lon": -105.1953,
+     "elev": 3112
+    },
+    {
+     "source": "snotel",
+     "id": "1307:NM:SNTL",
+     "name": "Taos Pueblo",
+     "lat": 36.541,
+     "lon": -105.3594,
+     "elev": 3350
+    }
+   ]
+  },
+  {
+   "id": "revelstoke",
+   "name": "Revelstoke",
+   "region": "Revelstoke, BC",
+   "state": "BC",
+   "lat": 50.963,
+   "lon": -118.1195,
+   "base": [
+    50.9583,
+    -118.1632
+   ],
+   "tz": "America/Vancouver",
+   "website": "https://www.revelstokemountainresort.com/",
+   "skimapIds": [
+    32
+   ],
+   "elevations": {
+    "base": 514,
+    "mid": 1369,
+    "summit": 2224
+   },
+   "stations": []
+  },
+  {
+   "id": "red-mountain",
+   "name": "RED Mountain",
+   "region": "Rossland, BC",
+   "state": "BC",
+   "lat": 49.1062,
+   "lon": -117.8408,
+   "base": [
+    49.1018,
+    -117.8189
+   ],
+   "tz": "America/Vancouver",
+   "website": "https://www.redresort.com/",
+   "skimapIds": [
+    41
+   ],
+   "elevations": {
+    "base": 1155,
+    "mid": 1596,
+    "summit": 2037
+   },
+   "stations": []
+  },
+  {
+   "id": "cypress-mountain",
+   "name": "Cypress Mountain",
+   "region": "West Vancouver, BC",
+   "state": "BC",
+   "lat": 49.3892,
+   "lon": -123.1893,
+   "base": [
+    49.3962,
+    -123.2037
+   ],
+   "tz": "America/Vancouver",
+   "website": "https://cypressmountain.com/",
+   "skimapIds": [
+    50
+   ],
+   "elevations": {
+    "base": 824,
+    "mid": 1125,
+    "summit": 1426
+   },
+   "stations": []
+  },
+  {
+   "id": "panorama",
+   "name": "Panorama",
+   "region": "British Columbia",
+   "state": "BC",
+   "lat": 50.4456,
+   "lon": -116.2237,
+   "base": [
+    50.4587,
+    -116.2399
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.panoramaresort.com",
+   "skimapIds": [
+    16890,
+    46
+   ],
+   "elevations": {
+    "base": 1152,
+    "mid": 1760,
+    "summit": 2368
+   },
+   "stations": []
+  },
+  {
+   "id": "sunshine-village",
+   "name": "Sunshine Village",
+   "region": "Alberta",
+   "state": "AB",
+   "lat": 51.0891,
+   "lon": -115.7646,
+   "base": [
+    51.115,
+    -115.7636
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.skibanff.com",
+   "skimapIds": [
+    10
+   ],
+   "elevations": {
+    "base": 1661,
+    "mid": 2174,
+    "summit": 2686
+   },
+   "stations": []
+  },
+  {
+   "id": "lake-louise",
+   "name": "Lake Louise",
+   "region": "Alberta",
+   "state": "AB",
+   "lat": 51.4527,
+   "lon": -116.1312,
+   "base": [
+    51.4416,
+    -116.1607
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.skilouise.com/",
+   "skimapIds": [
+    22
+   ],
+   "elevations": {
+    "base": 1647,
+    "mid": 2145,
+    "summit": 2643
+   },
+   "stations": []
+  },
+  {
+   "id": "mt-norquay",
+   "name": "Mt. Norquay",
+   "region": "Alberta",
+   "state": "AB",
+   "lat": 51.1982,
+   "lon": -115.5995,
+   "base": [
+    51.2048,
+    -115.5992
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.banffnorquay.com/",
+   "skimapIds": [
+    16
+   ],
+   "elevations": {
+    "base": 1632,
+    "mid": 1864,
+    "summit": 2095
+   },
+   "stations": []
+  },
+  {
+   "id": "fernie",
+   "name": "Fernie",
+   "region": "British Columbia",
+   "state": "BC",
+   "lat": 49.4565,
+   "lon": -115.1018,
+   "base": [
+    49.4652,
+    -115.087
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.skifernie.com",
+   "skimapIds": [
+    30
+   ],
+   "elevations": {
+    "base": 1059,
+    "mid": 1578,
+    "summit": 2098
+   },
+   "stations": []
+  },
+  {
+   "id": "kicking-horse",
+   "name": "Kicking Horse",
+   "region": "British Columbia",
+   "state": "BC",
+   "lat": 51.2871,
+   "lon": -117.0719,
+   "base": [
+    51.2975,
+    -117.0487
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://kickinghorseresort.com/",
+   "skimapIds": [
+    40
+   ],
+   "elevations": {
+    "base": 1262,
+    "mid": 1843,
+    "summit": 2424
+   },
+   "stations": []
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "region": "Kimberley, BC",
+   "state": "BC",
+   "lat": 49.6864,
+   "lon": -116.0323,
+   "base": [
+    49.6887,
+    -116.0056
+   ],
+   "tz": "America/Edmonton",
+   "website": "https://www.skikimberley.com",
+   "skimapIds": [
+    39,
+    2904
+   ],
+   "elevations": {
+    "base": 1235,
+    "mid": 1569,
+    "summit": 1904
+   },
+   "stations": []
+  },
+  {
+   "id": "le-massif",
+   "name": "Le Massif",
+   "region": "Petite-Rivière-Saint-François, QC",
+   "state": "QC",
+   "lat": 47.2805,
+   "lon": -70.5923,
+   "base": [
+    47.2815,
+    -70.5732
+   ],
+   "tz": "America/Toronto",
+   "website": "https://www.lemassif.com/",
+   "skimapIds": [
+    96
+   ],
+   "elevations": {
+    "base": 37,
+    "mid": 414,
+    "summit": 792
+   },
+   "stations": []
+  },
+  {
+   "id": "mont-sainte-anne",
+   "name": "Mont-Sainte-Anne",
+   "region": "Beaupré, QC",
+   "state": "QC",
+   "lat": 47.0867,
+   "lon": -70.9245,
+   "base": [
+    47.0756,
+    -70.9071
+   ],
+   "tz": "America/Toronto",
+   "website": "https://mont-sainte-anne.com/",
+   "skimapIds": [
+    87
+   ],
+   "elevations": {
+    "base": 178,
+    "mid": 491,
+    "summit": 803
+   },
+   "stations": []
+  },
+  {
+   "id": "tremblant",
+   "name": "Tremblant",
+   "region": "Mont-Tremblant, QC",
+   "state": "QC",
+   "lat": 46.2172,
+   "lon": -74.5728,
+   "base": [
+    46.2139,
+    -74.5845
+   ],
+   "tz": "America/Toronto",
+   "website": "https://www.tremblant.ca",
+   "skimapIds": [
+    101
+   ],
+   "elevations": {
+    "base": 257,
+    "mid": 565,
+    "summit": 873
+   },
+   "stations": []
+  },
+  {
+   "id": "stoneham",
+   "name": "Stoneham",
+   "region": "Stoneham-et-Tewkesbury, QC",
+   "state": "QC",
+   "lat": 47.0297,
+   "lon": -71.3931,
+   "base": [
+    47.0279,
+    -71.3847
+   ],
+   "tz": "America/Toronto",
+   "website": "https://ski-stoneham.com/fr-ca/accueil.aspx",
+   "skimapIds": [
+    100
+   ],
+   "elevations": {
+    "base": 250,
+    "mid": 422,
+    "summit": 594
+   },
+   "stations": []
+  },
+  {
+   "id": "killington",
+   "name": "Killington",
+   "region": "Vermont",
+   "state": "VT",
+   "lat": 43.6126,
+   "lon": -72.7948,
+   "base": [
+    43.6146,
+    -72.7568
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.killington.com/",
+   "skimapIds": [
+    211
+   ],
+   "elevations": {
+    "base": 354,
+    "mid": 808,
+    "summit": 1262
+   },
+   "stations": []
+  },
+  {
+   "id": "sugarloaf",
+   "name": "Sugarloaf",
+   "region": "Maine",
+   "state": "ME",
+   "lat": 45.046,
+   "lon": -70.3147,
+   "base": [
+    45.0564,
+    -70.3074
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.sugarloaf.com/",
+   "skimapIds": [
+    448
+   ],
+   "elevations": {
+    "base": 425,
+    "mid": 847,
+    "summit": 1269
+   },
+   "stations": []
+  },
+  {
+   "id": "sugarbush",
+   "name": "Sugarbush",
+   "region": "Vermont",
+   "state": "VT",
+   "lat": 44.1481,
+   "lon": -72.908,
+   "base": [
+    44.1777,
+    -72.9037
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.sugarbush.com/",
+   "skimapIds": [
+    205
+   ],
+   "elevations": {
+    "base": 461,
+    "mid": 849,
+    "summit": 1238
+   },
+   "stations": []
+  },
+  {
+   "id": "stowe",
+   "name": "Stowe",
+   "region": "Cambridge, VT",
+   "state": "VT",
+   "lat": 44.5304,
+   "lon": -72.7882,
+   "base": [
+    44.5285,
+    -72.7833
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.stowe.com",
+   "skimapIds": [
+    212
+   ],
+   "elevations": {
+    "base": 400,
+    "mid": 756,
+    "summit": 1112
+   },
+   "stations": []
+  },
+  {
+   "id": "sunday-river",
+   "name": "Sunday River",
+   "region": "North Oxford, ME",
+   "state": "ME",
+   "lat": 44.4669,
+   "lon": -70.8744,
+   "base": [
+    44.4703,
+    -70.8624
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.sundayriver.com/",
+   "skimapIds": [
+    459
+   ],
+   "elevations": {
+    "base": 249,
+    "mid": 602,
+    "summit": 955
+   },
+   "stations": []
+  },
+  {
+   "id": "loon-mountain",
+   "name": "Loon Mountain",
+   "region": "Lincoln, NH",
+   "state": "NH",
+   "lat": 44.0491,
+   "lon": -71.6363,
+   "base": [
+    44.0554,
+    -71.6342
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.loonmtn.com/",
+   "skimapIds": [
+    352
+   ],
+   "elevations": {
+    "base": 262,
+    "mid": 595,
+    "summit": 929
+   },
+   "stations": []
+  },
+  {
+   "id": "okemo",
+   "name": "Okemo",
+   "region": "Ludlow, VT",
+   "state": "VT",
+   "lat": 43.4056,
+   "lon": -72.7248,
+   "base": [
+    43.4027,
+    -72.7172
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.okemo.com",
+   "skimapIds": [
+    204
+   ],
+   "elevations": {
+    "base": 353,
+    "mid": 682,
+    "summit": 1012
+   },
+   "stations": []
+  },
+  {
+   "id": "wildcat",
+   "name": "Wildcat",
+   "region": "Beans, NH",
+   "state": "NH",
+   "lat": 44.2602,
+   "lon": -71.2342,
+   "base": [
+    44.2644,
+    -71.2367
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.skiwildcat.com/",
+   "skimapIds": [
+    356
+   ],
+   "elevations": {
+    "base": 593,
+    "mid": 902,
+    "summit": 1211
+   },
+   "stations": []
+  },
+  {
+   "id": "pico",
+   "name": "Pico",
+   "region": "Vermont",
+   "state": "VT",
+   "lat": 43.6553,
+   "lon": -72.8407,
+   "base": [
+    43.6621,
+    -72.8418
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.picomountain.com/",
+   "skimapIds": [
+    1091
+   ],
+   "elevations": {
+    "base": 610,
+    "mid": 904,
+    "summit": 1199
+   },
+   "stations": []
+  },
+  {
+   "id": "stratton",
+   "name": "Stratton",
+   "region": "Stratton, VT",
+   "state": "VT",
+   "lat": 43.1068,
+   "lon": -72.9091,
+   "base": [
+    43.1135,
+    -72.9088
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.stratton.com/",
+   "skimapIds": [
+    213
+   ],
+   "elevations": {
+    "base": 607,
+    "mid": 895,
+    "summit": 1183
+   },
+   "stations": []
+  },
+  {
+   "id": "attitash",
+   "name": "Attitash",
+   "region": "Bartlett, NH",
+   "state": "NH",
+   "lat": 44.0766,
+   "lon": -71.2358,
+   "base": [
+    44.0824,
+    -71.2312
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.attitash.com/",
+   "skimapIds": [
+    349
+   ],
+   "elevations": {
+    "base": 190,
+    "mid": 443,
+    "summit": 695
+   },
+   "stations": []
+  },
+  {
+   "id": "mount-snow",
+   "name": "Mount Snow",
+   "region": "Vermont",
+   "state": "VT",
+   "lat": 42.9628,
+   "lon": -72.9106,
+   "base": [
+    42.9674,
+    -72.8925
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.mountsnow.com/",
+   "skimapIds": [
+    210
+   ],
+   "elevations": {
+    "base": 591,
+    "mid": 842,
+    "summit": 1093
+   },
+   "stations": []
+  },
+  {
+   "id": "snowshoe",
+   "name": "Snowshoe",
+   "region": "West Virginia",
+   "state": "WV",
+   "lat": 38.4222,
+   "lon": -79.9933,
+   "base": [
+    38.4235,
+    -80.016
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.snowshoemtn.com/",
+   "skimapIds": [
+    19083,
+    181
+   ],
+   "elevations": {
+    "base": 994,
+    "mid": 1232,
+    "summit": 1470
+   },
+   "stations": []
+  },
+  {
+   "id": "hunter-mountain",
+   "name": "Hunter Mountain",
+   "region": "Hunter, NY",
+   "state": "NY",
+   "lat": 42.2019,
+   "lon": -74.2184,
+   "base": [
+    42.2042,
+    -74.2062
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.huntermtn.com",
+   "skimapIds": [
+    315
+   ],
+   "elevations": {
+    "base": 502,
+    "mid": 735,
+    "summit": 969
+   },
+   "stations": []
+  },
+  {
+   "id": "mount-sunapee",
+   "name": "Mount Sunapee",
+   "region": "New Hampshire",
+   "state": "NH",
+   "lat": 43.3309,
+   "lon": -72.0752,
+   "base": [
+    43.3326,
+    -72.0772
+   ],
+   "tz": "America/New_York",
+   "website": "https://www.mountsunapee.com/",
+   "skimapIds": [
+    357
+   ],
+   "elevations": {
+    "base": 384,
+    "mid": 606,
+    "summit": 827
+   },
+   "stations": []
+  }
+ ]
+}
