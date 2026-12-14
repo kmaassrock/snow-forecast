@@ -668,8 +668,8 @@ button.col { cursor: pointer; }
 .summary-card p.hint { margin: 0; }
 
 /* Right Now + Snow Report side by side */
-.duo { display: grid; grid-template-columns: 1fr; gap: 0 var(--s4); }
-@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1.4fr; } }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s4); }
+@media (min-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
 .duo > .card { display: flex; flex-direction: column; }
 .rn-main { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
 .rn-icon { font-size: 2.2rem; line-height: 1; }
