@@ -86,6 +86,15 @@ const skiDate = (time) => (+time.slice(11, 13) >= CFG.LIFTS_CLOSE ? addDays(time
 
 // ---------- data fetch ----------
 
+// AbortSignal.timeout is missing in Safari before iOS 16; without this fallback every
+// forecast request there failed with "AbortSignal.timeout is not a function".
+function timeoutSignal(ms) {
+  if (AbortSignal.timeout) return AbortSignal.timeout(ms);
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+
 // Open-Meteo sometimes stalls for a minute or answers "Too many concurrent requests"
 // (429). Give each try 30 seconds and retry twice on a stall, 429 or server error,
 // so the page never waits forever.
@@ -93,9 +102,10 @@ async function fetchJSON(url, { tries = 3, timeoutMs = 30e3 } = {}) {
   for (let i = 1; ; i++) {
     let r;
     try {
-      r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      r = await fetch(url, { signal: timeoutSignal(timeoutMs) });
     } catch (e) {
-      if (i >= tries) throw new Error(e.name === 'TimeoutError' ? 'the weather service (Open-Meteo) is not responding' : e.message);
+      // Only the timeout aborts these requests (the fallback's abort reads as AbortError).
+      if (i >= tries) throw new Error(e.name === 'TimeoutError' || e.name === 'AbortError' ? 'the weather service (Open-Meteo) is not responding' : e.message);
       await new Promise((ok) => setTimeout(ok, 1500 * i));
       continue;
     }
