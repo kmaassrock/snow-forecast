@@ -201,6 +201,10 @@ across the logs), which drives the trend arrows.
 - **Share** (button next to the favorite star on a resort page): the phone's share sheet with a line like
   `Purgatory: 9" Wed (6" by 9 am) · next 7 days 16"` and the resort's link (`#<id>`, the bare URL for the
   default resort). Browsers without the Web Share API copy the link and show "Link copied".
+  The button opens a small menu: **Share link** (the above) or **Share as picture** (`share-image.js`), which
+  draws a 1080×1350 PNG on a canvas in the browser (mountain, elevation, next 10 days as bars, next-5-day total,
+  last 24 hours, best day, update time, the site's address) and sends it to the share sheet. Without file
+  sharing it downloads; inside the iPhone app it opens full screen to press and hold.
 
 ## Live radar
 

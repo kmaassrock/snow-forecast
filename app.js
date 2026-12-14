@@ -2769,8 +2769,9 @@ function shareText() {
 // The default resort opens on the bare URL, so it's shared without a hash.
 const shareURL = () => location.origin + location.pathname + (state.resortId === DEFAULT_RESORT ? '' : '#' + state.resortId);
 
+// The share button opens a menu: "Share link" (below) or "Share as picture" (share-image.js).
 let shareMsgTimer;
-$('shareBtn').addEventListener('click', async () => {
+async function shareLink() {
   const data = { title: `${resort().name} Snow Forecast`, text: shareText(), url: shareURL() };
   if (navigator.share) {
     try { await navigator.share(data); } catch {} // closing the share sheet throws AbortError
@@ -2780,7 +2781,8 @@ $('shareBtn').addEventListener('click', async () => {
   $('shareMsg').textContent = 'Link copied';
   clearTimeout(shareMsgTimer);
   shareMsgTimer = setTimeout(() => { $('shareMsg').textContent = ''; }, 2000);
-});
+}
+$('shareBtn').addEventListener('click', (e) => (typeof toggleShareMenu === 'function' ? toggleShareMenu(e) : shareLink()));
 $('elevSeg').addEventListener('click', (e) => {
   const k = e.target.closest('button')?.dataset.elev;
   if (!k) return;

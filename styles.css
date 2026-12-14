@@ -1065,6 +1065,33 @@ button.col { cursor: pointer; }
 @media (max-width: 620px) { .log-date { width: auto; } .log-name { white-space: normal; line-height: 1.25; } }
 
 /* ============================================================
+   SHARE MENU (the share button: "Share link" / "Share as picture", share-image.js)
+   ============================================================ */
+.share-menu {
+  position: absolute; z-index: 50; min-width: 210px; padding: 6px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-pop);
+  animation: pk-in 0.12s ease-out;
+}
+.share-menu button {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 44px; padding: 0 var(--s3);
+  background: none; border: 0; border-radius: var(--r-sm); color: inherit; font: inherit; font-size: var(--fs-md); font-weight: 600; text-align: left; cursor: pointer;
+}
+.share-menu button:disabled { opacity: 0.45; cursor: default; }
+.share-menu button + button { margin-top: 2px; }
+.share-menu svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .share-menu button:not(:disabled):hover { background: var(--panel-2); } }
+.share-menu button:active { background: var(--panel-2); }
+/* Where a picture can't go to the share sheet (the iPhone app), it opens here to press and hold. */
+.share-preview {
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: var(--s4); overflow: auto;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-pop);
+}
+.share-preview::backdrop { background: rgba(6, 12, 28, 0.55); }
+.share-preview img { display: block; width: 100%; height: auto; border-radius: var(--r-md); -webkit-touch-callout: default; }
+.share-preview .hint { text-align: center; margin: var(--s3) 0 0; }
+.sp-actions { display: flex; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
+
+/* ============================================================
    MOUNTAIN PICKER (a dialog: centered panel on wide screens, a bottom sheet on phones)
    ============================================================ */
 .picker {
