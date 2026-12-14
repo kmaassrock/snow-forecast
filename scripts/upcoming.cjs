@@ -252,12 +252,17 @@ async function extraStations() {
       const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
       // Season so far, morning by morning: measured snowfall where recorded, else the gain in depth
       // since the last morning depth was read, so a storm across unread days still counts.
-      let seasonTotal = null, prevDepth = null;
+      // Snowfall already counted since the last depth reading is taken off a later depth gain,
+      // so the same storm isn't counted twice.
+      let seasonTotal = null, prevDepth = null, measuredSince = 0;
       for (const x of rows) {
-        if (x.date < `${y}-10-01`) { if (x.snwd != null) prevDepth = x.snwd; continue; }
-        if (x.snow != null) seasonTotal = (seasonTotal || 0) + x.snow;
-        else if (x.snwd != null && prevDepth != null) { const g = x.snwd - prevDepth; seasonTotal = (seasonTotal || 0) + (g >= 1 && g <= 36 ? g : 0); }
-        if (x.snwd != null) prevDepth = x.snwd;
+        if (x.date < `${y}-10-01`) { if (x.snwd != null) { prevDepth = x.snwd; measuredSince = 0; } continue; }
+        if (x.snow != null) { seasonTotal = (seasonTotal || 0) + x.snow; measuredSince += x.snow; }
+        else if (x.snwd != null && prevDepth != null) {
+          const g = x.snwd - prevDepth;
+          seasonTotal = (seasonTotal || 0) + (g >= 1 && g <= 36 ? Math.max(0, g - measuredSince) : 0);
+        }
+        if (x.snwd != null) { prevDepth = x.snwd; measuredSince = 0; }
       }
       if (thisSeason.length && thisSeason.at(-1).date >= new Date(Date.parse(localToday) - 3 * 864e5).toISOString().slice(0, 10)) {
         // Day by day: measured snowfall where the observer recorded it, else that day's depth gain.
