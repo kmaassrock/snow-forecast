@@ -1,19 +1,17 @@
 Hesperus                         raw 109% → calibrated 100% of observed
 Sunlight                         raw 96% → calibrated 100% of observed
 49° North                        raw 70% → calibrated 100% of observed
-Anthony Lakes: Cannot read properties of undefined (reading 'data')
-Ferguson Ridge: Cannot read properties of undefined (reading 'data')
-Warner Canyon: Cannot read properties of undefined (reading 'data')
+Anthony Lakes                    raw 76% → calibrated 99% of observed
+Ferguson Ridge                   raw 89% → calibrated 100% of observed
+Warner Canyon: fetch failed
 Kelly Canyon                     raw 80% → calibrated 99% of observed
-Whitefish: fetch failed
+Whitefish                        raw 56% → calibrated 95% of observed
 Bear Mountain                    no station within 80 km: uncalibrated
 Mount Waterman                   no station within 80 km: uncalibrated
 Mountain High                    no station within 80 km: uncalibrated
 Mt. Baldy                        no station within 80 km: uncalibrated
 Snow Summit                      no station within 80 km: uncalibrated
 Snow Valley                      no station within 80 km: uncalibrated
-Anthony Lakes                    no station within 80 km: uncalibrated
-Ferguson Ridge                   no station within 80 km: uncalibrated
 Warner Canyon                    no station within 80 km: uncalibrated
 Brundage Mountain                no station within 80 km: uncalibrated
 Dollar Mountain                  borrows Soldier Mountain (45 km)
@@ -28,7 +26,7 @@ Sun Valley                       borrows Soldier Mountain (41 km)
 Tamarack                         no station within 80 km: uncalibrated
 Bear Paw Ski Bowl                no station within 80 km: uncalibrated
 Big Sky                          no station within 80 km: uncalibrated
-Blacktail Mountain               no station within 80 km: uncalibrated
+Blacktail Mountain               borrows Whitefish (52 km)
 Bridger Bowl                     no station within 80 km: uncalibrated
 Discovery                        no station within 80 km: uncalibrated
 Great Divide                     no station within 80 km: uncalibrated
@@ -38,7 +36,6 @@ Red Lodge Mountain               no station within 80 km: uncalibrated
 Showdown                         no station within 80 km: uncalibrated
 Teton Pass                       no station within 80 km: uncalibrated
 Turner Mountain                  no station within 80 km: uncalibrated
-Whitefish                        no station within 80 km: uncalibrated
 Antelope Butte                   no station within 80 km: uncalibrated
 Grand Targhee                    borrows Kelly Canyon (57 km)
 Hogadon Basin                    no station within 80 km: uncalibrated
