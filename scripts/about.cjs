@@ -73,15 +73,16 @@ async function wpTitles(r, area) {
   if (qid) {
     const j = await (await get(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${qid}&props=sitelinks&sitefilter=enwiki&format=json`)).json();
     const t = j.entities?.[qid]?.sitelinks?.enwiki?.title;
-    if (t) return [t];
+    if (t) return { titles: [t], linked: true };
   }
   const q = new URLSearchParams({ action: 'query', list: 'search', srsearch: `${r.name} ski area`, srlimit: '5', format: 'json' });
   const j = await (await get(`${WP}?${q}`)).json();
   // "Pass" and "Lake" usually mean a highway or a lake article, unless the resort's own name has them.
   const odd = ['pass', 'lake'].filter((w) => !new RegExp(`\\b${w}\\b`, 'i').test(r.name));
   const oddRe = odd.length ? new RegExp(`\\b(${odd.join('|')})\\b`, 'i') : null;
-  return (j.query?.search || []).map((h) => h.title)
+  const titles = (j.query?.search || []).map((h) => h.title)
     .filter((t) => overlap(t, r.name) > 0 && !/list of|valley airport/i.test(t) && !(oddRe && oddRe.test(t))).slice(0, 3);
+  return { titles, linked: false };
 }
 async function wikitext(title) {
   const q = new URLSearchParams({ action: 'parse', page: title, prop: 'wikitext', redirects: '1', format: 'json', formatversion: '2' });
@@ -213,9 +214,13 @@ async function gather() {
     const a = matchArea(r, areas);
     let wiki = null, ib = null;
     try {
-      for (const t of await wpTitles(r, a)) {
+      const { titles, linked } = await wpTitles(r, a);
+      for (const t of titles) {
         const w = await wikitext(t); const full = infobox(w.text);
-        if (full) { wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; ib = Object.fromEntries(KEEP.filter((k) => full[k]).map((k) => [k, full[k]])); break; }
+        // A search hit is only trusted when its infobox lists an elevation, so the elevation check
+        // against the mapped mountain can catch an article about some other place.
+        const hasElev = full && ['top_elevation', 'summit_elevation', 'elevation_top', 'base_elevation', 'elevation_base'].some((k) => full[k]);
+        if (full && (linked || hasElev)) { wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; ib = Object.fromEntries(KEEP.filter((k) => full[k]).map((k) => [k, full[k]])); break; }
         await sleep(1000);
       }
     } catch (e) { console.error(`${r.id} wikipedia: ${e.message}`); }
