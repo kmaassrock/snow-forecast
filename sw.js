@@ -8,13 +8,21 @@ self.addEventListener('activate', (e) => e.waitUntil(
     .then(() => self.clients.claim()),
 ));
 
-// Site files are stamped ?v=<commit> on every deploy (deploy.yml). Once a newer stamp is
-// saved, the older stamps of that file are never asked for again, so drop them instead of
-// keeping a copy of app.js, styles.css etc. for every deploy.
-async function dropOlderStamps(cache, url) {
-  for (const k of await cache.keys()) {
+// Site files are stamped ?v=<commit> on every deploy (deploy.yml), so each deploy adds a new
+// copy of app.js, styles.css etc. Whenever a page is saved, drop the stamped copies that no
+// saved page still asks for. A copy one saved page needs stays, even if a newer one exists.
+async function dropUnusedStamps(cache) {
+  const keys = await cache.keys();
+  const used = new Set();
+  for (const k of keys) {
+    const res = await cache.match(k);
+    if (!(res?.headers.get('content-type') || '').includes('text/html')) continue;
+    for (const m of (await res.text()).matchAll(/[?&]v=([\w-]+)/g)) used.add(m[1]);
+  }
+  for (const k of keys) {
     const u = new URL(k.url);
-    if (u.origin === url.origin && u.pathname === url.pathname && u.search !== url.search) await cache.delete(k);
+    const v = u.searchParams.get('v');
+    if (u.origin === self.location.origin && v && !used.has(v)) await cache.delete(k);
   }
 }
 
@@ -32,7 +40,7 @@ self.addEventListener('fetch', (e) => {
           const copy = res.clone();
           const save = caches.open(CACHE).then(async (c) => {
             await c.put(e.request, copy);
-            if (sameOrigin && url.searchParams.has('v')) await dropOlderStamps(c, url);
+            if (sameOrigin && (res.headers.get('content-type') || '').includes('text/html')) await dropUnusedStamps(c);
           }).catch(() => {});
           // Keeps the worker running until the copy is saved.
           try { e.waitUntil(save); } catch {}

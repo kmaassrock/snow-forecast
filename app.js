@@ -2427,7 +2427,8 @@ function showHistory() {
   const r = resort(), key = `${r.id}:${pickedStation(r)?.id}`;
   if (key === historyShown) return;
   historyShown = key;
-  loadHistory(r);
+  // A failed load (offline, station network down) is retried the next time History is shown.
+  loadHistory(r).then((ok) => { if (ok === false && historyShown === key) historyShown = null; });
 }
 
 // Everything about the current resort that isn't the model forecast.

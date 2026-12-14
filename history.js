@@ -236,7 +236,7 @@ async function loadHistory(resort) {
   document.getElementById('historyNote').textContent = '';
   if (!st) {
     document.getElementById('history').innerHTML = `<p class="hint">There's no snow station near ${resort.name}, so no history is available.</p>`;
-    return;
+    return true;
   }
   document.getElementById('history').innerHTML = '<p class="hint">Loading station history…</p>';
   try {
@@ -274,8 +274,10 @@ async function loadHistory(resort) {
     const stale = latest && (Date.now() - Date.parse(latest)) / 86400000 > 3 ? ` Latest station reading: ${fmtDate(latest)} ${latest.slice(0, 4)}.` : '';
     document.getElementById('historyNote').textContent =
       `Station: ${st.name} (${Math.round(mToFt(st.elev)).toLocaleString()} ft).${avg.length ? ` Average covers ${norm.seasons} seasons, ${yy(norm.first)} to ${yy(norm.last)}.` : ''}${stale} Resorts measure new snow on a cleared board several times a day, so their reported totals usually run higher than this.`;
+    return true;
   } catch (e) {
     console.error(e);
     if (seq === histState.seq) document.getElementById('history').innerHTML = `<p class="status err">Couldn't load station history: ${e.message}</p>`;
+    return false;
   }
 }
