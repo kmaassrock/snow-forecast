@@ -355,7 +355,9 @@ function renderHeader() {
   else $('resortSub').textContent = fav
     ? `${state.favorites.length} mountain${state.favorites.length === 1 ? '' : 's'} · tap one to open it`
     : up ? `Every resort at mid-mountain, sorted by ${(UP_SORTS[state.upSort]?.label || 'Next 7 days').toLowerCase()}`
-    : `${ftLabel(r.elevations.base)}–${ftLabel(r.elevations.summit)} · ${r.region}${driveTo(r.id) != null ? ` · 🚗 ${fmtDrive(driveTo(r.id))} drive` : ''}`;
+    : `${r.region}${driveTo(r.id) != null ? ` · 🚗 ${fmtDrive(driveTo(r.id))} drive` : ''}`;
+  // The elevation range leads the line; phones hide it, since the elevation buttons show base and summit.
+  if (state.view === 'resort') $('resortSub').insertAdjacentHTML('afterbegin', `<span class="sub-range">${ftLabel(r.elevations.base)}–${ftLabel(r.elevations.summit)} · </span>`);
   const season = state.view === 'resort' ? seasonInfo(r.id, nowLocalHour(r.tz).slice(0, 10)) : null;
   $('seasonLine').hidden = !season;
   $('seasonLine').textContent = season ? `📅 ${season.long}` : '';
@@ -459,10 +461,13 @@ function qualityMark(d) {
   return `<span class="pq" ${q ? `title="Powder quality: ${q.label}" aria-label="Powder quality: ${q.label}"` : 'aria-hidden="true"'}>${q ? flakesHTML(q.flakes) : ''}</span>`;
 }
 
+// Redesign proposal: the glance tiles at the top of Snow Summary now carry this (orange when a
+// powder day is in the next 3 days), so the banner stays hidden. Kept so it can come back in one line.
+const SHOW_POWDER_BANNER = false;
 function renderBanner() {
   const next = upcoming().slice(0, 3).filter((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4);
   const el = $('alertBanner');
-  if (!next.length) { el.hidden = true; return; }
+  if (!next.length || !SHOW_POWDER_BANNER) { el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = '❄️ <b>Powder alert:</b> ' + next.map((d) => {
     const label = dayLabel(d.date, state.todayStr).long, fell = d.date === state.todayStr ? fallenOf(d) : 0;
@@ -531,16 +536,57 @@ function stationDepthChart(st) {
 // "Last 24 hours": the measured number (resort report, else the nearest snow station),
 // with the models' hour-by-hour estimate of when it fell. With no measurement, the
 // models' total stands in, marked as an estimate.
-function last24HTML() {
+// The last-24-hours number: the resort report, else the snow station, else the models' estimate.
+// Shared by the glance tiles and the Last 24 hours box so both always show the same number.
+function last24Value() {
   const rep = currentReport(), st = currentStation();
   const now = nowKeyFor();
   const hours = state.days.flatMap((d) => d.hours || []).filter((h) => h.time < now).sort((a, b) => (a.time < b.time ? -1 : 1)).slice(-24);
   const model = hours.length >= 12 ? sum(hours.map((h) => h.snow)) : null;
-  let v = null, src = '', when = '';
-  if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`; }
-  else if (st?.h24 != null) { v = st.h24; src = `${st.station} snow station`; when = `as of ${fmtWhen(st.asOf)}`; }
+  let v = null, src = '', when = '', kind = '';
+  if (rep?.new24 != null) { v = rep.new24; src = 'Resort report'; when = `checked ${fmtWhen(Date.parse(rep.fetchedAt))}`; kind = 'resort report'; }
+  else if (st?.h24 != null) { v = st.h24; src = `${st.station} snow station`; when = `as of ${fmtWhen(st.asOf)}`; kind = 'snow station'; }
   const estimate = v == null && model != null;
-  const shown = v ?? model;
+  return { rep, st, hours, model, src, when, kind: estimate ? 'model estimate' : kind, estimate, shown: v ?? model };
+}
+
+// The first thing on the Summary: three answers a skier wants before anything else.
+// Snow still to come in the next 3 days, what fell in the last 24 hours, and the best day.
+function glanceHTML() {
+  const ti = todayIndex();
+  if (ti < 0) return '';
+  const next = state.days.slice(ti, ti + 3);
+  const ahead = Math.max(0, sum(next.map((d) => d.snow)) - fallenOf(next[0]));
+  const thru = next.length ? dayLabel(next.at(-1).date, state.todayStr) : null;
+  const swe = sum(next.map((d) => d.swe || 0));
+  const SHORT_TYPE = { 't-wet': 'Heavy', 't-med': 'Medium', 't-light': 'Light', 't-dry': 'Dry powder' };
+  const type = ahead >= 2 && swe > 0.25 ? SHORT_TYPE[snowType(sum(next.map((d) => d.snow)) / mmToIn(swe)).cls] : '';
+  const l = last24Value();
+  const best = bestDay();
+  const bl = best ? dayLabel(best.d.date, state.todayStr) : null;
+  // Within a week the weekday is enough; the date is in the label for screen readers and on the bars.
+  const bestName = !bl ? '' : bl.short === 'Today' ? 'Today' : bl.short === 'Tmw' ? 'Tmrw' : bl.wk;
+  return `<div class="glance" role="group" aria-label="Snow at a glance">
+    <div class="gl gl-next ${next.some((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4) ? 'pow' : ''}">
+      <div class="gl-k">Next 3 days</div>
+      <div class="gl-v">${fmtIn(ahead)}</div>
+      <div class="gl-s">${type ? `${type} · ` : ''}thru ${thru ? thru.wk : ''}</div>
+    </div>
+    <div class="gl gl-24 ${l.shown != null && l.shown >= POWDER_DAY_IN ? 'pow' : ''}" title="${l.src ? `${l.src} ${l.when}` : 'Forecast models\' estimate'}">
+      <div class="gl-k">Last 24 hrs</div>
+      <div class="gl-v">${l.shown == null ? '–' : `${l.estimate ? '~' : ''}${fmtIn(l.shown)}`}</div>
+      <div class="gl-s">${l.shown == null ? 'no reading' : l.kind}</div>
+    </div>
+    ${best ? `<button class="gl gl-best" data-date="${best.d.date}" aria-label="Best day to ski: ${fullDay(best.d.date)}, ${best.why}">
+      <div class="gl-k">Best day</div>
+      <div class="gl-v">${bestName}</div>
+      <div class="gl-s">${best.short}${best.hold ? `<span class="gl-warn">💨 ${best.hold.likely ? 'Wind holds' : 'Windy'}</span>` : ''}</div>
+    </button>` : ''}
+  </div>`;
+}
+
+function last24HTML() {
+  const { st, hours, model, src, when, estimate, shown } = last24Value();
   const big = shown != null && shown >= POWDER_DAY_IN;
   const max = Math.max(0.4, ...hours.map((h) => h.snow));
   const bars = hours.map((h) => {
@@ -618,16 +664,17 @@ function renderSnowSummary() {
   const keep = stripScroll.resort === state.resortId ? stripScroll.left : null;
   const past = st ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
   // The box sits between past and forecast on wide screens; phones show it as a banner above.
-  $('snowSummary').innerHTML = last24HTML()
+  $('snowSummary').innerHTML = glanceHTML()
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
         <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected })}</div></div></div>`
     + summaryLineHTML()
-    + QUALITY_LEGEND
-    + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="How these numbers work"><span class="q-btn">?</span> How these numbers work</summary>
+    + last24HTML()
+    + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="Bar colors and how these numbers work"><span class="q-btn">?</span> Bar colors &amp; how these numbers work</summary>
+        ${QUALITY_LEGEND}
         <p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 5 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>
       </details>`;
   $('snowSummary').querySelector('.sum-help').addEventListener('toggle', (e) => { state.helpOpen = e.target.open; });
-  $('snowSummary').querySelectorAll('button.col').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
+  $('snowSummary').querySelectorAll('button.col, button.gl-best').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
   // On narrow screens the strip scrolls sideways; start at the forecast (past days are a swipe left).
   const wrap = $('snowSummary').querySelector('.strip-wrap');
   wrap.addEventListener('scroll', () => {
@@ -1071,10 +1118,10 @@ function holidayOf(date, resortId) {
 // Best-guess crowds: weekends and holiday weeks are busy, holiday weekends packed,
 // and a 6"+ powder morning brings everyone out (one level up).
 const CROWD_LABELS = ['Quiet', 'Busy', 'Packed'];
-function crowdOf(d) {
+function crowdOf(d, resortId = state.resortId) {
   const dow = new Date(d.date + 'T12:00:00Z').getUTCDay();
   const weekend = dow === 0 || dow === 6;
-  const hol = holidayOf(d.date, state.resortId);
+  const hol = holidayOf(d.date, resortId);
   let level = hol ? (hol.long || weekend ? 2 : 1) : weekend ? 1 : 0;
   const powder = d.overnight >= POWDER_DAY_IN;
   if (powder) level = Math.min(2, level + 1);
@@ -1094,9 +1141,9 @@ function crowdChip(d) {
 
 // Sky during lift hours from average cloud cover. Days with snow or rain while the
 // lifts run get nothing: the snow is already shown.
-function skyOf(d) {
+function skyOf(d, days = state.days) {
   if (d.cloud == null || d.lifts >= 0.1 || d.rainIn >= 0.05) return null;
-  const prev = state.days[state.days.indexOf(d) - 1];
+  const prev = days[days.indexOf(d) - 1];
   // New snow: the previous ski day, or the 24 hours before lifts open.
   const fresh = prev ? Math.max(prev.snow, prev.lifts + d.overnight) : d.overnight;
   if (d.cloud < 30) return fresh >= 4
@@ -1130,34 +1177,38 @@ function rainChip(d) {
 // Best day to ski in the next 7: snow by first chair counts most, then snow while
 // open; drier snow, lighter wind and smaller crowds (crowdOf) score higher, plus a
 // bluebird bonus (skyOf) for a clear day right after a storm. Dry weeks fall back to weather.
-function bestDay() {
-  const up = upcoming().slice(0, 7);
-  const hour = +nowLocalHour(resort().tz).slice(11, 13);
-  const days = up.filter((d, i) => !(i === 0 && hour >= LIFTS_CLOSE));
-  if (days.length < 2) return null;
+function bestDay({ days = state.days, todayStr = state.todayStr, tz = resort().tz, resortId = state.resortId } = {}) {
+  const up = days.slice(Math.max(0, days.findIndex((d) => d.date === todayStr))).slice(0, 7);
+  const hour = +nowLocalHour(tz).slice(11, 13);
+  const skiable = up.filter((d, i) => !(i === 0 && hour >= LIFTS_CLOSE));
+  if (skiable.length < 2) return null;
   const score = (d) => {
     const dry = !d.slr ? 1 : d.slr >= 15 ? 1.25 : d.slr >= 11.5 ? 1.1 : d.slr >= 8 ? 1 : 0.75;
     // One wind factor on lift-hour gusts, stepped at the wind-hold thresholds (no extra hold penalty).
     const g = liftGust(d);
     const wind = g >= 55 ? 0.45 : g >= 40 ? 0.6 : g >= 30 ? 0.8 : 1;
     const cold = d.hi < 10 ? 0.85 : 1;
-    const crowds = [1, 0.9, 0.8][crowdOf(d).level];
-    const bluebird = skyOf(d)?.key === 'bluebird' ? 2 : 0;
+    const crowds = [1, 0.9, 0.8][crowdOf(d, resortId).level];
+    const bluebird = skyOf(d, days)?.key === 'bluebird' ? 2 : 0;
     const weather = ((100 - d.cloud) / 100) * 0.5 + (g < 25 ? 0.5 : 0); // tie-breaker for dry weeks
     return (d.overnight + 0.5 * d.lifts) * dry * wind * cold * crowds + bluebird + weather;
   };
-  const best = days.reduce((a, d) => (score(d) > score(a) ? d : a));
+  const best = skiable.reduce((a, d) => (score(d) > score(a) ? d : a));
   const parts = [];
   if (best.overnight >= 1) parts.push(`${fmtIn(best.overnight)} by 9 am${best.slr ? ` (${snowType(best.slr).label.toLowerCase()})` : ''}`);
   else if (best.snow >= 1) parts.push(`${fmtIn(best.snow)} during the day`);
-  if (skyOf(best)?.key === 'bluebird') parts.push('bluebird after the storm');
+  const sky = skyOf(best, days)?.key;
+  if (sky === 'bluebird') parts.push('bluebird after the storm');
   else if (best.snow < 1) parts.push(best.cloud < 30 ? 'sunny' : best.cloud < 70 ? 'partly cloudy' : 'cloudy');
   const bg = liftGust(best);
   const hold = windHold(best);
   parts.push(hold ? `but wind ${hold.likely ? 'will likely' : 'may'} close some lifts (gusts to ${Math.round(bg)} mph)` : bg < 20 ? 'light winds' : `gusts to ${Math.round(bg)} mph`);
   parts.push(`high ${Math.round(best.hi)}°F`);
-  if (crowdOf(best).level) parts.push(`likely ${crowdOf(best).label.toLowerCase()}`);
-  return { d: best, why: parts.join(', ') };
+  if (crowdOf(best, resortId).level) parts.push(`likely ${crowdOf(best, resortId).label.toLowerCase()}`);
+  // Short form for the glance tiles: the snow by first chair, else the sky.
+  const short = best.overnight >= 1 ? `${fmtIn(best.overnight)} by 9 am` : best.snow >= 1 ? `${fmtIn(best.snow)} in the day`
+    : sky === 'bluebird' ? 'Bluebird' : best.cloud < 30 ? 'Sunny' : best.cloud < 70 ? 'Partly cloudy' : 'Cloudy';
+  return { d: best, why: parts.join(', '), short, hold };
 }
 
 // ---------- daily list ----------
@@ -1699,7 +1750,8 @@ function favCard(r, c) {
       <span><b class="fc-name">${r.name}</b> <span class="muted">${ftLabel(r.elevations[state.elev])} · ${r.state}</span></span>
       <span class="muted fc-when">${when}</span>
     </div>
-    <div class="fc-new">${overnightBadge(r, c)}${recentBadge(r.id)}</div>
+    ${favGlanceHTML(r, c)}
+    <div class="fc-new">${recentBadge(r.id)}</div>
     ${body}
   </div>`;
 }
@@ -1754,7 +1806,7 @@ function overnightWindow(tz) {
   const end = hr >= 16 ? now : `${today}T09:00`;
   return { start, end: end < now ? end : now, label: hr >= 16 ? 'since 4 pm' : hr < 9 ? 'overnight so far' : 'overnight' };
 }
-function overnightBadge(r, c) {
+function overnightOf(r, c) {
   const w = overnightWindow(r.tz);
   const st = state.upcoming?.resorts?.[r.id]?.overnight;
   const hours = c?.days ? c.days.flatMap((d) => d.hours || []) : [];
@@ -1770,9 +1822,28 @@ function overnightBadge(r, c) {
     inches = modeled(w.start, w.end); est = true;
     src = 'Forecast models\' estimate, 4 pm to 9 am (no station reading for this night)';
   }
-  if (inches == null) return '';
+  if (inches == null) return null;
   const shown = est ? (inches < 0.5 ? '0"' : `~${fmtIn(inches)}`) : fmtIn(inches);
-  return `<span class="fc-night ${inches >= 1 ? 'has' : ''}" title="${src}">❄ <b>${shown}</b> ${w.label}</span>`;
+  return { inches, shown, label: w.label, src };
+}
+
+// Favorites card: the same three answers as the mountain page's glance tiles, smaller.
+function favGlanceHTML(r, c) {
+  if (!c?.days) return '';
+  const ti = c.days.findIndex((d) => d.date === c.todayStr);
+  if (ti < 0) return '';
+  const next = c.days.slice(ti, ti + 3);
+  const ahead = Math.max(0, sum(next.map((d) => d.snow)) - fallenOf(next[0], r.tz));
+  const night = overnightOf(r, c);
+  const best = bestDay({ days: c.days, todayStr: c.todayStr, tz: r.tz, resortId: r.id });
+  const bl = best ? dayLabel(best.d.date, c.todayStr) : null;
+  const bestName = !bl ? '' : bl.short === 'Today' ? 'Today' : bl.short === 'Tmw' ? 'Tmrw' : bl.wk;
+  const nightLabel = night?.label === 'since 4 pm' ? 'Since 4 pm' : 'Overnight';
+  return `<div class="glance mini">
+    <div class="gl gl-next ${next.some((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4) ? 'pow' : ''}"><div class="gl-k">Next 3 days</div><div class="gl-v">${fmtIn(ahead)}</div></div>
+    ${night ? `<div class="gl gl-24 ${night.inches >= POWDER_DAY_IN ? 'pow' : ''}" title="${night.label}: ${night.src}"><div class="gl-k">${nightLabel}</div><div class="gl-v">${night.shown}</div></div>` : ''}
+    ${best ? `<div class="gl gl-best" title="Best day to ski: ${fullDay(best.d.date)}, ${best.why}"><div class="gl-k">Best day</div><div class="gl-v">${bestName}</div></div>` : ''}
+  </div>`;
 }
 
 // ---------- upcoming snow (every resort, ranked) ----------
