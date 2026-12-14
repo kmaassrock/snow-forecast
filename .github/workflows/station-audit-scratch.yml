@@ -14,8 +14,8 @@ jobs:
           mkdir -p scratch
           : > scratch/domains.txt
           for n in powcheck snowtruth powtruth truepow powproof flakecheck powtally snowledger powscout deepdays snowgrade honestsnow honestpow powgrade snowverdict powverdict trudepth truedepth powmeter snowmeter measuredsnow realpow powcheckapp getpowcheck; do
-            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://rdap.verisign.com/com/v1/domain/$n.com")
-            a=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://pubapi.registry.google/rdap/domain/$n.app")
+            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://rdap.verisign.com/com/v1/domain/$n.com" || true)
+            a=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://pubapi.registry.google/rdap/domain/$n.app" || true)
             echo "$n com=$c app=$a" >> scratch/domains.txt
             sleep 1
           done
