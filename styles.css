@@ -351,6 +351,8 @@ select {
   background: color-mix(in srgb, var(--warm) 9%, var(--panel)); border-radius: var(--r-md); padding: 10px 14px;
 }
 .status.err::before { content: '⚠︎ '; color: var(--warm); font-weight: 700; }
+/* An offline or hours-old forecast: says how old it is, calmly (no warning sign). */
+.status.old { color: var(--text); font-size: var(--fs-sm); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 12px; }
 /* A card that only holds a message ("Loading…", "No favorites yet"). */
 p.card.hint { text-align: center; padding: var(--s6) var(--s5); max-width: none; font-size: var(--fs-md); }
 .up-list > p.hint { text-align: center; padding: var(--s5) 0; max-width: none; }
@@ -747,6 +749,8 @@ button.col { cursor: pointer; }
 .avy { display: flex; align-items: center; gap: var(--s3); line-height: 1.35; }
 .avy-level { padding: 8px 14px; border-radius: var(--r-md); font-weight: 700; white-space: nowrap; }
 .avy-advice { font-size: var(--fs-md); margin: var(--s3) 0; max-width: 78ch; }
+.avy-advice p, .avy-advice ul { margin: 0 0 var(--s2); }
+.avy-advice > :last-child { margin-bottom: 0; }
 #mapCard .card-head { flex-wrap: wrap; gap: var(--s2); }
 .trail-map { height: 380px; border-radius: var(--r-md); overflow: hidden; background: var(--panel-2); margin-bottom: var(--s3); }
 @media (min-width: 900px) { .trail-map { height: 560px; } }

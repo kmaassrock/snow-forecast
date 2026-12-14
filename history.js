@@ -221,9 +221,10 @@ function renderHistoryChart(cur, prev, startYear, avg = []) {
 async function loadHistory(resort) {
   const seq = ++histState.seq;
   const sel = document.getElementById('seasonSel');
+  // A new mountain starts at this season; the picked season only sticks for the same mountain.
   if (histState.resortId !== resort.id || histState.season == null) {
     histState.resortId = resort.id;
-    histState.season ??= currentSeason();
+    histState.season = currentSeason();
   }
   const cs = currentSeason();
   sel.innerHTML = Array.from({ length: 8 }, (_, k) => cs - k)

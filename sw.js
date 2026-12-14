@@ -26,6 +26,39 @@ async function dropUnusedStamps(cache) {
   }
 }
 
+// Weather answers are about 1 MB per mountain, so keep those of the last MAX_PLACES mountains
+// (by latitude/longitude in the address) and drop the rest, oldest first.
+const MAX_PLACES = 10;
+const placeOf = (u) => { const p = new URL(u).searchParams; return p.has('latitude') ? `${p.get('latitude')},${p.get('longitude')}` : null; };
+async function dropOldPlaces(cache) {
+  const last = new Map(); // place -> when its newest answer was saved
+  const keys = (await cache.keys()).filter((k) => placeOf(k.url));
+  for (const k of keys) {
+    const at = +(await cache.match(k))?.headers.get('x-saved-at') || 0;
+    const p = placeOf(k.url);
+    last.set(p, Math.max(last.get(p) || 0, at));
+  }
+  const drop = new Set([...last].sort((a, b) => b[1] - a[1]).slice(MAX_PLACES).map(([p]) => p));
+  for (const k of keys) if (drop.has(placeOf(k.url))) await cache.delete(k);
+}
+
+// Saved answers from other sites carry the time they were saved, so the page can say how old an
+// offline forecast is. Opaque answers (images from other sites) can't be read or rebuilt.
+function stamp(res) {
+  if (res.type === 'opaque') return res;
+  const headers = new Headers(res.headers);
+  headers.set('x-saved-at', String(Date.now()));
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+// The offline answer: marked as the saved copy, with both marks readable by the page.
+function offlineCopy(res) {
+  if (res.type === 'opaque') return res;
+  const headers = new Headers(res.headers);
+  headers.set('x-offline', '1');
+  headers.set('access-control-expose-headers', 'x-offline, x-saved-at');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
@@ -37,10 +70,11 @@ self.addEventListener('fetch', (e) => {
     fetch(e.request, sameOrigin ? { cache: 'no-cache' } : undefined)
       .then((res) => {
         if (res.ok) {
-          const copy = res.clone();
+          const copy = sameOrigin ? res.clone() : stamp(res.clone());
           const save = caches.open(CACHE).then(async (c) => {
             await c.put(e.request, copy);
             if (sameOrigin && (res.headers.get('content-type') || '').includes('text/html')) await dropUnusedStamps(c);
+            if (!sameOrigin && placeOf(e.request.url)) await dropOldPlaces(c);
           }).catch(() => {});
           // Keeps the worker running until the copy is saved.
           try { e.waitUntil(save); } catch {}
@@ -49,6 +83,6 @@ self.addEventListener('fetch', (e) => {
       })
       // Offline, a page address with extra ?query bits (a shared link) still finds the saved page.
       .catch(() => caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' })
-        .then((hit) => hit || Promise.reject(new Error('offline')))),
+        .then((hit) => (hit ? (sameOrigin ? hit : offlineCopy(hit)) : Promise.reject(new Error('offline'))))),
   );
 });

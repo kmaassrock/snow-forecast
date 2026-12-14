@@ -3,6 +3,7 @@
 const POWDER_DAY_IN = 6; // a ski day with at least this much is flagged
 const STALE_MS = 30 * 60e3; // refresh on reopen when the forecast is older than this
 const SAVED_FORECASTS = 6; // how many forecasts to keep for instant open
+const OLD_NOTE_MS = 3 * 3600e3; // a forecast older than this gets a note saying how old it is
 
 const fmtIn = (x) => (x == null ? '–' : x < 0.05 ? '0"' : x < 1 ? `${x.toFixed(1)}"` : `${Math.round(x)}"`);
 const fmtRange = (lo, hi) => `${fmtIn(lo).replace('"', '')}–${fmtIn(hi)}`;
@@ -12,7 +13,13 @@ function ago(ms) {
   const m = Math.round((Date.now() - ms) / 60e3);
   if (m < 1) return 'just now';
   if (m < 60) return `${m} min ago`;
-  return `${Math.round(m / 60)} hr ago`;
+  if (m < 48 * 60) return `${Math.round(m / 60)} hr ago`;
+  return `${Math.round(m / 1440)} days ago`;
+}
+// "Sun 4:10 PM" within the last week, "Dec 3, 4:10 PM" before that.
+function savedWhen(ms) {
+  const recent = Date.now() - ms < 6 * 86400e3;
+  return new Date(ms).toLocaleString([], { ...(recent ? { weekday: 'short' } : { month: 'short', day: 'numeric' }), hour: 'numeric', minute: '2-digit' });
 }
 
 function dayLabel(dateStr, todayStr) {
@@ -96,9 +103,12 @@ const savedKey = (id, elev) => `fc${SAVED_VERSION}:${id}:${elev}`;
 // A save is about half a megabyte and browsers allow only a few megabytes per site (Safari
 // the least), so when one doesn't fit, the oldest saves make room for it. Before, a full
 // storage silently refused every new mountain's save.
+// An offline copy (f.offline) keeps the time it was really fetched, and never replaces a newer save.
 function saveForecast(id, elev, f) {
-  const key = savedKey(id, elev), json = JSON.stringify({ days: f.days, ens: f.ens, savedAt: Date.now() });
+  const key = savedKey(id, elev), at = f.offline ? f.savedAt : Date.now();
   const savedAt = (k) => { try { return JSON.parse(localStorage.getItem(k)).savedAt || 0; } catch { return 0; } };
+  if (!at || (f.offline && savedAt(key) >= at)) return;
+  const json = JSON.stringify({ days: f.days, ens: f.ens, savedAt: at });
   const othersOldestFirst = () => Object.keys(localStorage).filter((k) => k.startsWith(`fc${SAVED_VERSION}:`) && k !== key)
     .map((k) => [k, savedAt(k)]).sort((a, b) => a[1] - b[1]).map(([k]) => k);
   try {
@@ -366,11 +376,15 @@ function renderHeader() {
   $('nameBtn').title = state.view === 'resort' ? 'Choose another mountain' : '';
 }
 
+// Offline or more than a few hours old, the line says how old the forecast is, in a calm box.
 function renderStatus() {
-  if (state.view !== 'resort' || !state.fetchedAt) return;
-  $('status').className = 'status';
-  $('status').textContent = `Updated ${ago(state.fetchedAt)}${state.refreshing ? ' · refreshing…' : ''}`
-    + ` · ${state.elev} mountain ${ftLabel(resort().elevations[state.elev])}${state.hasEnsemble ? '' : ' · range unavailable'}`
+  if (state.view !== 'resort' || (!state.fetchedAt && !state.offline)) return;
+  const old = state.offline || Date.now() - state.fetchedAt > OLD_NOTE_MS;
+  const when = state.offline ? `Saved forecast${state.fetchedAt ? ` from ${savedWhen(state.fetchedAt)}` : ''}, you're offline`
+    : old ? `Forecast from ${ago(state.fetchedAt)}` : `Updated ${ago(state.fetchedAt)}`;
+  $('status').className = old ? 'status old' : 'status';
+  $('status').textContent = `${when}${state.refreshing ? ' · refreshing…' : ''}`
+    + ` · ${state.elev} mountain ${ftLabel(resort().elevations[state.elev])}${state.hasEnsemble ? '' : state.rangePending ? ' · likely range loading…' : ' · range unavailable'}`
     + (state.missing?.length ? ` · ${state.partial ? 'still loading' : 'without'} ${state.missing.join(', ')}` : '');
 }
 
@@ -824,6 +838,33 @@ function nearZone(lon, lat, geom) {
   return Math.min(...pts.map(([x, y]) => (x - lon) ** 2 + (y - lat) ** 2));
 }
 
+// Each avalanche center writes its own travel advice, sometimes with simple formatting.
+// Keep only these tags (links only to http(s) pages, opened in a new tab); any other tag is
+// dropped and its text kept, so nothing in the advice can run code or restyle the page.
+const AVY_TAGS = new Set(['P', 'BR', 'UL', 'LI', 'B', 'STRONG', 'I', 'EM', 'A']);
+function safeAdvice(html) {
+  const out = document.createElement('div');
+  const copy = (from, to) => {
+    for (const n of from.childNodes) {
+      if (n.nodeType === Node.TEXT_NODE) to.append(n.textContent);
+      else if (n.nodeType !== Node.ELEMENT_NODE || ['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT'].includes(n.tagName)) continue;
+      else if (!AVY_TAGS.has(n.tagName)) copy(n, to);
+      else {
+        const href = (n.getAttribute('href') || '').trim();
+        if (n.tagName === 'A' && !/^https?:\/\//i.test(href)) { copy(n, to); continue; }
+        const el = document.createElement(n.tagName);
+        if (n.tagName === 'A') Object.assign(el, { href, target: '_blank', rel: 'noopener' });
+        copy(n, el);
+        to.append(el);
+      }
+    }
+  };
+  // DOMParser builds an inert document: nothing in it loads or runs.
+  copy(new DOMParser().parseFromString(String(html), 'text/html').body, out);
+  return out.innerHTML;
+}
+const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 // The zone map covers every US avalanche center and is large, so it loads only once the
 // Mountain tab (where the card is) is open, not on every page view.
 async function loadAvalanche() {
@@ -853,10 +894,12 @@ async function loadAvalanche() {
     const p = zone.properties;
     const names = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
     const level = p.danger_level >= 1 ? `${p.danger_level} – ${names[p.danger_level]}` : p.off_season ? 'Off season' : 'No rating';
-    el.innerHTML = `<div class="avy"><span class="avy-level" style="background:${p.color};color:${p.font_color}">${level}</span>
-      <span><b>${p.name}</b><br><small class="muted">${p.center}</small></span></div>
-      ${p.travel_advice ? `<p class="avy-advice">${p.travel_advice}</p>` : ''}
-      <p class="hint"><a href="${p.link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
+    const color = (c) => (/^#?[\w(),.% ]+$/.test(c || '') ? c : '');
+    const link = /^https?:\/\//i.test(p.link || '') ? escHtml(p.link) : 'https://avalanche.org/';
+    el.innerHTML = `<div class="avy"><span class="avy-level" style="background:${color(p.color)};color:${color(p.font_color)}">${level}</span>
+      <span><b>${escHtml(p.name)}</b><br><small class="muted">${escHtml(p.center)}</small></span></div>
+      ${p.travel_advice ? `<div class="avy-advice">${safeAdvice(p.travel_advice)}</div>` : ''}
+      <p class="hint"><a href="${link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
   } catch (e) {
     console.warn('Avalanche data unavailable', e);
     if (el.dataset.resort === r.id) el.dataset.resort = ''; // try again next time the tab opens
@@ -1727,8 +1770,9 @@ async function loadFavView() {
     try {
       const f = await getForecast(r, r.elevations[state.elev], state.calibration?.resorts?.[r.id], { ensemble: false, leadBias: state.leadBias });
       if (seq !== favSeq) return;
+      if (f.offline && cards[r.id] && cards[r.id].savedAt >= (f.savedAt || 0)) return; // the saved card is newer
       saveForecast(r.id, state.elev, f);
-      cards[r.id] = { ...f, savedAt: Date.now() };
+      cards[r.id] = { ...f, savedAt: f.offline ? f.savedAt || 0 : Date.now() };
     } catch (e) {
       console.error(e);
       cards[r.id] = { ...(cards[r.id] || {}), failed: true };
@@ -2233,7 +2277,8 @@ state.compare = (() => {
   try { const c = JSON.parse(store.get('compare')); if (Array.isArray(c) && c.length >= 2) return c; } catch {}
   return [state.favorites[0] || DEFAULT_RESORT, state.favorites.find((id) => id !== state.favorites[0]) || 'wolf-creek'];
 })();
-const compareData = {}; // resortId -> forecast (mid-mountain, no ensemble)
+const compareData = {}; // resortId -> forecast (mid-mountain, no ensemble); fetchedAt is set once fetched here
+const compareLoading = new Set();
 
 async function loadCompareView() {
   renderHeader();
@@ -2241,12 +2286,16 @@ async function loadCompareView() {
   loadUpcoming().then(() => state.view === 'compare' && renderCompare());
   await Promise.all(state.compare.map(async (id) => {
     const r = RESORTS.find((x) => x.id === id);
-    if (!r || compareData[id]?.fresh) return;
+    // Refetch on each visit once the data is older than STALE_MS, like the mountain page.
+    if (!r || compareLoading.has(id) || Date.now() - (compareData[id]?.fetchedAt || 0) < STALE_MS) return;
     compareData[id] ||= savedForecast(r, 'mid');
+    compareLoading.add(id);
     try {
       const f = await getForecast(r, r.elevations.mid, state.calibration?.resorts?.[id], { ensemble: false, leadBias: state.leadBias });
-      compareData[id] = { ...f, fresh: true };
+      // Offline, a forecast saved on this phone that's newer than the offline copy stays.
+      if (!(f.offline && compareData[id]?.savedAt >= (f.savedAt || 0))) compareData[id] = { ...f, fetchedAt: f.offline ? f.savedAt || 0 : Date.now() };
     } catch (e) { console.warn(`Compare: ${r.name}`, e); }
+    compareLoading.delete(id);
     if (state.view === 'compare') renderCompare();
   }));
 }
@@ -2449,11 +2498,11 @@ function showSaved() {
   renderCalibration();
   const saved = savedForecast(r, state.elev);
   if (saved) {
-    Object.assign(state, { days: saved.days, ens: saved.ens || {}, todayStr: saved.todayStr, fetchedAt: saved.savedAt, refreshing: true, hasEnsemble: !!Object.keys(saved.ens || {}).length, missing: [], partial: false });
+    Object.assign(state, { days: saved.days, ens: saved.ens || {}, todayStr: saved.todayStr, fetchedAt: saved.savedAt, refreshing: true, hasEnsemble: !!Object.keys(saved.ens || {}).length, missing: [], partial: false, offline: false, rangePending: false });
     renderResort();
     renderStatus();
   } else {
-    Object.assign(state, { days: [], ens: {}, fetchedAt: null, refreshing: true });
+    Object.assign(state, { days: [], ens: {}, fetchedAt: null, refreshing: true, offline: false, rangePending: false });
     renderResort();
     $('status').className = 'status';
     $('status').textContent = 'Loading forecast models…';
@@ -2477,20 +2526,45 @@ async function load({ redraw = true } = {}) {
     const onPartial = (p) => {
       // Keep a saved full forecast from the last few hours over a partial fresh one.
       if (seq !== loadSeq || (state.days.length && Date.now() - state.fetchedAt < 6 * 3600e3)) return;
-      Object.assign(state, { days: p.days, ens: p.ens, todayStr: p.todayStr, fetchedAt: Date.now(), refreshing: true, hasEnsemble: p.hasEnsemble, missing: p.missing, partial: true });
+      Object.assign(state, { days: p.days, ens: p.ens, todayStr: p.todayStr, fetchedAt: p.offline ? p.savedAt : Date.now(), refreshing: true, hasEnsemble: p.hasEnsemble, missing: p.missing, partial: true, offline: p.offline });
       renderResort();
       renderStatus();
     };
-    const f = await getForecast(r, elevM, state.calibration?.resorts?.[r.id], { leadBias: state.leadBias, onPartial });
+    // The likely range (ensemble) is slow at times; it fills in when it lands, or is left out.
+    let keep = false;
+    const onRange = (full) => {
+      if (seq !== loadSeq) return;
+      state.rangePending = false;
+      if (full && !keep) {
+        if (!full.missing.length) saveForecast(r.id, state.elev, full);
+        Object.assign(state, { days: full.days, ens: full.ens, hasEnsemble: full.hasEnsemble });
+        renderResort();
+      }
+      renderStatus();
+    };
+    const f = await getForecast(r, elevM, state.calibration?.resorts?.[r.id], { leadBias: state.leadBias, onPartial, onRange });
     if (seq !== loadSeq) return; // a newer request replaced this one
+    // Offline, a forecast saved on this phone that's newer than the offline copy stays up.
+    keep = f.offline && state.days.length && !state.partial && state.fetchedAt && (!f.savedAt || state.fetchedAt >= f.savedAt);
+    if (keep) {
+      Object.assign(state, { refreshing: false, offline: true });
+      renderStatus();
+      return;
+    }
     if (!f.missing.length) saveForecast(r.id, state.elev, f);
-    Object.assign(state, { days: f.days, ens: f.ens, todayStr: f.todayStr, fetchedAt: Date.now(), refreshing: false, hasEnsemble: f.hasEnsemble, missing: f.missing, partial: false });
+    Object.assign(state, { days: f.days, ens: f.ens, todayStr: f.todayStr, fetchedAt: f.offline ? f.savedAt : Date.now(), refreshing: false, hasEnsemble: f.hasEnsemble, missing: f.missing, partial: false, offline: f.offline, rangePending: !!f.rangePending });
     renderResort();
     renderStatus();
   } catch (e) {
     if (seq !== loadSeq) return;
     console.error(e);
     state.refreshing = false;
+    // No connection at all: say so calmly with the saved forecast's age, rather than as an error.
+    if (state.fetchedAt && !navigator.onLine) {
+      state.offline = true;
+      renderStatus();
+      return;
+    }
     $('status').className = 'status err';
     $('status').textContent = state.fetchedAt
       ? `Showing the forecast from ${ago(state.fetchedAt)}; couldn't refresh (${e.message})`
@@ -2734,6 +2808,8 @@ document.addEventListener('visibilitychange', () => {
   else if (!state.fetchedAt || Date.now() - state.fetchedAt > STALE_MS) { load(); loadStation(); }
 });
 setInterval(renderStatus, 60e3);
+// Back online after showing a saved forecast: fetch a fresh one.
+window.addEventListener('online', () => { if (state.view === 'resort' && state.offline) { load({ redraw: false }); loadStation(); } });
 
 applyView();
 // Theme: Auto follows the phone's light/dark setting; the button cycles Auto → Light → Dark.

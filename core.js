@@ -109,7 +109,12 @@ async function fetchJSON(url, { tries = 3, timeoutMs = 30e3 } = {}) {
       await new Promise((ok) => setTimeout(ok, 1500 * i));
       continue;
     }
-    if (r.ok) return r.json();
+    if (r.ok) {
+      const data = await r.json();
+      // Offline, the site's service worker (sw.js) answers with its saved copy and says when it was saved.
+      if (r.headers.get('x-offline')) data.savedCopy = { at: +r.headers.get('x-saved-at') || null };
+      return data;
+    }
     const body = await r.text();
     if (i >= tries || !(r.status === 429 || r.status >= 500)) throw new Error(`${r.status} ${body}`);
     await new Promise((ok) => setTimeout(ok, 2000 * i));
@@ -354,7 +359,16 @@ const MODEL_GROUPS = [
   ['gem_seamless', 'icon_seamless', 'ukmo_seamless', 'ecmwf_aifs025_single', 'ncep_aigfs025'],
 ];
 const PARTIAL_AFTER_MS = 6000;
+const RANGE_WAIT_MS = 15e3; // how long the likely range may trail the forecast before it's left out
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+// { offline, savedAt }: whether any of these responses is the service worker's offline copy,
+// and when the oldest one was saved (null if it doesn't say).
+function copyAge(responses) {
+  const copies = responses.map((d) => d?.savedCopy).filter(Boolean);
+  const ats = copies.map((c) => c.at).filter(Boolean);
+  return { offline: copies.length > 0, savedAt: ats.length ? Math.min(...ats) : null };
+}
 
 function buildForecast(resort, det, ensRaw, calib, { leadBias, correct }) {
   const nowKey = nowLocalHour(resort.tz);
@@ -376,7 +390,11 @@ function buildForecast(resort, det, ensRaw, calib, { leadBias, correct }) {
 // correct: false for the raw blend (used when logging forecasts to score them).
 // onPartial(forecast) gets an early forecast when some model groups are still loading
 // after a few seconds; forecast.missing names the models that aren't in it.
-async function getForecast(resort, elevM, calib, { ensemble = true, lean = false, leanDays, leanPast, leadBias = null, correct = true, onPartial = null } = {}) {
+// onRange: the forecast comes back as soon as the models are in, without waiting for the slower
+// ensemble; onRange(forecast) then gets it with the likely range, or null if the range didn't
+// come within RANGE_WAIT_MS.
+// The forecast's offline and savedAt say whether it came from the offline copy, and how old it is.
+async function getForecast(resort, elevM, calib, { ensemble = true, lean = false, leanDays, leanPast, leadBias = null, correct = true, onPartial = null, onRange = null } = {}) {
   const opts = { leadBias, correct };
   // Background jobs and overview cards (no onPartial) keep one request per resort, so
   // they don't multiply concurrent requests (Open-Meteo answers 429 when there are too many).
@@ -385,7 +403,7 @@ async function getForecast(resort, elevM, calib, { ensemble = true, lean = false
       fetchDeterministic(resort, elevM, lean, leanDays, null, leanPast),
       ensemble ? fetchEnsemble(resort, elevM).catch((e) => { console.warn('Ensemble failed', e); return null; }) : null,
     ]);
-    return { ...buildForecast(resort, det, ensRaw, calib, opts), missing: [] };
+    return { ...buildForecast(resort, det, ensRaw, calib, opts), missing: [], ...copyAge([det]) };
   }
   let ensRaw = null, ensDone = !ensemble;
   const ensP = ensemble
@@ -415,11 +433,16 @@ async function getForecast(resort, elevM, calib, { ensemble = true, lean = false
     const firstIn = Promise.any(reqs.map((r, i) => r.then(() => { if (!parts.has(i)) throw new Error('failed'); }))).catch(() => {});
     await Promise.race([all, firstIn]);
   }
-  if (!finished && parts.size) onPartial({ ...buildForecast(resort, merged(), ensDone ? ensRaw : null, calib, opts), missing: missingNames(), partial: true });
+  if (!finished && parts.size) onPartial({ ...buildForecast(resort, merged(), ensDone ? ensRaw : null, calib, opts), missing: missingNames(), partial: true, ...copyAge([...parts.values()]) });
   await all;
-  await ensP;
   if (!parts.size) throw errors[0] || new Error('No forecast models loaded');
-  return { ...buildForecast(resort, merged(), ensRaw, calib, opts), missing: missingNames() };
+  const full = () => ({ ...buildForecast(resort, merged(), ensRaw, calib, opts), missing: missingNames(), ...copyAge([...parts.values()]) });
+  if (!ensDone && onRange) {
+    Promise.race([ensP, wait(RANGE_WAIT_MS)]).then(() => onRange(ensRaw ? full() : null));
+    return { ...full(), rangePending: true };
+  }
+  await ensP;
+  return full();
 }
 
 // Starting factors, from backtesting the calibrated blend against SNOTEL (winters
