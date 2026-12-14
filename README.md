@@ -128,9 +128,16 @@ calibrate, and it runs ~2x wetter than the corrected models there. Retest both a
 ## Upcoming Snow
 
 `scripts/upcoming.cjs` runs on each deploy and writes `data/upcoming.json`: a lean 7-day forecast for every
-resort (blend models only, 5 variables, about a quarter of the normal API cost) plus snow measured in the
+resort (blend models only, 6 variables, a fraction of the normal API cost) plus snow measured in the
 last 48 hours (resort report, else the SNOTEL station, fetched for all stations in one request). It powers
 the Upcoming Snow ranking and the "last 48 hrs" badge on favorite cards.
+
+Each day also carries `n` (snow by 9 am: 4 pm the day before to 9 am), `l` (snow while lifts are open, 9 am
+to 4 pm) and `g` (strongest lift-hours gust, mph). These feed **Plan a day** at the top of Upcoming Snow: pick
+a day in the next week (default: the coming Saturday, or tomorrow on a Friday or Saturday) and it ranks the
+mountains open that day by `snow by 9 am + half the daytime snow`, cut to 60% when wind holds are likely
+(gusts ≥ 55 mph) or 85% when possible (≥ 40), minus 2" for every hour of driving past 2 hours once a
+location is set. It follows the page's pass filter; the weights live in `planRows()` in app.js.
 
 ## Passes, drive times, storms, map
 

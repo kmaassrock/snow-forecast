@@ -2033,6 +2033,106 @@ function passBadges(id) {
   return passesFor(id).map((k) => `<span class="pass pass-${k}">${PASSES[k].name}</span>`).join('');
 }
 
+// ---------- plan a day: where to ski on a chosen day ----------
+
+state.planDay = null; // 'YYYY-MM-DD', null = the default day
+state.planMore = false; // top 10 instead of top 5
+
+// The viewer's own calendar date (their device clock).
+const viewerToday = () => new Date().toLocaleDateString('en-CA');
+
+// Days to choose from: today (mornings only, while it's still worth going) through 6 days out.
+function planDays() {
+  const first = Object.values(state.upcoming?.resorts || {}).find((e) => e.days?.length);
+  if (!first) return [];
+  const today = viewerToday();
+  return first.days.map((x) => x.date).filter((dt) => dt > today || (dt === today && new Date().getHours() < 12));
+}
+
+// Default: tomorrow on a Friday or Saturday, otherwise the coming Saturday.
+function planDefaultDay(days) {
+  const today = viewerToday(), wd = new Date().getDay();
+  const want = wd === 5 || wd === 6 ? addDays(today, 1) : addDays(today, 6 - wd);
+  return days.includes(want) ? want : days.at(-1);
+}
+
+// Open that day by data/seasons.json: not closed for the season, not before opening day, not past
+// the last day. Mountains whose opening day isn't announced (tba) stay in, with a note.
+function openOn(id, date) {
+  const s = seasons[id];
+  if (!s) return true;
+  if (s.status === 'closed' || (s.close && date > s.close)) return false;
+  return !(s.open && s.status !== 'open' && s.status !== 'tba' && date < s.open);
+}
+
+// Ranking (kept simple on purpose):
+//   fresh = snow by 9 am (4 pm the day before to 9 am) + half the snow while lifts are open (9 am–4 pm)
+//   fresh counts 60% when wind holds are likely (lift-hour gusts ≥ 55 mph), 85% when possible (≥ 40)
+//   score = fresh − 2" for every hour of driving beyond 2 hours (only once a location is set)
+// Ties (a dry day) go to the shorter drive, then the deeper base.
+const PLAN_FREE_DRIVE_H = 2, PLAN_IN_PER_HOUR = 2;
+function planRows(date) {
+  const d = state.upcoming;
+  return RESORTS
+    .filter((r) => state.upPass === 'any' || PASSES[state.upPass].resorts.includes(r.id))
+    .filter((r) => openOn(r.id, date) && (!state.drive || driveTo(r.id) != null))
+    .map((r) => {
+      const e = d.resorts[r.id], x = e?.days?.find((y) => y.date === date);
+      if (!x) return null;
+      // Files from before n/l existed: only tomorrow's 9 am number is known; the rest counts as daytime snow.
+      const by9 = x.n ?? (date === addDays(e.todayStr, 1) ? e.tomorrowBy9 ?? 0 : 0);
+      const day = x.l ?? Math.max(0, x.snow - by9);
+      const wind = windHold({ liftGust: x.g ?? null });
+      const fresh = (by9 + 0.5 * day) * (wind ? (wind.likely ? 0.6 : 0.85) : 1);
+      const dt = driveTo(r.id);
+      const penalty = dt != null ? PLAN_IN_PER_HOUR * Math.max(0, dt / 3600 - PLAN_FREE_DRIVE_H) : 0;
+      return { r, e, by9, day, wind, dt, score: fresh - penalty };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || (a.dt ?? 0) - (b.dt ?? 0)
+      || (b.e.depth?.inches ?? 0) - (a.e.depth?.inches ?? 0) || a.r.name.localeCompare(b.r.name));
+}
+
+function planHTML() {
+  const days = planDays();
+  if (!days.length) return '';
+  if (!days.includes(state.planDay)) state.planDay = planDefaultDay(days);
+  const date = state.planDay, today = viewerToday();
+  const dayChips = days.map((dt) => {
+    const l = dayLabel(dt, today);
+    const wk = l.short === 'Today' || l.short === 'Tmw' ? l.short : l.wk;
+    return `<button data-plan-day="${dt}" class="${dt === date ? 'on' : ''}" aria-pressed="${dt === date}" aria-label="${fullDay(dt)}"><small>${wk}</small><b>${+dt.slice(8)}</b></button>`;
+  }).join('');
+  const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
+    .map(([k, l]) => `<button data-pass="${k}" class="${state.upPass === k ? 'on' : ''}" aria-pressed="${state.upPass === k}">${l}</button>`).join('');
+  const all = planRows(date);
+  const shown = all.slice(0, state.planMore ? 10 : 5);
+  const dry = all.length && all[0].by9 + all[0].day < 1;
+  const rows = shown.map(({ r, by9, day, wind, dt }, i) => {
+    const note = seasonInfo(r.id, date)?.short || '';
+    const info = [`${r.state}${passBadges(r.id)}`, dt != null ? `🚗 ${fmtDrive(dt)}` : '', /^(Opening TBA|Opens)/.test(note) ? note : '']
+      .filter(Boolean).join(' · ');
+    return `<button class="plan-row" data-id="${r.id}">
+      <span class="up-rank">${i + 1}</span>
+      <span class="plan-name"><b>${state.favorites.includes(r.id) ? '★ ' : ''}${r.name}</b><small>${info}</small>${wind
+        ? `<span class="chip wind-hold ${wind.likely ? 'likely' : ''}" title="${wind.label}: model gusts to ${Math.round(wind.gust)} mph during lift hours">💨 ${wind.short}</span>` : ''}</span>
+      <span class="plan-num ${by9 >= POWDER_DAY_IN ? 'big' : ''}" title="Snow from 4 pm the day before to 9 am"><b>${fmtIn(by9)}</b><small>by 9 am</small></span>
+      <span class="plan-num day" title="Snow while lifts are open, 9 am to 4 pm"><b>${day >= 0.05 ? '+' : ''}${fmtIn(day)}</b><small>daytime</small></span>
+    </button>`;
+  }).join('');
+  const how = `Ranked by snow by 9 am plus half the daytime snow${state.drive
+    ? `; every hour of driving past ${PLAN_FREE_DRIVE_H} hours counts as ${PLAN_IN_PER_HOUR}" less` : ''}. Likely wind holds count against a mountain.`;
+  return `<section class="card plan" id="planCard" aria-labelledby="planTitle">
+    <div class="card-head"><h2 id="planTitle">📅 Plan a day</h2><span class="hint">Where to ski ${date === today ? 'today' : date === addDays(today, 1) ? 'tomorrow' : `on ${fullDay(date)}`}</span></div>
+    <div class="chips plan-days" role="group" aria-label="Day">${dayChips}</div>
+    <div class="chips plan-passes" role="group" aria-label="Pass">${passes}</div>
+    <p class="hint plan-how">${how}${state.drive ? '' : ' <button class="link-btn" id="planLoc">📍 Set your location</button> to count drive time.'}</p>
+    ${dry ? `<p class="hint plan-dry">Little or no new snow forecast that day, so ${state.drive ? 'the closest mountains' : 'the deepest bases'} come first.</p>` : ''}
+    <div class="plan-list">${rows || '<p class="hint">No open mountains match this pass.</p>'}</div>
+    ${all.length > 5 ? `<button class="link-btn plan-more" id="planMore">${state.planMore ? 'Show top 5' : 'Show top 10'}</button>` : ''}
+  </section>`;
+}
+
 function renderUpcoming() {
   const d = state.upcoming;
   if (!d) { $('upcomingView').innerHTML = '<p class="card hint">Loading every resort…</p>'; return; }
@@ -2111,7 +2211,7 @@ function renderUpcoming() {
       <div class="up-list">${list || '<p class="hint">No resorts match.</p>'}</div>`;
   }
 
-  $('upcomingView').innerHTML = stormsHTML(ids) + `<section class="card">
+  $('upcomingView').innerHTML = stormsHTML(ids) + planHTML() + `<section class="card">
     ${from}${locForm}
     <div class="up-tools">
       <div class="chips up-regions" role="group" aria-label="State">${regions}</div>
@@ -2621,6 +2721,15 @@ $('upcomingView').addEventListener('click', async (e) => {
   if (b.dataset.filter) { state.upFilter = b.dataset.filter; renderUpcoming(); return; }
   if (b.dataset.pass) { state.upPass = b.dataset.pass; renderUpcoming(); return; }
   if (b.dataset.mode) { state.upMode = b.dataset.mode; renderUpcoming(); return; }
+  if (b.dataset.planDay) { state.planDay = b.dataset.planDay; renderUpcoming(); return; }
+  if (b.id === 'planMore') { state.planMore = !state.planMore; renderUpcoming(); return; }
+  if (b.id === 'planLoc') {
+    state.locEditing = true;
+    renderUpcoming();
+    $('locForm')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    $('locQuery')?.focus({ preventScroll: true });
+    return;
+  }
   if (b.id === 'radarPlay') {
     radar.playing = !radar.playing;
     if (radar.layers.length) { radarShow(); radarTick(); }
@@ -2646,7 +2755,7 @@ $('upcomingView').addEventListener('click', async (e) => {
     renderUpcoming();
     return;
   }
-  if (b.classList.contains('up-row')) switchResort(b.dataset.id);
+  if (b.classList.contains('up-row') || b.classList.contains('plan-row')) switchResort(b.dataset.id);
 });
 // Typed town / ZIP: one match routes straight away; several show as choices.
 $('upcomingView').addEventListener('submit', async (e) => {
