@@ -36,10 +36,10 @@ async function awdb(params, ids = SNOTEL_IDS) {
 
 // New snow over the last 24 hours, 48 hours and 7 days at every station.
 async function stationSnow() {
-  // SNOTEL hours are local standard time: Pacific or Mountain, from the resort that uses the station
+  // SNOTEL hours are local standard time: Pacific, Alaska or Mountain, from the resort that uses the station
   // (Idaho has both).
   const tzOf = Object.fromEntries(RESORTS.flatMap((r) => stationChoices(r).map((s) => [s.id, r.tz])));
-  const offset = (id) => (tzOf[id] === 'America/Los_Angeles' ? -8 : -7);
+  const offset = (id) => ({ 'America/Los_Angeles': -8, 'America/Anchorage': -9 }[tzOf[id]] ?? -7);
   const stamp = (ms) => new Date(ms - 7 * H).toISOString().slice(0, 16).replace('T', ' ');
   const data = await awdb({ elements: 'SNWD', duration: 'HOURLY', beginDate: stamp(Date.now() - 176 * H), endDate: stamp(Date.now() + H) });
   const out = {};

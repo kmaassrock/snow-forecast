@@ -46,8 +46,8 @@ async function stationReport(resort) {
   if (st?.source === 'cdec') return cdecReport(st);
   if (!st || st.source !== 'snotel') return null;
   const H = 3600e3, now = Date.now();
-  // SNOTEL timestamps are local standard time (no daylight saving).
-  const offset = resort.tz === 'America/Los_Angeles' ? -8 : -7;
+  // SNOTEL timestamps are local standard time (no daylight saving): Pacific, Alaska or Mountain.
+  const offset = { 'America/Los_Angeles': -8, 'America/Anchorage': -9 }[resort.tz] ?? -7;
   const stamp = (ms) => new Date(ms + offset * H).toISOString().slice(0, 16).replace('T', ' ');
   const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') - offset * H;
   const today = stamp(now).slice(0, 10);
