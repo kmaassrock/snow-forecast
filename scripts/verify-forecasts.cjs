@@ -13,6 +13,10 @@
 //     upcoming day has changed across the daily logs (trend arrows on the site).
 //  5. Writes data/storm-check.json: each station's last few storms, measured snow
 //     vs. what the site showed 1 and 3 days ahead ("How did we do?" on the site).
+//  6. Writes data/scoreboard.json: the same comparison for every storm this season,
+//     plus snowy days caught and false alarms, for the accuracy scoreboard page
+//     (scoreboard.html), from data/scoreboard-days.json, a day-by-day record that
+//     keeps accumulating past the 75-day log window until Aug 1.
 //
 //   node scripts/verify-forecasts.cjs
 //   SCORE_ONLY=1 node scripts/verify-forecasts.cjs   # re-score without a new log
@@ -292,6 +296,85 @@ async function writeStormCheck({ logs, obs, factors }, today) {
   }
   fs.writeFileSync(path.join(DATA, 'storm-check.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(`Storm check: ${Object.keys(out.stations).length} stations with scored storms`);
+  try { writeScoreboard({ logs, obs, factors }, snow, today); } catch (e) {
+    console.error(`Scoreboard failed; kept the last scoreboard.json. ${e.message}`);
+    process.exitCode = 1;
+  }
+}
+
+// Season-long scoring for the accuracy scoreboard (scoreboard.html).
+// data/scoreboard-days.json is the record: per station and day, only days with
+// something to score (rain/snow measured, or forecast): [measured water mm, measured
+// new snow in (null if the depth sensor had a gap), forecast water mm as the site
+// showed it 1 day ahead, same 3 days ahead (null if that day's log is missing)].
+// Days the station has no reading for are left out. The logs only reach back 75
+// days, so days older than this run's window are kept from the previous record;
+// everything resets on Aug 1.
+// data/scoreboard.json is what the page loads: each station's storms this season,
+// found and scored like the storm check (forecasts turned into inches with each
+// storm's measured snow-to-water ratio), and its snowy days caught and false alarms.
+const CAUGHT_MM = SNOWY_MM / 2; // a snowy day counts as caught if the forecast showed at least half a snowy day
+function writeScoreboard({ logs, obs, factors }, snow, today) {
+  const recFile = path.join(DATA, 'scoreboard-days.json');
+  const seasonStart = `${today.slice(5) >= '08-01' ? today.slice(0, 4) : +today.slice(0, 4) - 1}-08-01`;
+  const prev = readJSON(recFile);
+  const keepPrev = prev?.seasonStart === seasonStart ? prev.stations || {} : {};
+  const rescored = logs.map((l) => l.made).sort()[0]; // obs were fetched from here on
+  const byMade = Object.fromEntries(logs.map((l) => [l.made, l.stations]));
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const shown = (id, d, L) => {
+    const fc = byMade[addDays(d, -L)]?.[id]?.[d];
+    return fc == null ? null : r1(fc * shownFactor(factors[L], fc));
+  };
+  const record = { updated: today, seasonStart, stations: {} };
+  for (const id of new Set([...Object.keys(keepPrev), ...Object.keys(obs)])) {
+    // A station SNOTEL skipped this run keeps all its earlier days.
+    const fresh = Object.keys(obs[id] || {}).length > 0;
+    const old = keepPrev[id] || {};
+    const days = {};
+    for (const [d, rec] of Object.entries(old)) if (d >= seasonStart && (d < rescored || !fresh)) days[d] = rec;
+    for (const [d, mm] of Object.entries(obs[id] || {})) {
+      if (d < rescored || d < seasonStart) continue;
+      // The first days of the window have lost their older logs: keep what was scored then.
+      const was = old[d] || [];
+      const rec = [r1(mm), snow[id]?.[d] ?? was[1] ?? null, shown(id, d, 1) ?? was[2] ?? null, shown(id, d, 3) ?? was[3] ?? null];
+      if (rec[0] >= WET_DAY_MM || rec[1] >= 1 || rec[2] >= 1 || rec[3] >= 1) days[d] = rec;
+    }
+    if (Object.keys(days).length) record.stations[id] = Object.fromEntries(Object.entries(days).sort());
+  }
+  fs.writeFileSync(recFile, JSON.stringify(record) + '\n');
+
+  const out = { updated: today, seasonStart, since: null, snowyMm: SNOWY_MM, caughtMm: CAUGHT_MM, stations: {} };
+  for (const [id, days] of Object.entries(record.stations)) {
+    const storms = [];
+    const water = Object.fromEntries(Object.entries(days).map(([d, rec]) => [d, rec[0]]));
+    for (const { dates } of findStorms(water)) {
+      if (dates.some((d) => days[d][1] == null)) continue; // depth sensor gap
+      const waterIn = dates.reduce((a, d) => a + days[d][0], 0) / 25.4;
+      const measuredIn = dates.reduce((a, d) => a + days[d][1], 0);
+      const ratio = waterIn < 0.05 ? 12 : Math.min(25, Math.max(6, measuredIn / waterIn));
+      const ahead = (i) => (dates.some((d) => days[d][i] == null) ? null : r1((dates.reduce((a, d) => a + days[d][i], 0) / 25.4) * ratio));
+      const s = { from: dates[0], to: dates.at(-1), measuredIn: r1(measuredIn), waterIn: Math.round(waterIn * 100) / 100, ratio: r1(ratio), ahead1In: ahead(2), ahead3In: ahead(3) };
+      if (s.ahead1In != null || s.ahead3In != null) storms.push(s);
+    }
+    // Day by day, 1 and 3 days ahead: snowy days measured, how many the forecast
+    // caught, and false alarms (a snowy day forecast, next to nothing fell).
+    const dayCheck = {};
+    for (const [L, i] of [[1, 2], [3, 3]]) {
+      const c = { scored: 0, snowyDays: 0, caught: 0, falseAlarms: 0 };
+      for (const rec of Object.values(days)) {
+        if (rec[i] == null) continue;
+        c.scored++;
+        if (rec[0] >= SNOWY_MM) { c.snowyDays++; if (rec[i] >= CAUGHT_MM) c.caught++; }
+        if (rec[i] >= SNOWY_MM && rec[0] < WET_DAY_MM) c.falseAlarms++;
+      }
+      dayCheck[L] = c;
+    }
+    out.stations[id] = { from: Object.keys(days)[0], storms, days: dayCheck };
+  }
+  out.since = Object.values(out.stations).map((s) => s.from).sort()[0] || today;
+  fs.writeFileSync(path.join(DATA, 'scoreboard.json'), JSON.stringify(out) + '\n');
+  console.log(`Scoreboard: ${Object.keys(out.stations).length} stations, ${Object.values(out.stations).reduce((a, s) => a + s.storms.length, 0)} storms this season`);
 }
 
 // SCORE_ONLY=1 re-scores existing logs without logging a new forecast (local testing).

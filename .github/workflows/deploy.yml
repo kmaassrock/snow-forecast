@@ -49,7 +49,7 @@ jobs:
       # Stamp asset links with this commit so a browser never pairs a new page
       # with older cached scripts or styles.
       - name: Version asset URLs
-        run: sed -i "s/__V__/${GITHUB_SHA::7}/g" index.html widget.html
+        run: sed -i "s/__V__/${GITHUB_SHA::7}/g" index.html widget.html scoreboard.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
