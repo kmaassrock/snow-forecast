@@ -93,15 +93,25 @@ const aheadOf = (d, tz) => Math.max(0, d.snow - fallenOf(d, tz));
 const SAVED_VERSION = 3;
 const savedKey = (id, elev) => `fc${SAVED_VERSION}:${id}:${elev}`;
 
+// A save is about half a megabyte and browsers allow only a few megabytes per site (Safari
+// the least), so when one doesn't fit, the oldest saves make room for it. Before, a full
+// storage silently refused every new mountain's save.
 function saveForecast(id, elev, f) {
-  store.set(savedKey(id, elev), JSON.stringify({ days: f.days, ens: f.ens, savedAt: Date.now() }));
+  const key = savedKey(id, elev), json = JSON.stringify({ days: f.days, ens: f.ens, savedAt: Date.now() });
+  const savedAt = (k) => { try { return JSON.parse(localStorage.getItem(k)).savedAt || 0; } catch { return 0; } };
+  const othersOldestFirst = () => Object.keys(localStorage).filter((k) => k.startsWith(`fc${SAVED_VERSION}:`) && k !== key)
+    .map((k) => [k, savedAt(k)]).sort((a, b) => a[1] - b[1]).map(([k]) => k);
   try {
     Object.keys(localStorage).filter((k) => /^fc\d*:/.test(k) && !k.startsWith(`fc${SAVED_VERSION}:`)).forEach((k) => localStorage.removeItem(k));
-    const keys = Object.keys(localStorage).filter((k) => k.startsWith(`fc${SAVED_VERSION}:`));
-    if (keys.length <= SAVED_FORECASTS) return;
-    keys.map((k) => [k, JSON.parse(localStorage.getItem(k)).savedAt])
-      .sort((a, b) => b[1] - a[1]).slice(SAVED_FORECASTS)
-      .forEach(([k]) => localStorage.removeItem(k));
+    for (let old = null; ;) {
+      try { localStorage.setItem(key, json); break; } catch {
+        old ||= othersOldestFirst();
+        if (!old.length) return;
+        localStorage.removeItem(old.shift());
+      }
+    }
+    const count = Object.keys(localStorage).filter((k) => k.startsWith(`fc${SAVED_VERSION}:`)).length;
+    if (count > SAVED_FORECASTS) othersOldestFirst().slice(0, count - SAVED_FORECASTS).forEach((k) => localStorage.removeItem(k));
   } catch {}
 }
 
@@ -332,7 +342,10 @@ function renderHeader() {
   $('resortName').textContent = fav ? '★ Favorites' : up ? '❄ Upcoming Snow' : cmp ? '⚖ Compare' : alr ? '🔔 Powder Alerts' : r.name;
   $('favBtn').hidden = $('shareBtn').hidden = fav || up || cmp || alr;
   $('elevSeg').hidden = up || cmp || alr;
-  document.querySelectorAll('#topnav [data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
+  document.querySelectorAll('#topnav [data-view]').forEach((b) => {
+    b.classList.toggle('on', b.dataset.view === state.view);
+    b.setAttribute('aria-current', b.dataset.view === state.view ? 'page' : 'false'); // screen readers announce the open view
+  });
   const starred = state.favorites.includes(r.id);
   $('favBtn').textContent = starred ? '★' : '☆';
   $('favBtn').classList.toggle('on', starred);
@@ -656,7 +669,7 @@ function renderSnowReport() {
     state.station = null;
     renderSnowReport();
     loadStation();
-    loadHistory(r);
+    showHistory();
   };
 }
 
@@ -792,7 +805,7 @@ function renderHourly() {
 
 // ---------- avalanche danger ----------
 
-let avyLayer = null;
+let avyLayer = null; // the zone map, fetched once (a promise, so overlapping loads share it)
 function insidePolygon(lon, lat, geom) {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
   const inRing = (ring) => {
@@ -811,15 +824,24 @@ function nearZone(lon, lat, geom) {
   return Math.min(...pts.map(([x, y]) => (x - lon) ** 2 + (y - lat) ** 2));
 }
 
+// The zone map covers every US avalanche center and is large, so it loads only once the
+// Mountain tab (where the card is) is open, not on every page view.
 async function loadAvalanche() {
+  if (state.view !== 'resort' || state.tab !== 'mountain') return;
   const r = resort();
   const el = $('avalanche');
+  if (el.dataset.resort === r.id) return; // already showing this mountain
+  el.dataset.resort = r.id;
+  el.innerHTML = '<p class="hint">Loading…</p>';
   try {
-    avyLayer ||= await (await fetch('https://api.avalanche.org/v2/public/products/map-layer')).json();
-    if (r.id !== state.resortId) return;
-    let zone = avyLayer.features.find((f) => insidePolygon(r.lon, r.lat, f.geometry));
+    avyLayer ||= fetch('https://api.avalanche.org/v2/public/products/map-layer').then((res) => res.json())
+      .catch((e) => { avyLayer = null; throw e; });
+    const layer = await avyLayer;
+    if (r.id !== state.resortId) { if (el.dataset.resort === r.id) el.dataset.resort = ''; return; }
+    const zones = layer.features.filter((f) => f.geometry);
+    let zone = zones.find((f) => insidePolygon(r.lon, r.lat, f.geometry));
     if (!zone) {
-      const near = avyLayer.features.map((f) => [f, nearZone(r.lon, r.lat, f.geometry)]).sort((a, b) => a[1] - b[1])[0];
+      const near = zones.map((f) => [f, nearZone(r.lon, r.lat, f.geometry)]).sort((a, b) => a[1] - b[1])[0];
       if (near && near[1] < 0.3 ** 2) zone = near[0];
     }
     if (!zone) {
@@ -837,6 +859,8 @@ async function loadAvalanche() {
       <p class="hint"><a href="${p.link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
   } catch (e) {
     console.warn('Avalanche data unavailable', e);
+    if (el.dataset.resort === r.id) el.dataset.resort = ''; // try again next time the tab opens
+    if (r.id !== state.resortId) return;
     el.innerHTML = '<p class="hint">Avalanche danger is unavailable right now.</p>';
   }
 }
@@ -1817,10 +1841,15 @@ const fmtDrive = (sec) => {
 };
 const driveTo = (id) => state.drive?.times?.[id] ?? null;
 
+// Place names come from public map data (OpenStreetMap, GeoNames) and are drawn as HTML,
+// so angle brackets are dropped: a vandalized name can't inject markup into the page.
+const plainName = (s) => String(s).replace(/[<>]/g, '');
+
 // Ask for the location (rounded to ~1 km), then get driving times to every resort
 // in one request from the public OSRM router. Estimates ignore winter road closures.
 async function routeFrom(lat, lon, label, accuracy) {
   lat = +lat.toFixed(2); lon = +lon.toFixed(2);
+  label = label && plainName(label);
   // Route to each resort's base area, not the ski-area center (which can snap to a back road).
   const coords = [[lon, lat], ...RESORTS.map((r) => (r.base ? [r.base[1], r.base[0]] : [r.lon, r.lat]))].map(([x, y]) => `${x},${y}`).join(';');
   const res = await fetch(`https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration`);
@@ -1858,7 +1887,7 @@ async function findPlaces(query) {
   return (d.results || []).map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).slice(0, 6).map(({ p }) => ({
     rank: rank(p),
     lat: p.latitude, lon: p.longitude,
-    label: `${p.name}${p.admin1 ? `, ${p.admin1}` : ''}${p.country_code && p.country_code !== 'US' ? ` (${p.country_code})` : ''}`,
+    label: plainName(`${p.name}${p.admin1 ? `, ${p.admin1}` : ''}${p.country_code && p.country_code !== 'US' ? ` (${p.country_code})` : ''}`),
   }));
 }
 
@@ -2390,10 +2419,21 @@ async function loadReports() {
   catch (e) { console.warn('No resort reports', e); }
 }
 
+// Station history (history.js) loads only once the History tab is open: it costs a call to the
+// station network plus the long-term averages file (data/season-normals.json, ~270 KB).
+let historyShown = null; // mountain:station the History tab was last loaded for
+function showHistory() {
+  if (state.view !== 'resort' || state.tab !== 'history') return;
+  const r = resort(), key = `${r.id}:${pickedStation(r)?.id}`;
+  if (key === historyShown) return;
+  historyShown = key;
+  loadHistory(r);
+}
+
 // Everything about the current resort that isn't the model forecast.
 function loadResortExtras() {
   renderCams();
-  loadHistory(resort());
+  showHistory();
   loadStation();
   loadAvalanche();
   showTrailMap();
@@ -2464,7 +2504,8 @@ function switchResort(id) {
     history.replaceState(null, '', '#' + id);
     applyView();
     window.scrollTo(0, 0);
-    if (id === 'favorites') loadFavView(); else if (id === 'upcoming') loadUpcomingView(); else if (id === 'compare') loadCompareView(); else renderAlerts();
+    // Alerts has no loader of its own, so it draws the header here (it kept the last view's title).
+    if (id === 'favorites') loadFavView(); else if (id === 'upcoming') loadUpcomingView(); else if (id === 'compare') loadCompareView(); else { renderHeader(); renderAlerts(); }
     return;
   }
   if (!id || (id === state.resortId && state.view === 'resort')) return;
@@ -2718,10 +2759,14 @@ $('themeBtn').addEventListener('click', () => {
 // Tabs: Summary · Daily · Hourly · Models · History · Mountain (remembered per device).
 function applyTab() {
   document.querySelectorAll('main [data-tab]').forEach((el) => el.classList.toggle('tab-off', el.dataset.tab !== state.tab));
-  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
+  document.querySelectorAll('#tabs button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.tab === state.tab);
+    b.setAttribute('aria-current', b.dataset.tab === state.tab ? 'true' : 'false'); // screen readers announce the open section
+  });
   if (state.view !== 'resort') return;
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
-  if (state.tab === 'mountain') showTrailMap();
+  if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); }
+  if (state.tab === 'history') showHistory();
   if (state.tab === 'models') loadRunTrend();
 }
 $('tabs').addEventListener('click', (e) => {
@@ -2747,10 +2792,13 @@ if (state.view === 'resort') loadResortExtras();
 
 // Keep today's fallen/still-coming split current while the page stays open: redraw once an
 // hour has passed (no new requests; the forecast already holds the hours).
+// Past midnight at the mountain, fetch a fresh forecast so yesterday stops showing as "Today"
+// (a tab left open and visible overnight never gets the refresh-on-reopen in visibilitychange).
 let drawnHour = null;
 setInterval(() => {
   if (state.view !== 'resort' || !state.days.length || document.hidden) return;
   const key = nowLocalHour(resort().tz);
+  if (key.slice(0, 10) > state.todayStr && !state.refreshing) { load({ redraw: false }); return; }
   if (drawnHour && key !== drawnHour && key.slice(0, 10) === state.todayStr) { renderBanner(); renderSnowSummary(); }
   drawnHour = key;
 }, 5 * 60e3);

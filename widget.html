@@ -52,9 +52,13 @@
   <script>
     // Fetch up front: Safari only allows clipboard writes directly inside the tap.
     let code = '';
-    fetch('widget/snow-widget.js').then((r) => r.text()).then((t) => { code = t; document.getElementById('code').textContent = t; });
+    fetch('widget/snow-widget.js').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { code = t; document.getElementById('code').textContent = t; })
+      .catch(() => { document.getElementById('code').textContent = "Couldn't load the script. Check your connection and reload this page."; });
     document.getElementById('copy').addEventListener('click', () => {
       const msg = document.getElementById('copied');
+      // Before the script arrives there's nothing to copy; don't report an empty copy as done.
+      if (!code) { msg.textContent = 'Still loading: try again in a moment'; return; }
       navigator.clipboard.writeText(code).then(() => { msg.textContent = 'Copied ✓'; }, () => { msg.textContent = 'Copy failed: use the box below'; });
     });
   </script>
