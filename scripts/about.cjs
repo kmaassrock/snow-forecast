@@ -66,17 +66,22 @@ function liftCount(f) {
 
 // ---------- Wikipedia ----------
 const WP = 'https://en.wikipedia.org/w/api.php';
-async function wpTitle(r, area) {
+// Candidate article titles, best first. Search hits are only candidates: gather() keeps the first
+// one whose article has a ski area infobox, and the elevation check later drops a wrong match.
+async function wpTitles(r, area) {
   const qid = area?.properties?.wikidataID || area?.properties?.wikidataId || area?.properties?.wikidata;
   if (qid) {
     const j = await (await get(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${qid}&props=sitelinks&sitefilter=enwiki&format=json`)).json();
     const t = j.entities?.[qid]?.sitelinks?.enwiki?.title;
-    if (t) return t;
+    if (t) return [t];
   }
   const q = new URLSearchParams({ action: 'query', list: 'search', srsearch: `${r.name} ski area`, srlimit: '5', format: 'json' });
   const j = await (await get(`${WP}?${q}`)).json();
-  const hits = (j.query?.search || []).filter((h) => overlap(h.title, r.name) > 0 && !/list of|pass|lake|valley airport/i.test(h.title));
-  return hits[0]?.title || null;
+  // "Pass" and "Lake" usually mean a highway or a lake article, unless the resort's own name has them.
+  const odd = ['pass', 'lake'].filter((w) => !new RegExp(`\\b${w}\\b`, 'i').test(r.name));
+  const oddRe = odd.length ? new RegExp(`\\b(${odd.join('|')})\\b`, 'i') : null;
+  return (j.query?.search || []).map((h) => h.title)
+    .filter((t) => overlap(t, r.name) > 0 && !/list of|valley airport/i.test(t) && !(oddRe && oddRe.test(t))).slice(0, 3);
 }
 async function wikitext(title) {
   const q = new URLSearchParams({ action: 'parse', page: title, prop: 'wikitext', redirects: '1', format: 'json', formatversion: '2' });
@@ -154,6 +159,20 @@ function liftsOf(v) {
   // A count up front ("36<br>…", "15 (…)", "7: (…)", "12 Total (…)") is the total.
   const lead = raw.replace(/^(?:\s|<br\s*\/?>)+/i, '').match(/^(\d{1,2})\s*(?:$|:|\(|<br|total\b|lifts?\b)/i);
   if (lead) return +lead[1];
+  // "16 chairs: 5 high-speed quads, 6 fixed grip quads, 1 triple, 1 double, 3 surface lifts": the
+  // count before the colon is the total when the list after it adds up to it, or the chairlift
+  // count when only the chair kinds do (then the other kinds are added to it).
+  const colon = plain(raw.replace(/<br\s*\/?>/gi, ' ')).match(/^(\d{1,3})\s+[^:\d]{0,40}:\s*(.+)$/);
+  if (colon) {
+    const n = +colon[1];
+    const parts = colon[2].split(/,|;|\band\b/i).map((x) => x.trim().match(/^(\d{1,2})\s+(.*)$/)).filter(Boolean)
+      .map((m) => ({ n: +m[1], what: m[2].toLowerCase() })).filter((x) => !/magic|carpet|conveyor/.test(x.what));
+    const all = parts.reduce((t, x) => t + x.n, 0);
+    const chairKinds = parts.filter((x) => /quad|triple|double|six|pack|high.?speed|detach|fixed|express|chair|gondola/.test(x.what)).reduce((t, x) => t + x.n, 0);
+    if (all === n || !parts.length) return n;
+    if (chairKinds === n) return n + all - chairKinds;
+    return n;
+  }
   const pieces = raw.split(/<br\s*\/?>|\n|;|,(?![^(]*\))/i).map((x) => x.trim()).filter((x) => x && !/^[–—-]/.test(x)).map((x) => plain(x).replace(/\([^)]*\)/g, '').trim());
   for (const x of pieces) { const m = x.match(/^(\d+)\s*(?:lifts?\b|total\b)/i) || x.match(/^total\D{0,6}(\d+)/i); if (m) return +m[1]; }
   const items = pieces.map((x) => { const m = x.match(/^(\d{1,2})\s+(.*)$/); return m ? { n: +m[1], what: m[2].toLowerCase() } : null; }).filter(Boolean)
@@ -194,10 +213,10 @@ async function gather() {
     const a = matchArea(r, areas);
     let wiki = null, ib = null;
     try {
-      const t = await wpTitle(r, a);
-      if (t) {
+      for (const t of await wpTitles(r, a)) {
         const w = await wikitext(t); const full = infobox(w.text);
-        if (full) { wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; ib = Object.fromEntries(KEEP.filter((k) => full[k]).map((k) => [k, full[k]])); }
+        if (full) { wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; ib = Object.fromEntries(KEEP.filter((k) => full[k]).map((k) => [k, full[k]])); break; }
+        await sleep(1000);
       }
     } catch (e) { console.error(`${r.id} wikipedia: ${e.message}`); }
     await sleep(1000);
