@@ -1,0 +1,3948 @@
+{
+ "current": [
+  {
+   "id": "arapahoe-basin",
+   "st": "CO",
+   "osm": "Arapahoe Basin",
+   "runs": 160,
+   "runKm": 67,
+   "lifts": 9,
+   "vert": 514,
+   "min": 3289,
+   "max": 3803,
+   "snotel": [
+    "Grizzly Peak 1.8km 3386m",
+    "Loveland Basin 5.2km 3478m",
+    "Jackwhacker Gulch 9.2km 3362m"
+   ]
+  },
+  {
+   "id": "aspen-highlands",
+   "st": "CO",
+   "osm": "Aspen Highlands",
+   "runs": 117,
+   "runKm": 62,
+   "lifts": 6,
+   "vert": 1061,
+   "min": 2466,
+   "max": 3527,
+   "snotel": [
+    "Castle Peak 18.2km 3508m",
+    "Upper Taylor 21.7km 3264m",
+    "Chapman Tunnel 22.8km 3075m"
+   ]
+  },
+  {
+   "id": "aspen-mountain",
+   "st": "CO",
+   "osm": "Aspen Mountain",
+   "runs": 163,
+   "runKm": 66,
+   "lifts": 6,
+   "vert": 1006,
+   "min": 2426,
+   "max": 3431,
+   "snotel": [
+    "Castle Peak 18.4km 3508m",
+    "Chapman Tunnel 19.6km 3075m",
+    "Independence Pass 20.5km 3222m"
+   ]
+  },
+  {
+   "id": "beaver-creek",
+   "st": "CO",
+   "osm": "Beaver Creek Resort (Arrowhead Mountain)",
+   "runs": 249,
+   "runKm": 167,
+   "lifts": 25,
+   "vert": 1225,
+   "min": 2259,
+   "max": 3484,
+   "snotel": [
+    "Mccoy Park 1.3km 2896m",
+    "Beaver Ck Village 1.7km 2600m",
+    "Vail Mountain 12.9km 3136m"
+   ]
+  },
+  {
+   "id": "breckenridge",
+   "st": "CO",
+   "osm": "Breckenridge Ski Resort",
+   "runs": 188,
+   "runKm": 117,
+   "lifts": 35,
+   "vert": 995,
+   "min": 2918,
+   "max": 3913,
+   "snotel": [
+    "Copper Mountain 9.3km 3200m",
+    "Hoosier Pass 12.4km 3536m",
+    "Michigan Creek 13.9km 3261m"
+   ]
+  },
+  {
+   "id": "buttermilk",
+   "st": "CO",
+   "osm": "Buttermilk",
+   "runs": 50,
+   "runKm": 40,
+   "lifts": 8,
+   "vert": 610,
+   "min": 2402,
+   "max": 3012,
+   "snotel": [
+    "Castle Peak 21.4km 3508m",
+    "Chapman Tunnel 22.2km 3075m",
+    "Upper Taylor 24.9km 3264m"
+   ]
+  },
+  {
+   "id": "copper-mountain",
+   "st": "CO",
+   "osm": "Copper Mountain",
+   "runs": 153,
+   "runKm": 115,
+   "lifts": 23,
+   "vert": 797,
+   "min": 2959,
+   "max": 3756,
+   "snotel": [
+    "Copper Mountain 1.2km 3200m",
+    "Fremont Pass 12.8km 3447m",
+    "Hoosier Pass 16.8km 3536m"
+   ]
+  },
+  {
+   "id": "crested-butte",
+   "st": "CO",
+   "osm": "Crested Butte Mountain Resort",
+   "runs": 148,
+   "runKm": 76,
+   "lifts": 15,
+   "vert": 838,
+   "min": 2783,
+   "max": 3621,
+   "snotel": [
+    "Butte 0.6km 3106m",
+    "Castle Peak 14.8km 3508m",
+    "Schofield Pass 15.5km 3243m"
+   ]
+  },
+  {
+   "id": "echo-mountain",
+   "st": "CO",
+   "osm": "Echo Mountain",
+   "runs": 7,
+   "runKm": 4,
+   "lifts": 2,
+   "vert": 182,
+   "min": 3067,
+   "max": 3249,
+   "snotel": [
+    "Echo Lake 7.1km 3249m",
+    "Berthoud Summit 25.7km 3444m",
+    "Jackwhacker Gulch 27.4km 3362m"
+   ]
+  },
+  {
+   "id": "eldora",
+   "st": "CO",
+   "osm": "Eldora",
+   "runs": 69,
+   "runKm": 30,
+   "lifts": 10,
+   "vert": 411,
+   "min": 2821,
+   "max": 3232,
+   "snotel": [
+    "Lake Eldora 0.4km 2957m",
+    "University Camp 10.5km 3149m",
+    "Niwot 11.4km 3030m"
+   ]
+  },
+  {
+   "id": "granby-ranch",
+   "st": "CO",
+   "osm": "Granby Ranch",
+   "runs": 43,
+   "runKm": 24,
+   "lifts": 6,
+   "vert": 256,
+   "min": 2540,
+   "max": 2795,
+   "snotel": [
+    "High Lonesome 12.8km 3240m",
+    "Fool Creek 19km 3392m",
+    "Stillwater Creek 21km 2670m"
+   ]
+  },
+  {
+   "id": "hesperus",
+   "st": "CO",
+   "osm": "Hesperus Ski Area",
+   "runs": 41,
+   "runKm": 8,
+   "lifts": 1,
+   "vert": 190,
+   "min": 2523,
+   "max": 2713,
+   "snotel": [
+    "Columbus Basin 16.4km 3286m",
+    "Mancos 18km 3054m",
+    "Sharkstooth 23.5km 3271m"
+   ]
+  },
+  {
+   "id": "keystone",
+   "st": "CO",
+   "osm": "Keystone",
+   "runs": 194,
+   "runKm": 126,
+   "lifts": 20,
+   "vert": 913,
+   "min": 2829,
+   "max": 3742,
+   "snotel": [
+    "Grizzly Peak 8.9km 3386m",
+    "Loveland Basin 10.4km 3478m",
+    "Jackwhacker Gulch 11.3km 3362m"
+   ]
+  },
+  {
+   "id": "loveland-basin",
+   "st": "CO",
+   "osm": "Loveland Basin Ski Area",
+   "runs": 113,
+   "runKm": 56,
+   "lifts": 7,
+   "vert": 548,
+   "min": 3318,
+   "max": 3866,
+   "snotel": [
+    "Loveland Basin 0.7km 3478m",
+    "Grizzly Peak 4.9km 3386m",
+    "Jones Pass 9.7km 3179m"
+   ]
+  },
+  {
+   "id": "monarch-mountain",
+   "st": "CO",
+   "osm": "Monarch Mountain",
+   "runs": 79,
+   "runKm": 38,
+   "lifts": 9,
+   "vert": 338,
+   "min": 3260,
+   "max": 3598,
+   "snotel": [
+    "Porphyry Creek 3.2km 3289m",
+    "Saint Elmo 20.4km 3176m",
+    "Sargents Mesa 25.8km 3502m"
+   ]
+  },
+  {
+   "id": "powderhorn",
+   "st": "CO",
+   "osm": "Powderhorn",
+   "runs": 56,
+   "runKm": 37,
+   "lifts": 5,
+   "vert": 503,
+   "min": 2494,
+   "max": 2997,
+   "snotel": [
+    "Mesa Lakes 8.2km 3097m",
+    "Park Reservoir 23.6km 3045m"
+   ]
+  },
+  {
+   "id": "purgatory",
+   "st": "CO",
+   "osm": "Purgatory Resort",
+   "runs": 113,
+   "runKm": 80,
+   "lifts": 12,
+   "vert": 595,
+   "min": 2696,
+   "max": 3291,
+   "snotel": [
+    "Cascade #2 4.1km 2740m",
+    "Spud Mountain 9.2km 3249m",
+    "Scotch Creek 16.2km 2792m"
+   ]
+  },
+  {
+   "id": "silverton-mountain",
+   "st": "CO",
+   "osm": "Silverton Mountain",
+   "runs": 54,
+   "runKm": 33,
+   "lifts": 1,
+   "vert": 537,
+   "min": 3143,
+   "max": 3680,
+   "snotel": [
+    "Red Mountain Pass 5.3km 3371m",
+    "Idarado 6.5km 2981m",
+    "Mineral Creek 7km 3057m"
+   ]
+  },
+  {
+   "id": "ski-cooper",
+   "st": "CO",
+   "osm": "Ski Cooper",
+   "runs": 63,
+   "runKm": 37,
+   "lifts": 5,
+   "vert": 353,
+   "min": 3226,
+   "max": 3579,
+   "snotel": [
+    "Fremont Pass 8.3km 3447m",
+    "Buckskin Joe 16.2km 3402m",
+    "Copper Mountain 17.9km 3200m"
+   ]
+  },
+  {
+   "id": "snowmass",
+   "st": "CO",
+   "osm": "Aspen Snowmass",
+   "runs": 145,
+   "runKm": 143,
+   "lifts": 19,
+   "vert": 1341,
+   "min": 2474,
+   "max": 3815,
+   "snotel": [
+    "North Lost Trail 21.4km 2801m",
+    "Schofield Pass 22.2km 3243m",
+    "Castle Peak 24km 3508m"
+   ]
+  },
+  {
+   "id": "steamboat",
+   "st": "CO",
+   "osm": "Steamboat Ski Resort",
+   "runs": 195,
+   "runKm": 121,
+   "lifts": 24,
+   "vert": 1111,
+   "min": 2102,
+   "max": 3213,
+   "snotel": [
+    "Dry Lake 8.1km 2512m",
+    "Rabbit Ears 10.8km 2862m",
+    "Tower 12km 3234m"
+   ]
+  },
+  {
+   "id": "sunlight",
+   "st": "CO",
+   "osm": "Sunlight Mountain Resort",
+   "runs": 67,
+   "runKm": 37,
+   "lifts": 3,
+   "vert": 522,
+   "min": 2480,
+   "max": 3002,
+   "snotel": [
+    "Mc Clure Pass 29.7km 2670m",
+    "North Lost Trail 38.9km 2801m"
+   ]
+  },
+  {
+   "id": "telluride",
+   "st": "CO",
+   "osm": "Telluride Ski Area",
+   "runs": 198,
+   "runKm": 116,
+   "lifts": 20,
+   "vert": 1150,
+   "min": 2662,
+   "max": 3812,
+   "snotel": [
+    "Alta Lakes 3.5km 3441m",
+    "Red Mountain Pass 11km 3371m",
+    "Mineral Creek 12.4km 3057m"
+   ]
+  },
+  {
+   "id": "vail",
+   "st": "CO",
+   "osm": "Vail",
+   "runs": 334,
+   "runKm": 222,
+   "lifts": 32,
+   "vert": 1074,
+   "min": 2452,
+   "max": 3526,
+   "snotel": [
+    "Vail Mountain 1.4km 3136m",
+    "Beaver Ck Village 12.8km 2600m",
+    "Mccoy Park 15.5km 2896m"
+   ]
+  },
+  {
+   "id": "winter-park",
+   "st": "CO",
+   "osm": "Winter Park Resort",
+   "runs": 192,
+   "runKm": 126,
+   "lifts": 25,
+   "vert": 883,
+   "min": 2771,
+   "max": 3654,
+   "snotel": [
+    "Berthoud Summit 7km 3444m",
+    "Fool Creek 7.4km 3392m",
+    "Jones Pass 15.6km 3179m"
+   ]
+  },
+  {
+   "id": "wolf-creek",
+   "st": "CO",
+   "osm": "Wolf Creek Ski Area",
+   "runs": 162,
+   "runKm": 63,
+   "lifts": 11,
+   "vert": 457,
+   "min": 3128,
+   "max": 3585,
+   "snotel": [
+    "Wolf Creek Summit 2km 3331m",
+    "Upper San Juan 4.6km 3091m",
+    "Elwood Pass 14.7km 3560m"
+   ]
+  },
+  {
+   "id": "alta",
+   "st": "UT",
+   "osm": "Alta Ski Area",
+   "runs": 126,
+   "runKm": 71,
+   "lifts": 11,
+   "vert": 614,
+   "min": 2602,
+   "max": 3217,
+   "snotel": [
+    "Atwater 2km 2667m",
+    "Snowbird 2km 2795m",
+    "Brighton 5.4km 2679m"
+   ]
+  },
+  {
+   "id": "beaver-mountain",
+   "st": "UT",
+   "osm": "Beaver Mountain",
+   "runs": 55,
+   "runKm": 31,
+   "lifts": 6,
+   "vert": 490,
+   "min": 2181,
+   "max": 2670,
+   "snotel": [
+    "Klondike Narrows 3.9km 2219m",
+    "Garden City Summit 8.7km 2341m",
+    "Tony Grove RS 9.7km 1926m"
+   ]
+  },
+  {
+   "id": "brian-head",
+   "st": "UT",
+   "osm": "Brian Head Resort",
+   "runs": 69,
+   "runKm": 38,
+   "lifts": 13,
+   "vert": 396,
+   "min": 2929,
+   "max": 3325,
+   "snotel": [
+    "Brian Head 1.4km 3060m",
+    "Yankee Reservoir 9km 2646m",
+    "Castle Valley 9.8km 2926m"
+   ]
+  },
+  {
+   "id": "brighton",
+   "st": "UT",
+   "osm": "Brighton Resort",
+   "runs": 89,
+   "runKm": 45,
+   "lifts": 8,
+   "vert": 519,
+   "min": 2666,
+   "max": 3185,
+   "snotel": [
+    "Brighton 0.5km 2679m",
+    "Atwater 4.7km 2667m",
+    "Thaynes Canyon 5.2km 2822m"
+   ]
+  },
+  {
+   "id": "cherry-peak",
+   "st": "UT",
+   "osm": "Cherry Peak Ski Area",
+   "runs": 38,
+   "runKm": 11,
+   "lifts": 4,
+   "vert": 368,
+   "min": 1764,
+   "max": 2132,
+   "snotel": [
+    "Tony Grove Lake 10.7km 2576m",
+    "Klondike Narrows 13.8km 2219m",
+    "Tony Grove RS 15.9km 1926m"
+   ]
+  },
+  {
+   "id": "deer-valley",
+   "st": "UT",
+   "osm": "Deer Valley Resort",
+   "runs": 352,
+   "runKm": 190,
+   "lifts": 37,
+   "vert": 948,
+   "min": 1964,
+   "max": 2912,
+   "snotel": [
+    "Thaynes Canyon 4.3km 2822m",
+    "Brighton 8.9km 2679m",
+    "Parleys Upper 13.3km 2539m"
+   ]
+  },
+  {
+   "id": "eagle-point",
+   "st": "UT",
+   "osm": "Eagle Point",
+   "runs": 45,
+   "runKm": 24,
+   "lifts": 5,
+   "vert": 379,
+   "min": 2843,
+   "max": 3222,
+   "snotel": [
+    "Big Flat 2.9km 3146m",
+    "Merchant Valley 5.5km 2655m",
+    "Kimberly Mine 18km 2777m"
+   ]
+  },
+  {
+   "id": "nordic-valley",
+   "st": "UT",
+   "osm": "Nordic Valley Resort (Wolf Mountain)",
+   "runs": 41,
+   "runKm": 23,
+   "lifts": 6,
+   "vert": 518,
+   "min": 1632,
+   "max": 2150,
+   "snotel": [
+    "Ben Lomond Trail 9.6km 1820m",
+    "Ben Lomond Peak 10.1km 2344m",
+    "Powder Mountain 11.2km 2588m"
+   ]
+  },
+  {
+   "id": "park-city",
+   "st": "UT",
+   "osm": "Park City Mountain Resort",
+   "runs": 408,
+   "runKm": 261,
+   "lifts": 44,
+   "vert": 940,
+   "min": 2101,
+   "max": 3041,
+   "snotel": [
+    "Thaynes Canyon 3.7km 2822m",
+    "Brighton 7.4km 2679m",
+    "Parleys Upper 7.7km 2539m"
+   ]
+  },
+  {
+   "id": "powder-mountain",
+   "st": "UT",
+   "osm": "Powder Mountain Ski Resort",
+   "runs": 222,
+   "runKm": 182,
+   "lifts": 14,
+   "vert": 722,
+   "min": 2023,
+   "max": 2745,
+   "snotel": [
+    "Powder Mountain 0.4km 2588m",
+    "Little Bear 6.3km 1993m",
+    "Ben Lomond Trail 13.3km 1820m"
+   ]
+  },
+  {
+   "id": "snowbasin",
+   "st": "UT",
+   "osm": "Snowbasin Resort",
+   "runs": 166,
+   "runKm": 91,
+   "lifts": 13,
+   "vert": 897,
+   "min": 1939,
+   "max": 2835,
+   "snotel": [
+    "Ben Lomond Peak 20.6km 2344m",
+    "Ben Lomond Trail 20.8km 1820m",
+    "Powder Mountain 20.9km 2588m"
+   ]
+  },
+  {
+   "id": "snowbird",
+   "st": "UT",
+   "osm": "Snowbird",
+   "runs": 221,
+   "runKm": 104,
+   "lifts": 14,
+   "vert": 975,
+   "min": 2365,
+   "max": 3340,
+   "snotel": [
+    "Snowbird 1.5km 2795m",
+    "Atwater 2.2km 2667m",
+    "Brighton 5.9km 2679m"
+   ]
+  },
+  {
+   "id": "solitude",
+   "st": "UT",
+   "osm": "Solitude Mountain Resort",
+   "runs": 88,
+   "runKm": 50,
+   "lifts": 9,
+   "vert": 612,
+   "min": 2439,
+   "max": 3051,
+   "snotel": [
+    "Brighton 2.4km 2679m",
+    "Atwater 4.1km 2667m",
+    "Mill-D North 5.7km 2725m"
+   ]
+  },
+  {
+   "id": "sundance",
+   "st": "UT",
+   "osm": "Sundance Resort",
+   "runs": 88,
+   "runKm": 34,
+   "lifts": 10,
+   "vert": 655,
+   "min": 1859,
+   "max": 2514,
+   "snotel": [
+    "Timpanogos Divide 5.7km 2493m",
+    "Cascade Mountain 11km 2362m",
+    "Snowbird 21.7km 2795m"
+   ]
+  },
+  {
+   "id": "badger-pass",
+   "st": "CA",
+   "osm": "Badger Pass Ski Area",
+   "runs": 10,
+   "runKm": 6,
+   "lifts": 5,
+   "vert": 173,
+   "min": 2203,
+   "max": 2376,
+   "snotel": []
+  },
+  {
+   "id": "bear-mountain",
+   "st": "CA",
+   "osm": "Bear Mountain",
+   "runs": 26,
+   "runKm": 13,
+   "lifts": 11,
+   "vert": 503,
+   "min": 2177,
+   "max": 2680,
+   "snotel": []
+  },
+  {
+   "id": "bear-valley",
+   "st": "CA",
+   "osm": "Bear Valley",
+   "runs": 96,
+   "runKm": 51,
+   "lifts": 9,
+   "vert": 567,
+   "min": 2018,
+   "max": 2586,
+   "snotel": [
+    "Blue Lakes 17.7km 2457m",
+    "Lost Lakes 20.2km 2633m",
+    "Ebbetts Pass 22.6km 2640m"
+   ]
+  },
+  {
+   "id": "boreal",
+   "st": "CA",
+   "osm": "Boreal Mountain Resort",
+   "runs": 30,
+   "runKm": 14,
+   "lifts": 7,
+   "vert": 161,
+   "min": 2186,
+   "max": 2347,
+   "snotel": [
+    "Css Lab 1.8km 2100m",
+    "Independence Lake 11.1km 2542m",
+    "Independence Camp 14.3km 2124m"
+   ]
+  },
+  {
+   "id": "china-peak",
+   "st": "CA",
+   "osm": "China Peak Mountain Resort",
+   "runs": 104,
+   "runKm": 35,
+   "lifts": 11,
+   "vert": 487,
+   "min": 2143,
+   "max": 2630,
+   "snotel": []
+  },
+  {
+   "id": "dodge-ridge",
+   "st": "CA",
+   "osm": "Dodge Ridge Ski Area",
+   "runs": 61,
+   "runKm": 34,
+   "lifts": 11,
+   "vert": 481,
+   "min": 2002,
+   "max": 2482,
+   "snotel": [
+    "Leavitt Lake 30.1km 2926m",
+    "Sonora Pass 32.5km 2673m",
+    "Leavitt Meadows 36.2km 2195m"
+   ]
+  },
+  {
+   "id": "donner-ski-ranch",
+   "st": "CA",
+   "osm": "Donner Ski Ranch",
+   "runs": 52,
+   "runKm": 19,
+   "lifts": 8,
+   "vert": 218,
+   "min": 2145,
+   "max": 2363,
+   "snotel": [
+    "Css Lab 2.7km 2100m",
+    "Independence Lake 12km 2542m",
+    "Truckee #2 13.4km 1981m"
+   ]
+  },
+  {
+   "id": "heavenly",
+   "st": "CA",
+   "osm": "Heavenly Mountain Resort",
+   "runs": 170,
+   "runKm": 95,
+   "lifts": 27,
+   "vert": 1012,
+   "min": 2025,
+   "max": 3037,
+   "snotel": [
+    "Heavenly Valley 1.5km 2603m",
+    "Hagans Meadow 9.8km 2359m",
+    "Horse Meadow 11.4km 2615m"
+   ]
+  },
+  {
+   "id": "homewood",
+   "st": "CA",
+   "osm": "Homewood Ski Area",
+   "runs": 73,
+   "runKm": 36,
+   "lifts": 7,
+   "vert": 500,
+   "min": 1903,
+   "max": 2403,
+   "snotel": [
+    "Ward Creek #3 7.6km 2057m",
+    "Rubicon #2 9.4km 2304m",
+    "Tahoe City Cross 10.5km 2060m"
+   ]
+  },
+  {
+   "id": "june-mountain",
+   "st": "CA",
+   "osm": "June Mountain",
+   "runs": 36,
+   "runKm": 27,
+   "lifts": 7,
+   "vert": 781,
+   "min": 2309,
+   "max": 3089,
+   "snotel": [
+    "Virginia Lakes Ridge 38.1km 2865m"
+   ]
+  },
+  {
+   "id": "kirkwood",
+   "st": "CA",
+   "osm": "Kirkwood Mountain Resort",
+   "runs": 75,
+   "runKm": 48,
+   "lifts": 13,
+   "vert": 503,
+   "min": 2382,
+   "max": 2884,
+   "snotel": [
+    "Carson Pass 5.9km 2548m",
+    "Forestdale Creek 9.4km 2454m",
+    "Lost Lakes 10.7km 2633m"
+   ]
+  },
+  {
+   "id": "mammoth-mountain",
+   "st": "CA",
+   "osm": "Mammoth Mountain",
+   "runs": 197,
+   "runKm": 101,
+   "lifts": 28,
+   "vert": 903,
+   "min": 2457,
+   "max": 3360,
+   "snotel": []
+  },
+  {
+   "id": "mount-waterman",
+   "st": "CA",
+   "osm": "Mount Waterman",
+   "runs": 20,
+   "runKm": 6,
+   "lifts": 0,
+   "vert": 305,
+   "min": 2121,
+   "max": 2425,
+   "snotel": []
+  },
+  {
+   "id": "mountain-high",
+   "st": "CA",
+   "osm": "Mountain High",
+   "runs": 43,
+   "runKm": 19,
+   "lifts": 12,
+   "vert": 486,
+   "min": 2008,
+   "max": 2494,
+   "snotel": []
+  },
+  {
+   "id": "mt-baldy",
+   "st": "CA",
+   "osm": "Mt. Baldy",
+   "runs": 29,
+   "runKm": 15,
+   "lifts": 4,
+   "vert": 636,
+   "min": 1974,
+   "max": 2611,
+   "snotel": []
+  },
+  {
+   "id": "mt-shasta",
+   "st": "CA",
+   "osm": "Mt. Shasta Ski Park",
+   "runs": 36,
+   "runKm": 29,
+   "lifts": 6,
+   "vert": 631,
+   "min": 1666,
+   "max": 2298,
+   "snotel": []
+  },
+  {
+   "id": "northstar",
+   "st": "CA",
+   "osm": "Northstar at Tahoe Resort",
+   "runs": 130,
+   "runKm": 83,
+   "lifts": 20,
+   "vert": 704,
+   "min": 1921,
+   "max": 2625,
+   "snotel": [
+    "Truckee #2 6.1km 1981m",
+    "Tahoe City Cross 10.2km 2060m",
+    "Palisades Tahoe 13.8km 2441m"
+   ]
+  },
+  {
+   "id": "palisades-tahoe-alpine-meadows",
+   "st": "CA",
+   "osm": "Palisades Tahoe Alpine Meadows",
+   "runs": 147,
+   "runKm": 49,
+   "lifts": 15,
+   "vert": 502,
+   "min": 2087,
+   "max": 2589,
+   "snotel": [
+    "Ward Creek #3 2.7km 2057m",
+    "Palisades Tahoe 4.6km 2441m",
+    "Tahoe City Cross 7.5km 2060m"
+   ]
+  },
+  {
+   "id": "palisades-tahoe-olympic-valley",
+   "st": "CA",
+   "osm": "Palisades Tahoe Olympic Valley",
+   "runs": 136,
+   "runKm": 76,
+   "lifts": 29,
+   "vert": 777,
+   "min": 1890,
+   "max": 2667,
+   "snotel": [
+    "Palisades Tahoe 1.8km 2441m",
+    "Ward Creek #3 6.8km 2057m",
+    "Tahoe City Cross 8.3km 2060m"
+   ]
+  },
+  {
+   "id": "sierra-at-tahoe",
+   "st": "CA",
+   "osm": "Sierra-at-Tahoe Ski Resort",
+   "runs": 48,
+   "runKm": 32,
+   "lifts": 13,
+   "vert": 663,
+   "min": 2030,
+   "max": 2693,
+   "snotel": [
+    "Echo Peak 5.7km 2332m",
+    "Carson Pass 13.3km 2548m",
+    "Hagans Meadow 13.5km 2359m"
+   ]
+  },
+  {
+   "id": "snow-summit",
+   "st": "CA",
+   "osm": "Snow Summit",
+   "runs": 36,
+   "runKm": 20,
+   "lifts": 15,
+   "vert": 372,
+   "min": 2122,
+   "max": 2494,
+   "snotel": []
+  },
+  {
+   "id": "snow-valley",
+   "st": "CA",
+   "osm": "Snow Valley Mountain Resort",
+   "runs": 42,
+   "runKm": 13,
+   "lifts": 13,
+   "vert": 338,
+   "min": 2050,
+   "max": 2388,
+   "snotel": []
+  },
+  {
+   "id": "soda-springs",
+   "st": "CA",
+   "osm": "Soda Springs",
+   "runs": 18,
+   "runKm": 7,
+   "lifts": 6,
+   "vert": 164,
+   "min": 2064,
+   "max": 2228,
+   "snotel": [
+    "Css Lab 1.6km 2100m",
+    "Independence Lake 13.5km 2542m",
+    "Independence Camp 16.8km 2124m"
+   ]
+  },
+  {
+   "id": "sugar-bowl",
+   "st": "CA",
+   "osm": "Sugar Bowl Resort",
+   "runs": 113,
+   "runKm": 45,
+   "lifts": 13,
+   "vert": 443,
+   "min": 2108,
+   "max": 2550,
+   "snotel": [
+    "Css Lab 4km 2100m",
+    "Truckee #2 13km 1981m",
+    "Palisades Tahoe 13.7km 2441m"
+   ]
+  },
+  {
+   "id": "49-north",
+   "st": "WA",
+   "osm": "49° North Mountain Resort",
+   "runs": 88,
+   "runKm": 55,
+   "lifts": 7,
+   "vert": 566,
+   "min": 1190,
+   "max": 1756,
+   "snotel": []
+  },
+  {
+   "id": "alpental",
+   "st": "WA",
+   "osm": "Alpental",
+   "runs": 40,
+   "runKm": 16,
+   "lifts": 6,
+   "vert": 701,
+   "min": 958,
+   "max": 1659,
+   "snotel": [
+    "Olallie Meadows 7.8km 1222m",
+    "Tinkham Creek 12.8km 914m",
+    "Mount Gardner 14.1km 893m"
+   ]
+  },
+  {
+   "id": "bluewood",
+   "st": "WA",
+   "osm": "Bluewood",
+   "runs": 30,
+   "runKm": 17,
+   "lifts": 4,
+   "vert": 342,
+   "min": 1386,
+   "max": 1728,
+   "snotel": [
+    "Touchet 4.7km 1682m",
+    "Milk Shakes 12.9km 1701m",
+    "Spruce Springs 26.6km 1734m"
+   ]
+  },
+  {
+   "id": "crystal-mountain",
+   "st": "WA",
+   "osm": "Crystal Mountain",
+   "runs": 133,
+   "runKm": 55,
+   "lifts": 11,
+   "vert": 784,
+   "min": 1338,
+   "max": 2122,
+   "snotel": [
+    "Morse Lake 3.3km 1646m",
+    "Cayuse Pass 8km 1603m",
+    "Corral Pass 9.5km 1771m"
+   ]
+  },
+  {
+   "id": "hurricane-ridge",
+   "st": "WA",
+   "osm": "Hurricane Ridge",
+   "runs": 8,
+   "runKm": 2,
+   "lifts": 3,
+   "vert": 175,
+   "min": 1485,
+   "max": 1660,
+   "snotel": [
+    "Waterhole 5.9km 1527m",
+    "Buckinghorse 29.3km 1478m",
+    "Dungeness 32.9km 1216m"
+   ]
+  },
+  {
+   "id": "loup-loup-ski-bowl",
+   "st": "WA",
+   "osm": "Loup Loup Ski Bowl",
+   "runs": 19,
+   "runKm": 10,
+   "lifts": 3,
+   "vert": 374,
+   "min": 1237,
+   "max": 1611,
+   "snotel": [
+    "Muckamuck 21.7km 1362m",
+    "Salmon Meadows 29.7km 1359m"
+   ]
+  },
+  {
+   "id": "mission-ridge",
+   "st": "WA",
+   "osm": "Mission Ridge",
+   "runs": 67,
+   "runKm": 37,
+   "lifts": 7,
+   "vert": 663,
+   "min": 1401,
+   "max": 2064,
+   "snotel": [
+    "Upper Wheeler 3.2km 1320m",
+    "Grouse Camp 5.8km 1643m",
+    "Trough 10.3km 1670m"
+   ]
+  },
+  {
+   "id": "mt-baker",
+   "st": "WA",
+   "osm": "Mt Baker",
+   "runs": 64,
+   "runKm": 31,
+   "lifts": 10,
+   "vert": 450,
+   "min": 1106,
+   "max": 1556,
+   "snotel": [
+    "Wells Creek 9.2km 1231m",
+    "Marten Ridge 10.7km 1073m",
+    "Easy Pass 16.5km 1609m"
+   ]
+  },
+  {
+   "id": "mt-spokane",
+   "st": "WA",
+   "osm": "Mt. Spokane",
+   "runs": 61,
+   "runKm": 36,
+   "lifts": 8,
+   "vert": 602,
+   "min": 1181,
+   "max": 1783,
+   "snotel": [
+    "Quartz Peak 5.5km 1436m",
+    "Ragged Mountain 9.5km 1283m"
+   ]
+  },
+  {
+   "id": "sitzmark-ski-hill",
+   "st": "WA",
+   "osm": "Sitzmark Ski Hill",
+   "runs": 13,
+   "runKm": 5,
+   "lifts": 2,
+   "vert": 153,
+   "min": 1339,
+   "max": 1492,
+   "snotel": [
+    "Gold Axe Camp 16.1km 1640m"
+   ]
+  },
+  {
+   "id": "stevens-pass",
+   "st": "WA",
+   "osm": "Stevens Pass",
+   "runs": 107,
+   "runKm": 42,
+   "lifts": 14,
+   "vert": 561,
+   "min": 1166,
+   "max": 1727,
+   "snotel": [
+    "Stevens Pass 0.9km 1201m",
+    "Icicle Creek 22.3km 1387m",
+    "Fish Lake 22.5km 1049m"
+   ]
+  },
+  {
+   "id": "summit-at-snoqualmie",
+   "st": "WA",
+   "osm": "Three Summits",
+   "runs": 117,
+   "runKm": 46,
+   "lifts": 20,
+   "vert": 384,
+   "min": 800,
+   "max": 1183,
+   "snotel": [
+    "Olallie Meadows 3.7km 1222m",
+    "Tinkham Creek 8.8km 914m",
+    "Mount Gardner 12.6km 893m"
+   ]
+  },
+  {
+   "id": "white-pass",
+   "st": "WA",
+   "osm": "White Pass Ski Area",
+   "runs": 64,
+   "runKm": 40,
+   "lifts": 8,
+   "vert": 620,
+   "min": 1367,
+   "max": 1987,
+   "snotel": [
+    "Pigtail Peak 0.8km 1768m",
+    "White Pass E.S. 2.2km 1353m",
+    "Green Lake 19.3km 1804m"
+   ]
+  },
+  {
+   "id": "anthony-lakes",
+   "st": "OR",
+   "osm": "Anthony Lakes Mountain Resort",
+   "runs": 23,
+   "runKm": 13,
+   "lifts": 3,
+   "vert": 244,
+   "min": 2174,
+   "max": 2418,
+   "snotel": [
+    "Wolf Creek 13.7km 1747m",
+    "Eilertson Meadows 14.3km 1679m",
+    "Bourne 15.1km 1783m"
+   ]
+  },
+  {
+   "id": "ferguson-ridge",
+   "st": "OR",
+   "osm": "Ferguson Ridge Ski Area",
+   "runs": 17,
+   "runKm": 8,
+   "lifts": 2,
+   "vert": 192,
+   "min": 1561,
+   "max": 1752,
+   "snotel": [
+    "Mt. Howard 5km 2390m",
+    "Aneroid Lake #2 9.5km 2265m",
+    "Schneider Meadows 31.1km 1646m"
+   ]
+  },
+  {
+   "id": "hoodoo",
+   "st": "OR",
+   "osm": "Hoodoo Ski Area",
+   "runs": 48,
+   "runKm": 21,
+   "lifts": 6,
+   "vert": 301,
+   "min": 1427,
+   "max": 1728,
+   "snotel": [
+    "Hogg Pass 2.5km 1463m",
+    "Santiam Jct. 6.1km 1140m",
+    "Smith Ridge 17.1km 997m"
+   ]
+  },
+  {
+   "id": "mount-ashland",
+   "st": "OR",
+   "osm": "Mount Ashland",
+   "runs": 64,
+   "runKm": 17,
+   "lifts": 6,
+   "vert": 354,
+   "min": 1925,
+   "max": 2279,
+   "snotel": [
+    "Big Red Mountain 12.3km 1847m",
+    "Howard Prairie 31.7km 1396m"
+   ]
+  },
+  {
+   "id": "mt-bachelor",
+   "st": "OR",
+   "osm": "Mt. Bachelor",
+   "runs": 128,
+   "runKm": 95,
+   "lifts": 15,
+   "vert": 986,
+   "min": 1738,
+   "max": 2724,
+   "snotel": [
+    "Three Creeks Meadow 17.1km 1731m",
+    "Mckenzie 28.4km 1454m",
+    "Roaring River 29.6km 1512m"
+   ]
+  },
+  {
+   "id": "mt-hood-meadows",
+   "st": "OR",
+   "osm": "Mt. Hood Meadows Ski Resort",
+   "runs": 127,
+   "runKm": 73,
+   "lifts": 11,
+   "vert": 846,
+   "min": 1380,
+   "max": 2226,
+   "snotel": [
+    "Mt Hood Test Site 4.5km 1640m",
+    "Fifteenmile 10.5km 1820m",
+    "Mud Ridge 10.8km 1241m"
+   ]
+  },
+  {
+   "id": "mt-hood-skibowl",
+   "st": "OR",
+   "osm": "Mt. Hood Skibowl",
+   "runs": 73,
+   "runKm": 29,
+   "lifts": 9,
+   "vert": 416,
+   "min": 1113,
+   "max": 1528,
+   "snotel": [
+    "Mt Hood Test Site 5.2km 1640m",
+    "Mud Ridge 5.3km 1241m",
+    "Clear Lake 13.4km 1161m"
+   ]
+  },
+  {
+   "id": "timberline",
+   "st": "OR",
+   "osm": "Timberline Lodge Ski Area",
+   "runs": 62,
+   "runKm": 53,
+   "lifts": 12,
+   "vert": 1372,
+   "min": 1214,
+   "max": 2586,
+   "snotel": [
+    "Mt Hood Test Site 0.3km 1640m",
+    "Mud Ridge 7.9km 1241m",
+    "Fifteenmile 14.9km 1820m"
+   ]
+  },
+  {
+   "id": "warner-canyon",
+   "st": "OR",
+   "osm": "Warner Canyon Ski Area",
+   "runs": 21,
+   "runKm": 9,
+   "lifts": 1,
+   "vert": 231,
+   "min": 1744,
+   "max": 1975,
+   "snotel": [
+    "Dismal Swamp 28.6km 2246m"
+   ]
+  },
+  {
+   "id": "willamette-pass",
+   "st": "OR",
+   "osm": "Willamette Pass",
+   "runs": 32,
+   "runKm": 23,
+   "lifts": 6,
+   "vert": 474,
+   "min": 1560,
+   "max": 2034,
+   "snotel": [
+    "Cascade Summit 3.4km 1554m",
+    "Salt Creek Falls 7.5km 1286m",
+    "New Crescent Lake 11.3km 1497m"
+   ]
+  },
+  {
+   "id": "bald-mountain",
+   "st": "ID",
+   "osm": "Bald Mountain Ski Area",
+   "runs": 23,
+   "runKm": 7,
+   "lifts": 2,
+   "vert": 197,
+   "min": 1147,
+   "max": 1344,
+   "snotel": [
+    "Shanghi Summit 9.8km 1399m",
+    "Pierce R.S. 10km 939m",
+    "Hemlock Butte 20.6km 1768m"
+   ]
+  },
+  {
+   "id": "blizzard-mountain",
+   "st": "ID",
+   "osm": "Blizzard Mountain",
+   "runs": 11,
+   "runKm": 6,
+   "lifts": 1,
+   "vert": 231,
+   "min": 1703,
+   "max": 1934,
+   "snotel": [
+    "Fish Ck 13.7km 1945m",
+    "Garfield R.S. 31.8km 2006m",
+    "Smiley Mountain 32.8km 2908m"
+   ]
+  },
+  {
+   "id": "bogus-basin",
+   "st": "ID",
+   "osm": "Bogus Basin Mountain Recreation Area",
+   "runs": 153,
+   "runKm": 76,
+   "lifts": 11,
+   "vert": 545,
+   "min": 1758,
+   "max": 2304,
+   "snotel": [
+    "Bogus Basin 0.8km 1942m",
+    "Mores Creek Summit 38.7km 1856m"
+   ]
+  },
+  {
+   "id": "brundage-mountain",
+   "st": "ID",
+   "osm": "Brundage Mountain",
+   "runs": 99,
+   "runKm": 49,
+   "lifts": 6,
+   "vert": 526,
+   "min": 1792,
+   "max": 2318,
+   "snotel": [
+    "Brundage Reservoir 4.9km 1914m",
+    "Bear Basin 5.3km 1631m",
+    "Long Valley 23.9km 1490m"
+   ]
+  },
+  {
+   "id": "dollar-mountain",
+   "st": "ID",
+   "osm": "Sun Valley - Dollar Mountain",
+   "runs": 28,
+   "runKm": 13,
+   "lifts": 5,
+   "vert": 189,
+   "min": 1813,
+   "max": 2002,
+   "snotel": [
+    "Chocolate Gulch 11.2km 1923m",
+    "Hyndman 15.1km 2313m",
+    "Lost-Wood Divide 16.9km 2399m"
+   ]
+  },
+  {
+   "id": "kelly-canyon",
+   "st": "ID",
+   "osm": "Kelly Canyon Ski Resort",
+   "runs": 61,
+   "runKm": 26,
+   "lifts": 4,
+   "vert": 268,
+   "min": 1770,
+   "max": 2037,
+   "snotel": [
+    "Pine Creek Pass 34km 2045m"
+   ]
+  },
+  {
+   "id": "lookout-pass",
+   "st": "ID",
+   "osm": "Lookout Pass",
+   "runs": 56,
+   "runKm": 37,
+   "lifts": 5,
+   "vert": 501,
+   "min": 1374,
+   "max": 1875,
+   "snotel": [
+    "Lookout 0.9km 1579m",
+    "Humboldt Gulch 10km 1298m",
+    "Sunset 14.1km 1698m"
+   ]
+  },
+  {
+   "id": "lost-trail",
+   "st": "ID",
+   "osm": "Lost Trail",
+   "runs": 69,
+   "runKm": 39,
+   "lifts": 8,
+   "vert": 535,
+   "min": 1960,
+   "max": 2495,
+   "snotel": [
+    "Saddle Mtn. 1km 2405m",
+    "Moose Creek 2.9km 1881m"
+   ]
+  },
+  {
+   "id": "magic-mountain",
+   "st": "ID",
+   "osm": "Magic Mountain Resort",
+   "runs": 41,
+   "runKm": 12,
+   "lifts": 3,
+   "vert": 189,
+   "min": 2055,
+   "max": 2244,
+   "snotel": [
+    "Magic Mountain 0.6km 2115m",
+    "Bostetter R.S. 8km 2295m"
+   ]
+  },
+  {
+   "id": "pebble-creek",
+   "st": "ID",
+   "osm": "Pebble Creek",
+   "runs": 58,
+   "runKm": 24,
+   "lifts": 3,
+   "vert": 649,
+   "min": 1945,
+   "max": 2594,
+   "snotel": [
+    "Pebble Creek 3.8km 1987m",
+    "Wildhorse Divide 26.7km 1975m",
+    "Sedgwick Peak 32km 2377m"
+   ]
+  },
+  {
+   "id": "pomerelle",
+   "st": "ID",
+   "osm": "Pomerelle Mountain Resort",
+   "runs": 47,
+   "runKm": 21,
+   "lifts": 3,
+   "vert": 287,
+   "min": 2352,
+   "max": 2640,
+   "snotel": [
+    "Howell Canyon 0.8km 2441m"
+   ]
+  },
+  {
+   "id": "schweitzer",
+   "st": "ID",
+   "osm": "Schweitzer Mountain Resort",
+   "runs": 114,
+   "runKm": 78,
+   "lifts": 10,
+   "vert": 728,
+   "min": 1221,
+   "max": 1949,
+   "snotel": [
+    "Schweitzer Basin 2km 1856m",
+    "Myrtle Creek 39.1km 1079m"
+   ]
+  },
+  {
+   "id": "silver-mountain",
+   "st": "ID",
+   "osm": "Silver Mountain Resort",
+   "runs": 97,
+   "runKm": 46,
+   "lifts": 7,
+   "vert": 632,
+   "min": 1272,
+   "max": 1904,
+   "snotel": [
+    "Sunset 23.7km 1698m",
+    "Humboldt Gulch 26.8km 1298m",
+    "Lookout 32.6km 1579m"
+   ]
+  },
+  {
+   "id": "soldier-mountain",
+   "st": "ID",
+   "osm": "Soldier Mountain Ski Area",
+   "runs": 44,
+   "runKm": 23,
+   "lifts": 3,
+   "vert": 425,
+   "min": 1763,
+   "max": 2188,
+   "snotel": [
+    "Soldier R.S. 1.1km 1762m",
+    "Couch Summit 4.3km 2067m",
+    "Dollarhide Summit 18.3km 2557m"
+   ]
+  },
+  {
+   "id": "sun-valley",
+   "st": "ID",
+   "osm": "Sun Valley - Bald Mountain",
+   "runs": 154,
+   "runKm": 89,
+   "lifts": 12,
+   "vert": 1025,
+   "min": 1756,
+   "max": 2780,
+   "snotel": [
+    "Chocolate Gulch 11.4km 1923m",
+    "Hyndman 19.2km 2313m",
+    "Lost-Wood Divide 20.2km 2399m"
+   ]
+  },
+  {
+   "id": "tamarack",
+   "st": "ID",
+   "osm": "Tamarack Resort",
+   "runs": 93,
+   "runKm": 63,
+   "lifts": 7,
+   "vert": 840,
+   "min": 1488,
+   "max": 2328,
+   "snotel": [
+    "Long Valley 12.5km 1490m",
+    "Puhi Flat 13.2km 1902m",
+    "Big Creek Summit 27.7km 1996m"
+   ]
+  },
+  {
+   "id": "bear-paw-ski-bowl",
+   "st": "MT",
+   "osm": "Bear Paw Ski Bowl",
+   "runs": 27,
+   "runKm": 6,
+   "lifts": 2,
+   "vert": 265,
+   "min": 1517,
+   "max": 1782,
+   "snotel": [
+    "Rocky Boy 2.6km 1442m"
+   ]
+  },
+  {
+   "id": "big-sky",
+   "st": "MT",
+   "osm": "Big Sky Resort",
+   "runs": 488,
+   "runKm": 249,
+   "lifts": 45,
+   "vert": 1325,
+   "min": 2078,
+   "max": 3402,
+   "snotel": [
+    "Lone Mountain 0.6km 2688m",
+    "Carrot Basin 36.1km 2804m",
+    "Beaver Creek 36.4km 2384m"
+   ]
+  },
+  {
+   "id": "blacktail-mountain",
+   "st": "MT",
+   "osm": "Blacktail Mountain Ski Area",
+   "runs": 23,
+   "runKm": 22,
+   "lifts": 4,
+   "vert": 433,
+   "min": 1597,
+   "max": 2030,
+   "snotel": [
+    "Blacktail Mtn 4.7km 1725m",
+    "Bassoo Peak 34.2km 1564m",
+    "Noisy Basin 35km 1850m"
+   ]
+  },
+  {
+   "id": "bridger-bowl",
+   "st": "MT",
+   "osm": "Bridger Bowl",
+   "runs": 66,
+   "runKm": 43,
+   "lifts": 12,
+   "vert": 733,
+   "min": 1865,
+   "max": 2599,
+   "snotel": [
+    "Sacajawea 6.2km 2015m",
+    "Brackett Creek 8.2km 2246m",
+    "Lick Creek 35.3km 2097m"
+   ]
+  },
+  {
+   "id": "discovery",
+   "st": "MT",
+   "osm": "Discovery Ski Area",
+   "runs": 68,
+   "runKm": 47,
+   "lifts": 8,
+   "vert": 743,
+   "min": 1743,
+   "max": 2486,
+   "snotel": [
+    "Warm Springs 6.7km 2390m",
+    "Peterson Meadows 16km 2192m",
+    "Barker Lakes 20.7km 2515m"
+   ]
+  },
+  {
+   "id": "great-divide",
+   "st": "MT",
+   "osm": "Great Divide Ski Area",
+   "runs": 126,
+   "runKm": 50,
+   "lifts": 6,
+   "vert": 425,
+   "min": 1769,
+   "max": 2194,
+   "snotel": [
+    "Nevada Ridge 17km 2143m",
+    "Frohner Meadow 36.7km 1987m",
+    "Copper Bottom 39.5km 1585m"
+   ]
+  },
+  {
+   "id": "maverick-mountain",
+   "st": "MT",
+   "osm": "Maverick Mountain Ski Area",
+   "runs": 19,
+   "runKm": 12,
+   "lifts": 1,
+   "vert": 442,
+   "min": 2127,
+   "max": 2569,
+   "snotel": [
+    "Mule Creek 13.4km 2530m"
+   ]
+  },
+  {
+   "id": "montana-snowbowl",
+   "st": "MT",
+   "osm": "Montana Snowbowl",
+   "runs": 64,
+   "runKm": 43,
+   "lifts": 6,
+   "vert": 774,
+   "min": 1522,
+   "max": 2296,
+   "snotel": [
+    "Stuart Mountain 6.4km 2216m",
+    "Sleeping Woman 30.6km 1865m",
+    "North Fork Jocko 33.7km 1862m"
+   ]
+  },
+  {
+   "id": "red-lodge-mountain",
+   "st": "MT",
+   "osm": "Red Lodge Mountain",
+   "runs": 64,
+   "runKm": 38,
+   "lifts": 7,
+   "vert": 697,
+   "min": 2161,
+   "max": 2858,
+   "snotel": [
+    "Cole Creek 1.3km 2411m",
+    "Burnt Mtn 9.9km 1804m",
+    "Beartooth Lake 31.7km 2853m"
+   ]
+  },
+  {
+   "id": "showdown",
+   "st": "MT",
+   "osm": "Showdown",
+   "runs": 43,
+   "runKm": 26,
+   "lifts": 4,
+   "vert": 401,
+   "min": 2095,
+   "max": 2496,
+   "snotel": [
+    "Deadman Creek 5.4km 1963m",
+    "Spur Park 9.1km 2463m",
+    "Onion Park 14km 2262m"
+   ]
+  },
+  {
+   "id": "teton-pass",
+   "st": "MT",
+   "osm": "Teton Pass Ski Resort",
+   "runs": 39,
+   "runKm": 15,
+   "lifts": 3,
+   "vert": 276,
+   "min": 1887,
+   "max": 2163,
+   "snotel": [
+    "Mount Lockhart 1.8km 1960m",
+    "Waldron 1.9km 1719m",
+    "Dupuyer Creek 15.3km 1750m"
+   ]
+  },
+  {
+   "id": "turner-mountain",
+   "st": "MT",
+   "osm": "Turner Mountain",
+   "runs": 29,
+   "runKm": 16,
+   "lifts": 1,
+   "vert": 634,
+   "min": 1178,
+   "max": 1812,
+   "snotel": [
+    "Banfield Mountain 14.9km 1701m"
+   ]
+  },
+  {
+   "id": "whitefish",
+   "st": "MT",
+   "osm": "Whitefish Mountain Resort",
+   "runs": 139,
+   "runKm": 85,
+   "lifts": 16,
+   "vert": 699,
+   "min": 1364,
+   "max": 2063,
+   "snotel": [
+    "Emery Creek 30.8km 1323m",
+    "Stryker Basin 31.2km 1890m"
+   ]
+  },
+  {
+   "id": "antelope-butte",
+   "st": "WY",
+   "osm": "Antelope Butte",
+   "runs": 47,
+   "runKm": 19,
+   "lifts": 3,
+   "vert": 294,
+   "min": 2562,
+   "max": 2856,
+   "snotel": [
+    "Bone Springs Div 9.8km 2847m",
+    "Shell Creek 13.4km 2917m",
+    "Sucker Creek 15.8km 2694m"
+   ]
+  },
+  {
+   "id": "grand-targhee",
+   "st": "WY",
+   "osm": "Grand Targhee Resort",
+   "runs": 126,
+   "runKm": 72,
+   "lifts": 6,
+   "vert": 682,
+   "min": 2318,
+   "max": 2999,
+   "snotel": [
+    "Grand Targhee 1.8km 2822m",
+    "Phillips Bench 30.1km 2490m",
+    "Pine Creek Pass 32.1km 2045m"
+   ]
+  },
+  {
+   "id": "hogadon-basin",
+   "st": "WY",
+   "osm": "Hogadon Basin Ski Area",
+   "runs": 22,
+   "runKm": 7,
+   "lifts": 2,
+   "vert": 178,
+   "min": 2234,
+   "max": 2412,
+   "snotel": [
+    "Casper Mtn. 2.4km 2420m",
+    "Reno Hill 28.4km 2563m"
+   ]
+  },
+  {
+   "id": "jackson-hole",
+   "st": "WY",
+   "osm": "Jackson Hole Mountain Resort",
+   "runs": 184,
+   "runKm": 96,
+   "lifts": 17,
+   "vert": 1240,
+   "min": 1929,
+   "max": 3169,
+   "snotel": [
+    "Phillips Bench 10.8km 2490m",
+    "Grand Targhee 20.6km 2822m",
+    "Pine Creek Pass 29.4km 2045m"
+   ]
+  },
+  {
+   "id": "meadowlark",
+   "st": "WY",
+   "osm": "Meadowlark Ski Area",
+   "runs": 22,
+   "runKm": 10,
+   "lifts": 2,
+   "vert": 242,
+   "min": 2583,
+   "max": 2825,
+   "snotel": [
+    "Powder River Pass 7.4km 2890m",
+    "Hanson Sawmill 21.8km 2548m",
+    "Soldier Park 26.5km 2646m"
+   ]
+  },
+  {
+   "id": "pine-creek",
+   "st": "WY",
+   "osm": "Pine Creek Ski Area",
+   "runs": 33,
+   "runKm": 18,
+   "lifts": 2,
+   "vert": 415,
+   "min": 2092,
+   "max": 2507,
+   "snotel": [
+    "Hams Fork 13.3km 2396m",
+    "Kelley R.S. 18.2km 2512m",
+    "Indian Creek 25.2km 2865m"
+   ]
+  },
+  {
+   "id": "sleeping-giant",
+   "st": "WY",
+   "osm": "Sleeping Giant Winter Sports Area",
+   "runs": 20,
+   "runKm": 6,
+   "lifts": 3,
+   "vert": 241,
+   "min": 2022,
+   "max": 2263,
+   "snotel": [
+    "Sylvan Road 7.6km 2176m",
+    "Sylvan Lake 16.9km 2573m",
+    "Blackwater 17.4km 2996m"
+   ]
+  },
+  {
+   "id": "snow-king",
+   "st": "WY",
+   "osm": "Snow King Mountain",
+   "runs": 47,
+   "runKm": 20,
+   "lifts": 9,
+   "vert": 514,
+   "min": 1902,
+   "max": 2416,
+   "snotel": [
+    "Phillips Bench 13.6km 2490m",
+    "Granite Creek 29.6km 2063m",
+    "Grand Targhee 37.2km 2822m"
+   ]
+  },
+  {
+   "id": "snowy-range",
+   "st": "WY",
+   "osm": "Snowy Range",
+   "runs": 36,
+   "runKm": 19,
+   "lifts": 5,
+   "vert": 265,
+   "min": 2674,
+   "max": 2939,
+   "snotel": [
+    "Brooklyn Lake 4.9km 3124m",
+    "Cinnabar Park 11.8km 2947m",
+    "Med Bow 14.6km 3200m"
+   ]
+  },
+  {
+   "id": "white-pine",
+   "st": "WY",
+   "osm": "White Pine Resort",
+   "runs": 29,
+   "runKm": 13,
+   "lifts": 3,
+   "vert": 274,
+   "min": 2571,
+   "max": 2845,
+   "snotel": [
+    "Elkhart Park G.S. 3.8km 2868m",
+    "New Fork Lake 22.4km 2554m",
+    "SF Bull Lake Creek 29.4km 3115m"
+   ]
+  },
+  {
+   "id": "whistler",
+   "st": "BC",
+   "osm": "Whistler Blackcomb",
+   "runs": 741,
+   "runKm": 339,
+   "lifts": 36,
+   "vert": 1606,
+   "min": 653,
+   "max": 2259,
+   "snotel": []
+  }
+ ],
+ "cands": [
+  {
+   "name": "Alyeska",
+   "iso": "US-AK",
+   "group": "ikon",
+   "osm": "Alyeska Resort",
+   "osmId": "aacaa8c57fc9318da09e9d03947887fa1c4d1ee1",
+   "lat": 60.9617,
+   "lon": -149.0863,
+   "runs": 97,
+   "runKm": 39,
+   "lifts": 7,
+   "vert": 758,
+   "min": 80,
+   "max": 838,
+   "snotel": [
+    {
+     "name": "Mt. Alyeska",
+     "id": "1103:AK:SNTL",
+     "d": 0.4,
+     "elev": 457,
+     "since": "1971"
+    },
+    {
+     "name": "Turnagain Pass",
+     "id": "954:AK:SNTL",
+     "d": 20.8,
+     "elev": 567,
+     "since": "1981"
+    },
+    {
+     "name": "Indian Pass",
+     "id": "946:AK:SNTL",
+     "d": 24.4,
+     "elev": 732,
+     "since": "1978"
+    }
+   ]
+  },
+  {
+   "name": "Taos Ski Valley",
+   "iso": "US-NM",
+   "group": "ikon",
+   "match": "Taos",
+   "osm": "Taos Ski Valley",
+   "osmId": "8faa21d51bf5725e795c0972acbe92178a458347",
+   "lat": 36.5779,
+   "lon": -105.4511,
+   "runs": 164,
+   "runKm": 64,
+   "lifts": 14,
+   "vert": 944,
+   "min": 2850,
+   "max": 3794,
+   "snotel": [
+    {
+     "name": "Taos Powderhorn",
+     "id": "1168:NM:SNTL",
+     "d": 0.6,
+     "elev": 3359,
+     "since": "2010"
+    },
+    {
+     "name": "Taos Pueblo",
+     "id": "1307:NM:SNTL",
+     "d": 9.2,
+     "elev": 3350,
+     "since": "2021"
+    },
+    {
+     "name": "Red River Pass #2",
+     "id": "715:NM:SNTL",
+     "d": 16.7,
+     "elev": 2999,
+     "since": "1978"
+    }
+   ]
+  },
+  {
+   "name": "Revelstoke",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Revelstoke",
+   "osm": "Revelstoke Mountain Resort",
+   "osmId": "6faaf565a7e86fda4d669a8faa004d9aa5b7ad49",
+   "lat": 50.963,
+   "lon": -118.1195,
+   "runs": 86,
+   "runKm": 88,
+   "lifts": 7,
+   "vert": 1709,
+   "min": 514,
+   "max": 2224,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1176755",
+     "name": "REVELSTOKE AIRPORT AUTO",
+     "lat": 50.958222222222226,
+     "lon": -118.17627777777778,
+     "elev": 445,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 4
+    },
+    {
+     "src": "eccc",
+     "id": "1176745",
+     "name": "REVELSTOKE A",
+     "lat": 50.96666666666667,
+     "lon": -118.18333333333334,
+     "elev": 445,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 4.5
+    }
+   ]
+  },
+  {
+   "name": "RED Mountain",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Red Mountain",
+   "osm": "Red Mountain Resort",
+   "osmId": "d43bd0f16a1d4436ace9396379fcdfa999dd8033",
+   "lat": 49.1062,
+   "lon": -117.8408,
+   "runs": 92,
+   "runKm": 73,
+   "lifts": 8,
+   "vert": 882,
+   "min": 1155,
+   "max": 2037,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1148705",
+     "name": "WARFIELD RCS",
+     "lat": 49.11194444444445,
+     "lon": -117.7388888888889,
+     "elev": 567,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 7.4
+    },
+    {
+     "src": "eccc",
+     "id": "1141455",
+     "name": "CASTLEGAR A",
+     "lat": 49.29638888888889,
+     "lon": -117.6325,
+     "elev": 496,
+     "hourlyTo": "2013-05-16",
+     "dailyTo": "2026-03-16",
+     "d": 26
+    },
+    {
+     "src": "eccc",
+     "id": "1141456",
+     "name": "CASTLEGAR A",
+     "lat": 49.29611111111111,
+     "lon": -117.6325,
+     "elev": 496,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "",
+     "d": 26
+    },
+    {
+     "src": "eccc",
+     "id": "1141460",
+     "name": "CASTLEGAR A",
+     "lat": 49.29611111111111,
+     "lon": -117.6325,
+     "elev": 496,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 26
+    }
+   ]
+  },
+  {
+   "name": "Cypress Mountain",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Cypress",
+   "osm": "Cypress Mountain",
+   "osmId": "7599cb6e98e206b310f1be3d95fe1e27fa08f307",
+   "lat": 49.3892,
+   "lon": -123.1893,
+   "runs": 92,
+   "runKm": 31,
+   "lifts": 7,
+   "vert": 602,
+   "min": 824,
+   "max": 1426,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1108824",
+     "name": "WEST VANCOUVER AUT",
+     "lat": 49.34704166666667,
+     "lon": -123.19330833333333,
+     "elev": 170,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 4.7
+    },
+    {
+     "src": "eccc",
+     "id": "1105658",
+     "name": "N VANC GROUSE MTN RESORT",
+     "lat": 49.38111166666667,
+     "lon": -123.07833444444445,
+     "elev": 1103,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-10",
+     "d": 8.1
+    },
+    {
+     "src": "eccc",
+     "id": "1106200",
+     "name": "POINT ATKINSON",
+     "lat": 49.33036111111111,
+     "lon": -123.26472222222222,
+     "elev": 14,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 8.5
+    },
+    {
+     "src": "eccc",
+     "id": "1105669",
+     "name": "N VANCOUVER WHARVES",
+     "lat": 49.31478333333333,
+     "lon": -123.11527777777778,
+     "elev": 7,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-12",
+     "d": 9.9
+    }
+   ]
+  },
+  {
+   "name": "Panorama",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Panorama",
+   "osm": "Panorama Mountain Resort",
+   "osmId": "7f0f9748509826cf58fa1961ee12560933bbf7ab",
+   "lat": 50.4456,
+   "lon": -116.2237,
+   "runs": 180,
+   "runKm": 104,
+   "lifts": 10,
+   "vert": 1217,
+   "min": 1152,
+   "max": 2368,
+   "eccc": []
+  },
+  {
+   "name": "SilverStar",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Silver Star",
+   "osm": "Silver Star Mountain Resort",
+   "osmId": "ca99961abe8fc871ad3abe87479e4dbb2875d978",
+   "lat": 50.3655,
+   "lon": -119.0519,
+   "runs": 201,
+   "runKm": 116,
+   "lifts": 11,
+   "vert": 740,
+   "min": 1146,
+   "max": 1886,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1128584",
+     "name": "VERNON SILVER STAR LODGE",
+     "lat": 50.359027777777776,
+     "lon": -119.05619444444444,
+     "elev": 1586,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-12",
+     "d": 0.8
+    },
+    {
+     "src": "eccc",
+     "id": "1128582",
+     "name": "VERNON AUTO",
+     "lat": 50.223305555555555,
+     "lon": -119.19352777777777,
+     "elev": 482,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 18.7
+    }
+   ]
+  },
+  {
+   "name": "Sun Peaks",
+   "iso": "CA-BC",
+   "group": "ikon",
+   "match": "Sun Peaks",
+   "osm": "Sun Peaks Resort",
+   "osmId": "9f1d79969a331ae7d0969bf41f5d4910c7d07a0d",
+   "lat": 50.8871,
+   "lon": -119.8927,
+   "runs": 267,
+   "runKm": 161,
+   "lifts": 13,
+   "vert": 887,
+   "min": 1200,
+   "max": 2087,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "116Q20D",
+     "name": "SUN PEAKS LOWER",
+     "lat": 50.88706972222222,
+     "lon": -119.88309361111111,
+     "elev": 1311,
+     "hourlyTo": "",
+     "dailyTo": "2026-04-04",
+     "d": 0.7
+    },
+    {
+     "src": "eccc",
+     "id": "1168204",
+     "name": "SUN PEAKS MOUNTAIN",
+     "lat": 50.90301222222222,
+     "lon": -119.91133694444444,
+     "elev": 1847,
+     "hourlyTo": "",
+     "dailyTo": "2026-04-04",
+     "d": 2.2
+    },
+    {
+     "src": "eccc",
+     "id": "116QK0M",
+     "name": "SUN PEAKS UPPER",
+     "lat": 50.90208333333333,
+     "lon": -119.91833333333334,
+     "elev": 2055,
+     "hourlyTo": "",
+     "dailyTo": "2026-04-06",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "name": "Sunshine Village",
+   "iso": "CA-AB",
+   "group": "ikon",
+   "match": "Sunshine",
+   "osm": "Banff Sunshine Village",
+   "osmId": "2e930948b63381f43e2f796fb4cafd3ce1657b3e",
+   "lat": 51.0891,
+   "lon": -115.7646,
+   "runs": 200,
+   "runKm": 91,
+   "lifts": 14,
+   "vert": 1025,
+   "min": 1661,
+   "max": 2686,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "3050519",
+     "name": "BANFF CS",
+     "lat": 51.193358333333336,
+     "lon": -115.55223611111111,
+     "elev": 1397,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 18.8
+    }
+   ]
+  },
+  {
+   "name": "Lake Louise",
+   "iso": "CA-AB",
+   "group": "ikon",
+   "match": "Lake Louise",
+   "osm": "Lake Louise Ski Area",
+   "osmId": "df5bcaa2d80a82e1fea8cce7a4a4383250c3a296",
+   "lat": 51.4527,
+   "lon": -116.1312,
+   "runs": 172,
+   "runKm": 103,
+   "lifts": 13,
+   "vert": 995,
+   "min": 1647,
+   "max": 2643,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "11790J1",
+     "name": "YOHO PARK",
+     "lat": 51.44288888888889,
+     "lon": -116.34455555555556,
+     "elev": 1602,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 14.8
+    }
+   ]
+  },
+  {
+   "name": "Mt Norquay",
+   "iso": "CA-AB",
+   "group": "ikon",
+   "match": "Norquay",
+   "osm": "Mt Norquay",
+   "osmId": "aedc10b0b4b20c17f083be799be906cc5fdb41ac",
+   "lat": 51.1982,
+   "lon": -115.5995,
+   "runs": 86,
+   "runKm": 30,
+   "lifts": 7,
+   "vert": 463,
+   "min": 1632,
+   "max": 2095,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "3050519",
+     "name": "BANFF CS",
+     "lat": 51.193358333333336,
+     "lon": -115.55223611111111,
+     "elev": 1397,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 3.3
+    }
+   ]
+  },
+  {
+   "name": "Sugarloaf",
+   "iso": "US-ME",
+   "group": "ikon",
+   "osm": "Sugarloaf",
+   "osmId": "ba6f009c039cdf1008684fbf790a3fef14ec068a",
+   "lat": 45.046,
+   "lon": -70.3147,
+   "runs": 145,
+   "runKm": 78,
+   "lifts": 15,
+   "vert": 843,
+   "min": 425,
+   "max": 1269
+  },
+  {
+   "name": "Sunday River",
+   "iso": "US-ME",
+   "group": "ikon",
+   "osm": "Sunday River",
+   "osmId": "54bceeb62ccd2209e50b8dc7e06b8daa1727ce34",
+   "lat": 44.4669,
+   "lon": -70.8744,
+   "runs": 146,
+   "runKm": 86,
+   "lifts": 20,
+   "vert": 706,
+   "min": 249,
+   "max": 955
+  },
+  {
+   "name": "Boyne Mountain",
+   "iso": "US-MI",
+   "group": "ikon",
+   "osm": "Boyne Mountain",
+   "osmId": "449aa402eafd646e49025b6afbcd4962c77096e3",
+   "lat": 45.1653,
+   "lon": -84.9435,
+   "runs": 62,
+   "runKm": 26,
+   "lifts": 10,
+   "vert": 134,
+   "min": 217,
+   "max": 352
+  },
+  {
+   "name": "The Highlands",
+   "iso": "US-MI",
+   "group": "ikon",
+   "match": "Highlands",
+   "osm": "Boyne Highlands Resort",
+   "osmId": "d70a38efa1745a52727cf449eb7a657610ebab1c",
+   "lat": 45.478,
+   "lon": -84.9373,
+   "runs": 54,
+   "runKm": 23,
+   "lifts": 7,
+   "vert": 160,
+   "min": 240,
+   "max": 401
+  },
+  {
+   "name": "Lutsen",
+   "iso": "US-MN",
+   "group": "ikon",
+   "osm": "Lutsen Mountains",
+   "osmId": "952dd7481a7a4aa784a4c61a385afa70238836a3",
+   "lat": 47.6589,
+   "lon": -90.719,
+   "runs": 106,
+   "runKm": 36,
+   "lifts": 8,
+   "vert": 236,
+   "min": 276,
+   "max": 512
+  },
+  {
+   "name": "Loon Mountain",
+   "iso": "US-NH",
+   "group": "ikon",
+   "match": "Loon",
+   "osm": "Loon Mountain Resort",
+   "osmId": "84db66751dfc13969441d94cb66617193fe7407d",
+   "lat": 44.0491,
+   "lon": -71.6363,
+   "runs": 89,
+   "runKm": 50,
+   "lifts": 12,
+   "vert": 666,
+   "min": 262,
+   "max": 929
+  },
+  {
+   "name": "Blue Mountain PA",
+   "iso": "US-PA",
+   "group": "ikon",
+   "match": "Blue Mountain",
+   "osm": "Blue Mountain Resort",
+   "osmId": "4bca16dce4783e4eab06c9a39ee02168c67ca488",
+   "lat": 40.8168,
+   "lon": -75.5121,
+   "runs": 44,
+   "runKm": 18,
+   "lifts": 15,
+   "vert": 328,
+   "min": 141,
+   "max": 469
+  },
+  {
+   "name": "Camelback",
+   "iso": "US-PA",
+   "group": "ikon",
+   "osm": "Camelback Mountain Resort",
+   "osmId": "f34b05b63db9dcbcc7e3ba106a82072ec6a197f9",
+   "lat": 41.0479,
+   "lon": -75.3543,
+   "runs": 37,
+   "runKm": 15,
+   "lifts": 15,
+   "vert": 245,
+   "min": 378,
+   "max": 623
+  },
+  {
+   "name": "Killington",
+   "iso": "US-VT",
+   "group": "ikon",
+   "osm": "Killington Resort",
+   "osmId": "ac774efde21231d04a2cd3a7b6cfd380dfcb4bef",
+   "lat": 43.6126,
+   "lon": -72.7948,
+   "runs": 196,
+   "runKm": 113,
+   "lifts": 22,
+   "vert": 907,
+   "min": 354,
+   "max": 1262
+  },
+  {
+   "name": "Pico",
+   "iso": "US-VT",
+   "group": "ikon",
+   "match": "Pico",
+   "osm": "Pico Mountain Resort",
+   "osmId": "5263141e47dd13bf5e7529ecdeb1d1f61aecb0ae",
+   "lat": 43.6553,
+   "lon": -72.8407,
+   "runs": 77,
+   "runKm": 34,
+   "lifts": 7,
+   "vert": 589,
+   "min": 610,
+   "max": 1199
+  },
+  {
+   "name": "Stratton",
+   "iso": "US-VT",
+   "group": "ikon",
+   "osm": "Stratton Mountain Resort",
+   "osmId": "29d4f3257670a7a1101c27d7df60cb103d5dcd6c",
+   "lat": 43.1068,
+   "lon": -72.9091,
+   "runs": 159,
+   "runKm": 78,
+   "lifts": 17,
+   "vert": 577,
+   "min": 607,
+   "max": 1183
+  },
+  {
+   "name": "Sugarbush",
+   "iso": "US-VT",
+   "group": "ikon",
+   "osm": "Sugarbush Resort",
+   "osmId": "51088afbd7eaf31cf6e677c0b2b6e3ca621754ba",
+   "lat": 44.1481,
+   "lon": -72.908,
+   "runs": 142,
+   "runKm": 80,
+   "lifts": 18,
+   "vert": 778,
+   "min": 461,
+   "max": 1238
+  },
+  {
+   "name": "Snowshoe",
+   "iso": "US-WV",
+   "group": "ikon",
+   "osm": "Snowshoe Mountain",
+   "osmId": "1facaf3d92da6719b1c7aa95f763fbeda72222b3",
+   "lat": 38.4222,
+   "lon": -79.9933,
+   "runs": 65,
+   "runKm": 31,
+   "lifts": 13,
+   "vert": 476,
+   "min": 994,
+   "max": 1470
+  },
+  {
+   "name": "Granite Peak",
+   "iso": "US-WI",
+   "group": "ikon",
+   "osm": "Granite Peak Ski Area",
+   "osmId": "462af6084a39a9d577327662f54101082cade2f7",
+   "lat": 44.9246,
+   "lon": -89.6847,
+   "runs": 58,
+   "runKm": 21,
+   "lifts": 7,
+   "vert": 201,
+   "min": 372,
+   "max": 573
+  },
+  {
+   "name": "Snowriver",
+   "iso": "US-",
+   "group": "ikon",
+   "found": false
+  },
+  {
+   "name": "Blue Mountain ON",
+   "iso": "CA-ON",
+   "group": "ikon",
+   "match": "Blue Mountain",
+   "osm": "Blue Mountain Ski Resort",
+   "osmId": "c5f70b639b76f6496d08a74e0691d5d71836cb4d",
+   "lat": 44.4983,
+   "lon": -80.3157,
+   "runs": 67,
+   "runKm": 33,
+   "lifts": 13,
+   "vert": 220,
+   "min": 231,
+   "max": 451,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "6119296",
+     "name": "WASAGA PROVINCIAL PARK",
+     "lat": 44.499161111111114,
+     "lon": -80.04757972222222,
+     "elev": 178,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 21.3
+    }
+   ]
+  },
+  {
+   "name": "Le Massif",
+   "iso": "CA-QC",
+   "group": "ikon",
+   "match": "Massif",
+   "osm": "Le Massif",
+   "osmId": "ef6c8dc160b9330d799cf95bf76ae29b58d33c5c",
+   "lat": 47.2805,
+   "lon": -70.5923,
+   "runs": 85,
+   "runKm": 51,
+   "lifts": 9,
+   "vert": 754,
+   "min": 37,
+   "max": 792,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "7041312",
+     "name": "CHARLEVOIX (MRC)",
+     "lat": 47.284166666666664,
+     "lon": -70.6375,
+     "elev": 723,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 3.4
+    },
+    {
+     "src": "eccc",
+     "id": "701LBPH",
+     "name": "ILE AUX GRUES",
+     "lat": 47.07361111111111,
+     "lon": -70.53305555555555,
+     "elev": 18,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 23.4
+    },
+    {
+     "src": "eccc",
+     "id": "7041JG6",
+     "name": "CAP-TOURMENTE",
+     "lat": 47.07861111111111,
+     "lon": -70.78083333333333,
+     "elev": 6,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 26.6
+    }
+   ]
+  },
+  {
+   "name": "Tremblant",
+   "iso": "CA-QC",
+   "group": "ikon",
+   "osm": "Mont Tremblant Resort, Station Mont Tremblant",
+   "osmId": "b7cad93e857de92335debf15f4d0bfe9a04f4d1b",
+   "lat": 46.2172,
+   "lon": -74.5728,
+   "runs": 179,
+   "runKm": 87,
+   "lifts": 15,
+   "vert": 617,
+   "min": 257,
+   "max": 873,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "7045335",
+     "name": "MONT-TREMBLANT",
+     "lat": 46.08040805555556,
+     "lon": -74.55612694444444,
+     "elev": 235,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 15.3
+    }
+   ]
+  },
+  {
+   "name": "Fernie",
+   "iso": "CA-BC",
+   "group": "epic",
+   "osm": "Fernie Alpine Resort",
+   "osmId": "ecea3ea316650e534c05c56dca021977818dc214",
+   "lat": 49.4565,
+   "lon": -115.1018,
+   "runs": 148,
+   "runKm": 92,
+   "lifts": 10,
+   "vert": 1039,
+   "min": 1059,
+   "max": 2098,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1152850",
+     "name": "FERNIE",
+     "lat": 49.48872222222222,
+     "lon": -115.07330555555555,
+     "elev": 1001,
+     "hourlyTo": "",
+     "dailyTo": "2026-08-26",
+     "d": 4.1
+    },
+    {
+     "src": "eccc",
+     "id": "1153034",
+     "name": "FT STEELE DANDY CRK",
+     "lat": 49.523916666666665,
+     "lon": -115.46058333333333,
+     "elev": 856,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-12",
+     "d": 27
+    }
+   ]
+  },
+  {
+   "name": "Kicking Horse",
+   "iso": "CA-BC",
+   "group": "epic",
+   "osm": "Kicking Horse Resort",
+   "osmId": "64e116daf22181604ec3123222b9e6757d0d6ebb",
+   "lat": 51.2871,
+   "lon": -117.0719,
+   "runs": 70,
+   "runKm": 49,
+   "lifts": 5,
+   "vert": 1162,
+   "min": 1262,
+   "max": 2424,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1173220",
+     "name": "GOLDEN AIRPORT",
+     "lat": 51.300222222222224,
+     "lon": -116.98433333333334,
+     "elev": 785,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 6.3
+    },
+    {
+     "src": "eccc",
+     "id": "1173210",
+     "name": "GOLDEN A",
+     "lat": 51.299166666666665,
+     "lon": -116.98222222222222,
+     "elev": 785,
+     "hourlyTo": "2014-08-07",
+     "dailyTo": "2026-12-12",
+     "d": 6.4
+    },
+    {
+     "src": "eccc",
+     "id": "1173209",
+     "name": "GOLDEN A",
+     "lat": 51.299166666666665,
+     "lon": -116.98222222222222,
+     "elev": 785,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "",
+     "d": 6.4
+    },
+    {
+     "src": "eccc",
+     "id": "1173214",
+     "name": "GOLDEN A",
+     "lat": 51.299166666666665,
+     "lon": -116.98222222222222,
+     "elev": 785,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 6.4
+    }
+   ]
+  },
+  {
+   "name": "Kimberley",
+   "iso": "CA-BC",
+   "group": "epic",
+   "osm": "Kimberley Alpine Resort",
+   "osmId": "14471d68a332d98392513ac010a190fe8d0ed3f4",
+   "lat": 49.6864,
+   "lon": -116.0323,
+   "runs": 71,
+   "runKm": 61,
+   "lifts": 5,
+   "vert": 670,
+   "min": 1235,
+   "max": 1904,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1154203",
+     "name": "KIMBERLEY PCC",
+     "lat": 49.63158333333333,
+     "lon": -115.96227777777777,
+     "elev": 889,
+     "hourlyTo": "",
+     "dailyTo": "2026-11-19",
+     "d": 7.9
+    },
+    {
+     "src": "eccc",
+     "id": "1152106",
+     "name": "CRANBROOK AIRPORT AUTO",
+     "lat": 49.61761888888889,
+     "lon": -115.78904888888889,
+     "elev": 927,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 19.1
+    },
+    {
+     "src": "eccc",
+     "id": "1152105",
+     "name": "CRANBROOK A",
+     "lat": 49.61222222222222,
+     "lon": -115.78194444444445,
+     "elev": 940,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 19.8
+    }
+   ]
+  },
+  {
+   "name": "Nakiska",
+   "iso": "CA-AB",
+   "group": "epic",
+   "osm": "Nakiska",
+   "osmId": "629f41736fe9e223bb92ecae332e0d736721da14",
+   "lat": 50.9475,
+   "lon": -115.1689,
+   "runs": 55,
+   "runKm": 27,
+   "lifts": 7,
+   "vert": 766,
+   "min": 1500,
+   "max": 2266,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "305MGFF",
+     "name": "NAKISKA RIDGETOP",
+     "lat": 50.9425,
+     "lon": -115.19027777777778,
+     "elev": 2543,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 1.6
+    },
+    {
+     "src": "eccc",
+     "id": "3053600",
+     "name": "KANANASKIS",
+     "lat": 51.027522222222224,
+     "lon": -115.0347388888889,
+     "elev": 1391,
+     "hourlyTo": "",
+     "dailyTo": "2026-11-15",
+     "d": 12.9
+    },
+    {
+     "src": "eccc",
+     "id": "3050778",
+     "name": "BOW VALLEY",
+     "lat": 51.083333333333336,
+     "lon": -115.06666666666666,
+     "elev": 1298,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 16.7
+    }
+   ]
+  },
+  {
+   "name": "Mont-Sainte-Anne",
+   "iso": "CA-QC",
+   "group": "epic",
+   "match": "Sainte Anne",
+   "osm": "Mont-Sainte-Anne",
+   "osmId": "c3223bf0f420e74e051ce4b09ea498c8dd80c847",
+   "lat": 47.0867,
+   "lon": -70.9245,
+   "runs": 84,
+   "runKm": 70,
+   "lifts": 9,
+   "vert": 625,
+   "min": 178,
+   "max": 803,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "7045326",
+     "name": "MONT STE-ANNE",
+     "lat": 47.07333333333333,
+     "lon": -70.90666666666667,
+     "elev": 168,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-11",
+     "d": 2
+    },
+    {
+     "src": "eccc",
+     "id": "7041JG6",
+     "name": "CAP-TOURMENTE",
+     "lat": 47.07861111111111,
+     "lon": -70.78083333333333,
+     "elev": 6,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 10.9
+    },
+    {
+     "src": "eccc",
+     "id": "70132G0",
+     "name": "ILE D'ORLEANS - QUAI DE ST-JEAN",
+     "lat": 46.9157,
+     "lon": -70.89636944444445,
+     "elev": 5,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 19.1
+    },
+    {
+     "src": "eccc",
+     "id": "701LBPH",
+     "name": "ILE AUX GRUES",
+     "lat": 47.07361111111111,
+     "lon": -70.53305555555555,
+     "elev": 18,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 29.7
+    }
+   ]
+  },
+  {
+   "name": "Stoneham",
+   "iso": "CA-QC",
+   "group": "epic",
+   "osm": "Station touristique Stoneham",
+   "osmId": "be5907f3a0e595753c3c944ee9f9957d9a2cd11d",
+   "lat": 47.0297,
+   "lon": -71.3931,
+   "runs": 62,
+   "runKm": 32,
+   "lifts": 6,
+   "vert": 344,
+   "min": 250,
+   "max": 594,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "7018574",
+     "name": "VALCARTIER A",
+     "lat": 46.90277777777778,
+     "lon": -71.50361111111111,
+     "elev": 168,
+     "hourlyTo": "2026-12-10",
+     "dailyTo": "1981-04-30",
+     "d": 16.4
+    },
+    {
+     "src": "eccc",
+     "id": "701S001",
+     "name": "QUEBEC/JEAN LESAGE INTL",
+     "lat": 46.80361111111111,
+     "lon": -71.38166666666666,
+     "elev": 60,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 25.1
+    },
+    {
+     "src": "eccc",
+     "id": "7010565",
+     "name": "BEAUPORT",
+     "lat": 46.83694444444444,
+     "lon": -71.19722222222222,
+     "elev": 10,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 26.1
+    },
+    {
+     "src": "eccc",
+     "id": "7016293",
+     "name": "QUEBEC INTL A",
+     "lat": 46.791111111111114,
+     "lon": -71.39333333333333,
+     "elev": 74,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 26.5
+    }
+   ]
+  },
+  {
+   "name": "Stowe",
+   "iso": "US-VT",
+   "group": "epic",
+   "osm": "Stowe Mountain Resort",
+   "osmId": "1688ce1f44c0112805d9755f31a8e82283162cfb",
+   "lat": 44.5304,
+   "lon": -72.7882,
+   "runs": 155,
+   "runKm": 71,
+   "lifts": 12,
+   "vert": 712,
+   "min": 400,
+   "max": 1112
+  },
+  {
+   "name": "Okemo",
+   "iso": "US-VT",
+   "group": "epic",
+   "osm": "Okemo Mountain",
+   "osmId": "d4448911efd5d54eb529fc721be379ebee786c8f",
+   "lat": 43.4056,
+   "lon": -72.7248,
+   "runs": 139,
+   "runKm": 78,
+   "lifts": 21,
+   "vert": 660,
+   "min": 353,
+   "max": 1012
+  },
+  {
+   "name": "Mount Snow",
+   "iso": "US-VT",
+   "group": "epic",
+   "osm": "Mount Snow",
+   "osmId": "74dd4473e21693f4e2d2fdfb66ed5eee9493d4cc",
+   "lat": 42.9628,
+   "lon": -72.9106,
+   "runs": 121,
+   "runKm": 61,
+   "lifts": 19,
+   "vert": 502,
+   "min": 591,
+   "max": 1093
+  },
+  {
+   "name": "Hunter Mountain",
+   "iso": "US-NY",
+   "group": "epic",
+   "match": "Hunter",
+   "osm": "Hunter Mountain",
+   "osmId": "0220b9172bf819d9b5fbd07c2f2218a8cfabb864",
+   "lat": 42.2019,
+   "lon": -74.2184,
+   "runs": 69,
+   "runKm": 31,
+   "lifts": 10,
+   "vert": 467,
+   "min": 502,
+   "max": 969
+  },
+  {
+   "name": "Attitash",
+   "iso": "US-NH",
+   "group": "epic",
+   "osm": "Attitash Mountain Resort",
+   "osmId": "513237f93d127ca8e5cdbcd527ac3c99cef7c6ed",
+   "lat": 44.0766,
+   "lon": -71.2358,
+   "runs": 87,
+   "runKm": 39,
+   "lifts": 8,
+   "vert": 505,
+   "min": 190,
+   "max": 695
+  },
+  {
+   "name": "Wildcat",
+   "iso": "US-NH",
+   "group": "epic",
+   "osm": "Wildcat Mountain",
+   "osmId": "0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a",
+   "lat": 44.2602,
+   "lon": -71.2342,
+   "runs": 50,
+   "runKm": 26,
+   "lifts": 4,
+   "vert": 618,
+   "min": 593,
+   "max": 1211
+  },
+  {
+   "name": "Mount Sunapee",
+   "iso": "US-NH",
+   "group": "epic",
+   "match": "Sunapee",
+   "osm": "Mount Sunapee",
+   "osmId": "8107ea0d4b45b275d05b6566e2cf37be111e1ff7",
+   "lat": 43.3309,
+   "lon": -72.0752,
+   "runs": 94,
+   "runKm": 36,
+   "lifts": 10,
+   "vert": 443,
+   "min": 384,
+   "max": 827
+  },
+  {
+   "name": "Crotched",
+   "iso": "US-NH",
+   "group": "epic",
+   "osm": "Crotched Mountain Ski & Ride",
+   "osmId": "414efa2c476272bdab8a3fa83688a01a1b3b3600",
+   "lat": 43.0118,
+   "lon": -71.8803,
+   "runs": 25,
+   "runKm": 10,
+   "lifts": 5,
+   "vert": 268,
+   "min": 316,
+   "max": 584
+  },
+  {
+   "name": "Seven Springs",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Seven Springs Mountain Resort",
+   "osmId": "58ebc9836ec25e4498e8608b3a078c918ed1ce69",
+   "lat": 40.0199,
+   "lon": -79.2978,
+   "runs": 61,
+   "runKm": 28,
+   "lifts": 16,
+   "vert": 226,
+   "min": 688,
+   "max": 914
+  },
+  {
+   "name": "Liberty",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Liberty Mountain Resort",
+   "osmId": "6fab99ca0f48e48b41acc39f35e85a4cc88c672a",
+   "lat": 39.7591,
+   "lon": -77.3685,
+   "runs": 25,
+   "runKm": 9,
+   "lifts": 8,
+   "vert": 176,
+   "min": 178,
+   "max": 354
+  },
+  {
+   "name": "Whitetail",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Whitetail Resort",
+   "osmId": "97655053adc3665312bf8601a0a73ac25fc9bb38",
+   "lat": 39.7437,
+   "lon": -77.9377,
+   "runs": 21,
+   "runKm": 11,
+   "lifts": 8,
+   "vert": 283,
+   "min": 261,
+   "max": 543
+  },
+  {
+   "name": "Roundtop",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Roundtop Mountain Resort",
+   "osmId": "67139981d789d29cdb4da8f3c4818ab3b10e579e",
+   "lat": 40.11,
+   "lon": -76.9247,
+   "runs": 30,
+   "runKm": 8,
+   "lifts": 9,
+   "vert": 176,
+   "min": 235,
+   "max": 411
+  },
+  {
+   "name": "Jack Frost",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Jack Frost Mountain Resort",
+   "osmId": "4fbb65912b802e995555462c3a3952bce5cce852",
+   "lat": 41.1096,
+   "lon": -75.6518,
+   "runs": 21,
+   "runKm": 9,
+   "lifts": 7,
+   "vert": 159,
+   "min": 444,
+   "max": 603
+  },
+  {
+   "name": "Big Boulder",
+   "iso": "US-PA",
+   "group": "epic",
+   "osm": "Big Boulder Ski Resort Area",
+   "osmId": "d80406be9f977e44ccd65c57449b9ec22da23855",
+   "lat": 41.0498,
+   "lon": -75.5997,
+   "runs": 18,
+   "runKm": 6,
+   "lifts": 7,
+   "vert": 113,
+   "min": 550,
+   "max": 663
+  },
+  {
+   "name": "Hidden Valley PA",
+   "iso": "US-PA",
+   "group": "epic",
+   "match": "Hidden Valley",
+   "osm": "Hidden Valley Resort",
+   "osmId": "04a5001a288a997399f4bca3661a2ee0d26e17e3",
+   "lat": 40.0582,
+   "lon": -79.2529,
+   "runs": 36,
+   "runKm": 11,
+   "lifts": 7,
+   "vert": 149,
+   "min": 733,
+   "max": 882
+  },
+  {
+   "name": "Afton Alps",
+   "iso": "US-MN",
+   "group": "epic",
+   "osm": "Afton Alps",
+   "osmId": "37f4ea452662caed6a34272742ddce97f1a4734a",
+   "lat": 44.8539,
+   "lon": -92.7869,
+   "runs": 61,
+   "runKm": 13,
+   "lifts": 20,
+   "vert": 98,
+   "min": 213,
+   "max": 310
+  },
+  {
+   "name": "Wilmot",
+   "iso": "US-WI",
+   "group": "epic",
+   "osm": "Wilmot Mountain",
+   "osmId": "5a1a80c1675044a1264bf0701081f570067d0251",
+   "lat": 42.4996,
+   "lon": -88.1895,
+   "runs": 24,
+   "runKm": 5,
+   "lifts": 13,
+   "vert": 59,
+   "min": 232,
+   "max": 291
+  },
+  {
+   "name": "Mt Brighton",
+   "iso": "US-MI",
+   "group": "epic",
+   "match": "Brighton",
+   "osm": "Mt Brighton",
+   "osmId": "eb22337964133d173cab93b1b85b22a41b27b611",
+   "lat": 42.5398,
+   "lon": -83.8099,
+   "runs": 26,
+   "runKm": 5,
+   "lifts": 12,
+   "vert": 54,
+   "min": 286,
+   "max": 340
+  },
+  {
+   "name": "Paoli Peaks",
+   "iso": "US-IN",
+   "group": "epic",
+   "osm": "Paoli Peaks",
+   "osmId": "a3712cf80065932887fd5e1c84ea6a51c02a2e99",
+   "lat": 38.5578,
+   "lon": -86.5103,
+   "runs": 12,
+   "runKm": 4,
+   "lifts": 6,
+   "vert": 86,
+   "min": 165,
+   "max": 251
+  },
+  {
+   "name": "Snow Creek",
+   "iso": "US-MO",
+   "group": "epic",
+   "osm": "Snow Creek",
+   "osmId": "88471079dc1586673396596c0f03e3c66ad128ba",
+   "lat": 39.4654,
+   "lon": -94.9689,
+   "runs": 16,
+   "runKm": 2,
+   "lifts": 6,
+   "vert": 79,
+   "min": 251,
+   "max": 331
+  },
+  {
+   "name": "Hidden Valley MO",
+   "iso": "US-MO",
+   "group": "epic",
+   "match": "Hidden Valley",
+   "osm": "Hidden Valley",
+   "osmId": "05913b1b97919918fed5906bd52fa995e42a2acf",
+   "lat": 38.5349,
+   "lon": -90.6544,
+   "runs": 13,
+   "runKm": 4,
+   "lifts": 8,
+   "vert": 89,
+   "min": 171,
+   "max": 260
+  },
+  {
+   "name": "Alpine Valley OH",
+   "iso": "US-OH",
+   "group": "epic",
+   "match": "Alpine Valley",
+   "osm": "Alpine Valley",
+   "osmId": "209437aa417a69f51e4b5c8b4f7b96e7d1d816c0",
+   "lat": 41.5285,
+   "lon": -81.2614,
+   "runs": 9,
+   "runKm": 3,
+   "lifts": 5,
+   "vert": 70,
+   "min": 340,
+   "max": 410
+  },
+  {
+   "name": "Boston Mills",
+   "iso": "US-OH",
+   "group": "epic",
+   "osm": "Boston Mills Ski Resort",
+   "osmId": "cd7f28de9a4b85aff0761e9af449c5e6c9626168",
+   "lat": 41.2638,
+   "lon": -81.5653,
+   "runs": 7,
+   "runKm": 2,
+   "lifts": 7,
+   "vert": 62,
+   "min": 202,
+   "max": 264
+  },
+  {
+   "name": "Brandywine",
+   "iso": "US-OH",
+   "group": "epic",
+   "osm": "Brandywine Ski Resort",
+   "osmId": "abc97db78f6238663faf95a23b1bce2f4f6bf1c6",
+   "lat": 41.2832,
+   "lon": -81.5561,
+   "runs": 9,
+   "runKm": 2,
+   "lifts": 9,
+   "vert": 54,
+   "min": 200,
+   "max": 254
+  },
+  {
+   "name": "Mad River Mountain",
+   "iso": "US-OH",
+   "group": "epic",
+   "match": "Mad River",
+   "osm": "Mad River Mountain",
+   "osmId": "305c84e41152110f9e0e01dc6cc33932fc1579b7",
+   "lat": 40.3166,
+   "lon": -83.6764,
+   "runs": 14,
+   "runKm": 6,
+   "lifts": 11,
+   "vert": 89,
+   "min": 355,
+   "max": 443
+  },
+  {
+   "name": "Mt Rose",
+   "iso": "US-NV",
+   "group": "other",
+   "match": "Rose",
+   "osm": "Mount Rose Ski Tahoe",
+   "osmId": "7e9c9c28d2694a3b49ad5d70e6a3c8d59dc75cbd",
+   "lat": 39.3208,
+   "lon": -119.8844,
+   "runs": 78,
+   "runKm": 33,
+   "lifts": 8,
+   "vert": 497,
+   "min": 2419,
+   "max": 2916,
+   "snotel": [
+    {
+     "name": "Mt Rose Ski Area",
+     "id": "652:NV:SNTL",
+     "d": 1.1,
+     "elev": 2685,
+     "since": "1980"
+    },
+    {
+     "name": "Little Valley",
+     "id": "1242:NV:SNTL",
+     "d": 7.6,
+     "elev": 1981,
+     "since": "2013"
+    },
+    {
+     "name": "Big Meadow",
+     "id": "340:NV:SNTL",
+     "d": 15.7,
+     "elev": 2512,
+     "since": "1983"
+    }
+   ]
+  },
+  {
+   "name": "Diamond Peak",
+   "iso": "US-NV",
+   "group": "other",
+   "osm": "Diamond Peak",
+   "osmId": "3457f201618d26c97cf0ab0fdbd2a291d4a916c6",
+   "lat": 39.2536,
+   "lon": -119.9161,
+   "runs": 31,
+   "runKm": 15,
+   "lifts": 6,
+   "vert": 546,
+   "min": 2052,
+   "max": 2598,
+   "snotel": [
+    {
+     "name": "Little Valley",
+     "id": "1242:NV:SNTL",
+     "d": 3.4,
+     "elev": 1981,
+     "since": "2013"
+    },
+    {
+     "name": "Mt Rose Ski Area",
+     "id": "652:NV:SNTL",
+     "d": 7.1,
+     "elev": 2685,
+     "since": "1980"
+    },
+    {
+     "name": "Marlette Lake",
+     "id": "615:NV:SNTL",
+     "d": 10.1,
+     "elev": 2396,
+     "since": "1978"
+    }
+   ]
+  },
+  {
+   "name": "Lee Canyon",
+   "iso": "US-NV",
+   "group": "other",
+   "osm": "Lee Canyon",
+   "osmId": "96ac5982fa49d8689d466c77db58aeecf3ae3784",
+   "lat": 36.3016,
+   "lon": -115.6781,
+   "runs": 29,
+   "runKm": 10,
+   "lifts": 6,
+   "vert": 233,
+   "min": 2617,
+   "max": 2850,
+   "snotel": [
+    {
+     "name": "Lee Canyon",
+     "id": "1112:NV:SNTL",
+     "d": 0.5,
+     "elev": 2627,
+     "since": "2008"
+    },
+    {
+     "name": "Lee Canyon Upper",
+     "id": "1350:NV:SNTL",
+     "d": 0.8,
+     "elev": 2862,
+     "since": "2026"
+    },
+    {
+     "name": "Bristlecone Trail",
+     "id": "1111:NV:SNTL",
+     "d": 2.2,
+     "elev": 2713,
+     "since": "2008"
+    }
+   ]
+  },
+  {
+   "name": "Arizona Snowbowl",
+   "iso": "US-AZ",
+   "group": "other",
+   "match": "Snowbowl",
+   "osm": "Arizona Snowbowl",
+   "osmId": "baea9cfef6687ce48eab4290f136798ab2791ea9",
+   "lat": 35.3292,
+   "lon": -111.698,
+   "runs": 53,
+   "runKm": 22,
+   "lifts": 8,
+   "vert": 718,
+   "min": 2791,
+   "max": 3510,
+   "snotel": [
+    {
+     "name": "Snowslide Canyon",
+     "id": "927:AZ:SNTL",
+     "d": 4.5,
+     "elev": 2963,
+     "since": "1997"
+    },
+    {
+     "name": "Fort Valley",
+     "id": "1121:AZ:SNTL",
+     "d": 8.1,
+     "elev": 2243,
+     "since": "2008"
+    },
+    {
+     "name": "Fry",
+     "id": "488:AZ:SNTL",
+     "d": 31.4,
+     "elev": 2201,
+     "since": "1978"
+    }
+   ]
+  },
+  {
+   "name": "Ski Santa Fe",
+   "iso": "US-NM",
+   "group": "other",
+   "match": "Santa Fe",
+   "osm": "Ski Santa Fe, Santa Fe, Q38555",
+   "osmId": "7ba787e59e18c7270741425fea002c1f18d20ab3",
+   "lat": 35.7918,
+   "lon": -105.7906,
+   "runs": 90,
+   "runKm": 30,
+   "lifts": 7,
+   "vert": 534,
+   "min": 3151,
+   "max": 3686,
+   "snotel": [
+    {
+     "name": "Santa Fe",
+     "id": "922:NM:SNTL",
+     "d": 2.3,
+     "elev": 3499,
+     "since": "1996"
+    },
+    {
+     "name": "Elk Cabin",
+     "id": "921:NM:SNTL",
+     "d": 9.5,
+     "elev": 2505,
+     "since": "1996"
+    },
+    {
+     "name": "Wesner Springs",
+     "id": "854:NM:SNTL",
+     "d": 22.4,
+     "elev": 3386,
+     "since": "1988"
+    }
+   ]
+  },
+  {
+   "name": "Angel Fire",
+   "iso": "US-NM",
+   "group": "other",
+   "osm": "Angel Fire Resort",
+   "osmId": "34ac08b56aded0d8451d6ca515d06a2f6dbb0b59",
+   "lat": 36.3817,
+   "lon": -105.249,
+   "runs": 112,
+   "runKm": 56,
+   "lifts": 8,
+   "vert": 639,
+   "min": 2617,
+   "max": 3256,
+   "snotel": [
+    {
+     "name": "Palo",
+     "id": "1170:NM:SNTL",
+     "d": 7.9,
+     "elev": 2844,
+     "since": "2010"
+    },
+    {
+     "name": "Tolby",
+     "id": "934:NM:SNTL",
+     "d": 11.4,
+     "elev": 3112,
+     "since": "1998"
+    },
+    {
+     "name": "Taos Pueblo",
+     "id": "1307:NM:SNTL",
+     "d": 20.3,
+     "elev": 3350,
+     "since": "2021"
+    }
+   ]
+  },
+  {
+   "name": "Red River",
+   "iso": "US-NM",
+   "group": "other",
+   "osm": "Red River Ski Area",
+   "osmId": "bf6afe86945513e83720c59303658436be745f18",
+   "lat": 36.7008,
+   "lon": -105.4087,
+   "runs": 85,
+   "runKm": 29,
+   "lifts": 7,
+   "vert": 497,
+   "min": 2635,
+   "max": 3132,
+   "snotel": [
+    {
+     "name": "Red River Pass #2",
+     "id": "715:NM:SNTL",
+     "d": 6,
+     "elev": 2999,
+     "since": "1978"
+    },
+    {
+     "name": "Taos Powderhorn",
+     "id": "1168:NM:SNTL",
+     "d": 13.9,
+     "elev": 3359,
+     "since": "2010"
+    },
+    {
+     "name": "Shuree",
+     "id": "1169:NM:SNTL",
+     "d": 17.9,
+     "elev": 3069,
+     "since": "2010"
+    }
+   ]
+  },
+  {
+   "name": "Ski Apache",
+   "iso": "US-NM",
+   "group": "other",
+   "match": "Apache",
+   "osm": "Ski Apache",
+   "osmId": "b22870e1f4c5dbd701d3dd68d25d90c67de968d6",
+   "lat": 33.3943,
+   "lon": -105.8012,
+   "runs": 46,
+   "runKm": 31,
+   "lifts": 9,
+   "vert": 547,
+   "min": 2943,
+   "max": 3490,
+   "snotel": [
+    {
+     "name": "Sierra Blanca",
+     "id": "1034:NM:SNTL",
+     "d": 1.5,
+     "elev": 3124,
+     "since": "2002"
+    }
+   ]
+  },
+  {
+   "name": "Big White",
+   "iso": "CA-BC",
+   "group": "other",
+   "osm": "Big White Ski Resort",
+   "osmId": "f3592759a147841bcd9a939f6ce75e8ecf30433c",
+   "lat": 49.7355,
+   "lon": -118.9478,
+   "runs": 119,
+   "runKm": 98,
+   "lifts": 16,
+   "vert": 759,
+   "min": 1512,
+   "max": 2271,
+   "eccc": []
+  },
+  {
+   "name": "Whitewater",
+   "iso": "CA-BC",
+   "group": "other",
+   "osm": "Whitewater Ski Resort",
+   "osmId": "5e0f5c940cee44b22481b5599698c2ce040e5693",
+   "lat": 49.4397,
+   "lon": -117.1566,
+   "runs": 93,
+   "runKm": 58,
+   "lifts": 5,
+   "vert": 670,
+   "min": 1390,
+   "max": 2060,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1145M29",
+     "name": "NELSON CS",
+     "lat": 49.49138888888889,
+     "lon": -117.30527777777777,
+     "elev": 535,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 12.2
+    },
+    {
+     "src": "eccc",
+     "id": "114EMDM",
+     "name": "NELSON RIXEN CREEK",
+     "lat": 49.51233333333333,
+     "lon": -117.39880555555555,
+     "elev": 760,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-12",
+     "d": 19.3
+    }
+   ]
+  },
+  {
+   "name": "Mt Washington",
+   "iso": "CA-BC",
+   "group": "other",
+   "match": "Washington",
+   "osm": "Mount Washington Alpine Resort",
+   "osmId": "26d2df5f88caa4a30012e6c865526ce3040b6388",
+   "lat": 49.7487,
+   "lon": -125.2978,
+   "runs": 196,
+   "runKm": 61,
+   "lifts": 10,
+   "vert": 488,
+   "min": 1081,
+   "max": 1569,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1021989",
+     "name": "COURTENAY PUNTLEDGE",
+     "lat": 49.68644166666667,
+     "lon": -125.0327675,
+     "elev": 40,
+     "hourlyTo": "",
+     "dailyTo": "2026-03-25",
+     "d": 20.3
+    },
+    {
+     "src": "eccc",
+     "id": "1021988",
+     "name": "COURTENAY GRANTHAM",
+     "lat": 49.7630575,
+     "lon": -124.9991675,
+     "elev": 81,
+     "hourlyTo": "",
+     "dailyTo": "2026-12-11",
+     "d": 21.5
+    },
+    {
+     "src": "eccc",
+     "id": "1021261",
+     "name": "CAMPBELL RIVER A",
+     "lat": 49.95194444444444,
+     "lon": -125.27305555555556,
+     "elev": 109,
+     "hourlyTo": "2013-06-13",
+     "dailyTo": "2026-12-12",
+     "d": 22.7
+    },
+    {
+     "src": "eccc",
+     "id": "1021267",
+     "name": "CAMPBELL RIVER A",
+     "lat": 49.95194444444444,
+     "lon": -125.27305555555556,
+     "elev": 109,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "",
+     "d": 22.7
+    }
+   ]
+  },
+  {
+   "name": "Marmot Basin",
+   "iso": "CA-AB",
+   "group": "other",
+   "match": "Marmot",
+   "osm": "Marmot Basin",
+   "osmId": "5e819ebcf0e2f7b4cee8123304ed019d6eff2e59",
+   "lat": 52.7963,
+   "lon": -118.1059,
+   "runs": 99,
+   "runKm": 44,
+   "lifts": 6,
+   "vert": 780,
+   "min": 1724,
+   "max": 2504,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "3053536",
+     "name": "JASPER WARDEN",
+     "lat": 52.92638888888889,
+     "lon": -118.02972222222222,
+     "elev": 1020,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 15.3
+    }
+   ]
+  },
+  {
+   "name": "Castle Mountain",
+   "iso": "CA-AB",
+   "group": "other",
+   "match": "Castle",
+   "osm": "Castle Mountain Resort",
+   "osmId": "578c669494c02e675c7ad8d418a14acc5d7d6f68",
+   "lat": 49.3137,
+   "lon": -114.4273,
+   "runs": 161,
+   "runKm": 78,
+   "lifts": 7,
+   "vert": 850,
+   "min": 1409,
+   "max": 2259,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "3050602",
+     "name": "BEAVER MINES",
+     "lat": 49.46791666666667,
+     "lon": -114.175,
+     "elev": 1257,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 25
+    }
+   ]
+  },
+  {
+   "name": "Apex",
+   "iso": "CA-BC",
+   "group": "other",
+   "match": "Apex",
+   "osm": "Apex Mountain Resort",
+   "osmId": "5f1f624e6535fdea28612a24b96567a8cf82fa15",
+   "lat": 49.3845,
+   "lon": -119.9188,
+   "runs": 78,
+   "runKm": 49,
+   "lifts": 4,
+   "vert": 567,
+   "min": 1606,
+   "max": 2173,
+   "eccc": [
+    {
+     "src": "eccc",
+     "id": "1126146",
+     "name": "PENTICTON A",
+     "lat": 49.4625,
+     "lon": -119.60222222222222,
+     "elev": 344,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 24.5
+    },
+    {
+     "src": "eccc",
+     "id": "112G8L1",
+     "name": "SUMMERLAND CS",
+     "lat": 49.562555555555555,
+     "lon": -119.64869444444444,
+     "elev": 454,
+     "hourlyTo": "2026-12-12",
+     "dailyTo": "2026-12-12",
+     "d": 27.8
+    }
+   ]
+  },
+  {
+   "name": "Hemlock",
+   "iso": "CA-BC",
+   "group": "other",
+   "match": "Hemlock",
+   "found": false
+  }
+ ]
+}
