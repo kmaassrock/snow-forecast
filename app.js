@@ -665,7 +665,7 @@ let stripScroll = { resort: null, left: 0 };
 function renderSnowSummary() {
   const st = currentStation();
   const keep = stripScroll.resort === state.resortId ? stripScroll.left : null;
-  const past = st ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
+  const past = st?.past?.some((d) => d.known) ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
   // Glance tiles first, then the bars and the story; the measured Last 24 hours box follows the story.
   $('snowSummary').innerHTML = glanceHTML()
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
@@ -674,7 +674,7 @@ function renderSnowSummary() {
     + last24HTML()
     + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="Bar colors and how these numbers work"><span class="q-btn">?</span> Bar colors &amp; how these numbers work</summary>
         ${QUALITY_LEGEND}
-        <p class="hint">${st ? `<span class="phone-only">Swipe the bars right for the past 5 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>
+        <p class="hint">${past ? `<span class="phone-only">Swipe the bars right for the past 5 days. </span>Past days measured at ${st.station} station. ` : ''}Each forecast day runs 4 pm the day before to 4 pm${fallenOf(upcoming()[0]) >= 0.5 ? '; today\'s striped part already fell, and its number is what\'s still coming' : ''}. Snowy days are adjusted down for typical over-forecasting, more so 8+ days out (Models → Forecast check).</p>
       </details>`;
   $('snowSummary').querySelector('.sum-help').addEventListener('toggle', (e) => { state.helpOpen = e.target.open; });
   $('snowSummary').querySelectorAll('button.col').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));

@@ -117,7 +117,8 @@ const loadExtra = cached('data/stations-extra.json', { cache: 'no-cache' });
 const loadExtraHistory = cached('data/stations-extra-history.json');
 async function extraReport(st, resort) {
   const data = (await loadExtra())?.stations?.[st.id];
-  if (!data) return null;
+  // A station with nothing that measures snow (Mount Revelstoke has no depth sensor) has no report.
+  if (!data || (!Object.keys(data.daily || {}).length && !(data.hourly || []).length && !Object.keys(data.snowfall || {}).length)) return null;
   const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z');
   const hours = (data.hourly || []).map(([date, value]) => ({ date, value }));
   const temp = data.temp && { date: data.temp[0], value: data.temp[1] };
@@ -128,14 +129,13 @@ async function extraReport(st, resort) {
     // One reading a day: the morning's 24-hour snowfall, when it's this morning's or yesterday's.
     const fresh = data.readAt && data.readAt >= addDays(today, -1);
     const fall = data.snowfall || {};
-    // Read around 7 am Eastern; noon UTC stands in for the morning reading's time.
-    // Without a recorded snowfall, the day's gain in depth stands in, as on the forecast page.
-    const day = addDays(data.readAt || today, -1), dd = data.daily || {};
-    const gain = dd[day] != null && dd[addDays(day, -1)] != null ? Math.max(0, dd[day] - dd[addDays(day, -1)]) : null;
-    if (fresh) { r.h24 = fall[day] ?? (gain != null && gain >= 1 ? gain : gain != null ? 0 : null) ?? r.past.at(-1)?.newSnow ?? null; r.asOf = Date.parse(`${data.readAt}T12:00:00Z`); }
-    r.past = r.past.map((p) => (fall[p.date] != null ? { ...p, newSnow: fall[p.date], known: true } : p));
+    // snowfall holds the new snow by the day it fell: the observer's measured snowfall, else that
+    // day's depth gain, and nothing for a day nobody read. Read around 7 am Eastern; noon UTC
+    // stands in for the morning reading's time.
+    if (fresh) { r.h24 = fall[addDays(data.readAt, -1)] ?? null; r.asOf = Date.parse(`${data.readAt}T12:00:00Z`); }
+    r.past = r.past.map((p) => (fall[p.date] != null ? { ...p, newSnow: fall[p.date], known: true } : { ...p, newSnow: 0, known: false }));
     const sf = Object.entries(fall).filter(([d]) => d >= `${currentSeason()}-10-01`);
-    if (sf.length > 20) r.season = sf.reduce((a, [, v]) => a + v, 0);
+    if (sf.length) r.season = sf.reduce((a, [, v]) => a + v, 0);
   }
   if (!lastDay || lastDay < addDays(today, -3)) { r.depth = null; r.season = null; }
   return r;

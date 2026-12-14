@@ -221,25 +221,43 @@ async function extraStations() {
       const rows = await extra.acis(id, `${y - 1}-10-01`, new Date(now + 864e5).toISOString().slice(0, 10));
       const depth = extra.acisDepth(rows);
       const days = Object.entries(depth).map(([date, value]) => ({ date, value }));
-      // Measured new snowfall, by the morning it was read (the last 24 hours as of that morning).
-      const fall = rows.filter((x) => x.snow != null || x.snwd != null);
-      const last = fall.at(-1);
+      // New snow by the morning it was read: the observer's measured snowfall, else the gain in
+      // depth since the morning before (only when both mornings were read). Days nobody read stay
+      // missing, so a skipped day never lands in a later window.
+      const byDate = new Map(rows.map((x) => [x.date, x]));
+      const prev = (d) => new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+      const newOn = (d) => {
+        const x = byDate.get(d);
+        if (!x) return null;
+        if (x.snow != null) return x.snow;
+        const p = byDate.get(prev(d));
+        if (x.snwd == null || p?.snwd == null) return null;
+        const g = x.snwd - p.snwd;
+        return g >= 1 ? g : 0;
+      };
+      const read = rows.filter((x) => newOn(x.date) != null);
+      const last = rows.filter((x) => x.snow != null || x.snwd != null).at(-1);
       const localToday = extra.utcStamp(now + extra.stdOffset(tz) * H).slice(0, 10);
-      const yday = new Date(Date.parse(localToday) - 864e5).toISOString().slice(0, 10);
-      const newSnow = (x, i) => x.snow ?? (fall[i - 1]?.snwd != null && x.snwd != null && x.snwd - fall[i - 1].snwd >= 1 ? x.snwd - fall[i - 1].snwd : 0);
-      if (last && last.date >= yday) {
-        const n = fall.length, sumLast = (k) => fall.slice(-k).reduce((a, x, j) => a + (newSnow(x, n - k + j) || 0), 0);
-        snow[id] = { g24: newSnow(last, n - 1) || 0, g48: sumLast(2), g7: sumLast(7), night: null };
+      const yday = prev(localToday);
+      // A window counts only when every morning in it was read.
+      const windowSum = (end, k) => {
+        let sum = 0;
+        for (let i = 0, d = end; i < k; i++, d = prev(d)) { const v = newOn(d); if (v == null) return null; sum += v; }
+        return sum;
+      };
+      const lastRead = read.at(-1)?.date;
+      if (lastRead && lastRead >= yday) {
+        snow[id] = { g24: newOn(lastRead), g48: windowSum(lastRead, 2), g7: windowSum(lastRead, 7), night: null };
       }
       const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
+      const seasonNew = read.filter((x) => x.date >= `${y}-10-01`);
       if (thisSeason.length && thisSeason.at(-1).date >= new Date(Date.parse(localToday) - 3 * 864e5).toISOString().slice(0, 10)) {
-        const sf = rows.filter((x) => x.date >= `${y}-10-01` && x.snow != null);
-        // Measured snowfall when the observer records it, else depth gains.
-        season[id] = { ...seasonFrom(thisSeason), ...(sf.length > 20 ? { season: sf.reduce((a, x) => a + x.snow, 0) } : {}), pctNormal: null };
+        // Day by day: measured snowfall where the observer recorded it, else that day's depth gain.
+        season[id] = { ...seasonFrom(thisSeason), ...(seasonNew.length ? { season: seasonNew.reduce((a, x) => a + newOn(x.date), 0) } : {}), pctNormal: null };
       }
       pub[id] = {
         daily: Object.fromEntries(days.map((d) => [d.date, d.value])),
-        snowfall: Object.fromEntries(rows.filter((x) => x.snow != null).map((x) => [extra.dayBefore(x.date), x.snow])),
+        snowfall: Object.fromEntries(read.map((x) => [extra.dayBefore(x.date), newOn(x.date)])),
         readAt: last?.date || null,
       };
     } catch (e) { console.error(`ACIS ${id}: ${e.message}`); }
@@ -293,9 +311,9 @@ async function inBatches(items, size, fn) {
     const rep = reports[r.id], st = r.stations[0];
     const sn = st && stations[st.id];
     if (rep?.new24 != null) entry.recent24 = { inches: rep.new24, source: 'resort report' };
-    else if (sn) entry.recent24 = { inches: r1(sn.g24), source: `${st.name} station` };
+    else if (sn?.g24 != null) entry.recent24 = { inches: r1(sn.g24), source: `${st.name} station` };
     if (rep?.new48 != null) entry.recent48 = { inches: rep.new48, source: 'resort report' };
-    else if (sn) entry.recent48 = { inches: r1(sn.g48), source: `${st.name} station` };
+    else if (sn?.g48 != null) entry.recent48 = { inches: r1(sn.g48), source: `${st.name} station` };
     if (sn?.g7 != null) entry.recent7 = { inches: r1(sn.g7), source: `${st.name} station` };
     if (st && stations[st.id]?.night) entry.overnight = { ...stations[st.id].night, inches: r1(stations[st.id].night.inches), source: `${st.name} station` };
     const ss = st && seasons[st.id];
@@ -347,7 +365,7 @@ async function inBatches(items, size, fn) {
     const sn = stations[id], ss = seasons[id];
     if (!sn && !ss) continue;
     out.stations[id] = {
-      ...(sn ? { g24: r1(sn.g24), g48: r1(sn.g48), g7: sn.g7 == null ? null : r1(sn.g7), ...(sn.night ? { night: { ...sn.night, inches: r1(sn.night.inches) } } : {}) } : {}),
+      ...(sn ? { g24: sn.g24 == null ? null : r1(sn.g24), g48: sn.g48 == null ? null : r1(sn.g48), g7: sn.g7 == null ? null : r1(sn.g7), ...(sn.night ? { night: { ...sn.night, inches: r1(sn.night.inches) } } : {}) } : {}),
       ...(ss ? { season: r1(ss.season), depth: ss.depth, pctNormal: ss.pctNormal } : {}),
     };
   }
