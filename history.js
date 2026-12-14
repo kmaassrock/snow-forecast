@@ -73,9 +73,21 @@ async function stationReport(resort) {
 
 // California's state snow sensors (CDEC): the build job publishes their readings in
 // data/cdec.json, since browsers can't ask CDEC directly. Times are PST all year.
-let cdecReq = null, cdecHistReq = null;
-const loadCdec = () => (cdecReq ??= fetch('data/cdec.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-const loadCdecHistory = () => (cdecHistReq ??= fetch('data/cdec-history.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+// Kept for 10 minutes, so a page left open (or the Home Screen app resuming) picks up the job's
+// 3-hourly updates; a failed fetch isn't kept at all.
+const cached = (url, opts) => {
+  let req = null, at = 0;
+  return () => {
+    if (!req || Date.now() - at > 10 * 60e3) {
+      at = Date.now();
+      req = fetch(url, opts).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        .then((j) => { if (!j) req = null; return j; });
+    }
+    return req;
+  };
+};
+const loadCdec = cached('data/cdec.json', { cache: 'no-cache' });
+const loadCdecHistory = cached('data/cdec-history.json');
 async function cdecReport(st) {
   const data = (await loadCdec())?.stations?.[st.id];
   if (!data) return null;

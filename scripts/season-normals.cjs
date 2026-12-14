@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { stationChoices } = require('../core.js');
-const { cdec, cleanDepth } = require('./cdec.cjs');
+const { cdec, cleanDepth, endOfDay } = require('./cdec.cjs');
 
 const OUT = path.join(__dirname, '..', 'data', 'season-normals.json');
 const MIN_SEASONS = 5; // fewer than this and an "average" is mostly one or two winters
@@ -82,14 +82,19 @@ async function eccc(id) {
   const cdecIds = stations.filter((s) => s.source === 'cdec').map((s) => s.id);
   if (cdecIds.length) {
     try {
+      const histFile = path.join(path.dirname(OUT), 'cdec-history.json');
+      let old = {};
+      try { old = JSON.parse(fs.readFileSync(histFile, 'utf8')).stations || {}; } catch { /* first run */ }
       const hist = { generated: out.generated, stations: {} };
       const data = await cdec(cdecIds, [18], 'D', '1990-10-01', `${lastSeason + 1}-06-30`);
       for (const id of cdecIds) {
-        const vals = cleanDepth(data[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value }));
+        const vals = endOfDay(cleanDepth(data[id]?.[18] || [], 36));
+        // Keep last month's history for a station that sent nothing this time.
+        if (!vals.length) { console.error(`${id}: no CDEC readings`); if (old[id]) hist.stations[id] = old[id]; continue; }
         out.stations[id] = normals(vals);
         hist.stations[id] = Object.fromEntries(vals.filter((v) => seasonOf(v.date) >= lastSeason - 7).map((v) => [v.date, v.value]));
       }
-      fs.writeFileSync(path.join(path.dirname(OUT), 'cdec-history.json'), JSON.stringify(hist) + '\n');
+      fs.writeFileSync(histFile, JSON.stringify(hist) + '\n');
     } catch (e) { console.error(`CDEC: ${e.message}`); }
   }
   for (const s of stations.filter((x) => x.source === 'eccc')) {

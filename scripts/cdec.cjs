@@ -48,12 +48,9 @@ async function cdec(ids, sensors, dur, start, end) {
 // Depth sensors here throw spikes (156" in a 39" snowpack, 2,880") and read negative when they
 // fail. maxStep is the most depth can change between readings (inches): a reading further than
 // that from the last good one counts only once the next two readings agree with it, so a lone
-// spike at the end of the record is dropped too. A sensor that read negative for over a third
-// of its recent readings is treated as out of order. Then each reading becomes the median of
-// itself and two neighbors either side, which smooths the inch-or-two jitter.
+// spike at the end of the record is dropped too. Negative readings are dropped. Then each reading
+// becomes the median of itself and two neighbors either side, which smooths the inch-or-two jitter.
 function cleanDepth(vals, maxStep) {
-  const recent = vals.slice(-48);
-  if (recent.length && recent.filter((v) => v.value < 0).length > recent.length / 3) return [];
   const ok = vals.filter((v) => v.value >= 0 && v.value <= 400);
   if (!ok.length) return [];
   const sorted = ok.slice(0, 5).map((v) => v.value).sort((a, b) => a - b);
@@ -70,4 +67,19 @@ function cleanDepth(vals, maxStep) {
   });
 }
 
-module.exports = { cdec, cleanDepth, toMs, pstDay, PST };
+// A depth sensor that read negative for over a third of its last 48 readings is out of order
+// right now (Mammoth Pass's reads -183"). For live readings only: past seasons stay usable.
+const sensorOut = (vals) => {
+  const recent = vals.slice(-48);
+  return recent.length > 0 && recent.filter((v) => v.value < 0).length > recent.length / 3;
+};
+
+// A daily reading is the one taken at midnight as the day starts, so it closes the day before.
+// The site reads daily depth as end-of-day, so file each reading under the previous day.
+const endOfDay = (vals) => vals.map((v) => {
+  const d = new Date(`${v.date.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return { date: d.toISOString().slice(0, 10), value: v.value };
+});
+
+module.exports = { cdec, cleanDepth, sensorOut, endOfDay, toMs, pstDay, PST };

@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { getForecast, snowType, sum, nowLocalHour, stationChoices } = require('../core.js');
-const { cdec, cleanDepth, toMs, pstDay } = require('./cdec.cjs');
+const { cdec, cleanDepth, sensorOut, endOfDay, toMs, pstDay } = require('./cdec.cjs');
 
 const DATA = path.join(__dirname, '..', 'data');
 const H = 3600e3;
@@ -151,8 +151,9 @@ async function cdecStations() {
     cdec(CDEC_IDS, [18, 3], 'D', `${y - 1}-09-30`, pstDay(now + 24 * H)),
   ]);
   for (const id of CDEC_IDS) {
-    const hrs = cleanDepth(hourly[id]?.[18] || [], 8).filter((v) => toMs(v.date) <= now);
-    const days = fillGaps(cleanDepth(daily[id]?.[18] || [], 36).map((v) => ({ date: v.date.slice(0, 10), value: v.value })));
+    const rawHours = hourly[id]?.[18] || [];
+    const hrs = sensorOut(rawHours) ? [] : cleanDepth(rawHours, 8).filter((v) => toMs(v.date) <= now);
+    const days = fillGaps(endOfDay(cleanDepth(daily[id]?.[18] || [], 36)));
     const tz = 'America/Los_Angeles';
     const s = snowFrom(hrs, toMs, tz);
     if (s) snow[id] = s;
