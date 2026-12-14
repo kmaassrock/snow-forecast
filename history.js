@@ -134,8 +134,7 @@ async function extraReport(st, resort) {
     // stands in for the morning reading's time.
     if (fresh) { r.h24 = fall[addDays(data.readAt, -1)] ?? null; r.asOf = Date.parse(`${data.readAt}T12:00:00Z`); }
     r.past = r.past.map((p) => (fall[p.date] != null ? { ...p, newSnow: fall[p.date], known: true } : { ...p, newSnow: 0, known: false }));
-    const sf = Object.entries(fall).filter(([d]) => d >= `${currentSeason()}-10-01`);
-    if (sf.length) r.season = sf.reduce((a, [, v]) => a + v, 0);
+    if (data.season != null) r.season = data.season;
   }
   if (!lastDay || lastDay < addDays(today, -3)) { r.depth = null; r.season = null; }
   return r;

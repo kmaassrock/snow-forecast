@@ -250,15 +250,24 @@ async function extraStations() {
         snow[id] = { g24: newOn(lastRead), g48: windowSum(lastRead, 2), g7: windowSum(lastRead, 7), night: null };
       }
       const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
-      const seasonNew = read.filter((x) => x.date >= `${y}-10-01`);
+      // Season so far, morning by morning: measured snowfall where recorded, else the gain in depth
+      // since the last morning depth was read, so a storm across unread days still counts.
+      let seasonTotal = null, prevDepth = null;
+      for (const x of rows) {
+        if (x.date < `${y}-10-01`) { if (x.snwd != null) prevDepth = x.snwd; continue; }
+        if (x.snow != null) seasonTotal = (seasonTotal || 0) + x.snow;
+        else if (x.snwd != null && prevDepth != null) { const g = x.snwd - prevDepth; seasonTotal = (seasonTotal || 0) + (g >= 1 && g <= 36 ? g : 0); }
+        if (x.snwd != null) prevDepth = x.snwd;
+      }
       if (thisSeason.length && thisSeason.at(-1).date >= new Date(Date.parse(localToday) - 3 * 864e5).toISOString().slice(0, 10)) {
         // Day by day: measured snowfall where the observer recorded it, else that day's depth gain.
-        season[id] = { ...seasonFrom(thisSeason), ...(seasonNew.length ? { season: seasonNew.reduce((a, x) => a + newOn(x.date), 0) } : {}), pctNormal: null };
+        season[id] = { ...seasonFrom(thisSeason), ...(seasonTotal != null ? { season: seasonTotal } : {}), pctNormal: null };
       }
       pub[id] = {
         daily: Object.fromEntries(days.map((d) => [d.date, d.value])),
         snowfall: Object.fromEntries(read.map((x) => [extra.dayBefore(x.date), newOn(x.date)])),
         readAt: last?.date || null,
+        season: seasonTotal,
       };
     } catch (e) { console.error(`ACIS ${id}: ${e.message}`); }
   }
