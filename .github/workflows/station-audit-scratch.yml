@@ -4,21 +4,12 @@ on:
     branches: [claude/station-audit-scratch]
     paths: [.github/workflows/station-audit-scratch.yml]
 permissions:
-  contents: write
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: curl -sSfo /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
-      - run: curl -sSfo /tmp/lifts.geojson https://tiles.openskimap.org/geojson/lifts.geojson
-      - run: node --max-old-space-size=6000 scratch/new-mountains.cjs
       - run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/new-mountains.json
-          git commit -m "Scratch new mountains" && git pull --rebase && git push
-# retry 1797279096
+          for u in https://nmroads.com/ https://www.az511.gov/ https://www.nvroads.com/ https://511.alaska.gov/ https://511.alberta.ca/ https://www.quebec511.info/en/ https://newengland511.org/ https://www.511ny.org/ https://511ny.org/ https://www.wv511.org/ https://wv511.org/ https://www.avalanche.ca/map https://avalanche.ca/map; do
+            printf '%s ' "$u"; curl -s -o /tmp/p.html -m 25 -L -A 'Mozilla/5.0' -w '%{http_code} %{url_effective} ' "$u" || printf 'ERR '; grep -o '<title>[^<]*' /tmp/p.html | head -1 | cut -c1-90; echo
+          done
