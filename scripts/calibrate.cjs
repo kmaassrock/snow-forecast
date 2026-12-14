@@ -38,7 +38,8 @@ async function observed(st) {
     const q = new URLSearchParams({ stationTriplets: st.id, elements: 'PREC,WTEQ', duration: 'DAILY', beginDate: addDay(START, -1), endDate: END });
     const data = await getJSON(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
     const series = {};
-    for (const el of data[0].data) series[el.stationElement.elementCode] = Object.fromEntries(el.values.map((v) => [v.date, v.value]));
+    for (const el of data[0]?.data || []) series[el.stationElement.elementCode] = Object.fromEntries(el.values.map((v) => [v.date, v.value]));
+    // SNOTEL Lite stations measure only snow depth, so they add no days here.
     // SNOTEL daily values are end-of-day readings, so day D's precip is reading(D) - reading(D-1).
     // The gauge undercatches wind-blown snow, so take the larger of gauge and snow-pillow gain.
     for (const d of Object.keys(series.PREC || {})) {
