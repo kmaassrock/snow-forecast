@@ -143,16 +143,27 @@ function acres(v) {
   return /^ha|hect/i.test(m[2]) ? Math.round(n * 2.47105) : /^km/i.test(m[2]) ? Math.round(n * 247.105) : Math.round(n);
 }
 const count = (v) => { const m = plain(v).replace(/,/g, '').match(/^(?:[^\d]*?)(\d+)/); return m ? +m[1] : null; };
-// Lifts: infoboxes list them by kind ("2 gondolas; 6 high-speed quads; 3 triples"), sometimes with
-// a total. Use the total when given, else add up the counts.
+// Lifts: infoboxes list them by kind, one per line ("7 chairlifts<br>– 1 six<br>– 2 quads<br>2 surface
+// lifts"), sometimes with a total ("17 lifts: ..."). Use the total when given; else add up the
+// kinds, leaving out breakdown lines (a dash, or chair types that add up to a chairlift count)
+// and magic carpets, which OpenStreetMap doesn't count either.
 function liftsOf(v) {
-  const s = plain(v).replace(/,/g, '');
-  if (!s) return null;
-  const tot = s.match(/(\d+)\s*(?:total|lifts?\s*total)|total\D{0,12}(\d+)/i);
-  if (tot) return +(tot[1] || tot[2]);
-  const nums = [...s.replace(/\([^)]*\)/g, '').matchAll(/(?:^|[;\s:])(\d{1,2})\s*(?:x\s*)?[a-z-]/gi)].map((m) => +m[1]).filter((n) => n > 0 && n < 40);
-  const sum = nums.reduce((a, b) => a + b, 0);
-  return sum || count(v);
+  if (!v) return null;
+  const raw = String(v).replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
+    .replace(/\{\{\s*(?:plain|unbulleted |flat)list\s*\|/gi, '').replace(/\}\}\s*$/, '').replace(/^\s*\*/gm, '<br>');
+  // A count up front ("36<br>…", "15 (…)", "7: (…)", "12 Total (…)") is the total.
+  const lead = raw.replace(/^(?:\s|<br\s*\/?>)+/i, '').match(/^(\d{1,2})\s*(?:$|:|\(|<br|total\b|lifts?\b)/i);
+  if (lead) return +lead[1];
+  const pieces = raw.split(/<br\s*\/?>|\n|;|,(?![^(]*\))/i).map((x) => x.trim()).filter((x) => x && !/^[–—-]/.test(x)).map((x) => plain(x).replace(/\([^)]*\)/g, '').trim());
+  for (const x of pieces) { const m = x.match(/^(\d+)\s*(?:lifts?\b|total\b)/i) || x.match(/^total\D{0,6}(\d+)/i); if (m) return +m[1]; }
+  const items = pieces.map((x) => { const m = x.match(/^(\d{1,2})\s+(.*)$/); return m ? { n: +m[1], what: m[2].toLowerCase() } : null; }).filter(Boolean)
+    .filter((x) => !/magic|carpet|conveyor/.test(x.what));
+  if (!items.length) return null;
+  let sum = items.reduce((t, x) => t + x.n, 0);
+  const chairs = items.find((x) => /^chair/.test(x.what));
+  const kinds = items.filter((x) => x !== chairs && /quad|triple|double|six|pack|high.?speed|detach|fixed|express/.test(x.what)).reduce((t, x) => t + x.n, 0);
+  if (chairs && kinds === chairs.n) sum -= kinds;
+  return sum;
 }
 const year = (v) => { const m = String(v || '').replace(/<ref[\s\S]*?<\/ref>/g, '').match(/\b(1[89]\d\d|20[0-2]\d)\b/); return m ? +m[1] : null; };
 
@@ -220,7 +231,7 @@ async function gather() {
       runs: count(ib.trails || ib.runs || ib.number_trails),
       lifts: liftsOf(ib.lift_system || ib.lifts),
       snowfall: inches(ib.snowfall || ib.annual_snowfall),
-      town: plain(ib.nearest_city || ib.nearest_town || ib.location).split(/[;(]/)[0].trim() || null,
+      town: plain(ib.nearest_city || ib.nearest_town || ib.location).split(/[;(–—]|\s-\s|\s\d/)[0].replace(/,\s*(U\.?S\.?A?\.?|United States)$/i, '').replace(/[:,]\s*$/, '').trim() || null,
       opened: year(ib.opened || ib.established),
     } : {};
     // Our elevations come from OpenSkiMap's mapped lifts and runs, so the summit is the highest

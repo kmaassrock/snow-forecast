@@ -1115,7 +1115,7 @@ async function renderAbout() {
   const stats = [
     stat('top', 'Summit', ft), stat('base', 'Base', ft), stat('vertical', 'Vertical', ft),
     stat('acres', 'Skiable acres', (v) => v.toLocaleString()), stat('runs', 'Runs', String), stat('lifts', 'Lifts', String),
-    stat('snowfall', 'Average snowfall', (v) => `${v}"`), stat('opened', 'Opened', String),
+    stat('snowfall', 'Average snowfall', (v) => `${v}"`),
   ].join('');
   const missing = [['acres', 'skiable acres'], ['runs', 'runs'], ['lifts', 'lifts'], ['snowfall', 'average snowfall']].filter(([k]) => !f[k]).map(([, l]) => l);
   const t = f.terrain?.value;
@@ -1128,7 +1128,7 @@ async function renderAbout() {
   const passes = passesFor(r.id);
   const ap = (x) => `${escHtml(x.name)} (${escHtml(x.iata)}), about ${x.miles} miles away`;
   const where = [
-    f.town ? `<li><b>Nearest town:</b> ${escHtml(f.town.value)}</li>` : `<li><b>Area:</b> ${escHtml(r.region)}</li>`,
+    f.town ? `<li><b>Nearest city:</b> ${escHtml(f.town.value)}</li>` : `<li><b>Area:</b> ${escHtml(r.region)}</li>`,
     f.airport ? `<li><b>Nearest airport:</b> ${ap(f.airport.value)}</li>` : '',
     f.bigAirport ? `<li><b>Nearest major airport:</b> ${ap(f.bigAirport.value)}</li>` : '',
   ].join('');

@@ -1,7 +1,8 @@
 name: About pages
 
 # Facts for each mountain's About tab (data/about.json) from OpenSkiMap, Wikipedia and
-# OurAirports. They change rarely, so once a month, and right away when the script changes.
+# OurAirports. They change rarely, so once a month, and right away (from the saved sources)
+# when the script changes.
 on:
   schedule:
     - cron: '0 11 3 * *'
@@ -21,7 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --max-old-space-size=6000 scripts/about.cjs
+      # A change to the script reuses what the sources said last time; the monthly run asks again.
+      - run: node --max-old-space-size=6000 scripts/about.cjs ${{ github.event_name == 'push' && hashFiles('data/about-sources.json') != '' && '--cached' || '' }}
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
