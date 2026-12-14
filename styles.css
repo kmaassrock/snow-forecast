@@ -818,6 +818,27 @@ button.col { cursor: pointer; }
 .snow-map { height: 560px; border-radius: var(--r-md); overflow: hidden; background: var(--panel-2); margin-bottom: var(--s2); z-index: 0; }
 .map-label { font-size: 11px; font-weight: 700; padding: 1px 5px; }
 .leaflet-popup-content a { font-weight: 600; }
+/* Storm map: window picker, labels and popups that follow light/dark, legend and top list. */
+.smap-win { margin-bottom: var(--s2); max-width: 100%; }
+.smap-win button { white-space: nowrap; }
+.snow-map .leaflet-tooltip.map-label { padding: 2px 6px; font-size: 11px; background: var(--panel); color: var(--text); border: 1px solid var(--line); box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); white-space: nowrap; }
+.snow-map .leaflet-tooltip.map-label::before { display: none; }
+.snow-map .leaflet-popup-content-wrapper, .snow-map .leaflet-popup-tip { background: var(--panel); color: var(--text); }
+.snow-map .leaflet-popup-content { margin: 12px 14px; font-size: var(--fs-sm); line-height: 1.4; }
+.smap-pop-name { font-size: var(--fs-md); }
+.smap-pop-big { font-size: 1.6em; font-weight: 800; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+.smap-pop-big small { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.smap-pop-grid { display: grid; grid-template-columns: auto auto; gap: 0 12px; justify-content: start; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.smap-pop-grid span { color: var(--muted); }
+.smap-pop-grid .on { color: var(--text); font-weight: 800; }
+.smap-legend { display: flex; flex-wrap: wrap; gap: var(--s1) 12px; align-items: center; font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.smap-legend b { color: var(--text); }
+.smap-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.smap-key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent); }
+.smap-top { display: flex; flex-wrap: wrap; gap: var(--s1) 12px; margin: var(--s2) 0 var(--s3); font-size: var(--fs-sm); }
+.smap-top a { text-decoration: none; white-space: nowrap; }
+.dark-tiles .leaflet-control-zoom a, .dark-tiles .leaflet-control-attribution { background: var(--panel); color: var(--text); border-color: var(--line); }
+.dark-tiles .leaflet-control-attribution a { color: var(--accent); }
 .leaflet-container { font-family: var(--font); }
 /* Radar row sits above the map so it never covers the zoom buttons, attribution or legend. */
 .radar-bar { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s2); min-width: 0; }
@@ -1197,3 +1218,7 @@ button.col { cursor: pointer; }
 
 /* Inside the iPhone app, which has its own Alerts tab and widget. */
 .in-app button[data-view="alerts"], .in-app .footer-link { display: none; }
+@media (max-width: 520px) {
+  .smap-win { display: flex; }
+  .smap-win button { flex: 1 1 auto; padding: 0 8px; }
+}

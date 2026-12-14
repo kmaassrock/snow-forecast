@@ -252,6 +252,8 @@ async function inBatches(items, size, fn) {
       entry.next7 = r1(days.reduce((s, d) => s + ahead(d), 0));
       entry.tomorrowBy9 = days[1] ? r1(days[1].overnight) : null;
       entry.todayStr = f.todayStr;
+      // The next 24 hours from now, hour by hour (the storm map's shortest window).
+      entry.next24 = r1(sum(hours.filter((h) => h.time >= nowH && h.time < since(-24)).map((h) => h.snow)));
     } catch (e) {
       console.error(`${r.name}: ${e.message.split('\n')[0]}`);
       const old = previous[r.id];

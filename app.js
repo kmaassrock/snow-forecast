@@ -2071,7 +2071,7 @@ function renderUpcoming() {
 
   let body;
   if (state.upMode === 'map') {
-    body = radarBarHTML() + '<div id="snowMap" class="snow-map"></div><div id="mapLegend" class="q-legend"></div>';
+    body = stormWinHTML() + radarBarHTML() + '<div id="snowMap" class="snow-map"></div><div id="mapLegend" class="smap-legend"></div><div id="mapTop" class="smap-top"></div>';
   } else {
     const max = Math.max(3, ...rows.flatMap(({ e }) => e.days.map((x) => x.snow)));
     const first = rows[0]?.e;
@@ -2119,7 +2119,7 @@ function renderUpcoming() {
     </div>
     <div class="up-tools">
       <div class="chips">${passes}</div>
-      <div class="up-tools-right">${drive}<label class="up-sort">${state.upMode === 'map' ? 'Show' : 'Sort by'} <select id="upSort">${sorts}</select></label></div>
+      <div class="up-tools-right">${drive}${state.upMode === 'map' ? '' : `<label class="up-sort">Sort by <select id="upSort">${sorts}</select></label>`}</div>
     </div>
     ${body}
     <p class="hint">Forecasts are the model blend at each resort's mid-mountain, updated ${ago(Date.parse(d.generated))}. Snow that already fell is measured: the resort's own report where available, otherwise the nearest snow station (station season totals count early snow that has since melted). A ~ marks mountains with no station, where it's the forecast models' estimate. Passes are 2025–26 lineups; check the pass site before you go. Drive times are estimates that ignore winter road closures.</p>
@@ -2127,14 +2127,42 @@ function renderUpcoming() {
   if (state.upMode === 'map') renderSnowMap(rows);
 }
 
-// ---------- snow map ----------
+// ---------- storm map ----------
+// Every mountain as a dot, colored and sized by how much snow is coming (or just fell) in
+// the chosen window, so you can see at a glance where a storm is hitting. It follows the
+// list's state, pass and drive filters.
 
-let snowMap = null, snowLayer = null;
+// Windows. Days are ski days (4 pm to 4 pm), so "Next 3 days" is the rest of today plus two more.
+// next24 is counted hour by hour in scripts/upcoming.cjs; files from before it was added lack it.
+const STORM_WINS = {
+  past24: { label: 'Last 24h', long: 'last 24 hours', value: (e) => e.recent24?.inches, text: (e) => fmtRecent(e.recent24) },
+  next24: { label: 'Next 24h', long: 'next 24 hours', value: (e) => e.next24 },
+  next3: { label: 'Next 3 days', long: 'next 3 days', value: (e) => (e.days ? sum(e.days.slice(0, 3).map((x) => x.snow)) : null) },
+  next7: { label: 'Next 7 days', long: 'next 7 days', value: (e) => e.next7 },
+};
+const stormText = (w, e) => (STORM_WINS[w].text || ((x) => fmtIn(STORM_WINS[w].value(x))))(e);
+// Snow scale, most first: [from inches, color, legend label]. Inches are rounded first, so a dot
+// labeled 3" is in the 3–6" color.
+const STORM_SCALE = [[12, '#db2777', '12"+'], [6, '#7c3aed', '6–12"'], [3, '#2563eb', '3–6"'], [1, '#60a5fa', '1–3"'], [0, '#a3acb9', 'Under 1"']];
+const stormBucket = (v) => STORM_SCALE.find(([min]) => (v >= 0.95 ? Math.round(v) : v) >= min) || STORM_SCALE.at(-1);
+// Fixed sizes (not scaled to the biggest total), so a light week doesn't look like a big storm.
+const stormRadius = (v) => 4 + 2.6 * Math.sqrt(Math.min(Math.max(v || 0, 0), 40));
+state.mapWin = STORM_WINS[store.get('stormWin')] ? store.get('stormWin') : 'next3';
+const hasNext24 = () => Object.values(state.upcoming?.resorts || {}).some((e) => e.next24 != null);
+
+function stormWinHTML() {
+  if (state.mapWin === 'next24' && !hasNext24()) state.mapWin = 'next3';
+  const wins = Object.entries(STORM_WINS).filter(([k]) => k !== 'next24' || hasNext24());
+  return `<div class="seg smap-win" role="group" aria-label="Snow window">${wins.map(([k, w]) =>
+    `<button data-win="${k}" class="${state.mapWin === k ? 'on' : ''}" aria-pressed="${state.mapWin === k}">${w.label}</button>`).join('')}</div>`;
+}
+
+let snowMap = null, snowLayer = null, snowRenderer = null, snowRows = [], stormLabels = [];
 
 async function renderSnowMap(rows) {
   try { await loadLeaflet(); } catch { $('snowMap').innerHTML = '<p class="hint">The map couldn\'t load.</p>'; return; }
-  const metric = state.upSort === 'drive' ? 'next7' : state.upSort;
-  const value = (e) => ({ next7: e.next7, tomorrow: e.tomorrowBy9, recent24: e.recent24?.inches, recent48: e.recent48?.inches, recent7: e.recent7?.inches, season: e.season?.inches })[metric];
+  if (!$('snowMap')) return; // switched away while Leaflet loaded
+  snowRows = rows;
   const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
   // The container is re-created on each render, so the map is too.
   if (snowMap) snowMap.remove();
@@ -2143,27 +2171,83 @@ async function renderSnowMap(rows) {
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, className: 'base-tiles', attribution: '© OpenStreetMap contributors' }).addTo(snowMap);
   $('snowMap').classList.toggle('dark-tiles', dark);
   snowLayer = L.layerGroup().addTo(snowMap);
-  const vals = rows.map(({ e }) => value(e) ?? 0);
-  const max = Math.max(6, ...vals);
-  const color = (v) => (v >= 12 ? '#f28c28' : v >= 6 ? '#a78bfa' : v >= 2 ? '#3b82f6' : v >= 0.5 ? '#7dd3fc' : '#9ca3af');
-  for (const { r, e } of rows) {
-    const v = value(e) ?? 0;
-    const m = L.circleMarker([r.lat, r.lon], {
-      radius: 5 + 18 * Math.sqrt(v / max), color: '#fff', weight: 1.5, fillColor: color(v), fillOpacity: 0.85,
-    }).addTo(snowLayer);
-    m.bindTooltip(`${r.name} ${fmtIn(v)}`, { direction: 'top', permanent: v >= max * 0.35 && v >= 2, className: 'map-label' });
-    m.bindPopup(`<b>${r.name}</b><br>Next 7 days: ${fmtIn(e.next7)}<br>By 9 am tomorrow: ${fmtIn(e.tomorrowBy9)}<br>
-      Last 24 hours: ${fmtRecent(e.recent24)}<br>Last 7 days: ${fmtRecent(e.recent7)}<br>Season: ${e.season ? fmtIn(e.season.inches) : '–'}
-      ${driveTo(r.id) != null ? `<br>Drive: ${fmtDrive(driveTo(r.id))}` : ''}<br><a href="#${r.id}" data-open="${r.id}">Open forecast →</a>`);
-  }
-  if (state.drive) L.circleMarker([state.drive.lat, state.drive.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#16a34a', fillOpacity: 1 }).addTo(snowLayer).bindTooltip('You');
+  // Canvas draws 100+ dots quickly; tolerance widens each dot's tap target past its edge.
+  snowRenderer = L.canvas({ tolerance: 8 });
   const pts = rows.map(({ r }) => [r.lat, r.lon]);
   const focus = RESORTS.find((r) => r.id === state.mapFocus); // set by a Summary card's "Radar →"
   if (focus) snowMap.setView([focus.lat, focus.lon], 8);
-  else if (pts.length) snowMap.fitBounds(pts, { padding: [30, 30], maxZoom: 9 });
+  else if (pts.length) snowMap.fitBounds(pts, { padding: [24, 24], maxZoom: 9 });
+  else snowMap.setView([42, -112], 5);
+  snowMap.on('moveend', () => requestAnimationFrame(declutterLabels)); // after every pan and zoom
+  drawStorm();
   if (state.radar) radarStart();
-  $('mapLegend').innerHTML = `${UP_SORTS[metric].label}: ` + [['#9ca3af', 'none'], ['#7dd3fc', '0.5"+'], ['#3b82f6', '2"+'], ['#a78bfa', '6"+'], ['#f28c28', '12"+']]
-    .map(([c, l]) => `<span><i class="q" style="background:${c};border-radius:50%"></i>${l}</span>`).join('') + '<span class="muted">Bigger dot = more snow. Tap a dot for details.</span>';
+}
+
+// Dots, labels, legend and the top list for the chosen window. Changing the window redraws only
+// these, so the map keeps its zoom.
+function drawStorm() {
+  if (!snowMap || !snowLayer) return;
+  const w = STORM_WINS[state.mapWin];
+  const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+  snowLayer.clearLayers();
+  const renderer = snowRenderer;
+  const items = snowRows.map(({ r, e }) => ({ r, e, v: w.value(e) }))
+    .sort((a, b) => (a.v ?? -1) - (b.v ?? -1)); // smallest first, so the biggest dots are drawn on top
+  // Labels for the snowiest few (1"+): the top 25 get one, then declutterLabels keeps the first
+  // 6 (phone) or 10 that don't overlap a snowier one, so a cluster can't hide the rest of the West.
+  const ranked = items.filter((x) => x.v >= 0.95).reverse();
+  const labelled = new Set(ranked.slice(0, 25).map((x) => x.r.id));
+  stormLabels = [];
+  for (const { r, e, v } of items) {
+    const [, color] = stormBucket(v ?? 0);
+    const rad = stormRadius(v);
+    const m = L.circleMarker([r.lat, r.lon], {
+      renderer, radius: rad, fillColor: v == null ? 'transparent' : color, fillOpacity: 0.9,
+      color: dark ? 'rgba(255,255,255,0.85)' : 'rgba(15,26,44,0.6)', weight: 1,
+    }).addTo(snowLayer);
+    if (labelled.has(r.id)) {
+      m.bindTooltip(`${r.name} <b>${stormText(state.mapWin, e)}</b>`, { permanent: true, direction: 'top', offset: [0, -rad], className: 'map-label' });
+      stormLabels.push(m.getTooltip());
+    }
+    const rows = Object.keys(STORM_WINS).filter((k) => k !== 'next24' || e.next24 != null)
+      .map((k) => `<span class="${k === state.mapWin ? 'on' : ''}">${STORM_WINS[k].label}</span><b class="${k === state.mapWin ? 'on' : ''}">${stormText(k, e)}</b>`).join('');
+    m.bindPopup(`<div class="smap-pop"><b class="smap-pop-name">${r.name}</b> <small class="muted">${r.state}</small>
+      <div class="smap-pop-big">${stormText(state.mapWin, e)} <small>${w.long}</small></div>
+      <div class="smap-pop-grid">${rows}</div>
+      ${driveTo(r.id) != null ? `<div class="muted">🚗 ${fmtDrive(driveTo(r.id))}</div>` : ''}
+      <a href="#${r.id}" data-open="${r.id}">Open forecast →</a></div>`, { maxWidth: 240 });
+  }
+  stormLabels.reverse(); // snowiest first, so it keeps its label when two overlap
+  if (state.drive) L.circleMarker([state.drive.lat, state.drive.lon], { renderer, radius: 6, color: '#fff', weight: 2, fillColor: '#16a34a', fillOpacity: 1 }).addTo(snowLayer).bindTooltip('You');
+  requestAnimationFrame(declutterLabels);
+
+  $('mapLegend').innerHTML = `<b>${w.label}:</b>` + [...STORM_SCALE].reverse()
+    .map(([, c, l]) => `<span><i class="smap-key" style="background:${c}"></i>${l}</span>`).join('')
+    + `<span class="muted">Bigger dot = more snow. Tap a dot for details${state.mapWin === 'past24' ? '; ~ is the models\' estimate (no station)' : ''}.</span>`;
+  const top = ranked.slice(0, 5);
+  $('mapTop').innerHTML = top.length
+    ? `<span class="muted">Most snow, ${w.long}:</span> ` + top.map((x, i) => `<a href="#${x.r.id}" data-open="${x.r.id}">${i + 1}. ${x.r.name} <b>${stormText(state.mapWin, x.e)}</b></a>`).join('')
+    : `<span class="muted">No mountain shown ${state.mapWin === 'past24' ? 'got' : 'gets'} 1" or more in the ${w.long}.</span>`;
+}
+
+// Show the snowiest labels that don't overlap each other or run off the map, up to a few.
+function declutterLabels() {
+  const box = $('snowMap')?.getBoundingClientRect();
+  if (!box) return;
+  const max = box.width < 600 ? 6 : 10, shown = [];
+  for (const t of stormLabels) {
+    const el = t?.getElement?.();
+    if (!el) continue;
+    el.style.visibility = '';
+    el.style.marginLeft = '';
+    let b = el.getBoundingClientRect();
+    // A label hanging off the left or right edge slides back inside; one off the top or bottom hides.
+    const dx = b.left < box.left + 2 ? box.left + 2 - b.left : b.right > box.right - 2 ? box.right - 2 - b.right : 0;
+    if (dx) { el.style.marginLeft = `${dx}px`; b = el.getBoundingClientRect(); }
+    const off = b.top < box.top || b.bottom > box.bottom || b.width > box.width;
+    const hit = shown.some((s) => b.left < s.right + 2 && b.right > s.left - 2 && b.top < s.bottom + 1 && b.bottom > s.top - 1);
+    if (off || hit || shown.length >= max) el.style.visibility = 'hidden'; else shown.push(b);
+  }
 }
 
 // ---------- live radar (RainViewer) ----------
@@ -2621,6 +2705,13 @@ $('upcomingView').addEventListener('click', async (e) => {
   if (b.dataset.filter) { state.upFilter = b.dataset.filter; renderUpcoming(); return; }
   if (b.dataset.pass) { state.upPass = b.dataset.pass; renderUpcoming(); return; }
   if (b.dataset.mode) { state.upMode = b.dataset.mode; renderUpcoming(); return; }
+  if (b.dataset.win) { // storm map window: redraw the dots only, keeping the zoom
+    state.mapWin = b.dataset.win;
+    store.set('stormWin', b.dataset.win);
+    document.querySelectorAll('.smap-win button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    drawStorm();
+    return;
+  }
   if (b.id === 'radarPlay') {
     radar.playing = !radar.playing;
     if (radar.layers.length) { radarShow(); radarTick(); }
