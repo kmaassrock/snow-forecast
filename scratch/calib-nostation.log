@@ -1,26 +1,22 @@
-Hesperus: fetch failed
-Sunlight: fetch failed
-49° North: fetch failed
-Anthony Lakes: fetch failed
-Ferguson Ridge: fetch failed
-Warner Canyon: fetch failed
-Kelly Canyon: fetch failed
+Hesperus                         raw 109% → calibrated 100% of observed
+Sunlight                         raw 96% → calibrated 100% of observed
+49° North                        raw 70% → calibrated 100% of observed
+Anthony Lakes: Cannot read properties of undefined (reading 'data')
+Ferguson Ridge: Cannot read properties of undefined (reading 'data')
+Warner Canyon: Cannot read properties of undefined (reading 'data')
+Kelly Canyon                     raw 80% → calibrated 99% of observed
 Whitefish: fetch failed
-Hesperus                         borrows Purgatory (42 km)
-Sunlight                         borrows Snowmass (40 km)
 Bear Mountain                    no station within 80 km: uncalibrated
 Mount Waterman                   no station within 80 km: uncalibrated
 Mountain High                    no station within 80 km: uncalibrated
 Mt. Baldy                        no station within 80 km: uncalibrated
 Snow Summit                      no station within 80 km: uncalibrated
 Snow Valley                      no station within 80 km: uncalibrated
-49° North                        borrows Mt. Spokane (53 km)
 Anthony Lakes                    no station within 80 km: uncalibrated
 Ferguson Ridge                   no station within 80 km: uncalibrated
 Warner Canyon                    no station within 80 km: uncalibrated
 Brundage Mountain                no station within 80 km: uncalibrated
 Dollar Mountain                  borrows Soldier Mountain (45 km)
-Kelly Canyon                     no station within 80 km: uncalibrated
 Lookout Pass                     no station within 80 km: uncalibrated
 Lost Trail                       no station within 80 km: uncalibrated
 Magic Mountain                   no station within 80 km: uncalibrated
@@ -44,13 +40,13 @@ Teton Pass                       no station within 80 km: uncalibrated
 Turner Mountain                  no station within 80 km: uncalibrated
 Whitefish                        no station within 80 km: uncalibrated
 Antelope Butte                   no station within 80 km: uncalibrated
-Grand Targhee                    no station within 80 km: uncalibrated
+Grand Targhee                    borrows Kelly Canyon (57 km)
 Hogadon Basin                    no station within 80 km: uncalibrated
-Jackson Hole                     no station within 80 km: uncalibrated
+Jackson Hole                     borrows Kelly Canyon (62 km)
 Meadowlark                       no station within 80 km: uncalibrated
 Pine Creek                       borrows Beaver Mountain (61 km)
 Sleeping Giant                   no station within 80 km: uncalibrated
-Snow King                        no station within 80 km: uncalibrated
+Snow King                        borrows Kelly Canyon (72 km)
 Snowy Range                      no station within 80 km: uncalibrated
 White Pine                       no station within 80 km: uncalibrated
 Wrote /home/runner/work/snow-forecast/snow-forecast/nb/data/calibration.json

@@ -1,19 +1,28 @@
-node:internal/deps/undici/undici:14976
-      Error.captureStackTrace(err);
-            ^
-
-TypeError: fetch failed
-    at node:internal/deps/undici/undici:14976:13
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async /home/runner/work/snow-forecast/snow-forecast/scratch/snolite-probe.cjs:6:15 {
-  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted addresses: 199.135.69.138:443, 199.135.69.180:443, timeout: 10000ms)
-      at onConnectTimeout (node:internal/deps/undici/undici:2746:28)
-      at Immediate._onImmediate (node:internal/deps/undici/undici:2727:11)
-      at process.processImmediate (node:internal/timers:483:21) {
-    code: 'UND_ERR_CONNECT_TIMEOUT',
-    [Symbol(undici.error.UND_ERR)]: true,
-    [Symbol(undici.error.UND_ERR_CONNECT_TIMEOUT)]: true
-  }
-}
-
-Node.js v20.20.2
+1245:OR:SNTLT HOURLY SNWD 47 [{"date":"2026-12-13 19:00","value":40},{"date":"2026-12-13 20:00","value":41},{"date":"2026-12-13 21:00","value":41}]
+1245:OR:SNTLT HOURLY TOBS 47 [{"date":"2026-12-13 19:00","value":27},{"date":"2026-12-13 20:00","value":27.5},{"date":"2026-12-13 21:00","value":27.9}]
+1245:OR:SNTLT DAILY SNWD 73 [{"date":"2026-12-10","value":25},{"date":"2026-12-11","value":30},{"date":"2026-12-12","value":30}]
+1245:OR:SNTLT DAILY TOBS 73 [{"date":"2026-12-10","value":17.6},{"date":"2026-12-11","value":14.4},{"date":"2026-12-12","value":10.9}]
+1229:OR:SNTLT HOURLY SNWD 8 [{"date":"2026-12-13 06:00","value":15},{"date":"2026-12-13 12:00","value":14},{"date":"2026-12-13 18:00","value":17}]
+1229:OR:SNTLT HOURLY TOBS 8 [{"date":"2026-12-13 06:00","value":19.9},{"date":"2026-12-13 12:00","value":23.5},{"date":"2026-12-13 18:00","value":20.8}]
+1229:OR:SNTLT DAILY SNWD 73 [{"date":"2026-12-10","value":14},{"date":"2026-12-11","value":17},{"date":"2026-12-12","value":17}]
+1229:OR:SNTLT DAILY TOBS 73 [{"date":"2026-12-10","value":26.8},{"date":"2026-12-11","value":15.1},{"date":"2026-12-12","value":10.4}]
+1220:OR:SNTLT HOURLY SNWD 45 [{"date":"2026-12-13 19:00","value":6},{"date":"2026-12-13 20:00","value":5},{"date":"2026-12-13 21:00","value":5}]
+1220:OR:SNTLT HOURLY TOBS 45 [{"date":"2026-12-13 19:00","value":29.5},{"date":"2026-12-13 20:00","value":30.4},{"date":"2026-12-13 21:00","value":29.7}]
+1220:OR:SNTLT DAILY SNWD 73 [{"date":"2026-12-10","value":4},{"date":"2026-12-11","value":5},{"date":"2026-12-12","value":5}]
+1220:OR:SNTLT DAILY TOBS 73 [{"date":"2026-12-10","value":25.7},{"date":"2026-12-11","value":16.2},{"date":"2026-12-12","value":8.1}]
+1311:MT:SNTL HOURLY PREC 46 [{"date":"2026-12-13 18:00","value":7.5},{"date":"2026-12-13 19:00","value":7.5},{"date":"2026-12-13 20:00","value":7.5}]
+1311:MT:SNTL HOURLY SNWD 46 [{"date":"2026-12-13 18:00","value":38},{"date":"2026-12-13 19:00","value":37},{"date":"2026-12-13 20:00","value":37}]
+1311:MT:SNTL HOURLY TOBS 46 [{"date":"2026-12-13 18:00","value":17.8},{"date":"2026-12-13 19:00","value":17.1},{"date":"2026-12-13 20:00","value":16.9}]
+1311:MT:SNTL HOURLY WTEQ 46 [{"date":"2026-12-13 18:00","value":7.6},{"date":"2026-12-13 19:00","value":7.6},{"date":"2026-12-13 20:00","value":7.5}]
+1311:MT:SNTL DAILY PREC 73 [{"date":"2026-12-10","value":7.2},{"date":"2026-12-11","value":7.2},{"date":"2026-12-12","value":7.1}]
+1311:MT:SNTL DAILY SNWD 73 [{"date":"2026-12-10","value":30},{"date":"2026-12-11","value":34},{"date":"2026-12-12","value":32}]
+1311:MT:SNTL DAILY TOBS 73 [{"date":"2026-12-10","value":24.6},{"date":"2026-12-11","value":16.2},{"date":"2026-12-12","value":11.5}]
+1311:MT:SNTL DAILY WTEQ 73 [{"date":"2026-12-10","value":7},{"date":"2026-12-11","value":7.2},{"date":"2026-12-12","value":7.2}]
+376:WA:SNTL HOURLY PREC 46 [{"date":"2026-12-13 18:00","value":9.1},{"date":"2026-12-13 19:00","value":9.2},{"date":"2026-12-13 20:00","value":9.1}]
+376:WA:SNTL HOURLY SNWD 46 [{"date":"2026-12-13 18:00","value":20},{"date":"2026-12-13 19:00","value":20},{"date":"2026-12-13 20:00","value":20}]
+376:WA:SNTL HOURLY TOBS 46 [{"date":"2026-12-13 18:00","value":21.4},{"date":"2026-12-13 19:00","value":19.9},{"date":"2026-12-13 20:00","value":17.2}]
+376:WA:SNTL HOURLY WTEQ 46 [{"date":"2026-12-13 18:00","value":5.3},{"date":"2026-12-13 19:00","value":5.3},{"date":"2026-12-13 20:00","value":5.3}]
+376:WA:SNTL DAILY PREC 73 [{"date":"2026-12-10","value":8.8},{"date":"2026-12-11","value":8.9},{"date":"2026-12-12","value":8.9}]
+376:WA:SNTL DAILY SNWD 73 [{"date":"2026-12-10","value":17},{"date":"2026-12-11","value":17},{"date":"2026-12-12","value":17}]
+376:WA:SNTL DAILY TOBS 73 [{"date":"2026-12-10","value":27.3},{"date":"2026-12-11","value":15.8},{"date":"2026-12-12","value":16}]
+376:WA:SNTL DAILY WTEQ 73 [{"date":"2026-12-10","value":5.1},{"date":"2026-12-11","value":4.8},{"date":"2026-12-12","value":4.9}]
