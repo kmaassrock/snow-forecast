@@ -1,0 +1,56 @@
+== https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SD.csv 200 1002434
+header cols 142 first ["DATE(UTC)","1A01P Yellowhead Lake","1A02P McBride Upper"] rows 1798
+row1 2026-10-01 00:00,0.0,0.0,0.0,,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,,,,,0.0,3.0,,0.0,,,,,1.0,,0.0,0.0,,0.0,
+rowN 2026-12-14 20:00,,,,,59.0,,96.0,,,,,,,,,,,,,,,,,151.0,,,,,,,,,,,,,,,,,126.0,,111.0,88.0,,,,,10.0,,,71.0,,6.5,,,,3.0,,,3.
+2F10P 2F10P Silver Star Mountain n 1753 first 2026-10-01 00:00 0.0 last 2026-12-14 20:00 70.0
+3A30P 3A30P Mount Strachan n 696 first 2026-11-10 20:00 5.3 last 2026-12-14 19:00 42.5
+2A06P no column
+2C09Q 2C09Q Morrissey Ridge n 1777 first 2026-10-01 00:00 0.0 last 2026-12-14 19:00 41.0
+== https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/PC.csv 200 888726
+header cols 122 first ["DATE(UTC)","1A01P Yellowhead Lake","1A02P McBride Upper"] rows 1798
+row1 2026-10-01 00:00,258,310,,824,486,334,,296,251,23,0,410,208,248,391,262,434,308,192,277,252,254,315,271,146,322,1240,539
+rowN 2026-12-14 20:00,,,,,,,489,,,,,,,,,,,,,,,,,,,,626,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,528,,580,,,,,,,,,,,,1298,,,,,84
+2F10P 2F10P Silver Star Mountain n 1796 first 2026-10-01 00:00 394 last 2026-12-14 20:00 580
+3A30P 3A30P Mount Strachan n 812 first 2026-11-10 20:00 357 last 2026-12-14 19:00 1153
+2A06P 2A06P Mount Revelstoke n 1795 first 2026-10-01 00:00 363 last 2026-12-14 18:00 617
+2C09Q 2C09Q Morrissey Ridge n 1794 first 2026-10-01 00:00 443 last 2026-12-14 17:00 624
+== https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/PC_Archive.csv 200 70521161
+header cols 127 first ["DATE(UTC)","1A01P Yellowhead Lake","1A02P McBride Upper"] rows 200959
+row1 2003-10-01 00:00,286,,282,,,,,605,,,,,,366,,,179,,,,,,,382,,,,242,,,,437,,413,,,248,373,,290,,,584,,226,,,,,,,,212,232,,
+rowN 2026-09-30 23:00,258,310,,824,486,334,,295,251,24,0,,410,208,248,391,262,434,307,192,277,252,254,315,271,147,322,1239,53
+2F10P 2F10P Silver Star Mountain n 94215 first 2015-08-13 20:00 49 last 2026-09-30 23:00 394
+3A30P no column
+2A06P 2A06P Mount Revelstoke n 183897 first 2003-10-01 00:00 584 last 2026-09-30 23:00 363
+2C09Q 2C09Q Morrissey Ridge n 192630 first 2003-10-01 00:00 306 last 2026-09-30 23:00 443
+== https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SD_Archive.csv 200 43674362
+header cols 115 first ["DATE(UTC)","1A01P Yellowhead Lake","1A02P McBride Upper"] rows 201361
+row1 2003-10-01 00:00,2,,,,,,,,,,,,,,,3,,,,,,,,,,,,,,,,,,,,,,,,,,,4,,,,,,,,,,3,,,2,,,,,,,0,,,,,,,3,,,1,,,,,,,,,,,,,,,,,,,,,,,
+rowN 2026-09-30 23:00,0,0,0,0,,0,,0,1,,0,0,0,0,0,0,,0,0,0,,,0,,0,0,,4,0,0,,2,0,20,0,4,26,2,0,0,0,0,0,1,0,2,0,0,0,0,0,,0,0,0,0
+2F10P 2F10P Silver Star Mountain n 92157 first 2015-07-21 23:00 0 last 2026-09-30 23:00 0
+3A30P no column
+2A06P no column
+2C09Q 2C09Q Morrissey Ridge n 464 first 2026-08-22 22:00 0 last 2026-09-30 23:00 0
+== https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/SW_DailyArchive.csv 200 5775423
+header cols 135 first ["DATE(UTC)","1A01P Yellowhead Lake","1A02P McBride Upper"] rows 25684
+row1 1967-10-01 16:00,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,
+rowN 2026-09-30 16:00,0,0,0,6,3,0,,4,5,0,3,7,10,,2,0,1,0,0,0,0,0,,81,0,0,0,0,0,,1,,,,,7,0,,0,3,13,15,0,,0,2,11,0,2,,4,34,2,1,
+2F10P 2F10P Silver Star Mountain n 4059 first 2015-08-13 16:00 1 last 2026-09-30 16:00 2
+3A30P no column
+2A06P 2A06P Mount Revelstoke n 11586 first 1992-11-13 16:00 98 last 2026-09-30 16:00 2
+2C09Q 2C09Q Morrissey Ridge n 12173 first 1983-10-15 16:00 0 last 2026-09-30 16:00 11
+== daily_asp_archive 200 105901718
+head "Pillow_ID","Date","variable","value","code"
+r1 "1A01P","1996-09-12","Temp_Max",8.6,"U"
+2F10P rows 0 first  last 
+3A30P rows 0 first  last 
+2A06P rows 34530 first "2A06P","1992-11-03","Temp_Max",,"M" last "2A06P","2011-09-30","Snow_Water_Equivalent",0,
+2C09Q rows 51065 first "2C09Q","1983-10-15","Temp_Max",, last "2C09Q","2011-09-30","Snow_Water_Equivalent",0,
+ACIS meta 435416 {"meta":[{"ll":[-72.8154,44.5248],"sids":["435416 2","USC00435416 6","MMNV1 7","STWV1 7"],"elev":3950,"valid_daterange":[["1954-11-23","2026-12-13"],["1954-11-23","2017-12-22"],["1954-11-18","2026-12-13"]],"name":"MOUNT MANSFIELD"}]}
+ACIS data 435416 MOUNT MANSFIELD rows 1505 pcpn 558 snow 0 snwd 1454 last [["2026-12-11","M","M","11","22"],["2026-12-12","M","M","11","19"],["2026-12-13","0.02","M","12","33"],["2026-12-14","M","M","M","M"]]
+in-season pcpn days 231
+ACIS meta 276818 {"meta":[{"ll":[-71.2525,44.258],"sids":["276818 2","USC00276818 6","GHMN3 7","DHMN3 7"],"elev":2025,"valid_daterange":[["1930-01-18","2026-12-14"],["1930-01-01","2026-12-14"],["1930-01-18","2026-12-14"]],"name":"PINKHAM NOTCH"}]}
+ACIS data 276818 PINKHAM NOTCH rows 1505 pcpn 1412 snow 1426 snwd 1426 last [["2026-12-11","M","M","M","M"],["2026-12-12","M","M","M","M"],["2026-12-13","M","M","M","M"],["2026-12-14","0.00","0.0","1","32"]]
+in-season pcpn days 728
+ACIS meta 468308 {"meta":[{"ll":[-79.99521,38.40137],"sids":["468308 2","USC00468308 6","SNOW2 7"],"elev":4802,"valid_daterange":[["1975-02-01","2026-12-12"],["1975-02-01","2026-12-12"],["1975-02-01","2026-12-14"]],"name":"SNOWSHOE"}]}
+ACIS data 468308 SNOWSHOE rows 1505 pcpn 1480 snow 1456 snwd 1457 last [["2026-12-11","0.11","0.2","T","33"],["2026-12-12","0.16","2.5","3","29"],["2026-12-13","M","M","M","M"],["2026-12-14","1.05","M","M","45"]]
+in-season pcpn days 755
