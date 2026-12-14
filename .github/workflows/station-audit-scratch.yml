@@ -21,3 +21,4 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add -f scratch/new-mountains.json
           git commit -m "Scratch new mountains" && git pull --rebase && git push
+# retry 1797279096

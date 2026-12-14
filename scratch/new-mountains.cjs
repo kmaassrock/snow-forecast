@@ -47,6 +47,12 @@ function baseArea(bottoms) {
   const best = bottoms.filter((p) => (p[2] ?? 0) <= minZ + 150).map((p) => ({ p, n: near(p) })).sort((x, y) => y.n - x.n || (x.p[2] ?? 0) - (y.p[2] ?? 0))[0].p;
   return [r4(best[1]), r4(best[0])];
 }
+async function get(url) {
+  for (let t = 1; ; t++) {
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    catch (e) { if (t >= 5) throw e; console.error('retry', url.slice(0, 60), e.message); await new Promise((ok) => setTimeout(ok, 15000 * t)); }
+  }
+}
 (async () => {
   const geo = JSON.parse(fs.readFileSync('/tmp/ski_areas.geojson', 'utf8'));
   const feats = ADDS.map(([name, pre]) => {
@@ -58,7 +64,7 @@ function baseArea(bottoms) {
   const sn = [];
   for (const st of ['AK', 'NM', 'AZ', 'NV']) {
     const q = new URLSearchParams({ stationTriplets: `*:${st}:SNTL`, returnForecastPointMetadata: 'false', returnReservoirMetadata: 'false', returnStationElements: 'false' });
-    sn.push(...(await (await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?${q}`)).json()));
+    sn.push(...(await get(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?${q}`)));
   }
   const snotel = sn.filter((s) => s.endDate.startsWith('2100') && s.beginDate < '2022-10-01').map((s) => ({ source: 'snotel', id: s.stationTriplet, name: s.name, lat: r4(s.latitude), lon: r4(s.longitude), elev: Math.round(s.elevation * 0.3048) }));
   const report = [];
@@ -88,10 +94,10 @@ function baseArea(bottoms) {
     } else if (Array.isArray(plan)) {
       const list = [];
       for (const id of plan) {
-        const j = await (await fetch(`https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=${id}`)).json();
+        const j = await get(`https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=${id}`);
         const g = j.features[0];
         const q = new URLSearchParams({ f: 'json', CLIMATE_IDENTIFIER: id, datetime: '2023-10-01/2026-12-31', limit: '10000', properties: 'LOCAL_DATE,SNOW_ON_GROUND' });
-        const d = await (await fetch(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`)).json();
+        const d = await get(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`);
         const vals = (d.features || []).filter((x) => x.properties.SNOW_ON_GROUND != null);
         const bySeason = {};
         for (const v of vals) { const dt = v.properties.LOCAL_DATE.slice(0, 10); const y = +dt.slice(0, 4) + (+dt.slice(5, 7) >= 9 ? 1 : 0); bySeason[y] = (bySeason[y] || 0) + 1; }
