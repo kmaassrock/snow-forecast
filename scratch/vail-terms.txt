@@ -1,0 +1,4 @@
+== https://www.vail.com/policies 403 len 209
+== https://www.epicpass.com/policies.aspx 200 len 279
+== https://www.vail.com/terms-of-use 403 len 213
+== https://www.vailresorts.com/terms-of-use 404 len 1301
