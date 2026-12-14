@@ -67,10 +67,11 @@ function cleanDepth(vals, maxStep) {
   });
 }
 
-// A depth sensor that read negative for over a third of its last 48 readings is out of order
+// A depth sensor that read negative for over a third of its last n readings is out of order
 // right now (Mammoth Pass's reads -183"). For live readings only: past seasons stay usable.
-const sensorOut = (vals) => {
-  const recent = vals.slice(-48);
+// Keep n short (48 hours, or 6 days) so a repaired sensor counts as working again soon.
+const sensorOut = (vals, n = 48) => {
+  const recent = vals.slice(-n);
   return recent.length > 0 && recent.filter((v) => v.value < 0).length > recent.length / 3;
 };
 

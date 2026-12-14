@@ -156,7 +156,7 @@ async function cdecStations() {
     const days = fillGaps(endOfDay(cleanDepth(daily[id]?.[18] || [], 36)));
     // A sensor that's out now still has good past readings for History, so keep them but show
     // no current depth or season total.
-    const down = sensorOut(daily[id]?.[18] || []) || sensorOut(rawHours);
+    const down = sensorOut(daily[id]?.[18] || [], 6) || sensorOut(rawHours);
     const tz = 'America/Los_Angeles';
     const s = snowFrom(hrs, toMs, tz);
     if (s) snow[id] = s;
