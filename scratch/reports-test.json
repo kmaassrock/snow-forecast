@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T21:06:52.345Z",
+  "generated": "2026-12-14T21:11:38.079Z",
   "resorts": {
     "wolf-creek": {
       "new24": 0,
@@ -12,7 +12,7 @@
       "pctOpen": 100,
       "liftsOpen": 10,
       "source": "https://wolfcreekski.com/",
-      "fetchedAt": "2026-12-14T21:06:52.345Z"
+      "fetchedAt": "2026-12-14T21:11:38.079Z"
     },
     "snowbird": {
       "new24": 3,
@@ -23,7 +23,7 @@
       "baseDepth": 56,
       "reportedAt": "2026-12-14T16:00:00.000Z",
       "source": "https://www.snowbird.com/",
-      "fetchedAt": "2026-12-14T21:06:52.345Z"
+      "fetchedAt": "2026-12-14T21:11:38.079Z"
     },
     "copper-mountain": {
       "new24": 1,
@@ -34,7 +34,7 @@
       "baseDepth": 21,
       "reportedAt": "2026-12-14T12:00:00.000Z",
       "source": "https://www.coppercolorado.com/",
-      "fetchedAt": "2026-12-14T21:06:52.345Z"
+      "fetchedAt": "2026-12-14T21:11:38.079Z"
     },
     "eldora": {
       "new24": 0,
@@ -45,7 +45,7 @@
       "baseDepth": 20,
       "reportedAt": "2026-12-14T12:03:00.000Z",
       "source": "https://www.eldora.com/",
-      "fetchedAt": "2026-12-14T21:06:52.345Z"
+      "fetchedAt": "2026-12-14T21:11:38.079Z"
     },
     "mt-bachelor": {
       "new24": 3,
@@ -56,7 +56,7 @@
       "baseDepth": 22,
       "reportedAt": "2026-12-14T15:30:00.000Z",
       "source": "https://www.mtbachelor.com/",
-      "fetchedAt": "2026-12-14T21:06:52.345Z"
+      "fetchedAt": "2026-12-14T21:11:38.079Z"
     }
   }
 }
