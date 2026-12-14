@@ -12,14 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: claude/no-station-mountains
+          ref: claude/read-high-stations
           path: nb
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scratch/reports-probe2.cjs 2>&1 | tee scratch/reports-probe2.log
+      - run: (cd nb && CALIBRATE_IDS=discovery node scripts/calibrate.cjs) 2>&1 | tee scratch/calib-discovery.log; cp nb/data/calibration.json scratch/calibration-discovery.json
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/reports-probe2.json scratch/reports-probe2.log
+          git add -f scratch/calib-discovery.log scratch/calibration-discovery.json
           git commit -m "Scratch no-station calibration" && git pull --rebase && git push
