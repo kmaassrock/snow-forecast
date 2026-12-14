@@ -25,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { getForecast, addDays, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT } = require('../core.js');
+const extra = require('./stations-extra.cjs');
 
 const DATA = path.join(__dirname, '..', 'data');
 const LOG_DIR = path.join(DATA, 'forecast-log');
@@ -46,6 +47,50 @@ async function withRetry(fn, tries = 3, waitMs = 2000) {
   }
 }
 
+// Networks scored here: SNOTEL, plus BC's snow stations and NOAA's cooperative stations
+// (scripts/stations-extra.cjs). Only SNOTEL sets the lead-time corrections (lead-bias.json),
+// which every mountain uses; the others are scored for their own mountains.
+const GRADED = ['snotel', 'asws', 'acis'];
+const sourceOf = (id) => (id.includes(':') ? 'snotel' : /^\d[A-Z]\d\d[A-Z]$/.test(id) ? 'asws' : 'acis');
+const tzOfStation = Object.fromEntries(RESORTS.flatMap((r) => (r.stations || []).map((s) => [s.id, r.tz])));
+
+// Daily water (mm) or new snow (in) at BC and NOAA stations, by the day it fell.
+async function extraObserved(ids, from, to, kind) {
+  const out = {};
+  const bc = ids.filter((id) => sourceOf(id) === 'asws'), us = ids.filter((id) => sourceOf(id) === 'acis');
+  if (bc.length) {
+    const data = await extra.asws(kind === 'water' ? 'PC' : 'SD', bc);
+    for (const id of bc) {
+      const off = extra.stdOffset(tzOfStation[id] || 'America/Vancouver');
+      let days;
+      if (kind === 'water') days = extra.aswsDailyPrecip(data[id] || [], off);
+      else {
+        const depth = extra.endOfLocalDay(extra.aswsDepthIn(data[id] || []), off);
+        days = {};
+        for (const d of Object.keys(depth)) { const pv = depth[addDays(d, -1)]; if (pv != null) { const g = depth[d] - pv; days[d] = g >= 1 && g <= 36 ? g : 0; } }
+      }
+      out[id] = Object.fromEntries(Object.entries(days).filter(([d]) => d >= from && d <= to));
+    }
+  }
+  for (const id of us) {
+    try {
+      const rows = await extra.acis(id, addDays(from, 1), addDays(to, 1));
+      if (kind === 'water') out[id] = extra.acisDailyPrecip(rows);
+      else {
+        // Measured snowfall where the observer records it, else depth gains (Mount Mansfield reads depth only).
+        const depth = extra.acisDepth(rows);
+        out[id] = {};
+        for (const x of rows) {
+          const d = extra.dayBefore(x.date);
+          if (x.snow != null) out[id][d] = x.snow;
+          else if (depth[d] != null && depth[addDays(d, -1)] != null) { const g = depth[d] - depth[addDays(d, -1)]; out[id][d] = g >= 1 && g <= 36 ? g : 0; }
+        }
+      }
+    } catch (e) { console.error(`${id}: ${e.message}`); }
+  }
+  return out;
+}
+
 // One forecast per SNOTEL station (several resorts share one), at the station itself,
 // like the calibration: the raw blend's water per calendar day, 1–15 days ahead.
 async function logToday() {
@@ -53,7 +98,7 @@ async function logToday() {
   const byStation = new Map();
   for (const r of RESORTS) {
     const st = r.stations[0];
-    if (st?.source === 'snotel' && !byStation.has(st.id)) byStation.set(st.id, { r, st });
+    if (GRADED.includes(st?.source) && !byStation.has(st.id)) byStation.set(st.id, { r, st });
   }
   const log = { made: null, stations: {}, ensemble: {} };
   for (const { r, st } of byStation.values()) {
@@ -126,7 +171,11 @@ async function ensembleMedian(st, tz, calib, made) {
 
 // Measured daily precipitation (mm) per station, same method as calibration: the
 // larger of the gauge and the snow-pillow gain (the gauge undercatches wind-blown snow).
-async function observed(ids, from, to) {
+async function observed(allIds, from, to) {
+  const ids = allIds.filter((id) => sourceOf(id) === 'snotel');
+  const others = allIds.filter((id) => sourceOf(id) !== 'snotel');
+  const ext = others.length ? await extraObserved(others, from, to, 'water').catch((e) => { console.error(`BC/NOAA: ${e.message}`); return {}; }) : {};
+  if (!ids.length) return ext;
   const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'PREC,WTEQ', duration: 'DAILY', beginDate: addDays(from, -1), endDate: to });
   const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
   if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
@@ -144,7 +193,7 @@ async function observed(ids, from, to) {
       days[d] = Math.max(g, p > 0 && p < 5 ? p : 0) * 25.4;
     }
   }
-  return out;
+  return { ...out, ...ext };
 }
 
 async function score(today) {
@@ -169,6 +218,7 @@ async function score(today) {
     obs = await withRetry(() => observed(ids, scorable.map((l) => l.made).sort()[0], yesterday), 5, 15000);
     for (const log of scorable) {
       for (const [id, days] of Object.entries(log.stations)) {
+        if (sourceOf(id) !== 'snotel') continue; // lead corrections come from SNOTEL only
         for (const [date, fc] of Object.entries(days)) {
           const o = obs[id]?.[date];
           if (date > yesterday || o == null) continue;
@@ -226,7 +276,11 @@ function writeTrends(logs, today) {
 
 // Measured new snow (inches) per station and day: gains in daily snow depth. Gains
 // under 1" (sensor jitter) or over 36" (bad readings) count as none, like upcoming.cjs.
-async function measuredSnow(ids, from, to) {
+async function measuredSnow(allIds, from, to) {
+  const ids = allIds.filter((id) => sourceOf(id) === 'snotel');
+  const others = allIds.filter((id) => sourceOf(id) !== 'snotel');
+  const ext = others.length ? await extraObserved(others, from, to, 'snow').catch((e) => { console.error(`BC/NOAA: ${e.message}`); return {}; }) : {};
+  if (!ids.length) return ext;
   const q = new URLSearchParams({ stationTriplets: ids.join(','), elements: 'SNWD', duration: 'DAILY', beginDate: addDays(from, -1), endDate: to });
   const r = await fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`);
   if (!r.ok) throw new Error(`SNOTEL ${r.status}`);
@@ -241,7 +295,7 @@ async function measuredSnow(ids, from, to) {
       days[d] = g >= 1 && g <= 36 ? g : 0;
     }
   }
-  return out;
+  return { ...out, ...ext };
 }
 
 // Runs of consecutive wet days with at least STORM_MIN_MM in all, oldest first.

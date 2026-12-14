@@ -13,6 +13,7 @@ const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { MODELS } = require('../core.js');
 const { cdec } = require('./cdec.cjs');
+const extra = require('./stations-extra.cjs');
 
 const START = '2022-11-01';
 const END = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10); // archive lags a day or two
@@ -32,7 +33,7 @@ async function getJSON(url) {
 const addDay = (d, n = 1) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 
 // Observed daily precipitation (mm) keyed by local date.
-async function observed(st) {
+async function observed(st, tz) {
   const out = {};
   if (st.source === 'snotel') {
     const q = new URLSearchParams({ stationTriplets: st.id, elements: 'PREC,WTEQ', duration: 'DAILY', beginDate: addDay(START, -1), endDate: END });
@@ -61,6 +62,15 @@ async function observed(st) {
       if (g == null || g < 0 || g > 5) continue; // gauge resets / bad readings
       out[d] = Math.max(g, p > 0 && p < 5 ? p : 0) * 25.4;
     }
+  } else if (st.source === 'asws') {
+    // BC's snow stations: the precipitation gauge, by local standard day (archive back to 2003).
+    const data = await extra.asws('PC', [st.id], { archive: true });
+    for (const [d, mm] of Object.entries(extra.aswsDailyPrecip(data[st.id] || [], extra.stdOffset(tz)))) {
+      if (d >= START && d <= END) out[d] = mm;
+    }
+  } else if (st.source === 'acis') {
+    // NOAA cooperative stations: read each morning, so a day's total is dated the next morning.
+    Object.assign(out, extra.acisDailyPrecip(await extra.acis(st.id, addDay(START, 1), addDay(END, 1))));
   } else if (st.source === 'eccc') {
     const q = new URLSearchParams({ f: 'json', CLIMATE_IDENTIFIER: st.id, datetime: `${START}/${END}`, limit: '10000', properties: 'LOCAL_DATE,TOTAL_PRECIPITATION' });
     const data = await getJSON(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`);
@@ -98,7 +108,7 @@ function pearson(a, b) {
 const stationData = new Map();
 function station(st, tz) {
   const key = `${st.id}|${tz}`;
-  if (!stationData.has(key)) stationData.set(key, Promise.all([observed(st), modeled(st, tz)]));
+  if (!stationData.has(key)) stationData.set(key, Promise.all([observed(st, tz), modeled(st, tz)]));
   return stationData.get(key);
 }
 

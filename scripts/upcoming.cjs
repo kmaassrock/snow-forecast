@@ -13,6 +13,7 @@ const path = require('path');
 const { RESORTS } = require('../resorts.js');
 const { getForecast, snowType, sum, nowLocalHour, stationChoices } = require('../core.js');
 const { cdec, cleanDepth, sensorOut, endOfDay, toMs, pstDay } = require('./cdec.cjs');
+const extra = require('./stations-extra.cjs');
 
 const DATA = path.join(__dirname, '..', 'data');
 const H = 3600e3;
@@ -178,6 +179,75 @@ async function cdecStations() {
   return { snow, season };
 }
 
+// BC's snow stations (hourly) and NOAA's cooperative stations (daily), see scripts/stations-extra.cjs:
+// the same numbers as SNOTEL's above, plus data/stations-extra.json for the browser's Snow Report
+// and History. ASWS times stay in UTC there; ACIS days are the day the snow fell.
+const stationsOf = (src) => {
+  const m = new Map();
+  for (const r of RESORTS) for (const s of stationChoices(r)) if (s.source === src && !m.has(s.id)) m.set(s.id, r.tz);
+  return m;
+};
+async function extraStations() {
+  const snow = {}, season = {}, pub = {};
+  const now = Date.now();
+  const y = new Date(now).getUTCMonth() >= 7 ? new Date(now).getUTCFullYear() : new Date(now).getUTCFullYear() - 1;
+  const bc = stationsOf('asws'), us = stationsOf('acis');
+  if (bc.size) {
+    const ids = [...bc.keys()];
+    const [sd, sw, ta] = await Promise.all(['SD', 'SW', 'TA'].map((el) => extra.asws(el, ids)));
+    for (const id of ids) {
+      const tz = bc.get(id), off = extra.stdOffset(tz);
+      const hrs = extra.aswsDepthIn(sd[id] || []).filter((v) => extra.utcMs(v.date) <= now);
+      const s = snowFrom(hrs, extra.utcMs, tz);
+      if (s) snow[id] = s;
+      const daily = extra.endOfLocalDay(hrs, off);
+      const days = Object.entries(daily).map(([date, value]) => ({ date, value }));
+      const localToday = extra.utcStamp(now + off * H).slice(0, 10);
+      const fresh = days.length && days.at(-1).date >= new Date(Date.parse(localToday) - 3 * 864e5).toISOString().slice(0, 10);
+      if (fresh) season[id] = { ...seasonFrom(days.filter((d) => d.date >= `${y}-09-30`)), pctNormal: null };
+      const t = (ta[id] || []).filter((v) => v.value > -50 && v.value < 45).at(-1);
+      const w = (sw[id] || []).at(-1);
+      pub[id] = {
+        utc: true,
+        hourly: hrs.filter((v) => extra.utcMs(v.date) >= now - 30 * H).map((v) => [v.date, Math.round(v.value * 10) / 10]),
+        daily: Object.fromEntries(days.map((d) => [d.date, Math.round(d.value * 10) / 10])),
+        swe: w ? Math.round((w.value / 25.4) * 10) / 10 : null,
+        temp: t ? [t.date, Math.round(t.value * 1.8 + 32)] : null,
+      };
+    }
+  }
+  for (const [id, tz] of us) {
+    try {
+      const rows = await extra.acis(id, `${y - 1}-10-01`, new Date(now + 864e5).toISOString().slice(0, 10));
+      const depth = extra.acisDepth(rows);
+      const days = Object.entries(depth).map(([date, value]) => ({ date, value }));
+      // Measured new snowfall, by the morning it was read (the last 24 hours as of that morning).
+      const fall = rows.filter((x) => x.snow != null || x.snwd != null);
+      const last = fall.at(-1);
+      const localToday = extra.utcStamp(now + extra.stdOffset(tz) * H).slice(0, 10);
+      const yday = new Date(Date.parse(localToday) - 864e5).toISOString().slice(0, 10);
+      const newSnow = (x, i) => x.snow ?? (fall[i - 1]?.snwd != null && x.snwd != null && x.snwd - fall[i - 1].snwd >= 1 ? x.snwd - fall[i - 1].snwd : 0);
+      if (last && last.date >= yday) {
+        const n = fall.length, sumLast = (k) => fall.slice(-k).reduce((a, x, j) => a + (newSnow(x, n - k + j) || 0), 0);
+        snow[id] = { g24: newSnow(last, n - 1) || 0, g48: sumLast(2), g7: sumLast(7), night: null };
+      }
+      const thisSeason = days.filter((d) => d.date >= `${y}-09-30`);
+      if (thisSeason.length && thisSeason.at(-1).date >= new Date(Date.parse(localToday) - 3 * 864e5).toISOString().slice(0, 10)) {
+        const sf = rows.filter((x) => x.date >= `${y}-10-01` && x.snow != null);
+        // Measured snowfall when the observer records it, else depth gains.
+        season[id] = { ...seasonFrom(thisSeason), ...(sf.length > 20 ? { season: sf.reduce((a, x) => a + x.snow, 0) } : {}), pctNormal: null };
+      }
+      pub[id] = {
+        daily: Object.fromEntries(days.map((d) => [d.date, d.value])),
+        snowfall: Object.fromEntries(rows.filter((x) => x.snow != null).map((x) => [extra.dayBefore(x.date), x.snow])),
+        readAt: last?.date || null,
+      };
+    } catch (e) { console.error(`ACIS ${id}: ${e.message}`); }
+  }
+  fs.writeFileSync(path.join(DATA, 'stations-extra.json'), JSON.stringify({ generated: new Date(now).toISOString(), stations: pub }) + '\n');
+  return { snow, season };
+}
+
 // Network hiccups on the build server are common; retry a few times before giving up.
 async function withRetry(fn, tries = 3) {
   for (let i = 1; ; i++) {
@@ -213,6 +283,9 @@ async function inBatches(items, size, fn) {
   ]);
   Object.assign(stations, ca.snow);
   Object.assign(seasons, ca.season);
+  const ex = await withRetry(extraStations).catch((e) => { console.error(`BC/NOAA stations: ${e.message}`); return { snow: {}, season: {} }; });
+  Object.assign(stations, ex.snow);
+  Object.assign(seasons, ex.season);
   const out = { generated: new Date().toISOString(), resorts: {} };
 
   await inBatches(RESORTS, 3, async (r) => {

@@ -698,6 +698,9 @@ function renderSnowSummary() {
   }
 }
 
+// What each station network is called next to its numbers.
+const STATION_KIND = { snotel: 'SNOTEL station', cdec: 'state snow sensor', asws: 'BC snow station', acis: 'NOAA weather station' };
+
 // Snow Report: last 24 hours, base, season, snowpack vs. normal, terrain open.
 function renderSnowReport() {
   const rep = currentReport(), st = currentStation(), r = resort();
@@ -714,7 +717,7 @@ function renderSnowReport() {
   const notes = [];
   if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, ${repWhen(rep)}`);
   const ps = pickedStation(r);
-  if (st) notes.push(`${st.station} ${ps.source === 'cdec' ? 'state snow sensor' : 'SNOTEL station'} (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
+  if (st) notes.push(`${st.station} ${STATION_KIND[ps.source] || 'SNOTEL station'} (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
   $('snowReport').innerHTML = (cells.length
     ? `<div class="report-grid">${cells.join('')}</div><p class="hint">Sources: ${notes.join(' · ')}.</p>`
     : `<p class="hint">${ps?.source === 'eccc'
@@ -738,7 +741,7 @@ function kmBetween(a, b, c, d) {
   return 12742 * Math.asin(Math.sqrt(x));
 }
 function stationPickerHTML(r) {
-  const all = stationChoices(r).filter((s) => s.source === 'snotel' || s.source === 'cdec');
+  const all = stationChoices(r).filter((s) => s.source in STATION_KIND);
   if (all.length < 2) return '';
   const cur = pickedStation(r), [bl, bo] = r.base || [r.lat, r.lon];
   const opt = (s, i) => {
@@ -1694,7 +1697,7 @@ function avgMiss(storms, key) {
 }
 function renderStormCheck() {
   const st = resort().stations[0];
-  const storms = st?.source === 'snotel' ? state.stormCheck?.stations?.[st.id] : null;
+  const storms = ['snotel', 'asws', 'acis'].includes(st?.source) ? state.stormCheck?.stations?.[st.id] : null;
   $('stormCheckCard').hidden = !storms?.length;
   if (!storms?.length) return;
   const cell = (fc, m) => (fc == null ? '–' : `<b>${fmtIn(fc)}</b><br><small class="muted">${missText(fc, m)}</small>`);

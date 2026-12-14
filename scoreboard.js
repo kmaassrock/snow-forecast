@@ -68,20 +68,23 @@
     return day;
   }
 
+  // Station networks the daily check scores (scripts/verify-forecasts.cjs).
+  const GRADED = ['snotel', 'asws', 'acis'];
+
   // Every mountain with its station's score; stations shared by several mountains are
   // scored once (pooled numbers count each station once).
   function build(resorts, stations) {
     const byStation = {};
     const rows = resorts.map((r) => {
       const st = r.stations?.[0];
-      if (st?.source !== 'snotel') return { r, st, kind: 'none' };
+      if (!GRADED.includes(st?.source)) return { r, st, kind: 'none' };
       const rec = stations[st.id];
       if (!byStation[st.id]) byStation[st.id] = rec ? score(rec.storms || [], rec.days) : null;
       const sc = byStation[st.id];
       return { r, st, sc, from: rec?.from, kind: sc?.grade ? 'graded' : 'few' };
     });
     const shared = {};
-    for (const row of rows) if (row.st?.source === 'snotel') (shared[row.st.id] ||= []).push(row.r.name);
+    for (const row of rows) if (GRADED.includes(row.st?.source)) (shared[row.st.id] ||= []).push(row.r.name);
     for (const row of rows) if (row.st) row.sharedWith = (shared[row.st.id] || []).filter((n) => n !== row.r.name);
     return rows;
   }

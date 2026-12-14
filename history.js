@@ -1,6 +1,6 @@
 // Season snow depth and new-snow history from the resort's primary station
-// (NRCS SNOTEL in the US, California's state snow sensors where SNOTEL has none,
-// Environment Canada for Whistler).
+// (NRCS SNOTEL in the US, California's state snow sensors where SNOTEL has none, BC's
+// snow stations and NOAA's cooperative stations, Environment Canada for Whistler).
 
 const histState = { season: null, resortId: null, seq: 0 };
 
@@ -24,6 +24,12 @@ async function stationDepths(st, from, to) {
     for (const src of [hist?.stations?.[st.id], now?.stations?.[st.id]?.daily]) {
       for (const [d, v] of Object.entries(src || {})) if (d >= from && d <= to) out[d] = v;
     }
+  } else if (st.source === 'asws' || st.source === 'acis') {
+    // Past seasons from the monthly file, this season from the 3-hourly one.
+    const [hist, now] = await Promise.all([loadExtraHistory(), loadExtra()]);
+    for (const src of [hist?.stations?.[st.id], now?.stations?.[st.id]?.daily]) {
+      for (const [d, v] of Object.entries(src || {})) if (d >= from && d <= to) out[d] = v;
+    }
   } else {
     const q = new URLSearchParams({ f: 'json', CLIMATE_IDENTIFIER: st.id, datetime: `${from}/${to}`, limit: '1000', properties: 'LOCAL_DATE,SNOW_ON_GROUND' });
     const r = await fetch(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`);
@@ -44,6 +50,7 @@ async function stationDepths(st, from, to) {
 async function stationReport(resort) {
   const st = pickedStation(resort);
   if (st?.source === 'cdec') return cdecReport(st);
+  if (st?.source === 'asws' || st?.source === 'acis') return extraReport(st, resort);
   if (!st || st.source !== 'snotel') return null;
   const H = 3600e3, now = Date.now();
   // SNOTEL timestamps are local standard time (no daylight saving): Pacific, Alaska or Mountain.
@@ -101,6 +108,33 @@ async function cdecReport(st) {
   // aren't today's (Mammoth Pass's has sat at one value since October).
   const lastDay = Object.keys(data.daily || {}).sort().at(-1);
   if (data.down || (!r.asOf && (!lastDay || lastDay < addDays(today, -3)))) { r.depth = null; r.season = null; }
+  return r;
+}
+
+// BC's snow stations (hourly, UTC times) and NOAA's cooperative stations (one reading a day),
+// published by the build in data/stations-extra.json.
+const loadExtra = cached('data/stations-extra.json', { cache: 'no-cache' });
+const loadExtraHistory = cached('data/stations-extra-history.json');
+async function extraReport(st, resort) {
+  const data = (await loadExtra())?.stations?.[st.id];
+  if (!data) return null;
+  const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z');
+  const hours = (data.hourly || []).map(([date, value]) => ({ date, value }));
+  const temp = data.temp && { date: data.temp[0], value: data.temp[1] };
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: resort.tz });
+  const r = buildReport(st, { depthByDate: data.daily || {}, hours, temp, toMs, today, pctNormal: null });
+  const lastDay = Object.keys(data.daily || {}).sort().at(-1);
+  if (st.source === 'acis') {
+    // One reading a day: the morning's 24-hour snowfall, when it's this morning's or yesterday's.
+    const fresh = data.readAt && data.readAt >= addDays(today, -1);
+    const fall = data.snowfall || {};
+    // Read around 7 am Eastern; noon UTC stands in for the morning reading's time.
+    if (fresh) { r.h24 = fall[addDays(data.readAt, -1)] ?? r.past.at(-1)?.newSnow ?? null; r.asOf = Date.parse(`${data.readAt}T12:00:00Z`); }
+    r.past = r.past.map((p) => (fall[p.date] != null ? { ...p, newSnow: fall[p.date], known: true } : p));
+    const sf = Object.entries(fall).filter(([d]) => d >= `${currentSeason()}-10-01`);
+    if (sf.length > 20) r.season = sf.reduce((a, [, v]) => a + v, 0);
+  }
+  if (!lastDay || lastDay < addDays(today, -3)) { r.depth = null; r.season = null; }
   return r;
 }
 
