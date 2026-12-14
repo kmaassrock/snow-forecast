@@ -1,0 +1,31 @@
+name: About pages
+
+# Facts for each mountain's About tab (data/about.json) from OpenSkiMap, Wikipedia and
+# OurAirports. They change rarely, so once a month, and right away when the script changes.
+on:
+  schedule:
+    - cron: '0 11 3 * *'
+  workflow_dispatch:
+  push:
+    branches: [main, claude/about]
+    paths: [scripts/about.cjs, .github/workflows/about.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  about:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --max-old-space-size=6000 scripts/about.cjs
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/about.json
+          git diff --cached --quiet || git commit -m "Update About facts"
+          git pull --rebase
+          git push
