@@ -996,6 +996,42 @@ const ROAD_SITES = {
 // Canyon roads with their own status page (closures for avalanche control, traction rules).
 const COTTONWOODS = ['alta', 'snowbird', 'brighton', 'solitude'];
 
+// Current status of the main road(s) to each mountain (data/roads.json, written every
+// 3 hours from free state feeds: Caltrans chain controls, WSDOT pass reports, MDT, DriveBC,
+// UDOT Cottonwood Canyons). Mountains without a keyless feed show only the links.
+let roadsLoad = null;
+const ROAD_STALE_MS = 12 * 3600e3;
+// "2:10 PM" today at the mountain, "Sun 2:10 PM" on another day.
+function roadWhen(ms) {
+  const tz = resort().tz;
+  const day = (t) => new Date(t).toLocaleDateString('en-US', { timeZone: tz });
+  return new Date(ms).toLocaleString('en-US', { timeZone: tz, ...(day(ms) === day(Date.now()) ? {} : { weekday: 'short' }), hour: 'numeric', minute: '2-digit' });
+}
+function roadStatusHTML(list) {
+  const rows = (list || []).filter((e) => e.at && Date.now() - Date.parse(e.checked || e.at) < ROAD_STALE_MS);
+  if (!rows.length) return '';
+  const sev = (s) => (s == null ? 'rs-info' : `rs-${Math.max(0, Math.min(3, s))}`);
+  const label = ['Open', 'Advisory', 'Restrictions', 'Closed or chains on all'];
+  const src = (e) => (/^https:\/\//.test(e.url || '') ? `<a href="${escHtml(e.url)}" target="_blank" rel="noopener">${escHtml(e.source)}</a>` : escHtml(e.source));
+  return `<ul class="road-status">${rows.map((e) => `
+      <li class="${sev(e.severity)}">
+        <span class="rs-dot" ${e.severity == null ? 'aria-hidden="true"' : `role="img" aria-label="${label[e.severity] || ''}"`}></span>
+        <div><b>${escHtml(e.road)}:</b> ${escHtml(e.status)}${e.where ? ` <span class="rs-where">near ${escHtml(e.where)}</span>` : ''}
+          <span class="rs-meta">· ${roadWhen(Date.parse(e.at))}, ${src(e)}</span>
+          ${e.detail ? `<div class="rs-detail">${escHtml(e.detail)}</div>` : ''}</div>
+      </li>`).join('')}</ul>
+    <p class="rs-note">Checked every 3 hours from the official road feed. Tap a source or the links below for live conditions.</p>`;
+}
+async function showRoadStatus(id) {
+  roadsLoad ||= fetch('data/roads.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const data = await roadsLoad;
+  if (!data) roadsLoad = null; // try again next time
+  const box = $('roadStatus');
+  if (!box || state.resortId !== id) return;
+  box.innerHTML = roadStatusHTML(data?.mountains?.[id]);
+  box.hidden = !box.innerHTML;
+}
+
 function renderGettingThere() {
   const r = resort();
   const [lat, lon] = r.base;
@@ -1009,8 +1045,10 @@ function renderGettingThere() {
       <a class="road-btn" href="https://maps.apple.com/?daddr=${lat},${lon}" target="_blank" rel="noopener">Apple Maps →</a>
     </div>
     <h3 class="sub-head">Road conditions</h3>
+    <div id="roadStatus" hidden></div>
     <div class="road-links">${roads.map(link).join('')}</div>
     <p class="hint">Directions go to the main base area. Mountain roads close for storms and avalanche control; check before you leave on a powder day.</p>`;
+  showRoadStatus(r.id);
 }
 
 // ---------- trends, model agreement, best day ----------
