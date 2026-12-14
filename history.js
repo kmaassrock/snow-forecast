@@ -173,6 +173,20 @@ function avgSeries(avg, days) {
   });
 }
 
+// Powder days: days the station's depth rose 6"+ (or 12"+) from one daily reading to the next,
+// rounded to the inch like "Biggest day". scripts/season-normals.cjs counts its normal the same way.
+const powderDays = (days, t) => days.filter((d) => Math.round(d.newSnow) >= t).length;
+// The station's average count from Oct 1 through date, from its p6 or p12 in season-normals.json
+// (tenths of a day added in each 7-day block from Oct 1), read between block ends. Null when absent.
+function powderNormal(p, date) {
+  const i = NORMAL_KEYS.indexOf(date.slice(5));
+  if (!Array.isArray(p) || i < 0) return null;
+  const through = (b) => (b < 0 ? 0 : p.slice(0, b + 1).reduce((a, x) => a + x, 0) / 10);
+  const b = Math.floor(i / 7), lo = through(b - 1), len = Math.min(7, NORMAL_KEYS.length - 7 * b); // the last block is 1 day
+  return lo + ((through(b) - lo) * (i - 7 * b + 1)) / len;
+}
+const fmtCount = (v) => (v >= 9.95 ? String(Math.round(v)) : String(Math.round(v * 10) / 10));
+
 function renderHistoryChart(cur, prev, startYear, avg = []) {
   const W = 760, padL = 34, padR = 10, depthH = 170, snowH = 70, gap = 26, top = 12;
   const H = top + depthH + gap + snowH + 22;
@@ -254,16 +268,25 @@ async function loadHistory(resort) {
     const sameDayPrev = last ? prev[cur.indexOf(last)] : null;
     const sameDayAvg = last ? avg[cur.indexOf(last)] : null;
     const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const isNow = y === currentSeason();
+    // "By now" only while the latest reading is current; otherwise name the day it's counted to.
+    const byWhen = last && (isNow && last.date >= addDays(new Date().toISOString().slice(0, 10), -2) ? 'by now' : `by ${fmtDate(last.date)}`);
+    const powderCell = (t) => {
+      const normal = last ? powderNormal(norm?.[`p${t}`], last.date) : null;
+      return { k: `Powder days (${t}"+)`, v: last ? String(powderDays(cur, t)) : '–', r: normal != null ? `${last.date.endsWith('-06-30') ? 'season normal' : `normal ${byWhen}`} ${fmtCount(normal)}` : `measured at ${escHtml(st.name)}` };
+    };
+    const hasPowderNormal = !!(last && Array.isArray(norm?.p6));
     const cells = [
       { k: 'Season new snow', v: `${Math.round(total)}"`, r: 'from depth gains' },
       { k: last ? `Depth ${fmtDate(last.date)}` : 'Depth', v: last ? `${Math.round(last.depth)}"` : '–', r: [sameDayPrev?.depth != null && `last season ${Math.round(sameDayPrev.depth)}"`, sameDayAvg?.depth != null && `avg ${Math.round(sameDayAvg.depth)}"`].filter(Boolean).join(' · ') },
       { k: 'Peak depth', v: peak ? `${Math.round(peak.depth)}"` : '–', r: peak ? fmtDate(peak.date) : '' },
       { k: 'Biggest day', v: biggest ? `${Math.round(biggest.newSnow)}"` : '–', r: biggest ? fmtDate(biggest.date) : '' },
+      powderCell(6),
+      powderCell(12),
     ];
     document.getElementById('historyStats').innerHTML = cells.map((c) =>
       `<div class="stat"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="r">${c.r}</div></div>`).join('');
     const yy = (n) => `${n}–${String(n + 1).slice(2)}`;
-    const isNow = y === currentSeason();
     const key = [
       `<span><i class="k-cur"></i>${isNow ? 'This season' : yy(y)}</span>`,
       `<span><i class="k-prev"></i>${isNow ? 'Last season' : yy(y - 1)}</span>`,
@@ -274,7 +297,7 @@ async function loadHistory(resort) {
     const latest = Object.keys(depths).sort().at(-1);
     const stale = latest && (Date.now() - Date.parse(latest)) / 86400000 > 3 ? ` Latest station reading: ${fmtDate(latest)} ${latest.slice(0, 4)}.` : '';
     document.getElementById('historyNote').textContent =
-      `Station: ${st.name} (${Math.round(mToFt(st.elev)).toLocaleString()} ft).${avg.length ? ` Average covers ${norm.seasons} seasons, ${yy(norm.first)} to ${yy(norm.last)}.` : ''}${stale} Resorts measure new snow on a cleared board several times a day, so their reported totals usually run higher than this.`;
+      `Station: ${st.name} (${Math.round(mToFt(st.elev)).toLocaleString()} ft).${avg.length ? ` Average covers ${norm.seasons} seasons, ${yy(norm.first)} to ${yy(norm.last)}.` : ''}${stale} Powder days are days the depth there rose 6" or 12" or more from one daily reading to the next${hasPowderNormal ? ', and the normal is counted the same way' : ''}. Snow settles as it piles up, so depth gains miss some of what fell. Resorts measure new snow on a cleared board several times a day, so their reported totals usually run higher than this.`;
     return true;
   } catch (e) {
     console.error(e);
