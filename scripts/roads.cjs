@@ -235,8 +235,12 @@ async function drivebc() {
       return c.some(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
     };
     const now = Date.now();
-    const started = (e) => !e.schedule?.intervals?.length || e.schedule.intervals.some((iv) => Date.parse(iv.split('/')[0]) <= now);
-    const graded = j.events.filter(inBox).filter(started).map((e) => {
+    // Each interval is "start/end" (end may be missing). Only an interval that contains now counts.
+    const inEffect = (e) => !e.schedule?.intervals?.length || e.schedule.intervals.some((iv) => {
+      const [a, b] = iv.split('/');
+      return Date.parse(a) <= now && (!b || !(Date.parse(b) <= now));
+    });
+    const graded = j.events.filter(inBox).filter(inEffect).map((e) => {
       const state = e.roads?.[0]?.state || '';
       const severity = state === 'CLOSED' ? 3
         : e.severity === 'MAJOR' && e.event_type !== 'CONSTRUCTION' ? 2
@@ -268,7 +272,9 @@ async function udot() {
   }).filter((p) => p.text).sort((a, b) => b.at.localeCompare(a.at));
   const checked = new Date().toISOString();
   return (road) => {
-    const mine = posts.filter((p) => p.text.includes(road.route) || !/SR-?(190|210)/.test(p.text));
+    // Posts write the route as SR-210 or SR210, so match either spelling.
+    const own = new RegExp(`\\bSR-?\\s?${road.route.replace(/\D/g, '')}\\b`, 'i');
+    const mine = posts.filter((p) => own.test(p.text) || !/\bSR-?\s?(190|210)\b/i.test(p.text));
     if (!mine.length) return { status: 'No active alerts, closures or traction restrictions', severity: 0, at: checked, source: 'UDOT', url: 'https://cottonwoodcanyons.udot.utah.gov/road-information/' };
     const key = mine.find((p) => /traction|closed|closure|chain|restrict|reopen|open/i.test(p.text)) || mine[0];
     return {

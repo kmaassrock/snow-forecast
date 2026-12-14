@@ -1022,8 +1022,13 @@ function roadStatusHTML(list) {
       </li>`).join('')}</ul>
     <p class="rs-note">Checked every 3 hours from the official road feed. Tap a source or the links below for live conditions.</p>`;
 }
+let roadsLoadedAt = 0;
+const ROAD_RELOAD_MS = 30 * 60e3; // the file changes every 3 hours; look again after half an hour
 async function showRoadStatus(id) {
-  roadsLoad ||= fetch('data/roads.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!roadsLoad || Date.now() - roadsLoadedAt > ROAD_RELOAD_MS) {
+    roadsLoadedAt = Date.now();
+    roadsLoad = fetch('data/roads.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
   const data = await roadsLoad;
   if (!data) roadsLoad = null; // try again next time
   const box = $('roadStatus');
@@ -2826,7 +2831,7 @@ $('elevSeg').addEventListener('click', (e) => {
   loadRunTrend();
   if (state.view === 'favorites') loadFavView(); else if (state.view === 'resort') load();
 });
-$('refresh').addEventListener('click', load);
+$('refresh').addEventListener('click', () => { load(); roadsLoadedAt = 0; showRoadStatus(state.resortId); });
 // Summary card "Radar →": the Upcoming Snow map, centered here, radar on.
 $('radarLink').addEventListener('click', () => {
   state.radar = true;
@@ -2843,7 +2848,10 @@ document.addEventListener('visibilitychange', () => {
   if (state.view === 'favorites') loadFavView();
   else if (state.view === 'upcoming') loadUpcomingView();
   else if (state.view === 'compare') loadCompareView();
-  else if (!state.fetchedAt || Date.now() - state.fetchedAt > STALE_MS) { load(); loadStation(); }
+  else {
+    if (!state.fetchedAt || Date.now() - state.fetchedAt > STALE_MS) { load(); loadStation(); }
+    showRoadStatus(state.resortId); // road status changes through the day; it reloads the file once it's half an hour old
+  }
 });
 setInterval(renderStatus, 60e3);
 // Back online after showing a saved forecast: fetch a fresh one.
