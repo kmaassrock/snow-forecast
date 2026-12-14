@@ -19,13 +19,16 @@ const km = (a, b, c, d) => {
   return 12742 * Math.asin(Math.sqrt(x));
 };
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
-async function get(url, opts = {}, tries = 3) {
+// Wikipedia and Wikidata ask bots to go one request at a time and to back off when told to (429).
+async function get(url, opts = {}, tries = 6) {
   for (let i = 1; ; i++) {
+    let wait = 1500 * i;
     try {
       const r = await fetch(url, { ...opts, headers: { 'user-agent': UA, ...(opts.headers || {}) } });
+      if (r.status === 429) wait = Math.max(wait, (+r.headers.get('retry-after') || 10) * 1000);
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       return r;
-    } catch (e) { if (i >= tries) throw e; await sleep(1500 * i); }
+    } catch (e) { if (i >= tries) throw e; await sleep(wait); }
   }
 }
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\b(ski|resort|area|mountain|mtn|the|at|and|bowl|basin)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -46,7 +49,8 @@ async function skiAreas() {
 function matchArea(r, areas) {
   const ids = new Set((r.skimapIds || []).map(String));
   const bySkimap = areas.filter((f) => (f.properties.sources || []).some((s) => s.type === 'skimap.org' && ids.has(String(s.id))));
-  const pick = (list) => list.sort((a, b) => (runCount(b) - runCount(a)))[0];
+  // The area whose name matches best (a skimap.org map can cover two resorts), then the biggest.
+  const pick = (list) => list.sort((a, b) => overlap(b.properties.name, r.name) - overlap(a.properties.name, r.name) || runCount(b) - runCount(a))[0];
   if (bySkimap.length) return pick(bySkimap);
   const near = areas.map((f) => ({ f, d: km(r.lat, r.lon, centroid(f.geometry)[1], centroid(f.geometry)[0]) })).filter((x) => x.d < 6 && overlap(x.f.properties.name, r.name) > 0);
   return near.length ? pick(near.map((x) => x.f)) : null;
@@ -56,8 +60,8 @@ function liftCount(f) {
   const l = f.properties.statistics?.lifts;
   if (!l) return null;
   const types = l.byType || {};
-  // Surface lifts (magic carpets, ropes) aren't what resorts count as lifts.
-  return Object.entries(types).filter(([t]) => !/magic_carpet|rope_tow|platter|t-bar|j-bar|drag|mixed/i.test(t) || /t-bar|platter/i.test(t)).reduce((n, [, v]) => n + (v.count || 0), 0) || null;
+  // Magic carpets and rope tows aren't what resorts count as lifts.
+  return Object.entries(types).filter(([t]) => !/magic_carpet|rope_tow/i.test(t)).reduce((n, [, v]) => n + (v.count || 0), 0) || null;
 }
 
 // ---------- Wikipedia ----------
@@ -168,7 +172,7 @@ const within = (a, b, frac) => a != null && b != null && Math.abs(a - b) <= Math
       const t = await wpTitle(r, a);
       if (t) { const w = await wikitext(t); ib = infobox(w.text); if (ib) wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; }
     } catch (e) { console.error(`${r.id} wikipedia: ${e.message}`); }
-    await sleep(200);
+    await sleep(1000);
     const osm = a ? {
       runs: runCount(a) || null,
       byDifficulty: Object.fromEntries(Object.entries(a.properties.statistics?.runs?.byActivity?.downhill?.byDifficulty || {}).map(([k, v]) => [k, v.count || 0])),
