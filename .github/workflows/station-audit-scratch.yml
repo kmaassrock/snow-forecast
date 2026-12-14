@@ -18,8 +18,9 @@ jobs:
           mkdir -p data && git show origin/claude/resort-reports:scripts/reports.cjs > scratch/reports-test.cjs
           sed -i "s|path.join(__dirname, '..', 'data', 'reports.json')|path.join(__dirname, 'reports-test.json')|" scratch/reports-test.cjs
           node scratch/reports-test.cjs
+          node scratch/vail-terms.cjs
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/reports-test.json
+          git add -f scratch/reports-test.json scratch/vail-terms.txt
           git commit -m "Scratch reports test" && git pull --rebase && git push
