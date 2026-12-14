@@ -1145,7 +1145,7 @@ async function renderAbout() {
     ${passes.length ? `<h3 class="sub-head">Passes</h3><p class="about-pass">${passBadges(r.id)} ${passes.length > 1 ? 'are' : 'is'} good here. Partner resorts can have blackout dates or day limits.</p>` : `<h3 class="sub-head">Passes</h3><p class="hint">Not on the Epic, Ikon or Indy pass.</p>`}
     <h3 class="sub-head">Getting there</h3><ul class="about-list">${where}</ul>
     <div class="road-links">${links}</div>
-    <p class="hint about-credit">Sources: ${a.wiki ? `the <a href="${escHtml(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia article</a> (CC BY-SA 4.0), ` : ''}OpenStreetMap contributors via OpenSkiMap (ODbL) and OurAirports. Airport distances are straight-line. Elevations and vertical from mapped lifts and runs, confirmed with Wikipedia where it has them.</p>`;
+    <p class="hint about-credit">Sources: ${a.wiki ? `the <a href="${escHtml(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia article</a> (CC BY-SA 4.0), ` : ''}OpenStreetMap contributors via OpenSkiMap (ODbL) and OurAirports. Airport distances are straight-line. Listed elevations are checked against the mapped lifts, and lift counts against OpenStreetMap; numbers the sources disagree on are left out.</p>`;
 }
 
 function renderGettingThere() {
