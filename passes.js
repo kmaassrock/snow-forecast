@@ -6,7 +6,10 @@ const PASSES = {
   epic: {
     name: 'Epic',
     resorts: ['vail', 'beaver-creek', 'breckenridge', 'keystone', 'crested-butte', 'telluride', 'park-city', 'heavenly', 'northstar', 'kirkwood',
-      'stevens-pass'],
+      'stevens-pass', 'whistler',
+      // Canada and the East, from epicpass.com's partner lineup (Dec 2026).
+      'nakiska', 'fernie', 'kicking-horse', 'kimberley', 'mont-sainte-anne', 'stoneham',
+      'stowe', 'okemo', 'mount-snow', 'attitash', 'wildcat', 'mount-sunapee', 'hunter-mountain'],
   },
   ikon: {
     name: 'Ikon',
@@ -15,17 +18,21 @@ const PASSES = {
       'alta', 'snowbird', 'brighton', 'solitude', 'deer-valley', 'snowbasin',
       'palisades-tahoe-olympic-valley', 'palisades-tahoe-alpine-meadows', 'mammoth-mountain', 'june-mountain', 'bear-mountain', 'snow-summit',
       // WA, OR, ID, MT, WY: from the 2026/27 lineups (onthesnow.com buyer's guides, Dec 2026).
-      'crystal-mountain', 'summit-at-snoqualmie', 'alpental', 'mt-bachelor', 'schweitzer', 'sun-valley', 'dollar-mountain', 'big-sky', 'jackson-hole',
+      'crystal-mountain', 'summit-at-snoqualmie', 'alpental', 'mt-bachelor', 'schweitzer', 'sun-valley', 'big-sky', 'jackson-hole',
+      'sierra-at-tahoe', 'snow-valley',
+      // Alaska, New Mexico, Canada and the East, from ikonpass.com (Dec 2026).
+      'alyeska', 'taos', 'revelstoke', 'red-mountain', 'cypress-mountain', 'panorama', 'sun-peaks', 'silverstar',
+      'sunshine-village', 'lake-louise', 'mt-norquay', 'le-massif', 'tremblant',
+      'killington', 'pico', 'stratton', 'sugarbush', 'sugarloaf', 'sunday-river', 'loon-mountain', 'snowshoe',
     ],
   },
   indy: {
     name: 'Indy',
-    resorts: ['powderhorn', 'sunlight', 'eagle-point', 'beaver-mountain', 'cherry-peak', 'nordic-valley', 'china-peak', 'mt-shasta',
+    resorts: ['powderhorn', 'eagle-point', 'beaver-mountain', 'cherry-peak', 'nordic-valley', 'china-peak', 'mt-shasta',
       // WA, OR, ID, MT, WY: 2026/27 lineup (the buyer's guide lists a sample, so a few may be missing).
-      '49-north', 'hurricane-ridge', 'loup-loup-ski-bowl', 'mission-ridge', 'bluewood', 'white-pass', 'hoodoo', 'mt-hood-meadows',
-      'brundage-mountain', 'kelly-canyon', 'magic-mountain', 'pomerelle', 'silver-mountain', 'soldier-mountain', 'tamarack',
-      'blacktail-mountain', 'lost-trail', 'montana-snowbowl', 'red-lodge-mountain',
-      'antelope-butte', 'meadowlark', 'sleeping-giant', 'snow-king', 'white-pine'],
+      'mission-ridge', 'bluewood', 'white-pass', 'hoodoo', 'mt-hood-meadows',
+      'brundage-mountain', 'soldier-mountain', 'tamarack',
+      'blacktail-mountain', 'lost-trail', 'montana-snowbowl', 'red-lodge-mountain', 'snow-king'],
   },
 };
 

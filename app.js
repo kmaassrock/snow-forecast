@@ -927,8 +927,8 @@ async function loadAvalanche() {
       if (near && near[1] < 0.3 ** 2) zone = near[0];
     }
     if (!zone) {
-      el.innerHTML = r.state === 'BC'
-        ? '<p class="hint">Avalanche Canada covers Whistler: <a href="https://avalanche.ca/map" target="_blank" rel="noopener">avalanche.ca</a>.</p>'
+      el.innerHTML = r.state === 'BC' || r.state === 'AB'
+        ? `<p class="hint">Avalanche Canada covers ${escHtml(r.name)}: <a href="https://avalanche.ca/map" target="_blank" rel="noopener">avalanche.ca</a>.</p>`
         : '<p class="hint">No avalanche forecast zone found near this resort.</p>';
       return;
     }
@@ -1032,7 +1032,18 @@ const ROAD_SITES = {
   ID: [['Idaho 511', 'https://511.idaho.gov/']],
   MT: [['Montana 511', 'https://www.511mt.net/']],
   WY: [['WYDOT road conditions', 'https://map.wyoroad.info/']],
+  NV: [['NVroads (NDOT)', 'https://www.nvroads.com/']],
+  AZ: [['AZ511 (ADOT)', 'https://www.az511.gov/']],
+  NM: [['NMRoads (NMDOT)', 'https://nmroads.com/']],
+  AK: [['Alaska 511', 'https://511.alaska.gov/']],
   BC: [['DriveBC', 'https://www.drivebc.ca/']],
+  AB: [['511 Alberta', 'https://511.alberta.ca/']],
+  QC: [['Québec 511', 'https://www.quebec511.info/en/']],
+  VT: [['New England 511', 'https://newengland511.org/']],
+  NH: [['New England 511', 'https://newengland511.org/']],
+  ME: [['New England 511', 'https://newengland511.org/']],
+  NY: [['511NY', 'https://511ny.org/']],
+  WV: [['WV511', 'https://wv511.org/']],
 };
 // Canyon roads with their own status page (closures for avalanche control, traction rules).
 const COTTONWOODS = ['alta', 'snowbird', 'brighton', 'solitude'];
@@ -1178,19 +1189,21 @@ function nthWeekday(y, m, wd, n) {
 }
 
 // Holiday period a date falls in, from the calendar alone. Long weekends are packed
-// every day; holiday weeks are busy on weekdays. Whistler follows BC holidays (no US
-// Thanksgiving or MLK; BC Family Day falls on Presidents' Day, the 3rd Monday of Feb).
+// every day; holiday weeks are busy on weekdays. Canadian mountains skip US Thanksgiving
+// and MLK; BC and Alberta Family Day falls on Presidents' Day, the 3rd Monday of Feb.
+const CANADA = ['BC', 'AB', 'QC'];
 function holidayOf(date, resortId) {
   const [y, mo, dd] = date.split('-').map(Number);
   const m = mo - 1;
-  const bc = resortId === 'whistler';
+  const prov = RESORTS.find((r) => r.id === resortId)?.state;
+  const bc = CANADA.includes(prov);
   const inWeekend = (mondayDay) => dd >= mondayDay - 2 && dd <= mondayDay; // Sat–Mon
   // Thanksgiving Thu–Sun can run into December (Thanksgiving on Nov 28).
   const sinceThu = (Date.UTC(y, m, dd) - Date.UTC(y, 10, nthWeekday(y, 10, 4, 4))) / 86400000;
   if (!bc && sinceThu >= 0 && sinceThu <= 3) return { name: 'Thanksgiving weekend', long: true };
   if ((m === 11 && dd >= 20) || (m === 0 && dd <= 3)) return { name: 'Christmas holidays', long: false };
   if (!bc && m === 0 && inWeekend(nthWeekday(y, 0, 1, 3))) return { name: 'MLK weekend', long: true };
-  if (m === 1 && inWeekend(nthWeekday(y, 1, 1, 3))) return { name: bc ? 'Family Day weekend' : "Presidents' Day weekend", long: true };
+  if (prov !== 'QC' && m === 1 && inWeekend(nthWeekday(y, 1, 1, 3))) return { name: bc ? 'Family Day weekend' : "Presidents' Day weekend", long: true };
   if (m === 2 && dd >= 8 && dd <= 28) return { name: 'spring break', long: false };
   return null;
 }
@@ -2367,6 +2380,7 @@ function stormWinHTML() {
     `<button data-win="${k}" class="${state.mapWin === k ? 'on' : ''}" aria-pressed="${state.mapWin === k}">${w.label}</button>`).join('')}</div>`;
 }
 
+const EAST = ['QC', 'VT', 'NH', 'ME', 'NY', 'WV'];
 let snowMap = null, snowLayer = null, snowRenderer = null, snowRows = [], stormLabels = [];
 
 async function renderSnowMap(rows) {
@@ -2383,7 +2397,12 @@ async function renderSnowMap(rows) {
   snowLayer = L.layerGroup().addTo(snowMap);
   // Canvas draws 100+ dots quickly; tolerance widens each dot's tap target past its edge.
   snowRenderer = L.canvas({ tolerance: 8 });
-  const pts = rows.map(({ r }) => [r.lat, r.lon]);
+  // The West, the East and Alaska are far apart, so with mountains in more than one the map
+  // opens on the part with the chosen mountain; zoom out for the rest.
+  const area = (st) => (st === 'AK' ? 'ak' : EAST.includes(st) ? 'east' : 'west');
+  const home = area(resort()?.state);
+  const near = rows.filter(({ r }) => area(r.state) === home);
+  const pts = (near.length ? near : rows).map(({ r }) => [r.lat, r.lon]);
   const focus = RESORTS.find((r) => r.id === state.mapFocus); // set by a Summary card's "Radar →"
   if (focus) snowMap.setView([focus.lat, focus.lon], 8);
   else if (pts.length) snowMap.fitBounds(pts, { padding: [24, 24], maxZoom: 9 });

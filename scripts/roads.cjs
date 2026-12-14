@@ -36,15 +36,11 @@ const KEEP_MS = 12 * 3600e3;
 const SEA_TO_SKY = [-123.32, 49.33, -122.85, 50.2]; // Horseshoe Bay to Whistler
 const ROADS = {
   // California
-  'badger-pass': [{ src: 'caltrans', route: 'SR-41', km: 25, name: 'SR-41 to Yosemite' }],
   'bear-mountain': [{ src: 'caltrans', route: 'SR-18', km: 10, name: 'SR-18 Big Bear' }, { src: 'caltrans', route: 'SR-330', km: 30, name: 'SR-330 Running Springs' }],
   'snow-summit': [{ src: 'caltrans', route: 'SR-18', km: 10, name: 'SR-18 Big Bear' }, { src: 'caltrans', route: 'SR-330', km: 30, name: 'SR-330 Running Springs' }],
   'snow-valley': [{ src: 'caltrans', route: 'SR-18', km: 10, name: 'SR-18 Rim of the World' }, { src: 'caltrans', route: 'SR-330', km: 15, name: 'SR-330 Running Springs' }],
   'bear-valley': [{ src: 'caltrans', route: 'SR-4', km: 25, name: 'SR-4 to Bear Valley' }],
-  'boreal': [{ src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
-  'soda-springs': [{ src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
   'sugar-bowl': [{ src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
-  'donner-ski-ranch': [{ src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
   'northstar': [{ src: 'caltrans', route: 'SR-267', km: 10, name: 'SR-267 Truckee–Northstar' }, { src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
   'palisades-tahoe-olympic-valley': [{ src: 'caltrans', route: 'SR-89', km: 10, name: 'SR-89 Truckee–Tahoe City' }, { src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
   'palisades-tahoe-alpine-meadows': [{ src: 'caltrans', route: 'SR-89', km: 10, name: 'SR-89 Truckee–Tahoe City' }, { src: 'caltrans', route: 'I-80', km: 25, name: 'I-80 Donner Summit' }],
@@ -56,8 +52,6 @@ const ROADS = {
   'china-peak': [{ src: 'caltrans', route: 'SR-168', km: 30, name: 'SR-168 to Huntington Lake' }],
   'mammoth-mountain': [{ src: 'caltrans', route: 'SR-203', km: 10, name: 'SR-203 Mammoth Lakes' }, { src: 'caltrans', route: 'US-395', km: 25, name: 'US-395 near Mammoth' }],
   'june-mountain': [{ src: 'caltrans', route: 'SR-158', km: 5, name: 'SR-158 June Lake' }, { src: 'caltrans', route: 'US-395', km: 25, name: 'US-395 near June Lake' }],
-  'mount-waterman': [{ src: 'caltrans', route: 'SR-2', km: 15, name: 'SR-2 Angeles Crest' }],
-  'mountain-high': [{ src: 'caltrans', route: 'SR-2', km: 15, name: 'SR-2 to Wrightwood' }, { src: 'caltrans', route: 'SR-138', km: 15, name: 'SR-138 Cajon' }],
   'mt-shasta': [{ src: 'caltrans', route: 'SR-89', km: 10, name: 'SR-89 McCloud' }, { src: 'caltrans', route: 'I-5', km: 20, name: 'I-5 Mt. Shasta' }],
   // Washington
   'summit-at-snoqualmie': [{ src: 'wsdot', pass: 'Snoqualmie Pass', name: 'I-90 Snoqualmie Pass' }],
@@ -67,7 +61,6 @@ const ROADS = {
   'crystal-mountain': [{ src: 'wsdot', pass: 'Crystal to Greenwater', name: 'SR-410 Greenwater–Crystal' }],
   'mt-baker': [{ src: 'wsdot', pass: 'Mt. Baker Hwy', name: 'SR-542 Mt. Baker Hwy' }],
   'mission-ridge': [{ src: 'wsdot', pass: 'Blewett Pass', name: 'US-97 Blewett Pass' }],
-  'loup-loup-ski-bowl': [{ src: 'wsdot', pass: 'Loup Loup Pass', name: 'SR-20 Loup Loup Pass' }],
   // Montana (and the Idaho mountains on the Montana line, whose roads MDT reports)
   'big-sky': [{ src: 'mdt', route: 'US-191', km: 45, name: 'US-191 Gallatin Canyon' }],
   'bridger-bowl': [{ src: 'mdt', route: 'MT-86', km: 25, name: 'MT-86 Bridger Canyon' }],

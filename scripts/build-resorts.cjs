@@ -34,7 +34,21 @@ const EXCLUDE = [
   'Green Mountain', 'Bear Canyon', 'Beartooth Basin Summer Ski Area', 'Summit West',
 ];
 // Real public resorts whose mapped runs fall under the size filter (mostly ungroomed terrain).
-const INCLUDE = ['Silverton Mountain', 'Echo Mountain'];
+const INCLUDE = ['Silverton Mountain'];
+// Taken off the site in Dec 2026 to keep the list to mountains with good data: small hills
+// (under about 1,000 ft of vertical) and mountains with no snow station near enough to check
+// the forecast against. Ids, as this script makes them.
+const REMOVED = [
+  'sitzmark-ski-hill', 'boreal', 'soda-springs', 'badger-pass', 'hurricane-ridge', 'hogadon-basin', 'echo-mountain', 'magic-mountain',
+  'hesperus', 'ferguson-ridge', 'bald-mountain', 'donner-ski-ranch', 'warner-canyon', 'blizzard-mountain', 'sleeping-giant', 'meadowlark',
+  'anthony-lakes', 'granby-ranch', 'bear-paw-ski-bowl', 'snowy-range', 'kelly-canyon', 'white-pine', 'teton-pass', 'pomerelle',
+  'antelope-butte', 'dollar-mountain', 'mount-waterman', 'mountain-high', 'mt-baldy', 'loup-loup-ski-bowl', '49-north', 'sunlight',
+  'silver-mountain',
+];
+// Mountains outside the eight states above (Nevada, Arizona, New Mexico, Alaska, Canada and the
+// East: the Ikon and Epic resorts plus big ones with a snow station on the mountain) were added
+// by hand in Dec 2026 with these same rules. Like the hand-checked stations and alternates added
+// since, they live only in resorts.js, so edit that file rather than re-running this script.
 
 // Hand-checked details that OpenSkiMap lacks or that older links depend on (ids).
 const OVERRIDES = {
@@ -149,6 +163,7 @@ function bestStation(r, stations) {
     const st = place.iso3166_2.slice(3);
     const o = OVERRIDES[p.name] || {};
     const name = o.name || cleanName(p.name);
+    if (REMOVED.includes(slug(name))) continue;
     const [lon, lat] = centroid(f.geometry);
     const locality = place.localized?.en?.locality;
     const r = {

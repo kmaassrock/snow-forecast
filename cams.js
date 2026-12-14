@@ -79,9 +79,6 @@ const CAMS = {
     hdPoster('cam_eldora___snow_stake_1792456287972', 'Snow stake'),
     hdPoster('cam_eldora___alpenglow_1792456287847', 'Alpenglow'),
   ],
-  'granby-ranch': [
-    brownRice('granby2', 'Granby Ranch'),
-  ],
   'vail': [
     brownRice('vailsnowsummit', 'Snow stake'),
     brownRice('vaileaglesnest', 'Eagle\'s Nest'),
@@ -112,11 +109,6 @@ const CAMS = {
   ],
   'powderhorn': [
     still('https://b16.hdrelay.com/camera/6376ac116db11e6bbdca2564/snapshot', 'Powderhorn'),
-  ],
-  'sunlight': [
-    ipcam('sunlightsnowstake', 'Snow stake'),
-    ipcam('compasspeak', 'Compass Peak', 'g0'),
-    ipcam('sopris', 'Mt. Sopris', 'g0'),
   ],
   'alta': [
     still('https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Collins_Snow_Stake.jpg', 'Snow stake'),
@@ -209,9 +201,6 @@ const CAMS = {
   'sierra-at-tahoe': [
     still('https://img.hdrelay.com/frames/f5145304-44dc-475f-a654-8a7bacee1e81/sugar/last.jpg', 'Sierra-at-Tahoe'),
   ],
-  'donner-ski-ranch': [
-    youTube('ArDIIhAHwWE', 'Deck'),
-  ],
   'mammoth-mountain': [
     youTube('m4u2kGpkYD4', 'Main Lodge'),
   ],
@@ -253,15 +242,6 @@ const CAMS = {
     youTube('qPqufIWZAd4', 'Slide Peak'),
     youTube('RBYyWnu8nhM', 'Base'),
   ],
-  'mountain-high': [
-    youTube('Ff7bdARKbp8', 'East summit'),
-    youTube('HrcwV3xu_MQ', 'Upper Chisholm'),
-    youTube('v3xNz0aKNSA', 'West base'),
-    youTube('u-_G1XChHrU', 'North lodge'),
-  ],
-  'mt-baldy': [
-    youTube('2PM5YvPygiQ', 'Top of Chair 1'),
-  ],
   'whistler': [
     brownRice('whistlerpeak', 'Whistler Peak'),
     brownRice('whistlerroundhouse', 'Roundhouse'),
@@ -285,8 +265,6 @@ const CAM_PAGES = {
   'loveland-basin': 'https://skiloveland.com/webcams/',
   'winter-park': 'https://www.winterparkresort.com/the-mountain/mountain-cams',
   'eldora': 'https://www.eldora.com/the-mountain/current-conditions/webcams/',
-  'echo-mountain': 'https://echomtn.com/mountain-conditions',
-  'granby-ranch': 'https://granbyranch.com/granby-ranch-webcam/',
   'vail': 'https://www.vail.com/the-mountain/mountain-conditions/mountain-cams.aspx',
   'beaver-creek': 'https://www.beavercreek.com/the-mountain/mountain-conditions/mountain-cams.aspx',
   'aspen-mountain': 'https://www.aspensnowmass.com/our-mountains/aspen-mountain/mountain-cams',
@@ -297,8 +275,6 @@ const CAM_PAGES = {
   'monarch-mountain': 'https://skimonarch.com/conditions/cams/',
   'powderhorn': 'https://www.powderhorn.com/explore/conditions/webcams.html',
   'ski-cooper': 'https://skicooper.com/weather-webcams',
-  'sunlight': 'https://sunlightmtn.com/explore/mountain-status/',
-  'hesperus': 'https://www.ski-hesperus.com/mountain-cam/',
   'alta': 'https://www.alta.com/weather#mountain-cams',
   'snowbird': 'https://www.snowbird.com/the-mountain/webcams/view-all-webcams/',
   'brighton': 'https://www.brightonresort.com/conditions',
@@ -318,22 +294,17 @@ const CAM_PAGES = {
   'northstar': 'https://www.northstarcalifornia.com/the-mountain/mountain-conditions/mountain-cams.aspx',
   'kirkwood': 'https://www.kirkwood.com/the-mountain/mountain-conditions/mountain-cams.aspx',
   'sugar-bowl': 'https://www.sugarbowl.com/webcams',
-  'boreal': 'https://www.rideboreal.com/explore/webcams/',
   'sierra-at-tahoe': 'https://sierraattahoe.com/live-cams/',
   'homewood': 'https://skihomewood.com/webcams',
-  'donner-ski-ranch': 'https://www.donnerskiranch.com/webcams',
   'mammoth-mountain': 'https://www.mammothmountain.com/on-the-mountain/mammoth-webcam',
   'june-mountain': 'https://www.junemountain.com/mountain-information/live-cams',
   'bear-valley': 'https://www.bearvalley.com/webcam',
   'dodge-ridge': 'https://dodgeridge.com/webcams',
   'china-peak': 'https://www.skichinapeak.com/webcam/',
-  'badger-pass': 'https://www.yosemite.com/yosemite-webcams/badger-pass-ski-area-webcam/',
   'mt-shasta': 'https://www.skipark.com/winter/mountain-cams',
   'bear-mountain': 'https://bigbearmountainresort.com/webcams/bear-mountain',
   'snow-summit': 'https://www.bigbearmountainresort.com/cams/summit-base',
   'snow-valley': 'https://www.bigbearmountainresort.com/webcams/snow-valley',
-  'mountain-high': 'https://www.mthigh.com/site/cams',
-  'mt-baldy': 'https://mtbaldyresort.com/web-cam',
   'whistler': 'https://www.whistler.com/webcam',
 };
 
