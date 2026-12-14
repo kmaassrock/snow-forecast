@@ -328,12 +328,13 @@ function writeScoreboard({ logs, obs, factors }, snow, today) {
   };
   const record = { updated: today, seasonStart, stations: {} };
   for (const id of new Set([...Object.keys(keepPrev), ...Object.keys(obs)])) {
-    // A station SNOTEL skipped this run keeps all its earlier days.
-    const fresh = Object.keys(obs[id] || {}).length > 0;
+    // Earlier days are kept unless this run has a new reading for that date, so a station
+    // SNOTEL skipped, or a single missing reading, never drops a day that was already scored.
+    const now = obs[id] || {};
     const old = keepPrev[id] || {};
     const days = {};
-    for (const [d, rec] of Object.entries(old)) if (d >= seasonStart && (d < rescored || !fresh)) days[d] = rec;
-    for (const [d, mm] of Object.entries(obs[id] || {})) {
+    for (const [d, rec] of Object.entries(old)) if (d >= seasonStart && (d < rescored || !(d in now))) days[d] = rec;
+    for (const [d, mm] of Object.entries(now)) {
       if (d < rescored || d < seasonStart) continue;
       // The first days of the window have lost their older logs: keep what was scored then.
       const was = old[d] || [];
