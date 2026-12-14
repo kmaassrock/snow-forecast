@@ -1,0 +1,57 @@
+badger-pass                    SR-41 to Yosemite: No chain controls [0] Caltrans
+bear-mountain                  SR-18 Big Bear: No chain controls [0] Caltrans
+bear-mountain                  SR-330 Running Springs: No chain controls [0] Caltrans
+snow-summit                    SR-18 Big Bear: No chain controls [0] Caltrans
+snow-summit                    SR-330 Running Springs: No chain controls [0] Caltrans
+snow-valley                    SR-18 Rim of the World: No chain controls [0] Caltrans
+snow-valley                    SR-330 Running Springs: No chain controls [0] Caltrans
+bear-valley                    SR-4 to Bear Valley: No chain controls [0] Caltrans
+boreal                         I-80 Donner Summit: No chain controls [0] Caltrans
+soda-springs                   I-80 Donner Summit: No chain controls [0] Caltrans
+sugar-bowl                     I-80 Donner Summit: No chain controls [0] Caltrans
+donner-ski-ranch               I-80 Donner Summit: No chain controls [0] Caltrans
+northstar                      SR-267 Truckee–Northstar: No chain controls [0] Caltrans
+northstar                      I-80 Donner Summit: No chain controls [0] Caltrans
+palisades-tahoe-olympic-valley SR-89 Truckee–Tahoe City: No chain controls [0] Caltrans
+palisades-tahoe-olympic-valley I-80 Donner Summit: No chain controls [0] Caltrans
+palisades-tahoe-alpine-meadows SR-89 Truckee–Tahoe City: No chain controls [0] Caltrans
+palisades-tahoe-alpine-meadows I-80 Donner Summit: No chain controls [0] Caltrans
+homewood                       SR-89 West Shore: No chain controls [0] Caltrans
+heavenly                       US-50 Echo Summit: No chain controls [0] Caltrans
+sierra-at-tahoe                US-50 Echo Summit: No chain controls [0] Caltrans
+kirkwood                       SR-88 Carson Pass: No chain controls [0] Caltrans
+dodge-ridge                    SR-108 to Pinecrest: No chain controls [0] Caltrans
+china-peak                     SR-168 to Huntington Lake: No chain controls [0] Caltrans
+mammoth-mountain               SR-203 Mammoth Lakes: No chain controls [0] Caltrans
+mammoth-mountain               US-395 near Mammoth: No chain controls [0] Caltrans
+june-mountain                  SR-158 June Lake: No chain controls [0] Caltrans
+june-mountain                  US-395 near June Lake: No chain controls [0] Caltrans
+mount-waterman                 SR-2 Angeles Crest: No chain controls [0] Caltrans
+mountain-high                  SR-2 to Wrightwood: No chain controls [0] Caltrans
+mountain-high                  SR-138 Cajon: No chain controls [0] Caltrans
+mt-shasta                      SR-89 McCloud: No chain controls [0] Caltrans
+mt-shasta                      I-5 Mt. Shasta: No chain controls [0] Caltrans
+summit-at-snoqualmie           I-90 Snoqualmie Pass: No restrictions [0] WSDOT
+alpental                       I-90 Snoqualmie Pass: No restrictions [0] WSDOT
+stevens-pass                   US-2 Stevens Pass: Traction Tires Advised, Oversize Vehicles Prohibited [1] WSDOT
+white-pass                     US-12 White Pass: No restrictions [0] WSDOT
+crystal-mountain               SR-410 Greenwater–Crystal: No restrictions [0] WSDOT
+mt-baker                       SR-542 Mt. Baker Hwy: Traction Tires Required, Chains required on Vehicles over 10,000 gross vehicle weight. Oversize Vehicles Prohibited [2] WSDOT
+mission-ridge                  US-97 Blewett Pass: No restrictions [0] WSDOT
+loup-loup-ski-bowl             SR-20 Loup Loup Pass: No restrictions reported [0] WSDOT
+big-sky                        US-191 Gallatin Canyon: No closures or warnings reported [0] MDT
+bridger-bowl                   MT-86 Bridger Canyon: No closures or warnings reported [0] MDT
+red-lodge-mountain             US-212 Red Lodge: No closures or warnings reported [0] MDT
+showdown                       US-89 Kings Hill: No closures or warnings reported [0] MDT
+discovery                      MT-1 Anaconda–Philipsburg: MT-1 at MP 30.0: Rock Fall Warning. Rocks on Roadway. Proceed with caution. [1] MDT
+whitefish                      US-93 Whitefish: No closures or warnings reported [0] MDT
+great-divide                   MT-279 Helena: No closures or warnings reported [0] MDT
+maverick-mountain              MT-278 Dillon: No closures or warnings reported [0] MDT
+lost-trail                     US-93 Lost Trail Pass: No closures or warnings reported [0] MDT
+lookout-pass                   I-90 Lookout Pass (MT side): Icy patches [1] MDT
+whistler                       Hwy 99 Sea-to-Sky: No closures or road-condition reports [0] DriveBC
+alta                           SR-210 Little Cottonwood: SR-190 & SR-210: Be prepared for ALL road conditions, traction restrictions can go into effect at any time. ➡ Reduce your speeds & don’t drive distracted ➡ Carpool, wait for the bus/shuttle or delay… [null] UDOT
+snowbird                       SR-210 Little Cottonwood: SR-190 & SR-210: Be prepared for ALL road conditions, traction restrictions can go into effect at any time. ➡ Reduce your speeds & don’t drive distracted ➡ Carpool, wait for the bus/shuttle or delay… [null] UDOT
+brighton                       SR-190 Big Cottonwood: SR-190 & SR-210: Be prepared for ALL road conditions, traction restrictions can go into effect at any time. ➡ Reduce your speeds & don’t drive distracted ➡ Carpool, wait for the bus/shuttle or delay… [null] UDOT
+solitude                       SR-190 Big Cottonwood: SR-190 & SR-210: Be prepared for ALL road conditions, traction restrictions can go into effect at any time. ➡ Reduce your speeds & don’t drive distracted ➡ Carpool, wait for the bus/shuttle or delay… [null] UDOT
+Wrote /home/runner/work/snow-forecast/snow-forecast/rs/data/roads.json: 46 mountains; sources {"caltrans":"ok","wsdot":"ok","mdt":"ok","drivebc":"ok","udot":"ok"}
