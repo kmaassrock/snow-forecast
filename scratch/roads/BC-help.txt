@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<!-- saved from url=(0029)http://open511.org/event.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Events</title>
+
+    <meta name="author" content="Open North">
+
+    <!-- Styles -->
+    <link href="styles/bootstrap.min.css" rel="stylesheet">
+    <link href="styles/style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="styles/jquery-ui.css" rel="stylesheet">
+    <link href="styles/syntax-github.css" rel="stylesheet" type="text/css">
+
+    <!-- JS files -->
+    <script src="scripts/jquery-1.8.3.js"></script>
+    <script src="scripts/jquery-ui.js"></script>
+
+    <link rel="shortcut icon" href="favicon.ico">
+
+  </head>
+
+  <body>
+
+    <div class="navbar">
+      <div class="navbar-inner">
+        <div class="container">
+          <a class="brand" href="https://api.open511.gov.bc.ca/help">DriveBC Open511 API</a>
+          <ul class="nav">
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <div class="content">
+
+    <script>
+    $(function() {
+        $( "#maintabs" ).tabs();
+    });
+    </script>
+
+<div class="row">
+<div class="page-header" style="margin-left:0px">
+  <h1>DriveBC Open511 API Guidelines</h1>
+</div>
+<div style="margin-left:30px">
+<h3>Purpose</h3>
+
+	<p>
+	This document outlines the resource types, filters and fields supported by DriveBC's Open511 API. Use the tabs below to access information on what the
+	API does, how to use it and the message formats you can expect in response to your queries. For further information please refer to our <a href="https://www2.gov.bc.ca/gov/content?id=D1EE0A405E584363B205CD4353E02C88" target="_blank">API Terms of Use</a>.
+	</p>
+</div>
+<div id="maintabs" style="width:900px;margin-left:30px">
+    <ul>
+        <li><a href="#tabs-0">Overview</a></li>
+        <li><a href="#tabs-1">Discovery</a></li>
+        <li><a href="#tabs-2">Events</a></li>
+        <li><a href="#tabs-3">Jurisdiction</a></li>
+        <li><a href="#tabs-4">Jurisdiction Geography</a></li>
+        <li><a href="#tabs-5">Areas</a></li>
+    </ul>
+  <div id="tabs-0">
+
+  <div class="span12" style="float:none">
+  <h2>Overview</h2>
+
+  <p style="width:800px">
+    This API serves DriveBC's implementation of the Open511 Specification. 
+  </p>
+
+  <p style="width:800px">The tabs above give you access to documentation on five separate Open511 resources. Of these, only the 'Events' resource is truly dynamic, allowing you to select the subset of active events that should be returned.
+  The other four resources return static content, the only exception being the dynamic inclusion of the DEU emergency message in the Jurisdiction resource output. All documents can be requested in XML or JSON format. The Open511 standard supports the provision of multiple languages, but the resources presented in this initial implementation
+are English only. Use of the Information provided by this API is governed by the <strong><a href="https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61" target="_blank" style="color: #0088cc;">Open Government Licence – British Columbia (“OGL-BC”)</a></strong>. </p>
+
+<h3>Resource Descriptions</h3>
+
+  <table class="resource_pres" style="font-size:13px">
+  <tbody>
+  <tr>
+      <td class="vertical_header">Discovery</td><td><p>The root (or discovery) resource is the single entry point of an open511 endpoint. By following links from the discovery resource, clients can find and gain access to all resources within an Open511 implementation. Access this resource at <code><a href="https://api.open511.gov.bc.ca/" class="api-link" target="_blank">https://api.open511.gov.bc.ca/</a></code></p></td>
+  </tr>
+  <tr>
+		<td class="vertical_header">Events</td>
+		<td>
+			<p>
+				The event resource provides information about road events (accidents, construction, special events). 
+				The events resource is a list of event elements matching the filtering parameters if any are provided. 
+				See below for event filter usage cases <a href="https://api.open511.gov.bc.ca/events" class="api-link" target="_blank"><code>https://api.open511.gov.bc.ca/events</code></a>. 
+				By default 50 events are displayed.  To display additional events (e.g., 100) use the following parameter - <a href="https://api.open511.gov.bc.ca/events?limit=100" class="api-link" target="_blank"><code>https://api.open511.gov.bc.ca/events?limit=100</code></a>.
+			</p>
+			<br>
+			<p>			
+				This API has a maximum request limit of 500.  If more than 500 events are required, pagination is supported via the <code>limit</code> and <code>offset</code> parameters.  
+				Pagination can also be used with smaller limits to improve the API's performance.  The following are pagination examples:<br><br>
+				Get 300 records in 3 calls:
+				<ul>
+					<li><a href="https://api.open511.gov.bc.ca/events?limit=100&offset=0" class="api-link" target="_blank"><code>https://api.open511.gov.bc.ca/events?limit=100&offset=0</code></a></li>
+					<li><a href="https://api.open511.gov.bc.ca/events?limit=100&offset=100" class="api-link" target="_blank"><code>https://api.open511.gov.bc.ca/events?limit=100&offset=100</code></a></li>
+					<li><a href="https://api.open511.gov.bc.ca/events?limit=100&offset=200" class="api-link" target="_blank"><code>https://api.open511.gov.bc.ca/events?limit=100&offset=200</code></a></li>
+				</ul>
+			</p>
+		</td>
+  </tr>
+  <tr>
+      <td class="vertical_header">Jurisdiction</td><td><p>The jurisdiction represents a government entity (city, state/province department of transportation, agency, etc.) publishing Open511 data. Access this resource at <code><a href="https://api.open511.gov.bc.ca/jurisdiction" class="api-link" target="_blank">https://api.open511.gov.bc.ca/jurisdiction</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">Jurisdiction Geography</td><td><p>The jurisdiction geography contains the boundaries of the jurisdiction. Access this resource at <code><a href="https://api.open511.gov.bc.ca/jurisdictiongeography" class="api-link" target="_blank">https://api.open511.gov.bc.ca/jurisdictiongeography</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">Areas</td><td><p>A geographical area&colon; a city, district, neighbourhood, etc. These are represented by a jurisdiction id and an area number, e.g. drivebc.ca/3. In BC there are 11 areas. Access this resource at <code><a href="https://api.open511.gov.bc.ca/areas" class="api-link" target="_blank">https://api.open511.gov.bc.ca/areas</a></code></p></td>
+  </tr>
+
+  </tbody></table>
+
+  <h3>Usage cases for the Events resource</h3>
+  <p style="width:800px">The table below presents example urls for each of the supported event filters. Browsing the results of these queries will help newcomers understand how the API operates.
+  These filters can be combined in the query string of a single GET request to further refine the search. For full documentation for the Events resource click on the 'Events' tab above.
+
+  <table class="resource_pres" style="font-size:13px">
+  <tbody>
+  <tr><th style="height:24px">Filter</th><th>Usage Case</th></tr>
+  <tr>
+      <td class="vertical_header">status</td><td><p>Returns all events with a status of ACTIVE.<br/><code><a href="https://api.open511.gov.bc.ca/events?status=ACTIVE" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?status=ACTIVE</code>.</p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">severity</td><td><p>Returns all events with a severity of MAJOR.<br/><code><a href="https://api.open511.gov.bc.ca/events?severity=MAJOR" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?severity=MAJOR</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">jurisdiction</td><td><p>Returns all events with the jurisdiction 'drivebc.ca'. As this is the only jurisdiction currently supported, this query returns all active events.<br/><code><a href="https://api.open511.gov.bc.ca/events?jurisdiction=drivebc.ca" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?jurisdiction=drivebc.ca</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">event_type</td><td><p>Returns all events with the event_type 'WEATHER_CONDITION'.<br/><code><a href="https://api.open511.gov.bc.ca/events?event_type=WEATHER_CONDITION" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?event_type=WEATHER_CONDITION</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">event_subtype</td><td><p>Returns all events with the event_subtype 'ROAD_MAINTENANCE'.<br/><code><a href="https://api.open511.gov.bc.ca/events?event_subtype=ROAD_MAINTENANCE" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?event_subtype=ROAD_MAINTENANCE</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">created</td><td><p>Returns all events with a created date greater than the ISO 8601 date/time 2013-12-01T12:00:00Z.<br/><code><a href="https://api.open511.gov.bc.ca/events?created=>2013-12-01T12:00:00Z" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?created=>2013-12-01T12:00:00Z</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">updated</td><td><p>Returns all events with an updated date less than the ISO 8601 date/time 2013-12-01T12:00:00Z<br/><code><a href="https://api.open511.gov.bc.ca/events?updated=<2013-12-01T12:00:00Z" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?updated=<2013-12-01T12:00:00Z</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">road_name</td><td><p>Returns all events that take place on Highway 1.<br/><code><a href="https://api.open511.gov.bc.ca/events?road_name=Highway 1" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?road_name=Highway 1</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">area_id</td><td><p>Returns all events that take place within the Rocky Mountain District.<br/><code><a href="https://api.open511.gov.bc.ca/events?area_id=drivebc.ca/3" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?area_id=drivebc.ca/3</a></code></p></td>
+  </tr>
+  <tr>
+      <td class="vertical_header">bbox</td><td><p>Returns all events that fall within the geographical bounding box for the Greater Vancouver Regional Area (defined by four comma separated coordinates: xmin, ymin, xmax, ymax).<br/><code><a href="https://api.open511.gov.bc.ca/events?bbox=-123.45,48.99,-122.45,49.49" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?bbox=-123.45,48.99,-122.45,49.49</a></code></p></td>
+  </tr>
+  <tr>
+	<td class="vertical_header">geography<br>&amp;<br>tolerance</td>
+	<td>
+		<p>
+			Returns all events that take place within 10km of the Lions Gate Bridge in Vancouver. (These two filters must be used together)<br/>
+			<code><a href="https://api.open511.gov.bc.ca/events?geography=POINT(49.315059 -123.138925)&tolerance=10000" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?geography=POINT(49.315059 -123.138925)&tolerance=10000</a></code>
+			<br><br>
+			Note: Requests exceeding a tolerance of 10,000 metres will be downgraded to 10,000 metres.
+		</p>
+	</td>
+  </tr>
+  <tr>
+      <td class="vertical_header">in_effect_on</td><td><p>Returns all events that take place between 2014-07-30 at Midnight and 2014-12-31 at 11:59pm.<br/><code><a href="https://api.open511.gov.bc.ca/events?in_effect_on=2014-07-30T00:00,2014-12-31T23:59" class="api-link" target="_blank">https://api.open511.gov.bc.ca/events?in_effect_on=2014-07-30T00:00,2014-12-31T23:59</a></code></p></td>
+  </tr>
+
+  </tbody></table>
+  </div>
+  </div>
+
+<div id="tabs-1">
+  <div class="span12" style="float:none">
+    <h2>Discovery</h2>
+
+	<h3>Example</h3>
+
+<p>Example of the XML and JSON representations of the discovery resource</p>
+
+<script>
+$(function() {
+    $( "#discoverytabs" ).tabs();
+});
+</script>
+
+<div id="discoverytabs" style="width:700px">
+    <ul>
+        <li><a href="#discoverytabs-1">XML</a></li>
+        <li><a href="#discoverytabs-2">JSON</a></li>
+    </ul>
+    <div id="discoverytabs-1">
+        <div class="highlight"><pre><code class="xml"><span class="lineno"> 1</span> <span class="nt">&lt;open511</span>
+<span class="lineno"> 2</span>     <span class="na">xml:lang=</span><span class="s">&quot;en&quot;</span>
+<span class="lineno"> 3</span>     <span class="na">xml:base=</span><span class="s">&quot;<span class="xmlbaseuri">https://api.open511.gov.bc.ca/</span>&quot;</span>
+<span class="lineno"> 4</span>     <span class="na">version=</span><span class="s">&quot;v1&quot;</span>
+<span class="lineno"> 5</span> <span class="nt">&gt;</span>
+<span class="lineno"> 6</span>   <span class="nt">&lt;jurisdictions&gt;</span>
+<span class="lineno"> 7</span>     <span class="nt">&lt;jurisdiction&gt;</span>
+<span class="lineno"> 8</span>       <span class="nt">&lt;id&gt;</span>drivebc.ca<span class="nt">&lt;/id&gt;</span>
+<span class="lineno"> 9</span>       <span class="nt">&lt;name&gt;</span>Government of British Columbia<span class="nt">&lt;/name&gt;</span>
+<span class="lineno">10</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdiction&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">11</span>     <span class="nt">&lt;/jurisdiction&gt;</span>
+<span class="lineno">12</span>   <span class="nt">&lt;/jurisdictions&gt;</span>
+<span class="lineno">13</span>   <span class="nt">&lt;services&gt;</span>
+<span class="lineno">14</span>     <span class="nt">&lt;service&gt;</span>
+<span class="lineno">15</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/events&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">16</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;service_type&quot;</span> <span class="na">href=</span><span class="s">&quot;http://open511.org/services/events&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">17</span>     <span class="nt">&lt;/service&gt;</span>
+<span class="lineno">18</span>     <span class="nt">&lt;service&gt;</span>
+<span class="lineno">19</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/areas&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">20</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;service_type&quot;</span> <span class="na">href=</span><span class="s">&quot;http://open511.org/services/areas&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">21</span>     <span class="nt">&lt;/service&gt;</span>
+<span class="lineno">22</span>   <span class="nt">&lt;/services&gt;</span>
+<span class="lineno">23</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">24</span> <span class="nt">&lt;/open511&gt;</span>
+</code></pre></div>
+    </div>
+    <div id="discoverytabs-2">
+        <div class="highlight"><pre><code class="json"><span class="lineno"> 1</span> <span class="p">{</span>
+<span class="lineno"> 2</span>   <span class="nt">&quot;jurisdictions&quot;</span> <span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 3</span>       <span class="p">{</span>
+<span class="lineno"> 4</span>           <span class="nt">&quot;id&quot;</span> <span class="p">:</span> <span class="s2">&quot;drivebc.ca&quot;</span><span class="p">,</span>
+<span class="lineno"> 5</span>           <span class="nt">&quot;name&quot;</span> <span class="p">:</span> <span class="s2">&quot;Government of British Columbia&quot;</span><span class="p">,</span>
+<span class="lineno"> 6</span>           <span class="nt">&quot;url&quot;</span> <span class="p">:</span> <span class="s2">&quot;/jurisdiction&quot;</span>
+<span class="lineno"> 7</span>       <span class="p">},</span>
+<span class="lineno"> 8</span>   <span class="p">],</span>
+<span class="lineno"> 9</span>   <span class="nt">&quot;services&quot;</span> <span class="p">:</span> <span class="p">[</span>
+<span class="lineno">10</span>       <span class="p">{</span>
+<span class="lineno">11</span>           <span class="nt">&quot;service_type_url&quot;</span> <span class="p">:</span> <span class="s2">&quot;http://open511.org/services/events&quot;</span><span class="p">,</span>
+<span class="lineno">12</span>           <span class="nt">&quot;url&quot;</span> <span class="p">:</span> <span class="s2">&quot;/events&quot;</span>
+<span class="lineno">13</span>       <span class="p">},</span>
+<span class="lineno">14</span>       <span class="p">{</span>
+<span class="lineno">15</span>           <span class="nt">&quot;service_type_url&quot;</span> <span class="p">:</span> <span class="s2">&quot;http://open511.org/services/events&quot;</span><span class="p">,</span>
+<span class="lineno">16</span>           <span class="nt">&quot;url&quot;</span> <span class="p">:</span> <span class="s2">&quot;/areas&quot;</span>
+<span class="lineno">17</span>       <span class="p">}</span>
+<span class="lineno">18</span>   <span class="p">],</span>
+<span class="lineno">19</span>   <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">20</span>       <span class="nt">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="lineno">21</span>       <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span>
+<span class="lineno">22</span>   <span class="p">}</span>
+<span class="lineno">23</span>
+<span class="lineno">24</span> <span class="p">}</span>
+</code></pre></div>
+  </div>
+</div>
+
+<h3>Data structure</h3><p>The following table provides the data structure for the root (discovery) resource.</p>
+
+<p style="width:800px">Note that the discovery resource follows the rules of an individual item in <a href="http://open511.org/guidelines.html#format">formatting guidelines</a> and <b>not</b> of a list since it contains different types of items. There is no <code>up</code> link since the discovery is the upper level.</p>
+
+  <table class="representation">
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+
+
+
+          <tr class="structure">
+
+
+
+          <td class="name">
+
+      <a id="representation-jurisdictions"></a>jurisdictions</td><!-- <td class="mandatory">Mandatory, at least one <code>jurisdiction</code> element is mandatory</td>--><td class="type">Collection of <code>jurisdiction</code></td>
+      <td><p>
+
+        <b><i>Mandatory, at least one <code>jurisdiction</code> element is mandatory</i></b>
+
+
+      </p><p>List all the jurisdictions that are supported by the endpoint. Most of the time there will be only one occurrence, except for multiple jurisdictions endpoints and aggregators.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+
+      <a id="representation-<p>&mdash; id</p>"></a><p>&mdash; id</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type">String</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+      </p><p>ID of the jurisdiction.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+
+      <a id="representation-<p>&mdash; name</p>"></a><p>&mdash; name</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Free text</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+      </p><p>Full text name of the jurisdiction.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+
+      <a id="representation-<p>&mdash;  self/url</p>"></a><p>&mdash;  self/url</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Link to the jurisdiction resource. In XML, the <code>rel</code> attribute needs the value <code>self</code>. An aggregator should always point to the original jurisdiction resource and not copy it locally.</p></td>
+  </tr>
+          <tr class="structure">
+          <td class="name">
+
+      <a id="representation-<p>services</p>"></a><p>services</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Collection of <code>service</code></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>List all the services supported by the endpoint.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+      <a id="representation-<p>&mdash; service_type</p>"></a><p>&mdash; service_type</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>A URL representing an Open511 service like Events or Areas. The URL follows the same logic as an XML namespace&colon; it's a unique identifier for the service type, though clients will never need to visit that URL. It's recommended that the URL point to human-readable documentation for the service.</p><p>All services that are part of this specification will have URLs starting with <code>http&colon;//open511.org/services/</code>. Other organizations may want to build services that are outside the current scope of this specification but otherwise fit in with the other Open511 services; such services will have URLs not on open511.org. Such services must follow the <a href="http://open511.org/guidelines.html">guidelines</a> of this specification.</p><p>Values for current Open511 services are&colon;</p><ul><li><code>http&colon;//open511.org/services/events/</code></li><li><code>http&colon;//open511.org/services/areas/</code></li><li><code>http&colon;//open511/services/cameras/</code></li></ul></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+      <a id="representation-<p>&mdash; self/url</p>"></a><p>&mdash; self/url</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Link pointing to the resource. In XML, the <code>rel</code> attribute needs the value <code>self</code>. Even if the current endpoint supports multiple jurisdictions or is an aggregator, there is only one service resource that aggregates the data for all the jurisdictions.</p></td>
+  </tr>
+          <tr class="structure">
+          <td class="name sub">
+      <a id="representation-<p>&mdash;supported_versions</p>"></a><p>&mdash;supported_versions</p></td><!-- <td class="mandatory">Optional</td>--><td class="type">Collection of <code>supported_version</code></td>
+      <td><p>
+        <i>Optional</i>
+      </p><p>List all the versions supported by the current server.</p></td>
+  </tr>
+          <tr>
+          <td class="name sub">
+      <a id="representation-<p>&mdash; &mdash; supported_version</p>"></a><p>&mdash; &mdash; supported_version</p></td><!-- <td class="mandatory">Optional</td>--><td class="type">Enum</td>
+      <td><p>
+        <i>Optional</i>
+      </p><p>Version identifier.</p></td>
+  </tr>
+  </table>
+  </div>
+</div>
+
+  <div id="tabs-2">
+
+  <div class="span12" style="float:none">
+  <h2>Events</h2>
+<h3>Example</h3>
+
+<p>Example of event representations (XML and JSON) as presented in a list of events</p>
+
+    <script>
+    $(function() {
+        $( "#eventtabs" ).tabs();
+    });
+    </script>
+
+<div id="eventtabs" style="width:780px">
+    <ul>
+        <li><a href="#eventtabs-1">XML</a></li>
+        <li><a href="#eventtabs-2">JSON</a></li>
+    </ul>
+    <div id="eventtabs-1">
+        <div class="highlight"><pre><code class="xml"><span class="lineno"> 1</span> <span class="nt">&lt;open511</span>
+<span class="lineno"> 2</span>     <span class="na">xmlns:gml=</span><span class="s">&quot;http://www.opengis.net/gml&quot;</span>
+<span class="lineno"> 3</span>     <span class="na">xml:lang=</span><span class="s">&quot;en&quot;</span>
+<span class="lineno"> 4</span>     <span class="na">xml:base=</span><span class="s">&quot;<span class="xmlbaseuri">https://api.open511.gov.bc.ca/</span>&quot;</span>
+<span class="lineno"> 5</span>     <span class="na">version=</span><span class="s">&quot;v1&quot;</span>
+<span class="lineno"> 6</span> <span class="nt">&gt;</span>
+<span class="lineno"> 7</span>   <span class="nt">&lt;events&gt;</span>
+<span class="lineno"> 8</span>     <span class="nt">&lt;event&gt;</span>
+<span class="lineno"> 9</span>       <span class="nt">&lt;status&gt;</span>ACTIVE<span class="nt">&lt;/status&gt;</span>
+<span class="lineno">10</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/events/drivebc.ca/153307&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">11</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;jurisdiction&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdiction&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">12</span>       <span class="nt">&lt;id&gt;</span>drivebc.ca/153307<span class="nt">&lt;/id&gt;</span>
+<span class="lineno">13</span>       <span class="nt">&lt;headline&gt;</span>Bridge Wash Out<span class="nt">&lt;/headline&gt;</span>
+<span class="lineno">14</span>       <span class="nt">&lt;description&gt;</span>Closed at Border of British Columbia and Yukon because of Bridge Wash Out. Updated on Fri Jan 3 at 9:34 am PST. (ID# 153307) (Data by www.DriveBC.ca).<span class="nt">&lt;/description&gt;</span>
+<span class="lineno">15</span>       <span class="nt">&lt;ivr_message&gt;</span>Atlin Highway, Southbound. at Border of British Columbia and Yukon. The road is closed, because of a bridge wash out. Last updated on Friday January 3 at 9:34 am.<span class="nt">&lt;/ivr_message&gt;</span>
+<span class="lineno">16</span>       <span class="nt">&lt;event_type&gt;</span>INCIDENT<span class="nt">&lt;/event_type&gt;</span>
+<span class="lineno">17</span>       <span class="nt">&lt;event_subtypes&gt;</span>
+<span class="lineno">18</span>         <span class="nt">&lt;event_subtype&gt;</span>HAZARD<span class="nt">&lt;/event_subtype&gt;</span>
+<span class="lineno">19</span>       <span class="nt">&lt;/event_subtypes&gt;</span>
+<span class="lineno">20</span>       <span class="nt">&lt;severity&gt;</span>MAJOR<span class="nt">&lt;/severity&gt;</span>
+<span class="lineno">21</span>       <span class="nt">&lt;created&gt;</span>2014-01-03T07:42:22-07:00<span class="nt">&lt;/created&gt;</span>
+<span class="lineno">22</span>       <span class="nt">&lt;updated&gt;</span>2014-01-03T07:54:35-07:00<span class="nt">&lt;/updated&gt;</span>
+<span class="lineno">23</span>       <span class="nt">&lt;areas&gt;</span>
+<span class="lineno">24</span>         <span class="nt">&lt;area&gt;</span>
+<span class="lineno">25</span>           <span class="nt">&lt;name&gt;</span>Bulkley Stikine District<span class="nt">&lt;/name&gt;</span>
+<span class="lineno">26</span>           <span class="nt">&lt;id&gt;</span>drivebc.ca/10<span class="nt">&lt;/id&gt;</span>
+<span class="lineno">27</span>           <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;http://www.geonames.org/8630133&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">28</span>         <span class="nt">&lt;/area&gt;</span>
+<span class="lineno">29</span>       <span class="nt">&lt;/areas&gt;</span>
+<span class="lineno">30</span>       <span class="nt">&lt;geography&gt;</span>
+<span class="lineno">31</span>         <span class="nt">&lt;gml:Point</span> <span class="na">srsName=</span><span class="s">&quot;EPSG:4326&quot;</span><span class="nt">&gt;</span>
+<span class="lineno">32</span>           <span class="nt">&lt;gml:coordinates&gt;</span>-133.794711,60.000275<span class="nt">&lt;/gml:coordinates&gt;</span>
+<span class="lineno">33</span>         <span class="nt">&lt;/gml:LineString&gt;</span>
+<span class="lineno">34</span>       <span class="nt">&lt;/geography&gt;</span>
+<span class="lineno">35</span>       <span class="nt">&lt;roads&gt;</span>
+<span class="lineno">36</span>         <span class="nt">&lt;road&gt;</span>
+<span class="lineno">37</span>           <span class="nt">&lt;name&gt;</span>Atlin Highway<span class="nt">&lt;/name&gt;</span>
+<span class="lineno">38</span>           <span class="nt">&lt;from&gt;</span>Border of British Columbia and Yukon<span class="nt">&lt;/from&gt;</span>
+<span class="lineno">39</span>           <span class="nt">&lt;to/&gt;</span>
+<span class="lineno">40</span>           <span class="nt">&lt;direction&gt;</span>BOTH<span class="nt">&lt;/direction&gt;</span>
+<span class="lineno">41</span>           <span class="nt">&lt;state&gt;</span>CLOSED<span class="nt">&lt;/state&gt;</span>
+<span class="lineno">42</span>           <span class="nt">&lt;delay</span> <span class="na">xmlns=</span><span class="s">&quot;https://www.drivebc.ca/api/open511-extensions&quot;</span> /&gt;
+<span class="lineno">43</span>         <span class="nt">&lt;/road&gt;</span>
+<span class="lineno">44</span>       <span class="nt">&lt;/roads&gt;</span>
+<span class="lineno">45</span>       <span class="nt">&lt;schedule&gt;</span>
+<span class="lineno">46</span>         <span class="nt">&lt;intervals&gt;</span>
+<span class="lineno">47</span>           <span class="nt">&lt;interval&gt;</span>2014-01-03T07:42/<span class="nt">&lt;/interval&gt;</span>
+<span class="lineno">48</span>         <span class="nt">&lt;/intervals&gt;</span>
+<span class="lineno">49</span>       <span class="nt">&lt;/schedule&gt;</span>
+<span class="lineno">50</span>     <span class="nt">&lt;/event&gt;</span>
+<span class="lineno">51</span>   <span class="nt">&lt;/events&gt;</span>
+<span class="lineno">52</span>   <span class="nt">&lt;pagination&gt;</span>
+<span class="lineno">53</span>     <span class="nt">&lt;offset&gt;</span>0<span class="nt">&lt;/offset&gt;</span>
+<span class="lineno">54</span>     <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;next&quot;</span> <span class="na">href=</span><span class="s">&quot;/events?offset=1&limit=1&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">55</span>   <span class="nt">&lt;/pagination&gt;</span>
+<span class="lineno">56</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/events&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">57</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;up&quot;</span> <span class="na">href=</span><span class="s">&quot;/&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">58</span> <span class="nt">&lt;/open511&gt;</span>
+</code></pre></div>
+    </div>
+    <div id="eventtabs-2">
+        <div class="highlight"><pre><code class="json"><span class="lineno"> 1</span> <span class="p">{</span>
+<span class="lineno"> 2</span>     <span class="nt">&quot;events&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 3</span>         <span class="p">{</span>
+<span class="lineno"> 4</span>             <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/events/drivebc.ca/153307&quot;</span><span class="p">,</span>
+<span class="lineno"> 5</span>             <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;drivebc.ca/153307&quot;</span><span class="p">,</span>
+<span class="lineno"> 6</span>             <span class="nt">&quot;jurisdiction_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/jurisdiction&quot;</span><span class="p">,</span>
+<span class="lineno"> 7</span>             <span class="nt">&quot;headline&quot;</span><span class="p">:</span> <span class="s2">&quot;Limited Visibility with Heavy Snowfall&quot;</span><span class="p">,</span>
+<span class="lineno"> 8</span>             <span class="nt">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ACTIVE&quot;</span><span class="p">,</span>
+<span class="lineno"> 9</span>             <span class="nt">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Closed at Border of British Columbia and Yukon because of Bridge Wash Out. Updated on Fri Jan 3 at 9:34 am PST. (ID# 153307) (Data by www.DriveBC.ca).&quot;</span><span class="p">,</span>
+<span class="lineno">10</span>             <span class="nt">&quot;+ivr_message&quot;</span><span class="p">:</span> <span class="s2">&quot;Atlin Highway, Southbound. at Border of British Columbia and Yukon. The road is closed, because of a bridge wash out. Last updated on Friday January 3 at 9:34 am.&quot;</span><span class="p">,</span>
+<span class="lineno">11</span>             <span class="nt">&quot;schedule&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">12</span>                 <span class="nt">&quot;intervals&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">13</span>                     <span class="s2">&quot;2014-01-03T07:42/&quot;</span><span class="p">,</span>
+<span class="lineno">14</span>                 <span class="p">]</span>
+<span class="lineno">15</span>             <span class="p">},</span>
+<span class="lineno">16</span>             <span class="nt">&quot;event_type&quot;</span><span class="p">:</span> <span class="s2">&quot;INCIDENT&quot;</span><span class="p">,</span>
+<span class="lineno">17</span>             <span class="nt">&quot;event_subtypes&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">18</span>                 <span class="s2">&quot;HAZARD&quot;</span>
+<span class="lineno">19</span>             <span class="p">],</span>
+<span class="lineno">20</span>             <span class="nt">&quot;updated&quot;</span><span class="p">:</span> <span class="s2">&quot;2014-01-03T07:54:35-07:00&quot;</span><span class="p">,</span>
+<span class="lineno">21</span>             <span class="nt">&quot;created&quot;</span><span class="p">:</span> <span class="s2">&quot;2014-01-03T07:42:22-07:00&quot;</span><span class="p">,</span>
+<span class="lineno">22</span>             <span class="nt">&quot;severity&quot;</span><span class="p">:</span> <span class="s2">&quot;MAJOR&quot;</span><span class="p">,</span>
+<span class="lineno">23</span>             <span class="nt">&quot;geography&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">24</span>                 <span class="nt">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Point&quot;</span><span class="p">,</span>
+<span class="lineno">25</span>                 <span class="nt">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">26</span>                     <span class="p">[</span>
+<span class="lineno">27</span>                         <span class="mf">-133.794711</span><span class="p">,</span>
+<span class="lineno">28</span>                         <span class="mf">60.000275</span>
+<span class="lineno">29</span>                     <span class="p">],</span>
+<span class="lineno">30</span>                 <span class="p">]</span>
+<span class="lineno">31</span>             <span class="p">},</span>
+<span class="lineno">32</span>             <span class="nt">&quot;roads&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">33</span>                 <span class="p">{</span>
+<span class="lineno">34</span>                     <span class="nt">&quot;direction&quot;</span><span class="p">:</span> <span class="s2">&quot;BOTH&quot;</span><span class="p">,</span>
+<span class="lineno">35</span>                     <span class="nt">&quot;from&quot;</span><span class="p">:</span> <span class="s2">&quot;Border of British Columbia and Yukon&quot;</span><span class="p">,</span>
+<span class="lineno">36</span>                     <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Atlin Highway&quot;</span><span class="p">,</span>
+<span class="lineno">37</span>                     <span class="nt">&quot;to&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="lineno">38</span>                     <span class="nt">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;CLOSED&quot;</span><span class="p">,</span>
+<span class="lineno">39</span>                     <span class="nt">&quot;+delay&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p"></span>
+<span class="lineno">40</span>                 <span class="p">},</span>
+<span class="lineno">41</span>             <span class="p">],</span>
+<span class="lineno">42</span>             <span class="nt">&quot;areas&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">43</span>                 <span class="p">{</span>
+<span class="lineno">44</span>                     <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://www.geonames.org/8630133&quot;</span><span class="p">,</span>
+<span class="lineno">45</span>                     <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Bulkley Stikine District&quot;</span><span class="p">,</span>
+<span class="lineno">46</span>                     <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;drivebc.ca/10&quot;</span>
+<span class="lineno">47</span>                 <span class="p">},</span>
+<span class="lineno">48</span>             <span class="p">]</span>
+<span class="lineno">49</span>         <span class="p">}</span>
+<span class="lineno">50</span>     <span class="p">],</span>
+<span class="lineno">51</span>     <span class="nt">&quot;pagination&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">52</span>         <span class="nt">&quot;next_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/events?offset=1&limit=1&quot;</span><span class="p">,</span>
+<span class="lineno">53</span>         <span class="nt">&quot;offset&quot;</span><span class="p">:</span> <span class="mi">0</span>
+<span class="lineno">54</span>     <span class="p">},</span>
+<span class="lineno">55</span>     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">56</span>         <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/events&quot;</span><span class="p">,</span>
+<span class="lineno">57</span>         <span class="nt">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="lineno">58</span>         <span class="nt">&quot;up_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span>
+<span class="lineno">59</span>     <span class="p">}</span>
+<span class="lineno">60</span> <span class="p">}</span>
+</code></pre></div>
+  </div>
+</div>
+<a id="event"></a>
+<h3>Event item structure</h3>
+
+<p>When events are provided as a list, they are formatted following the list <a href="http://open511.org/guideline.html#format"></a>format guidelines. The structure below defines an individual event item.</p>
+
+  <table class="representation" style="font-size:13px">
+        <tbody><tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="event-self"></a>self</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Self link to the current resource.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-jurisdiction"></a>jurisdiction</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Link to the <a href="http://open511.org/jurisdiction.html">jurisdiction</a> publishing the event.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-id"></a>id</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#ids">Open511 ID</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>A globally unique ID for the event, following the <a href="http://open511.org/guidelines.html#ids">Open511 ID</a> format.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-status"></a>status</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Enum</td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Indicates whether the event is still relevant or is archived data. <code>ACTIVE</code> refers both to events that are ongoing and events that are planned for the future. The status field should be set to <code>ARCHIVED</code> once the event has ceased or is otherwise out-of-date or no longer valid. Value list:</p><pre>- ACTIVE<br>- ARCHIVED</pre></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-headline"></a>headline</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Free text</td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Title of the event. Should be shorter than 500 characters.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-event_type"></a>event_type</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Enum</td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Basic type of event. Value list</p><pre>- CONSTRUCTION :  planned road work<br>- SPECIAL_EVENT : special events (fair, sport event, etc.)<br>- INCIDENT : accidents and other unexpected events<br>- WEATHER_CONDITION : Weather condition affecting the road<br>- ROAD_CONDITION : Status of the road that might affect travelers.</pre></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-severity"></a>severity</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Enum</td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Severity of the event. Value list:</p><pre><ul><li><code>MINOR</code>: the event has very limited impact on traffic.</li><li><code>MODERATE</code>: the event will have a visible impact on traffic but should not create significant delay; if there is a delay, it should be small and local.</li><li><code>MAJOR</code>: the event will have a significant impact on traffic, probably on a large scale.</li><li><code>UNKNOWN</code>: the impact is unknown, for example in the case of an accident that has been recorded without any precise description.</li></ul></pre><p></p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-geography"></a>geography</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#geospatial">Geospatial</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>Geographical information about the event. Can be Point or LineString.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-created"></a>created</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#datetime">DateTime</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>When the event was initially created.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+      <a id="event-updated"></a>updated</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#datetime">DateTime</a></td>
+      <td><p>
+        <b><i>Mandatory</i></b>
+      </p><p>When the content of the event last changed. Will be the same as <code>created</code> if no updates have occurred.</p></td>
+  </tr>
+          <tr class="structure">
+          <td class="name">
+      <a id="event-schedules"></a>schedule</td>
+      <td class="type">Collection of <code>recurring_schedule</code> <strong>or</strong> <code>interval</code> elements.</td>
+      <td><p>
+         <b><i>Mandatory</i></b>
+      <p>The full <a href="http://open511.org/event.html#schedule"><code>schedule</code></a> of the event.  </p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="event-description"></a>description</td><!-- <td class="mandatory">Optional, but <strong>strongly recommended</strong></td>--><td class="type">Free text</td>
+      <td><p>
+        <i>Optional, but <strong>strongly recommended</strong></i>
+      </p><p>Description of the event. Plain text description of the event, the reason for the event and any other relevant information for travelers.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="event-self"></a>ivr_message</td><td class="type">Free text</td>
+      <td><p>
+        <b><i>Custom</i></b>
+      </p><p>Interactive Voice Response message. A representation of the text displayed in emergency_message that is optimized for machine reading.</p></td>
+  </tr>
+          <tr class="structure">
+          <td class="name">
+      <a id="event-event_subtypes"></a>event_subtypes</td><!-- <td class="mandatory">Optional</td>--><td class="type">Collection of <code>event_subtype</code> elements</td>
+      <td><p>
+        <i>Optional</i>
+      </p><p>List of values to provide more detail about the type of event.</p></td>
+  </tr>
+          <tr>
+          <td class="name sub">
+      <a id="event-&lt;p&gt;— event_subtype&lt;/p&gt;"></a><p>— event_subtype</p></td><!-- <td class="mandatory">Optional</td>--><td class="type">Enum</td>
+      <td><p>
+        <i>Optional</i>
+      </p><ul><li><code>ACCIDENT</code></li><li><code>SPILL</code></li><li><code>OBSTRUCTION</code></li><li><code>HAZARD</code><br><br></li><li><code>ROAD_MAINTENANCE</code></li><li><code>ROAD_CONSTRUCTION</code></li><li><code>EMERGENCY_MAINTENANCE</code><br><br></li><li><code>PLANNED_EVENT</code></li><li><code>CROWD</code><br><br></li><li><code>HAIL</code></li><li><code>THUNDERSTORM</code></li><li><code>HEAVY_DOWNPOUR</code></li><li><code>STRONG_WINDS</code></li><li><code>BLOWING_DUST</code></li><li><code>SANDSTORM</code></li><li><code>INSECT_SWARMS</code></li><li><code>AVALANCHE_HAZARD</code><br><br></li><li><code>SURFACE_WATER_HAZARD</code></li><li><code>MUD</code></li><li><code>LOOSE_GRAVEL</code></li><li><code>OIL_ON_ROADWAY</code></li><li><code>FIRE</code></li><li><code>SIGNAL_LIGHT_FAILURE</code></li><li><code>PARTLY_ICY</code> <i>2 wheels of a passenger vehicle are on bare surface and the other wheels are likely on ice</i></li><li><code>ICE_COVERED</code> <i>All wheels of a passenger vehicle are on ice</i></li><li><code>PARTLY_SNOW_PACKED</code> <i>2 wheels of a passenger vehicle are on bare surface and the other wheels are likely on snow bonded on the road</i></li><li><code>SNOW_PACKED</code> <i>All wheels of a passenger vehicle are on snow bonded on the road</i></li><li><code>PARTLY_SNOW_COVERED</code> <i>2 wheels of a passenger vehicle are on bare surface and the other wheels are likely on loose snow</i></li><li><code>SNOW_COVERED</code> <i>All wheels of a passenger vehicle are on loose snow</i></li><li><code>DRIFTING_SNOW</code> <i>Snow drifts may extend into the driving lanes (accumulation greater than 20cm)</i></li><li><code>POOR_VISIBILITY</code> <i>At certain locations, conditions may reduce visibility to less than 250 meters</i></li><li><code>ALMOST_IMPASSABLE</code></li><li><code>PASSABLE_WITH_CARE</code></li></ul></td>
+  </tr>
+          <tr class="structure">
+          <td class="name">
+      <a id="event-roads"></a>roads</td><!-- <td class="mandatory">Optional</td>--><td class="type">Collection of <a href="http://open511.org/event.html#road">road</a> elements</td>
+      <td><p>
+        <i>Optional</i>
+      </p><p>List of roads affected by the current event. One event can impact several roads. The only fields currently supported are <code>name</code>, <code>from</code>, <code>to</code>, <code>state</code> and <code>direction</code>. An custom field <code>delay</code> has also been added which indicates the current delay to traffic in minutes.</p></td>
+  </tr>
+          <tr class="structure">
+          <td class="name">
+       <a id="event-areas"></a>areas</td><!-- <td class="mandatory">Optional</td>--><td class="type">Collections of <a href="http://open511.org/area.html">area</a> elements</td>
+      <td><p>
+         <i>Optional</i>
+      </p><p>Areas affected by the event. The only fields currently supported are <code>link</code>, <code>area</code> and <code>name</code></p></td>
+  </tr>
+  </tbody></table>
+  </tbody></table>
+  </div>
+</div>
+
+<div id="tabs-3">
+  <div class="span12" style="float:none">
+    <h2>Jurisdiction</h2>
+
+	<h3>Example</h3>
+
+<p>Example of the XML and JSON representations of the jurisdiction resource</p>
+
+<script>
+$(function() {
+    $( "#jurisdictiontabs" ).tabs();
+});
+</script>
+
+<div id="jurisdictiontabs" style="width:780px">
+    <ul>
+        <li><a href="#jurisdictiontabs-1">XML</a></li>
+        <li><a href="#jurisdictiontabs-2">JSON</a></li>
+    </ul>
+    <div id="jurisdictiontabs-1">
+        <div class="highlight"><pre><code class="xml"><span class="lineno"> 1</span> <span class="nt">&lt;open511</span>
+<span class="lineno"> 2</span>     <span class="na">xml:lang=</span><span class="s">&quot;en&quot;</span>
+<span class="lineno"> 3</span>     <span class="na">xml:base=</span><span class="s">&quot;<span class="xmlbaseuri">https://api.open511.gov.bc.ca/</span>&quot;</span>
+<span class="lineno"> 4</span>     <span class="na">version=</span><span class="s">&quot;v1&quot;</span>
+<span class="lineno"> 5</span> <span class="nt">&gt;</span>
+<span class="lineno"> 6</span>   <span class="nt">&lt;jurisdictions&gt;</span>
+<span class="lineno"> 7</span>     <span class="nt">&lt;jurisdiction&gt;</span>
+<span class="lineno"> 8</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdiction&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno"> 9</span>       <span class="nt">&lt;id&gt;</span>drivebc.ca<span class="nt">&lt;/id&gt;</span>
+<span class="lineno">10</span>       <span class="nt">&lt;name&gt;</span>Drive BC<span class="nt">&lt;/name&gt;</span>
+<span class="lineno">11</span>       <span class="nt">&lt;email&gt;</span>DriveBC@gov.bc.ca<span class="nt">&lt;/email&gt;</span>
+<span class="lineno">12</span>       <span class="nt">&lt;phone&gt;</span>(250) 387 7767<span class="nt">&lt;/phone&gt;</span>
+<span class="lineno">13</span>       <span class="nt">&lt;description&gt;</span>Official traffic data for the Government of British Columbia<span class="nt">&lt;/description&gt;</span>
+<span class="lineno">14</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;description&quot;</span> <span class="na">href=</span><span class="s">&quot;/help&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">15</span>       <span class="nt">&lt;timezone&gt;</span>America/Vancouver<span class="nt">&lt;/timezone&gt;</span>
+<span class="lineno">16</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;geography&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdictiongeography&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">17</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;license&quot;</span> <span class="na">href=</span><span class="s">&quot;http://www.data.gov.bc.ca/local/dbc/docs/license/OGL-vbc2.0.pdf&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">18</span>       <span class="nt">&lt;languages&gt;</span>
+<span class="lineno">29</span>         <span class="nt">&lt;language&gt;</span>en<span class="nt">&lt;/language&gt;</span>
+<span class="lineno">20</span>       <span class="nt">&lt;/languages&gt;</span>
+<span class="lineno">21</span>       <span class="nt">&lt;emergency_message <span class="na">xmlns</span>=<span class="s">"https://www.drivebc.ca/api/open511-extensions"</span>&gt;&lt;</span>![CDATA[&ltp&gt;AMBER ALERT Click here --&gt; &lt;a href="http://bc.rcmp-grc.gc.ca/ViewPage.action?siteNodeId=14&amp;languageId=1&amp;contentId=-1"&gt;http://bc.rcmp-grc.gc.ca/ViewPage.action?siteNodeId=14&amp;languageId=1&amp;contentId=-1&lt;/a&gt;&lt;/p&gt;]]&gt;<span class="nt">&lt;/emergency_message&gt;</span>
+<span class="lineno">22</span>       <span class="nt">&lt;ivr_message <span class="na">xmlns</span>=<span class="s">"https://www.drivebc.ca/api/open511-extensions"&gt;</span>AMBER ALERT  for today More information at RCMP website in bc dot R C M P dash G R C doc G C dot C A</span><span class="nt">&lt;/ivr_message&gt;</span>
+<span class="lineno">23</span>     <span class="nt">&lt;/jurisdiction&gt;</span>
+<span class="lineno">24</span>   <span class="nt">&lt;/jurisdictions&gt;</span>
+<span class="lineno">25</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdiction&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">26</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;up&quot;</span> <span class="na">href=</span><span class="s">&quot;/&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">27</span> <span class="nt">&lt;/open511&gt;</span>
+</code></pre></div>
+    </div>
+    <div id="jurisdictiontabs-2">
+        <div class="highlight"><pre><code class="json"><span class="lineno"> 1</span> <span class="p">{</span>
+<span class="lineno"> 2</span>     <span class="nt">&quot;jurisdictions&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 3</span>         <span class="p">{</span>
+<span class="lineno"> 4</span>             <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;drivebc.ca&quot;</span><span class="p">,</span>
+<span class="lineno"> 5</span>             <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Province of British Columbia&quot;</span><span class="p">,</span>
+<span class="lineno"> 6</span>             <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/jurisdiction&quot;</span><span class="p">,</span>
+<span class="lineno"> 7</span>             <span class="nt">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Official traffic data for the Government of British Columbia&quot;</span><span class="p">,</span>
+<span class="lineno"> 8</span>             <span class="nt">&quot;description_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/help&quot;</span><span class="p">,</span>
+<span class="lineno"> 9</span>             <span class="nt">&quot;geography_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/jurisdictiongeography&quot;</span><span class="p">,</span>
+<span class="lineno">10</span>             <span class="nt">&quot;languages&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno">11</span>                 <span class="s2">&quot;en&quot;</span>
+<span class="lineno">12</span>             <span class="p">],</span>
+<span class="lineno">13</span>             <span class="nt">&quot;phone&quot;</span><span class="p">:</span> <span class="s2">&quot;(250) 387 7767&quot;</span><span class="p">,</span>
+<span class="lineno">14</span>             <span class="nt">&quot;license_url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://www.data.gov.bc.ca/local/dbc/docs/license/OGL-vbc2.0.pdf&quot;</span><span class="p"></span>,
+<span class="lineno">15</span>             <span class="nt">&quot;timezone&quot;</span><span class="p">:</span> <span class="s2">&quot;America/Vancouver&quot;</span><span class="p"></span>,
+<span class="lineno">16</span>             <span class="nt">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;DriveBC@gov.bc.ca&quot;</span>,
+<span class="lineno">17</span>             <span class="nt">&quot;+emergency_message&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;p&gt;AMBER ALERT Click here &lt;a href="http://bc.rcmp-grc.gc.ca/ViewPage.action?siteNodeId=14&amp;languageId=1&amp;contentId=-1"&gt;http://bc.rcmp-grc.gc.ca/ViewPage.action?siteNodeId=14&amp;languageId=1&amp;contentId=-1&lt;/a&gt;&lt;/p&gt;&quot;</span>,
+<span class="lineno">18</span>             <span class="nt">&quot;+ivr_message&quot;</span><span class="p">:</span> <span class="s2">&quot;AMBER ALERT  for today More information at RCMP website in bc dot R C M P dash G R C doc G C dot C A&quot;</span>
+<span class="lineno">19</span>         <span class="p">}</span>
+<span class="lineno">20</span>     <span class="p">],</span>
+<span class="lineno">21</span>     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">22</span>         <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/jurisdiction&quot;</span><span class="p">,</span>
+<span class="lineno">23</span>         <span class="nt">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="lineno">24</span>         <span class="nt">&quot;up_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span>
+<span class="lineno">25</span>     <span class="p">}</span>
+<span class="lineno">26</span> <span class="p">}</span>
+</code></pre></div>
+  </div>
+</div>
+<h3>Jurisdiction data structure</h3>
+
+<p>The jurisdiction follows the <a href="http://open511.org/guidelines.html#format">formatting guidelines</a> of an individual item.</p>
+
+  <table class="representation">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-self"></a>self</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+      </p><p>Self link to the current resource.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-id"></a>id</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">String</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+      </p><p>Unique identifier for the jurisdiction. It&rsquo;s expected to be unique across all Open511 implementations. It must take the form of a hostname within a domain owned by the government entity. The hostname doesn&rsquo;t necessarily need to resolve in DNS; for example, if Roadsville owns <code>roadsville.gov</code>, it&rsquo;s fine to create <code>agency1.roadsville.gov</code> and <code>agency2.roadsville.gov</code> jurisdictions, even if those don&rsquo;t resolve to IP addresses.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-name"></a>name</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Free text</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+
+      </p><p>Name of the jurisdiction.</p></td>
+      <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-email"></a>email</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">String</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+      </p><p>Valid email that can be used to contact the department or person in charge of the data provided by the Open511 API</p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="representation-description"></a>description</td><!-- <td class="mandatory">Optional</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+
+        <i>Optional</i>
+
+
+      </p><p>Link pointing to a human readable resource (web page, pdf file, etc) providing details about the Open511 service and the jurisdiction covered.</p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="representation-phone"></a>phone</td><!-- <td class="mandatory">Optional</td>--><td class="type">String</td>
+      <td><p>
+
+        <i>Optional</i>
+
+
+      </p><p>Phone number to contact the department or person in charge of the data provided by the Open511 API</p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="representation-description"></a>description</td><!-- <td class="mandatory">Optional</td>--><td class="type">Free text</td>
+      <td><p>
+
+        <i>Optional</i>
+
+
+      </p><p>Free text that can be used by a client application to provide some information about the Open511 service and the jurisdiction covered.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-geography"></a>geography</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+      </p><p>The geography field links an open511 <code><a href="http://open511.org/jurisdictiongeo.html">jurisdiction geography</a></code> resource providing the jurisdiction boundaries.</p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="representation-timezone"></a>timezone</td><!-- <td class="mandatory">Optional</td>--><td class="type"><a href="http://open511.org/guidelines.html#timezone">timezone</a></td>
+      <td><p>
+
+        <i>Optional</i>
+
+
+      </p><p>The time zone of the jurisdiction; will be used as the default for events belonging to this jurisdiction. It should always be provided, except in cases where a jurisdiction spans multiple timezones.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-license"></a>license</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+
+      </p><p>Link to a resource containing the license covering the data provided in the API.</p></td>
+  </tr>
+
+         <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-license"></a>emergency_message</td><td class="type">String</td>
+      <td><p>
+
+        <b><i>Custom</i></b>
+
+
+      </p><p>Message describing an emergency situation, such as an amber alert, that is currently in effect. Blank if there is no emergency.</p></td>
+  </tr>
+
+           <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-license"></a>ivr_message</td><td class="type">String</td>
+      <td><p>
+
+        <b><i>Custom</i></b>
+
+
+      </p><p>Interactive Voice Response message. A representation of the text displayed in emergency_message that is optimized for machine reading.</p></td>
+  </tr>
+
+
+ <tr class="structure">
+          <td class="name">
+
+      <a id="representation-languages"></a>languages</td><!-- <td class="mandatory">Optional</td>--><td class="type">Collection of <code>language</code></td>
+      <td><p>
+
+        <i>Optional</i>
+      </p><p>List of languages supported by this endpoint. A <code>language</code> element should be provided for each language supported</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name sub">
+
+      <a id="representation-<p>&mdash;  language</p>"></a><p>&mdash;  language</p></td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Enum</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+
+      </p><p>Multiple occurrences supported. The values supported are the same as the <a href="http://open511.org/guidelines.html#lang">language negotiation</a> feature</p></td>
+  </tr>
+
+     </table>
+
+  </div>
+</div>
+<div id="tabs-4">
+  <div class="span12" style="float:none">
+    <h2>Jurisdiction Geography</h2>
+
+<h3>Example</h3>
+
+<p>Example of the XML and JSON representations of the jurisdiction resource</p>
+
+<script>
+$(function() {
+    $( "#geographytabs" ).tabs();
+});
+</script>
+
+<div id="geographytabs" style="width:780px">
+    <ul>
+        <li><a href="#geographytabs-1">XML</a></li>
+        <li><a href="#geographytabs-2">JSON</a></li>
+    </ul>
+    <div id="geographytabs-1">
+        <div class="highlight"><pre><code class="xml"><span class="lineno"> 1</span> <span class="nt">&lt;open511</span>
+<span class="lineno"> 2</span>     <span class="na">xmlns:gml=</span><span class="s">&quot;http://www.opengis.net/gml&quot;</span>
+<span class="lineno"> 3</span>     <span class="na">xml:lang=</span><span class="s">&quot;en&quot;</span>
+<span class="lineno"> 4</span>     <span class="na">xml:base=</span><span class="s">&quot;<span class="xmlbaseuri">https://api.open511.gov.bc.ca/</span>&quot;</span>
+<span class="lineno"> 5</span>     <span class="na">version=</span><span class="s">&quot;v1&quot;</span>
+<span class="lineno"> 6</span> <span class="nt">&gt;</span>
+<span class="lineno"> 7</span>   <span class="nt">&lt;geographies&gt;</span>
+<span class="lineno"> 8</span>     <span class="nt">&lt;geography&gt;</span>
+<span class="lineno"> 9</span>       <span class="nt">&lt;gml:Polygon</span> <span class="na">srsName=</span><span class="s">&quot;EPSG:4326&quot;</span><span class="nt">&gt;</span>
+<span class="lineno">10</span>         <span class="nt">&lt;gml:outerBoundaryIs&gt;</span>
+<span class="lineno">11</span>           <span class="nt">&lt;gml:LinearRing&gt;</span>
+<span class="lineno">12</span>             <span class="nt">&lt;gml:coordinates&gt;</span>-131.76187062273667,60.001464264775976 &lt;<i>Many points here</i>&gt; -131.76187062273667,60.001464264775976<span class="nt">&lt;/gml:coordinates&gt;</span>
+<span class="lineno">13</span>           <span class="nt">&lt;/gml:LinearRing&gt;</span>
+<span class="lineno">14</span>         <span class="nt">&lt;/gml:outerBoundaryIs&gt;</span>
+<span class="lineno">15</span>       <span class="nt">&lt;/gml:Polygon&gt;</span>
+<span class="lineno">16</span>     <span class="nt">&lt;/geography&gt;</span>
+<span class="lineno">17</span>   <span class="nt">&lt;/geographies&gt;</span>
+<span class="lineno">18</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/jurisdictiongeography&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">19</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;up&quot;</span> <span class="na">href=</span><span class="s">&quot;/&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">20</span> <span class="nt">&lt;/open511&gt;</span>
+</code></pre></div>
+    </div>
+    <div id="geographytabs-2">
+        <div class="highlight"><pre><code class="json"><span class="lineno"> 1</span> <span class="p">{</span>
+<span class="lineno"> 2</span>   <span class="nt">&quot;geographies&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 3</span>       <span class="p">{</span>
+<span class="lineno"> 4</span>           <span class="nt">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">,</span>
+<span class="lineno"> 5</span>           <span class="nt">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 6</span>               <span class="p">[</span> <span class="p">[</span><span class="mf">-131.76187062273667</span><span class="p">,</span><span class="mf">60.001464264775976</span><span class="p">],</span> <span class="p">&lt;</span><span class="mf"><i>Many points here</i> </span><span class="p">&gt;</span>
+<span class="lineno"> 7</span>                   <span class="p">[</span><span class="mf">-131.76187062273667</span><span class="p">,</span><span class="mf">60.001464264775976</span><span class="p">]</span> <span class="p">]</span>
+<span class="lineno"> 8</span>           <span class="p">]</span>
+<span class="lineno"> 9</span>       <span class="p">}</span>
+<span class="lineno">10</span>   <span class="p">],</span>
+<span class="lineno">11</span>   <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">12</span>       <span class="nt">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="lineno">13</span>       <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/jurisdictiongeography&quot;</span><span class="p">,</span>
+<span class="lineno">14</span>       <span class="nt">&quot;up_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span>
+<span class="lineno">15</span>   <span class="p">}</span>
+<span class="lineno">16</span> <span class="p">}</span>
+</code></pre></div>
+  </div>
+</div>
+
+<h3>Jurisdiction geometry data structure</h3>
+
+<p style="width:800px">Although the jurisdiction geography could have been integrated directly in the jurisdiction resource, this data can easily take several kilobytes or even megabytes for complex countries/states, so we include it as a separate resource.</p>
+  <table class="representation">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="representation-geography"></a>geography</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#geospatial">Geospatial</a></td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+
+      </p><p>Boundaries of the jurisdiction; a Polygon or MultiPolygon.</p></td>
+  </tr>
+
+     </table>
+
+  </div>
+</div>
+<div id="tabs-5">
+  <div class="span12" style="float:none;width:800px">
+    <h2>Areas</h2>
+
+<h3>Example</h3>
+
+<p>Example of the XML and JSON representations of the area resource in the context of a list.</p>
+
+<script>
+$(function() {
+    $( "#areatabs" ).tabs();
+});
+</script>
+
+<div id="areatabs" style="width:780px">
+    <ul>
+        <li><a href="#areatabs-1">XML</a></li>
+        <li><a href="#areatabs-2">JSON</a></li>
+    </ul>
+    <div id="areatabs-1">
+        <div class="highlight"><pre><code class="xml"><span class="lineno"> 1</span> <span class="nt">&lt;open511</span>
+<span class="lineno"> 2</span>     <span class="na">xml:lang=</span><span class="s">&quot;en&quot;</span>
+<span class="lineno"> 3</span>     <span class="na">xml:base=</span><span class="s">&quot;<span class="xmlbaseuri">https://api.open511.gov.bc.ca/</span>&quot;</span>
+<span class="lineno"> 4</span>     <span class="na">version=</span><span class="s">&quot;v1&quot;</span>
+<span class="lineno"> 5</span> <span class="nt">&gt;</span>
+<span class="lineno"> 6</span>   <span class="nt">&lt;areas&gt;</span>
+<span class="lineno"> 7</span>     <span class="nt">&lt;area&gt;</span>
+<span class="lineno"> 8</span>       <span class="nt">&lt;name&gt;</span>Lower Mainland District<span class="nt">&lt;/name&gt;</span>
+<span class="lineno"> 9</span>       <span class="nt">&lt;id&gt;</span>gov.bc.ca/1<span class="nt">&lt;/id&gt;</span>
+<span class="lineno">10</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;http://www.geonames.org/8630136&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">11</span>     <span class="nt">&lt;/area&gt;</span>
+<span class="lineno">12</span>     <span class="nt">&lt;area&gt;</span>
+<span class="lineno">13</span>       <span class="nt">&lt;name&gt;</span>Vancouver Island District<span class="nt">&lt;/name&gt;</span>
+<span class="lineno">14</span>       <span class="nt">&lt;id&gt;</span>gov.bc.ca/2<span class="nt">&lt;/id&gt;</span>
+<span class="lineno">15</span>       <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;http://www.geonames.org/8630140&quot;</span> <span class="nt">/&gt;</span>
+<span class="lineno">16</span>     <span class="nt">&lt;/area&gt;</span>
+<span class="lineno">17</span>   <span class="nt">&lt;/areas&gt;</span>
+<span class="lineno">18</span>   <span class="nt">&lt;pagination&gt;</span>
+<span class="lineno">19</span>     <span class="nt">&lt;offset&gt;</span>0<span class="nt">&lt;/offset&gt;</span>
+<span class="lineno">20</span>   <span class="nt">&lt;/pagination&gt;</span>
+<span class="lineno">21</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;self&quot;</span> <span class="na">href=</span><span class="s">&quot;/areas&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">22</span>   <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">&quot;up&quot;</span> <span class="na">href=</span><span class="s">&quot;/&quot;</span><span class="nt">/&gt;</span>
+<span class="lineno">23</span> <span class="nt">&lt;/open511&gt;</span>
+</code></pre></div>
+    </div>
+    <div id="areatabs-2">
+        <div class="highlight"><pre><code class="json"><span class="lineno"> 1</span> <span class="p">{</span>
+<span class="lineno"> 2</span>     <span class="nt">&quot;areas&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="lineno"> 3</span>         <span class="p">{</span>
+<span class="lineno"> 4</span>             <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://www.geonames.org/8630140&quot;</span><span class="p">,</span>
+<span class="lineno"> 5</span>             <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Lower Mainland District&quot;</span><span class="p">,</span>
+<span class="lineno"> 6</span>             <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;gov.bc.ca/1&quot;</span>
+<span class="lineno"> 7</span>         <span class="p">},</span>
+<span class="lineno"> 8</span>         <span class="p">{</span>
+<span class="lineno"> 9</span>             <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://geonames.org/8630140/&quot;</span><span class="p">,</span>
+<span class="lineno">10</span>             <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Vancouver Island District&quot;</span><span class="p">,</span>
+<span class="lineno">11</span>             <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;gov.bc.ca/2&quot;</span>
+<span class="lineno">12</span>         <span class="p">}</span>
+<span class="lineno">13</span>     <span class="p">],</span>
+<span class="lineno">14</span>     <span class="nt">&quot;pagination&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">15</span>         <span class="nt">&quot;offset&quot;</span><span class="p">:</span> <span class="mi">0</span>
+<span class="lineno">16</span>     <span class="p">},</span>
+<span class="lineno">17</span>     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="lineno">18</span>         <span class="nt">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;/areas&quot;</span><span class="p">,</span>
+<span class="lineno">19</span>         <span class="nt">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="lineno">20</span>         <span class="nt">&quot;up_url&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span>
+<span class="lineno">21</span>     <span class="p">}</span>
+<span class="lineno">22</span> <span class="p">}</span>
+</code></pre></div>
+  </div>
+</div>
+
+ <h3>Area item data structure</h3>
+
+<p>The areas resource is a <b>list</b> of items. (A single area is not assigned its own resource URL in Open511, though it has a URL at <a href="http://www.geonames.org/">GeoNames</a>.) So the overall data structure follows the list structure as defined in the <a href="http://open511.org/guidelines.html#format">formatting guidelines</a>. What follows defines a single <code>area</code> item.</p>
+
+  <table class="representation">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="area-name"></a>name</td><!-- <td class="mandatory">Mandatory</td>--><td class="type">Free text</td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+
+      </p><p>The name of the area.</p></td>
+  </tr>
+          <tr class="mandatory">
+          <td class="name">
+
+      <a id="area-id"></a>id</td><!-- <td class="mandatory">Mandatory</td>--><td class="type"><a href="http://open511.org/guidelines.html#ids">Open511 ID</a></td>
+      <td><p>
+
+        <b><i>Mandatory</i></b>
+
+      </p><p>Unique identifier for the area. If the area is a standard political division (city, state, province, county, etc.) you must use the ID from the <a href="http://www.geonames.org/">GeoNames</a> database, in the form of e.g. <code>geonames.org/5323810</code>. (GeoNames already lists millions of places, and so it's extremely likely that any area you're interested in is there already, but it&rsquo;s also possible to <a href="http://www.geonames.org/manual.html#create">add to GeoNames</a> areas not already in their database).</p><p>If (and only if) the area is defined internally by your jurisdiction, and is neither a standard political division nor already in GeoNames, assign a unique ID within your own jurisdiction&colon; <code>gov.bc.ca/3</code>.</p></td>
+  </tr>
+          <tr>
+          <td class="name">
+
+      <a id="area-self"></a>self</td><!-- <td class="mandatory">Optional</td>--><td class="type"><a href="http://open511.org/guidelines.html#links">Link</a></td>
+      <td><p>
+
+        <i>Optional</i>
+
+
+      </p><p>URL to a human-readable Web page with information about the area. For GeoNames areas, use <code>http://geonames.org/{id}/</code></p></td>
+  </tr>
+
+     </table>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+      <footer>
+        <p>Licensed under a <a href="http://creativecommons.org/licenses/by/3.0/" target="_blank">Creative Commons, Attribution License v3.0 (all jurisdictions)</a></p>
+      </footer>
+
+    </div> <!-- /container -->
+
+  <script type="text/javascript">
+    $(document).ready(function(){
+      var prd='https://api.open511.gov.bc.ca';
+      var truncatedUri = window.location.href;
+      var leftMark = truncatedUri.indexOf('?');
+      var leftHash = truncatedUri.indexOf('#');
+      var trimPos = undefined;
+
+      if (leftMark !== -1 && leftHash !== -1) {
+          trimPos = Math.min(leftMark, leftHash);
+      } else if (leftMark !== -1) {
+          trimPos = leftMark;
+      } else if (leftHash !== -1) {
+          trimPos = leftHash;
+      }
+
+      if (trimPos !== undefined) {
+          truncatedUri = truncatedUri.substr(0, trimPos);
+      }
+
+      var lastSlashPos = truncatedUri.lastIndexOf('/');
+      // ensure we aren't using one from the protocol, i.e "https://"
+      if (lastSlashPos !== -1 && lastSlashPos > 8) {
+          trimPos = lastSlashPos;
+      }
+
+      if (trimPos !== undefined) {
+          truncatedUri = truncatedUri.substr(0, trimPos);
+      }
+
+      if (window.location.href.match(prd) === null)
+      {
+        $('.api-link').each(function(index, obj) {
+          obj.href = obj.href.replace(prd, truncatedUri);
+          obj.innerHTML = obj.innerHTML.replace(prd, truncatedUri);
+        });
+
+        $('.xmlbaseuri').each(function(index, obj) {
+          obj.innerHTML = obj.innerHTML.replace(prd, truncatedUri);
+        });
+      }
+    });
+  </script>
+
+</body></html>

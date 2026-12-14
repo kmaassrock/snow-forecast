@@ -1,0 +1,4958 @@
+{
+	"data":
+	[
+		{
+			"cc":
+			{
+				"index": "9-INY-6-0.2-N-H62",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Inyo County Offices \/ 0.2 Mi. W of Jct. 395 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)1",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.395733",
+					"latitude":       "37.376722",
+					"elevation":      "4146",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.20",
+					"alignment":      "",
+					"milepost":       "0.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-23.2-E-H40",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168E 5 Mi. E of Big Pine",
+					"nearbyPlace":    "Big Pine",
+					"longitude":      "-118.234716",
+					"latitude":       "37.215459",
+					"elevation":      "4685",
+					"direction":      "East",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "23.20",
+					"alignment":      "",
+					"milepost":       "82.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:53:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-36.58-W-H41",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168E Tin Can Hill \/ 18 Mi. E of Big Pine",
+					"nearbyPlace":    "Deep Springs",
+					"longitude":      "-118.109657",
+					"latitude":       "37.313647",
+					"elevation":      "5895",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.58",
+					"alignment":      "",
+					"milepost":       "95.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:53:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-45-W-H43",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168E Deep Springs College Rd. \/ 6 Mi. W of Nevada State Line",
+					"nearbyPlace":    "Deep Springs",
+					"longitude":      "-117.994366",
+					"latitude":       "37.377575",
+					"elevation":      "5226",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.00",
+					"alignment":      "",
+					"milepost":       "113.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:53:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 1.25-W-H31",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W Aspendell \/ 0.2 Mi. W of Cardinal Rd.",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.597186",
+					"latitude":       "37.234484",
+					"elevation":      "8503",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "1.25",
+					"alignment":      "",
+					"milepost":       "69.83"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 2.0-E-H32",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W 0.3 Mi. E of Aspendell",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.594130",
+					"latitude":       "37.244420",
+					"elevation":      "8293",
+					"direction":      "East",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "2.00",
+					"alignment":      "",
+					"milepost":       "61.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:44:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 3.4-E-H34",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W 0.1 Mi. E of South Lake Rd. \/ 14.1 Mi. W of Bishop",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.579311",
+					"latitude":       "37.257935",
+					"elevation":      "7791",
+					"direction":      "East",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "3.40",
+					"alignment":      "",
+					"milepost":       "62.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:44:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 6.07-W-H35",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W 11.4 Mi. W of Bishop",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.556135",
+					"latitude":       "37.289619",
+					"elevation":      "6771",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "6.07",
+					"alignment":      "",
+					"milepost":       "65.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:44:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 10.7-E-H38",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W Starlite Dr. \/ 6.8 Mi. W of Bishop",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.520285",
+					"latitude":       "37.332919",
+					"elevation":      "5574",
+					"direction":      "East",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "10.70",
+					"alignment":      "",
+					"milepost":       "69.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 10.61-W-H37",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W Starlite Dr. \/ 6.9 Mi. W of Bishop",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.521583",
+					"latitude":       "37.332228",
+					"elevation":      "5613",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "10.61",
+					"alignment":      "",
+					"milepost":       "69.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "13:23:38"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-168-R 12.97-W-H39",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168W Ed Powers Rd. \/ 4.6 Mi. W of Bishop",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.481512",
+					"latitude":       "37.341954",
+					"elevation":      "4790",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "12.97",
+					"alignment":      "",
+					"milepost":       "72.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-190-71.88-W-H55",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "4000' Water Barrel \/ 15 Mi. W of Stovepipe Wells",
+					"nearbyPlace":    "Skidoo (historical)",
+					"longitude":      "-117.252427",
+					"latitude":       "36.433014",
+					"elevation":      "4064",
+					"direction":      "West",
+					"county":         "Inyo",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "71.88",
+					"alignment":      "",
+					"milepost":       "118.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-190-R 65.47-E-H54",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "VISTA POINT-TOWNES PASS\/10 Mi. E of Panamint Springs",
+					"nearbyPlace":    "Panamint Springs",
+					"longitude":      "-117.296490",
+					"latitude":       "36.351469",
+					"elevation":      "3697",
+					"direction":      "East",
+					"county":         "Inyo",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "65.47",
+					"alignment":      "",
+					"milepost":       "112.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-9.2-N-I00",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "0.3 Mi. S of S Little Lake Rd. \/ 8.5 Mi. N of Pearsonville",
+					"nearbyPlace":    "Little Lake",
+					"longitude":      "-117.907880",
+					"latitude":       "35.926640",
+					"elevation":      "2988",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.20",
+					"alignment":      "",
+					"milepost":       "114.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-32.7-S-I05",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Olancha \/ Cactus Flats Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(8)25",
+					"nearbyPlace":    "Olancha",
+					"longitude":      "-117.993531",
+					"latitude":       "36.255710",
+					"elevation":      "3733",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.70",
+					"alignment":      "",
+					"milepost":       "137.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-43.9-N-I06",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Cottonwood Crk. Bridge \/ 9.2 Mi. N of Olancha",
+					"nearbyPlace":    "Keeler",
+					"longitude":      "-118.027937",
+					"latitude":       "36.410537",
+					"elevation":      "3658",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.90",
+					"alignment":      "",
+					"milepost":       "149.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-57.3-S-I07",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Lone Pine Film Museum \/ S End of Lone Pine _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (8)1",
+					"nearbyPlace":    "Lone Pine",
+					"longitude":      "-118.060734",
+					"latitude":       "36.600460",
+					"elevation":      "3733",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.30",
+					"alignment":      "",
+					"milepost":       "162.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-73.1-S-I09",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S End of Independence \/ Park St.",
+					"nearbyPlace":    "Independence",
+					"longitude":      "-118.197008",
+					"latitude":       "36.798455",
+					"elevation":      "3937",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "73.10",
+					"alignment":      "",
+					"milepost":       "178.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-74.7-N-I10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "N End of Independence",
+					"nearbyPlace":    "Independence",
+					"longitude":      "-118.211351",
+					"latitude":       "36.818667",
+					"elevation":      "3927",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "74.70",
+					"alignment":      "",
+					"milepost":       "180.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-91.1-N-I12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Poverty Hills \/ 8 Mi. S of Big Pine",
+					"nearbyPlace":    "Big Pine",
+					"longitude":      "-118.232979",
+					"latitude":       "37.042875",
+					"elevation":      "3877",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "91.10",
+					"alignment":      "",
+					"milepost":       "195.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-92.8-S-I13",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S Fish Springs Rd. \/ 7 Mi. S of Big Pine",
+					"nearbyPlace":    "Big Pine",
+					"longitude":      "-118.240470",
+					"latitude":       "37.066892",
+					"elevation":      "3963",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.80",
+					"alignment":      "",
+					"milepost":       "197.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-99.72-S-I15",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S End of Big Pine",
+					"nearbyPlace":    "Big Pine",
+					"longitude":      "-118.289392",
+					"latitude":       "37.157318",
+					"elevation":      "4022",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "99.72",
+					"alignment":      "",
+					"milepost":       "204.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-100.5-N-I16",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Reynolds Rd. \/ N End of Big Pine",
+					"nearbyPlace":    "Big Pine",
+					"longitude":      "-118.289555",
+					"latitude":       "37.168588",
+					"elevation":      "3986",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "100.50",
+					"alignment":      "",
+					"milepost":       "205.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-115-S-I17",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S End of Bishop \/ D09 District Office _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)0 _ (15)40",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.395475",
+					"latitude":       "37.355942",
+					"elevation":      "4150",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "115.00",
+					"alignment":      "",
+					"milepost":       "219.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-117-N-I18",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Bishop Wye Rd. \/ N End of Bishop _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)2",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.408277",
+					"latitude":       "37.375683",
+					"elevation":      "4173",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "117.00",
+					"alignment":      "",
+					"milepost":       "221.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-119.2-S-I20",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "3 Mi. N of Bishop \/ Gun Club_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)35",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.448328",
+					"latitude":       "37.375647",
+					"elevation":      "4291",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "119.20",
+					"alignment":      "",
+					"milepost":       "223.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-R 13-N-I02",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Cinder Rd. \/ 12 Mi. N of Pearsonville",
+					"nearbyPlace":    "Little Lake",
+					"longitude":      "-117.923769",
+					"latitude":       "35.978024",
+					"elevation":      "3356",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "13.00",
+					"alignment":      "",
+					"milepost":       "118.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-R 20.4-N-I04",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Foot of Dunmovin \/ 12 Mi. S of Olancha",
+					"nearbyPlace":    "Olancha",
+					"longitude":      "-117.959450",
+					"latitude":       "36.081209",
+					"elevation":      "3477",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "20.40",
+					"alignment":      "",
+					"milepost":       "125.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-R 58.45-N-I08",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Lone Pine Narrow Guage Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(8)0",
+					"nearbyPlace":    "Lone Pine",
+					"longitude":      "-118.066640",
+					"latitude":       "36.615801",
+					"elevation":      "3710",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "58.45",
+					"alignment":      "",
+					"milepost":       "163.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-R 126-S-I21",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "0.2 Mi. S of Pine Creek Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (15)29",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.554651",
+					"latitude":       "37.418037",
+					"elevation":      "4520",
+					"direction":      "South",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "126.00",
+					"alignment":      "",
+					"milepost":       "230.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-INY-395-R 128.1-N-I22",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Foot of Sherwin Grade \/ Gorge Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)13",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.571830",
+					"latitude":       "37.444372",
+					"elevation":      "4517",
+					"direction":      "North",
+					"county":         "Inyo",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "128.10",
+					"alignment":      "",
+					"milepost":       "232.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "08:01:01"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-14-43-N-G02",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "N Abbot Dr. \/ 27 Mi. N of Mojave _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (2)20 _ (5)30",
+					"nearbyPlace":    "Cantil",
+					"longitude":      "-117.985069",
+					"latitude":       "35.399622",
+					"elevation":      "2942",
+					"direction":      "North",
+					"county":         "Kern",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.00",
+					"alignment":      "",
+					"milepost":       "96.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-14-57.62-S-G01",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S Jct. 178 \/ Freeman Junction _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (5)45",
+					"nearbyPlace":    "Inyokern",
+					"longitude":      "-117.904086",
+					"latitude":       "35.599610",
+					"elevation":      "3221",
+					"direction":      "South",
+					"county":         "Kern",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.62",
+					"alignment":      "",
+					"milepost":       "111.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-68.8-E-G20",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "BLM Fire Station \/ 20 Mi. W of Jct. 14",
+					"nearbyPlace":    "Onyx",
+					"longitude":      "-118.135500",
+					"latitude":       "35.729430",
+					"elevation":      "3047",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "68.80",
+					"alignment":      "",
+					"milepost":       "67.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-73.5-E-G22",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Walnut Tree \/ 15 Mi. W of Jct. 14",
+					"nearbyPlace":    "Onyx",
+					"longitude":      "-118.078209",
+					"latitude":       "35.731652",
+					"elevation":      "3917",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "73.50",
+					"alignment":      "",
+					"milepost":       "72.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-76.9-E-G24",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Canebrake Crk. Bridge \/ 11 Mi. W of Jct. 14",
+					"nearbyPlace":    "Onyx",
+					"longitude":      "-118.053590",
+					"latitude":       "35.688788",
+					"elevation":      "4488",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "76.90",
+					"alignment":      "",
+					"milepost":       "75.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-82.5-W-G21",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Old Mill Table \/ 6 Mi. W of Jct. 14",
+					"nearbyPlace":    "Onyx",
+					"longitude":      "-117.988306",
+					"latitude":       "35.644138",
+					"elevation":      "4507",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "82.50",
+					"alignment":      "",
+					"milepost":       "81.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-85-W-G23",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Soildeu Wells \/ 3 Mi. W of Jct. 14",
+					"nearbyPlace":    "Inyokern",
+					"longitude":      "-117.952682",
+					"latitude":       "35.622436",
+					"elevation":      "3976",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "85.00",
+					"alignment":      "",
+					"milepost":       "83.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-178-87.8-W-G25",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Truck Escape Ramp \/ 0.5 Mi. W of Jct. 14",
+					"nearbyPlace":    "Inyokern",
+					"longitude":      "-117.911190",
+					"latitude":       "35.602231",
+					"elevation":      "3307",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-178",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "87.80",
+					"alignment":      "",
+					"milepost":       "86.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-395-0.4-N-K41",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Freemont St. \/ Johannesburg",
+					"nearbyPlace":    "Johannesburg",
+					"longitude":      "-117.637856",
+					"latitude":       "35.373834",
+					"elevation":      "3494",
+					"direction":      "North",
+					"county":         "Kern",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.40",
+					"alignment":      "",
+					"milepost":       "70.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-395-3.95-S-K42",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "0.5 Mi. S of Randsburg RR X-ing",
+					"nearbyPlace":    "Randsburg",
+					"longitude":      "-117.668529",
+					"latitude":       "35.416930",
+					"elevation":      "2762",
+					"direction":      "South",
+					"county":         "Kern",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.95",
+					"alignment":      "",
+					"milepost":       "73.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-395-5.2-N-K43",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Garlock Rd.",
+					"nearbyPlace":    "Randsburg",
+					"longitude":      "-117.671460",
+					"latitude":       "35.434269",
+					"elevation":      "3008",
+					"direction":      "North",
+					"county":         "Kern",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.20",
+					"alignment":      "",
+					"milepost":       "74.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-395-8.7-S-K44",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "0.5 Mi. N of Searles Station Rd.",
+					"nearbyPlace":    "Randsburg",
+					"longitude":      "-117.654620",
+					"latitude":       "35.480023",
+					"elevation":      "3412",
+					"direction":      "South",
+					"county":         "Kern",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.70",
+					"alignment":      "",
+					"milepost":       "78.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-KER-395-T 14.66-S-K45",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "0.4 Mi. S of China Lake Blvd.",
+					"nearbyPlace":    "Ridgecrest",
+					"longitude":      "-117.708904",
+					"latitude":       "35.548423",
+					"elevation":      "2939",
+					"direction":      "South",
+					"county":         "Kern",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "T",
+					"postmile":       "14.66",
+					"alignment":      "",
+					"milepost":       "84.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-6-7-N-M62",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Slim Princess Rd. \/ 14 Mi. N of Bishop_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)17",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.378479",
+					"latitude":       "37.561775",
+					"elevation":      "4360",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.00",
+					"alignment":      "",
+					"milepost":       "15.22"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-6-19.4-N-M64",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Mathieu Hill \/ 27 Mi. N of Bishop _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)29",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.441248",
+					"latitude":       "37.732075",
+					"elevation":      "4868",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.40",
+					"alignment":      "",
+					"milepost":       "27.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "19:45:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-6-25.5-S-M65",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "White Mtn. Fire Dept. \/ 0.2 Mi. S of Jct. 120",
+					"nearbyPlace":    "Benton",
+					"longitude":      "-118.475688",
+					"latitude":       "37.815297",
+					"elevation":      "5387",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.50",
+					"alignment":      "",
+					"milepost":       "33.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:33:02"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-6-26.1-N-M66",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Benton AG Station \/ 0.4 Mi. N of Jct. 120_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)35",
+					"nearbyPlace":    "Benton",
+					"longitude":      "-118.477608",
+					"latitude":       "37.823787",
+					"elevation":      "5419",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "26.10",
+					"alignment":      "",
+					"milepost":       "34.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "19:45:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-6-32.29-S-M67",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "CA\/NV State Line",
+					"nearbyPlace":    "Benton",
+					"longitude":      "-118.435187",
+					"latitude":       "37.901298",
+					"elevation":      "6010",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-6",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.29",
+					"alignment":      "",
+					"milepost":       "40.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "10:59:43"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-89-0-W-M90",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Topaz",
+					"longitude":      "-119.527450",
+					"latitude":       "38.642630",
+					"elevation":      "5082",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-89-7.59-E-M99",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "MNO\/ALP Co. Line",
+					"nearbyPlace":    "Topaz",
+					"longitude":      "-119.592893",
+					"latitude":       "38.680725",
+					"elevation":      "7926",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.59",
+					"alignment":      "",
+					"milepost":       "7.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-108-9.8-W-M86",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE \/ 6 Mi. W of Jct. 395",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.532901",
+					"latitude":       "38.350559",
+					"elevation":      "6811",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-108",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.80",
+					"alignment":      "",
+					"milepost":       "93.56"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-108-11.44-E-M80",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "3.8 Mi. W of Jct. 395 \/ USMC Entry Gate",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.505677",
+					"latitude":       "38.358288",
+					"elevation":      "6807",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-108",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "11.44",
+					"alignment":      "",
+					"milepost":       "95.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:43:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-108-15.148-W-M89",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.452226",
+					"latitude":       "38.348375",
+					"elevation":      "6925",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-108",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "15.15",
+					"alignment":      "",
+					"milepost":       "99.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:43:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-13.4-E-M46",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.090594",
+					"latitude":       "37.886540",
+					"elevation":      "6902",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "13.40",
+					"alignment":      "",
+					"milepost":       "106.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-23",
+						"statusTime": "13:24:41"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-18.49-E-M47",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE 5 Mi. E of Jct. 395 \/ Test Station Rd.",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.018179",
+					"latitude":       "37.923528",
+					"elevation":      "6624",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.49",
+					"alignment":      "",
+					"milepost":       "112.07"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-20.9-E-M48",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Sand Flat Cuttoff Rd. \/ Indiana Summit Rd.",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-118.982635",
+					"latitude":       "37.901020",
+					"elevation":      "7047",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.90",
+					"alignment":      "",
+					"milepost":       "114.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-01",
+						"statusTime": "11:15:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-20.9-W-M56",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE \/ Benton Crossing Rd.",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-118.984447",
+					"latitude":       "37.902054",
+					"elevation":      "7024",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.90",
+					"alignment":      "",
+					"milepost":       "114.48"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-40.3-W-M55",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Bottom of Rattlesnake Cyn. \/ 0.1 Mi. E of Adobe Creek",
+					"nearbyPlace":    "Benton",
+					"longitude":      "-118.694700",
+					"latitude":       "37.916132",
+					"elevation":      "6558",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "40.30",
+					"alignment":      "",
+					"milepost":       "134.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-55-W-M57",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Old Benton Hot Springs \/ Yellow Jacket Rd.",
+					"nearbyPlace":    "Benton",
+					"longitude":      "-118.531462",
+					"latitude":       "37.800186",
+					"elevation":      "5662",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "55.00",
+					"alignment":      "",
+					"milepost":       "148.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "17:44:26"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-R 0.1-W-M41",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Yosemite Nat'l Park - East Gate",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.257884",
+					"latitude":       "37.911756",
+					"elevation":      "9937",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "0.10",
+					"alignment":      "",
+					"milepost":       "93.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-120-R 8.5-W-M44",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE \/ 3.5 Mi. W of Jct. 395",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.166960",
+					"latitude":       "37.930717",
+					"elevation":      "7457",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-120",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "8.50",
+					"alignment":      "",
+					"milepost":       "103.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-0-W-M20",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "South Jct. 395",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.053820",
+					"latitude":       "37.812860",
+					"elevation":      "7706",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-2.4-E-M21",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "June Lake Firehouse \/ E June Lake Town Limits",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.072719",
+					"latitude":       "37.783669",
+					"elevation":      "7732",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.40",
+					"alignment":      "",
+					"milepost":       "2.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-3.8-E-M23",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "June Mtn. Ski Area",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.089850",
+					"latitude":       "37.770394",
+					"elevation":      "7552",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.80",
+					"alignment":      "",
+					"milepost":       "3.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-3.9-W-M24",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "June Mtn. Ski Area",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.091592",
+					"latitude":       "37.769569",
+					"elevation":      "7555",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.90",
+					"alignment":      "",
+					"milepost":       "3.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-5.5-E-M25",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Nevada St. \/ 3.5 Mi. N of June Lake Village",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.118441",
+					"latitude":       "37.764422",
+					"elevation":      "7247",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.50",
+					"alignment":      "",
+					"milepost":       "5.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-6-E-M26",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE \/ 4 Mi. N of June Lake Village",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.123619",
+					"latitude":       "37.768268",
+					"elevation":      "7234",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.00",
+					"alignment":      "",
+					"milepost":       "5.99"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-01",
+						"statusTime": "10:33:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-15.5-W-M27",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE \/ North Jct. 395",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.108519",
+					"latitude":       "37.878697",
+					"elevation":      "7053",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "15.50",
+					"alignment":      "",
+					"milepost":       "14.49"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-01",
+						"statusTime": "10:33:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-158-R 2.9-W-M22",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Gull Lake Rd.",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.077620",
+					"latitude":       "37.776495",
+					"elevation":      "7680",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-158",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "2.90",
+					"alignment":      "",
+					"milepost":       "2.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "12:13:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-167-0.1-E-M40",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.158794",
+					"latitude":       "38.045897",
+					"elevation":      "6889",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-167",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.10",
+					"alignment":      "",
+					"milepost":       "0.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-167-21.2-W-M59",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "CA\/NV State Line",
+					"nearbyPlace":    "Esmeralda (historical)",
+					"longitude":      "-118.799857",
+					"latitude":       "38.159843",
+					"elevation":      "7080",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-167",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "21.20",
+					"alignment":      "",
+					"milepost":       "21.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-168-1.24-W-H42",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "168E Just S of Jct. 266 \/ Oasis",
+					"nearbyPlace":    "Dyer",
+					"longitude":      "-117.914093",
+					"latitude":       "37.484229",
+					"elevation":      "5072",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "1.24",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:53:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-182-0.01-E-M70",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.223190",
+					"latitude":       "38.255355",
+					"elevation":      "6469",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-182",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.01",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-23",
+						"statusTime": "09:39:55"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-182-12.651-W-M77",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "CA\/NV State Line",
+					"nearbyPlace":    "Wellington",
+					"longitude":      "-119.161480",
+					"latitude":       "38.417885",
+					"elevation":      "5974",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-182",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "12.65",
+					"alignment":      "",
+					"milepost":       "12.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-23",
+						"statusTime": "09:39:55"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-4.8-E-M06",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Lake Mary Rd. \/ 4 Mi. W of Jct. 395",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.982413",
+					"latitude":       "37.648723",
+					"elevation":      "8024",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.80",
+					"alignment":      "",
+					"milepost":       "5.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "11:09:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-5.7-E-M08",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Old Mammoth Rd.",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.965855",
+					"latitude":       "37.647056",
+					"elevation":      "7831",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.70",
+					"alignment":      "",
+					"milepost":       "6.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "11:09:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-6.15-W-M09",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Mammoth Welcome Center \/ 2.5 Mi. W of Jct. 395",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.960500",
+					"latitude":       "37.646700",
+					"elevation":      "7801",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.15",
+					"alignment":      "",
+					"milepost":       "6.83"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "11:09:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-7.2-W-M11",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "1 Mi W of Jct. 395 \/ 1.5 Mi. E of Meridian Blvd.",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.941000",
+					"latitude":       "37.641600",
+					"elevation":      "7627",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.20",
+					"alignment":      "",
+					"milepost":       "7.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "12:53:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-8-E-M10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "1 Mi W of Jct. 395 \/ 0.3 Mi. E of Meridian Blvd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (15)0",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.943600",
+					"latitude":       "37.641900",
+					"elevation":      "7657",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.00",
+					"alignment":      "",
+					"milepost":       "8.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "11:09:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-R 0.424-W-M01",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "WINTER CLOSURE GATE - Red's Meadow",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-119.039964",
+					"latitude":       "37.650304",
+					"elevation":      "8973",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "0.42",
+					"alignment":      "",
+					"milepost":       "1.11"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-02",
+						"statusTime": "06:25:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-R 2.2-E-M02",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Mammoth Mtn. Main Lodge \/ Minaret Substation",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-119.013596",
+					"latitude":       "37.648897",
+					"elevation":      "8802",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "2.20",
+					"alignment":      "",
+					"milepost":       "2.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "15:01:08"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-R 4.4-W-M05",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Forest Trail Rd.",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.984938",
+					"latitude":       "37.653311",
+					"elevation":      "8103",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "4.40",
+					"alignment":      "",
+					"milepost":       "5.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-05",
+						"statusTime": "15:01:08"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-203-R 8.5-W-M19",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.918724",
+					"latitude":       "37.640787",
+					"elevation":      "7339",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-203",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "8.50",
+					"alignment":      "",
+					"milepost":       "9.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "12:48:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-270-0.04-E-M78",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 395",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.183997",
+					"latitude":       "38.175779",
+					"elevation":      "6942",
+					"direction":      "East",
+					"county":         "Mono",
+					"route":          "SR-270",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.04",
+					"alignment":      "",
+					"milepost":       "0.04"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-270-9.8-W-M79",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Bodie State Park Gate \/ End of Pavement",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.052959",
+					"latitude":       "38.192100",
+					"elevation":      "8218",
+					"direction":      "West",
+					"county":         "Mono",
+					"route":          "SR-270",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.80",
+					"alignment":      "",
+					"milepost":       "9.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-19.8-N-D12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Benton Crossing Rd. \/ 6 Mi. S of Jct. 203_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(14)6 _ (10)34",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.813480",
+					"latitude":       "37.615820",
+					"elevation":      "7063",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.80",
+					"alignment":      "",
+					"milepost":       "253.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:53:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-27.1-N-D22",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S End of Trees \/ 1 Mi. N of 203 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)1 _ (14)13 _ (10)41",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.924910",
+					"latitude":       "37.656470",
+					"elevation":      "7319",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "27.10",
+					"alignment":      "",
+					"milepost":       "260.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:15:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-30.5-S-D25",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Scenic Loop Rc. \/ 4.5 Mi. N of Jct. 203 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)44",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.953140",
+					"latitude":       "37.708570",
+					"elevation":      "7578",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.50",
+					"alignment":      "",
+					"milepost":       "264.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:24:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-30.7-N-D24",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Scenic Loop Rd. \/ 4.5 Mi. N of Jct. 203 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)5 _ (14)17 _ (10)45",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.952470",
+					"latitude":       "37.709936",
+					"elevation":      "7572",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.70",
+					"alignment":      "",
+					"milepost":       "264.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:15:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-34-N-D32",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Crestview MTCE Stn. \/ 8 Mi. N of Jct. 203 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)8 _ (14)20 _ (10)48",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.983000",
+					"latitude":       "37.750700",
+					"elevation":      "7519",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.00",
+					"alignment":      "",
+					"milepost":       "267.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:07:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-34-S-D33",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Crestview MTCE Stn. \/ 6 Mi. S of S Jct. 158_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)40",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.984000",
+					"latitude":       "37.751000",
+					"elevation":      "7513",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.00",
+					"alignment":      "",
+					"milepost":       "267.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-23",
+						"statusTime": "14:54:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-38.2-S-D35",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Hartly Springs \/ 2 Mi. S of S Jct. 158 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (20)36",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.034570",
+					"latitude":       "37.792150",
+					"elevation":      "7910",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.20",
+					"alignment":      "",
+					"milepost":       "272.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "11:41:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-40.2-S-D39",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S Jct. 158 _ _ _ _ _ _ _ _  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (20)34",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.052990",
+					"latitude":       "37.812060",
+					"elevation":      "7719",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "40.20",
+					"alignment":      "",
+					"milepost":       "273.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:18:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-40.4-N-D40",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "S Jct. 158 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)14 _ (14)26",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.054140",
+					"latitude":       "37.813460",
+					"elevation":      "7696",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "40.40",
+					"alignment":      "",
+					"milepost":       "274.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "08:09:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-51.3-S-D45",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Lee Vining City Limits_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (20)23",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.117720",
+					"latitude":       "37.951960",
+					"elevation":      "6814",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.30",
+					"alignment":      "",
+					"milepost":       "284.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:37:20"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-51.9-N-D44",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Lee Vining \/ JNO High School _ _ _ _ _ _ _ _ _ _ _ __ _ _ _ _ _ _ _ _ _ _ _ _ _ _(17)0 _ (15)26 _ (14)38",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.124470",
+					"latitude":       "37.964020",
+					"elevation":      "6748",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.90",
+					"alignment":      "",
+					"milepost":       "285.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:25:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-53.3-S-D47",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Mono Lake \/ 2 Mi. N of Lee Vining_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(14)39_(20)21",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.137978",
+					"latitude":       "37.979980",
+					"elevation":      "6522",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "53.30",
+					"alignment":      "",
+					"milepost":       "286.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:25:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-58-S-D49",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 167 \/ Pole Line Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (20)16",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.160470",
+					"latitude":       "38.044640",
+					"elevation":      "6906",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "58.00",
+					"alignment":      "",
+					"milepost":       "291.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:25:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-59.5-N-D60",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Foot of Conway \/ 8 Mi. N of Lee Vining _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(17)7_ (15)34 _ (14)45",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.169360",
+					"latitude":       "38.067410",
+					"elevation":      "6971",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "59.50",
+					"alignment":      "",
+					"milepost":       "293.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "16:59:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-61.3-N-D62",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "10 Mi. N of Lee Vining \/ 16 Mi. S of Bridgeport _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (17)9 _ (15)35 _ (14)47",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.160426",
+					"latitude":       "38.084630",
+					"elevation":      "7463",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "61.30",
+					"alignment":      "",
+					"milepost":       "294.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "15:16:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-64.9-S-D63",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "11 Mi. S of Bridgeport \/ 1 Mi. N of Conway Summit_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)9",
+					"nearbyPlace":    "Lee Vining",
+					"longitude":      "-119.177400",
+					"latitude":       "38.108040",
+					"elevation":      "7900",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.90",
+					"alignment":      "",
+					"milepost":       "298.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "15:16:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-68.1-S-D65",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Bodie Flats \/ 8 Mi. S of Bridgeport_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)6",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.186151",
+					"latitude":       "38.151127",
+					"elevation":      "7316",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "68.10",
+					"alignment":      "",
+					"milepost":       "301.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "15:16:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-69.9-S-D67",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 270 \/ Bodie Rd. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)4 _ (25)50",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.194860",
+					"latitude":       "38.175150",
+					"elevation":      "6870",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "69.90",
+					"alignment":      "",
+					"milepost":       "303.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "15:16:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-74.8-S-D69",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "1.5 Mi. S of Bridgeport _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ __ _ _ _ _(20)0 _ (25)45",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.224420",
+					"latitude":       "38.234430",
+					"elevation":      "6496",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "74.80",
+					"alignment":      "",
+					"milepost":       "308.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "15:16:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-77.1-N-D76",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "North End of Bridgeport _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(21)2 _ (17)25",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.237440",
+					"latitude":       "38.257470",
+					"elevation":      "6476",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "77.10",
+					"alignment":      "",
+					"milepost":       "310.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "16:17:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-80.4-N-D78",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Buckeye Rd. \/ 3 Mi. N of Bridgeport_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(21)5 _ (17)28",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.286440",
+					"latitude":       "38.273460",
+					"elevation":      "6551",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "80.40",
+					"alignment":      "",
+					"milepost":       "313.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "18:18:41"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-85.7-N-D80",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Rattlesnake \/ 8 Mi. N of Bridgeport _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(21)11 _ (17)33",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.322447",
+					"latitude":       "38.340917",
+					"elevation":      "7201",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "85.70",
+					"alignment":      "",
+					"milepost":       "319.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:58:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-91-S-D81",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Burcham Flat Rd \/ 3 Mi. S of Jct. 108 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (25)29",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.412800",
+					"latitude":       "38.354030",
+					"elevation":      "7214",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "91.00",
+					"alignment":      "",
+					"milepost":       "324.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:58:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-93.7-S-D83",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 108  \/ 26 Mi. S of Nevada State Line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(25)26",
+					"nearbyPlace":    "Bridgeport",
+					"longitude":      "-119.452850",
+					"latitude":       "38.348090",
+					"elevation":      "6925",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "93.70",
+					"alignment":      "",
+					"milepost":       "327.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:50:42"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-94.2-N-D86",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Sonora MTCE Stn. \/ 26 Mi. S of Nevada State Line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (21)19 _ (17)42",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.447370",
+					"latitude":       "38.354200",
+					"elevation":      "6866",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "94.20",
+					"alignment":      "",
+					"milepost":       "327.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "07:47:45"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-100-S-D89",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Walker Cyn. \/ 20 Mi. S of Nevada State Line_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(25)20",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.452940",
+					"latitude":       "38.435280",
+					"elevation":      "6181",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "100.00",
+					"alignment":      "",
+					"milepost":       "333.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "07:47:45"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-103.2-S-D91",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "China Gardens \/ 17 Mi. S of Nevada State Line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (25)16",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.460570",
+					"latitude":       "38.478430",
+					"elevation":      "5780",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "103.20",
+					"alignment":      "",
+					"milepost":       "336.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-21",
+						"statusTime": "07:32:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-106.5-S-D93",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Walker \/ 14 Mi. S of Nevada State Line_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(25)13",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.458260",
+					"latitude":       "38.514000",
+					"elevation":      "5459",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "106.50",
+					"alignment":      "",
+					"milepost":       "340.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "08:17:49"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-112.4-N-D94",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Coleville \/ 8 Mi. S of Nevada State Line_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(21)37",
+					"nearbyPlace":    "Coleville",
+					"longitude":      "-119.511230",
+					"latitude":       "38.579010",
+					"elevation":      "5131",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "112.40",
+					"alignment":      "",
+					"milepost":       "345.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "16:22:50"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-120.2-S-D99",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Nevada State Line_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(25)0",
+					"nearbyPlace":    "Topaz",
+					"longitude":      "-119.548520",
+					"latitude":       "38.683160",
+					"elevation":      "5049",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "120.20",
+					"alignment":      "",
+					"milepost":       "353.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "16:26:18"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 2.2-N-D00",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "16 Mi. N of Bishop_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)17",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.581880",
+					"latitude":       "37.493870",
+					"elevation":      "5511",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "2.20",
+					"alignment":      "",
+					"milepost":       "236.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-23",
+						"statusTime": "17:10:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 3.3-N-D02",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Sandshed \/ 17 Mi. N of Bishop _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (10)18",
+					"nearbyPlace":    "Bishop",
+					"longitude":      "-118.583010",
+					"latitude":       "37.509460",
+					"elevation":      "5823",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "3.30",
+					"alignment":      "",
+					"milepost":       "237.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "08:44:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 6.1-N-D04",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Windmill \/ 20 Mi. N of Bishop _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(10)20",
+					"nearbyPlace":    "Swall Meadows",
+					"longitude":      "-118.631620",
+					"latitude":       "37.532710",
+					"elevation":      "6853",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "6.10",
+					"alignment":      "",
+					"milepost":       "240.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:31:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 9.9-S-D05",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Rock Crk Rd \/ 15 Mi. S of Jct. 203_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (15)15",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.670840",
+					"latitude":       "37.560590",
+					"elevation":      "7017",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "9.90",
+					"alignment":      "",
+					"milepost":       "244.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:31:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 10.6-N-D08",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Toms Place \/ 25 Mi. N of Bishop _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (10)25",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.682856",
+					"latitude":       "37.564002",
+					"elevation":      "7040",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "10.60",
+					"alignment":      "",
+					"milepost":       "244.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:15:11"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 13.6-S-D07",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Crowley Lake O.P  \/ 12 Mi. S of Jct. 203_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)11",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.734130",
+					"latitude":       "37.573640",
+					"elevation":      "6863",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "13.60",
+					"alignment":      "",
+					"milepost":       "247.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:21:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 14.5-N-D10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Crowley Lake O.P. \/ 28 Mi. N of Bishop_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(14)1 _ (10)28",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.749008",
+					"latitude":       "37.575157",
+					"elevation":      "6873",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "14.50",
+					"alignment":      "",
+					"milepost":       "248.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:40:32"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 24.3-N-D16",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Sherwin Crk. Rd. \/ 1 Mi. S of Jct. 203_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(14)10_(10)38",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.892250",
+					"latitude":       "37.636730",
+					"elevation":      "7188",
+					"direction":      "North",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "24.30",
+					"alignment":      "",
+					"milepost":       "257.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:33:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R 25.5-S-D19",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Jct. 203 \/ Mammoth Off-Ramp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(15)0 _ (20)49",
+					"nearbyPlace":    "Mammoth Lakes",
+					"longitude":      "-118.912540",
+					"latitude":       "37.639000",
+					"elevation":      "7290",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "25.50",
+					"alignment":      "",
+					"milepost":       "259.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "10:20:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R42.5-S-D41",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "Sand House \/ 8 Mi. S of Lee Vining ) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (20)32",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.075080",
+					"latitude":       "37.837550",
+					"elevation":      "7329",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "42.50",
+					"alignment":      "",
+					"milepost":       "276.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "08:26:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "9-MNO-395-R44.2-S-D43",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "9",
+					"locationName":   "7 Mi. S of Lee Vining_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _(20)30",
+					"nearbyPlace":    "June Lake",
+					"longitude":      "-119.087210",
+					"latitude":       "37.864940",
+					"elevation":      "7066",
+					"direction":      "South",
+					"county":         "Mono",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "44.20",
+					"alignment":      "",
+					"milepost":       "277.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "11:32:55"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		}
+	]
+}

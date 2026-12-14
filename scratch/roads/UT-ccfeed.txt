@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>UDOT Cottonwood Canyons</title>
+	<atom:link href="https://cottonwoodcanyons.udot.utah.gov/feed/" rel="self" type="application/rss+xml" />
+	<link>https://cottonwoodcanyons.udot.utah.gov</link>
+	<description>Roads to Recreation</description>
+	<lastBuildDate>Mon, 14 Dec 2026 00:07:06 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.2</generator>
+
+<image>
+	<url>https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/07/cropped-R2R_Logo_Cottonwoods-32x32.webp</url>
+	<title>UDOT Cottonwood Canyons</title>
+	<link>https://cottonwoodcanyons.udot.utah.gov</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>12/13 3</title>
+		<link>https://cottonwoodcanyons.udot.utah.gov/12-13-3/</link>
+					<comments>https://cottonwoodcanyons.udot.utah.gov/12-13-3/#respond</comments>
+		
+		<dc:creator><![CDATA[Roads To Rec]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 00:07:05 +0000</pubDate>
+				<category><![CDATA[Instagram Stories]]></category>
+		<guid isPermaLink="false">https://cottonwoodcanyons.udot.utah.gov/?p=13721</guid>
+
+					<description><![CDATA[Status update with road, traffic or traveler information for Big Cottonwood Canyon (SR-190) and/or Little Cottonwood Canyon (SR-210) in Salt Lake County, Utah.]]></description>
+										<content:encoded><![CDATA[
+<figure class="wp-block-video"><video height="1920" style="aspect-ratio: 1080 / 1920;" width="1080" controls src="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/51acd2b6-2790-413d-b8e9-639482518ab6.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>12/13 5:02pm</strong></p>
+
+
+
+<p class="p1 wp-block-paragraph">SR-190 &amp; SR-210:&nbsp;</p>
+
+
+
+<p class="p1 wp-block-paragraph">Be prepared for ALL road conditions, traction restrictions can go into effect at any time.</p>
+
+
+
+<p class="p1 wp-block-paragraph"><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/27a1.png" alt="➡" class="wp-smiley" style="height: 1em; max-height: 1em;" /> Reduce your speeds &amp; don’t drive distracted</p>
+
+
+
+<p class="p1 wp-block-paragraph"><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/27a1.png" alt="➡" class="wp-smiley" style="height: 1em; max-height: 1em;" /> Carpool, wait for the bus/shuttle or delay your travel so there are fewer vehicles in the canyons when conditions are poor</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cottonwoodcanyons.udot.utah.gov/12-13-3/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/51acd2b6-2790-413d-b8e9-639482518ab6.mp4" length="20884786" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>12/13 2</title>
+		<link>https://cottonwoodcanyons.udot.utah.gov/12-13-2/</link>
+					<comments>https://cottonwoodcanyons.udot.utah.gov/12-13-2/#respond</comments>
+		
+		<dc:creator><![CDATA[Roads To Rec]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 00:05:53 +0000</pubDate>
+				<category><![CDATA[Instagram Stories]]></category>
+		<guid isPermaLink="false">https://cottonwoodcanyons.udot.utah.gov/?p=13717</guid>
+
+					<description><![CDATA[Status update with road, traffic or traveler information for Big Cottonwood Canyon (SR-190) and/or Little Cottonwood Canyon (SR-210) in Salt Lake County, Utah.]]></description>
+										<content:encoded><![CDATA[
+<figure class="wp-block-video"><video height="1920" style="aspect-ratio: 1080 / 1920;" width="1080" controls src="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/648d20fd-946f-411f-a99b-33fc458bff47.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>12/13 5:00pm</strong></p>
+
+
+
+<p class="p1 wp-block-paragraph"><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f4cd.png" alt="📍" class="wp-smiley" style="height: 1em; max-height: 1em;" />SR-190 &amp; SR-210 FORECAST</p>
+
+
+
+<p class="p1 wp-block-paragraph">Thru. 6am (12/14):&nbsp;light snow possible after 6pm bringing 1-3” road snow to the canyons<br /></p>
+
+
+
+<p class="p1 wp-block-paragraph">Thru. 6pm (12/14):&nbsp;scattered snow showers should break up by 9am. A dusting of road snow before conditions dry out.&nbsp;</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cottonwoodcanyons.udot.utah.gov/12-13-2/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/648d20fd-946f-411f-a99b-33fc458bff47.mp4" length="13378367" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>12/13 1</title>
+		<link>https://cottonwoodcanyons.udot.utah.gov/12-13-1/</link>
+					<comments>https://cottonwoodcanyons.udot.utah.gov/12-13-1/#respond</comments>
+		
+		<dc:creator><![CDATA[Roads To Rec]]></dc:creator>
+		<pubDate>Sun, 13 Dec 2026 17:42:59 +0000</pubDate>
+				<category><![CDATA[Instagram Stories]]></category>
+		<guid isPermaLink="false">https://cottonwoodcanyons.udot.utah.gov/?p=13713</guid>
+
+					<description><![CDATA[Status update with road, traffic or traveler information for Big Cottonwood Canyon (SR-190) and/or Little Cottonwood Canyon (SR-210) in Salt Lake County, Utah.]]></description>
+										<content:encoded><![CDATA[
+<figure class="wp-block-image size-large"><img alt="" fetchpriority="high" decoding="async" width="576" height="1024" src="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-576x1024.jpeg" class="wp-image-13712" srcset="https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-576x1024.jpeg 576w, https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-169x300.jpeg 169w, https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-768x1365.jpeg 768w, https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-864x1536.jpeg 864w, https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc-100x178.jpeg 100w, https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2026/12/d00154e4-41ec-4d6c-a822-5590992dbecc.jpeg 1125w" sizes="(max-width: 576px) 100vw, 576px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>12/13 10:40am</strong></p>
+
+
+
+<p class="p1 wp-block-paragraph"><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f6a8.png" alt="🚨" class="wp-smiley" style="height: 1em; max-height: 1em;" />Traction Law Update<img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f6a8.png" alt="🚨" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+
+
+
+<p class="p1 wp-block-paragraph">Traction Law LIFTED for both Big &amp; Little Cottonwood Canyons (SR-190, SR-210)&nbsp;</p>
+
+
+
+<p class="p1 wp-block-paragraph">REMINDER: This is based on current road conditions, is subject to change at any time &amp; applies to both travel directions.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cottonwoodcanyons.udot.utah.gov/12-13-1/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

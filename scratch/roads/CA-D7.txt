@@ -1,0 +1,1682 @@
+{
+	"data":
+	[
+		{
+			"cc":
+			{
+				"index": "7-KER-5-10.2-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Grapevine",
+					"nearbyPlace":    "Lebec",
+					"longitude":      "-118.930776",
+					"latitude":       "34.939684",
+					"elevation":      "1528",
+					"direction":      "North",
+					"county":         "Kern",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "10.20",
+					"alignment":      "",
+					"milepost":       "215.32"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-KER-5-R0.0-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "LA-Kern countyline",
+					"nearbyPlace":    "Lebec",
+					"longitude":      "-118.881690",
+					"latitude":       "34.817830",
+					"elevation":      "3841",
+					"direction":      "North",
+					"county":         "Kern",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "205.12"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-26.7-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "La Canada (Gate)",
+					"nearbyPlace":    "La Canada Flintridge",
+					"longitude":      "-118.188585",
+					"latitude":       "34.224423",
+					"elevation":      "1932",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "26.70",
+					"alignment":      "",
+					"milepost":       "16.43"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-04-03",
+						"statusTime": "08:22:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-32.2-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Georges Gap",
+					"nearbyPlace":    "La Canada Flintridge",
+					"longitude":      "-118.174072",
+					"latitude":       "34.264084",
+					"elevation":      "3464",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.20",
+					"alignment":      "",
+					"milepost":       "21.93"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-07",
+						"statusTime": "14:14:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-35.3-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Ladybug curve",
+					"nearbyPlace":    "Not Reported",
+					"longitude":      "Not Reported",
+					"latitude":       "Not Reported",
+					"elevation":      "Not Reported",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.30",
+					"alignment":      "",
+					"milepost":       "25.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "-118.1307759",
+					"statusDescription": ""
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-38.3-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Mt. Wilson Rd - Red Box picnic area",
+					"nearbyPlace":    "Mount Wilson",
+					"longitude":      "-118.106139",
+					"latitude":       "34.259015",
+					"elevation":      "4678",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.30",
+					"alignment":      "",
+					"milepost":       "28.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-14",
+						"statusTime": "17:14:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-43-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Shortcut picnic area",
+					"nearbyPlace":    "Palmdale",
+					"longitude":      "-118.038099",
+					"latitude":       "34.273521",
+					"elevation":      "4724",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.00",
+					"alignment":      "",
+					"milepost":       "32.73"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-25",
+						"statusTime": "20:03:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-47.5-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Charlton Flats rest stop",
+					"nearbyPlace":    "Palmdale",
+					"longitude":      "-118.005033",
+					"latitude":       "34.298212",
+					"elevation":      "5423",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "47.50",
+					"alignment":      "",
+					"milepost":       "37.23"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-26",
+						"statusTime": "15:12:54"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-51.7-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "1 mile East of Newcomb's Ranch (Gate)",
+					"nearbyPlace":    "Palmdale",
+					"longitude":      "-117.994598",
+					"latitude":       "34.338827",
+					"elevation":      "5646",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.70",
+					"alignment":      "",
+					"milepost":       "41.43"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-26",
+						"statusTime": "15:12:54"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-54.2-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "3 miles East of Newcomb's Ranch (Gate)",
+					"nearbyPlace":    "Pearblossom",
+					"longitude":      "-117.961504",
+					"latitude":       "34.350295",
+					"elevation":      "6345",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "54.20",
+					"alignment":      "",
+					"milepost":       "43.93"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-26",
+						"statusTime": "15:12:54"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-57-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "6 miles East of Newcomb's Ranch",
+					"nearbyPlace":    "Not Reported",
+					"longitude":      "Not Reported",
+					"latitude":       "Not Reported",
+					"elevation":      "Not Reported",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.00",
+					"alignment":      "",
+					"milepost":       "46.73"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "-117.9363729",
+					"statusDescription": ""
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-60-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Kratka Ridge - ski area (Gate)",
+					"nearbyPlace":    "Pearblossom",
+					"longitude":      "-117.901182",
+					"latitude":       "34.352304",
+					"elevation":      "6804",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "60.00",
+					"alignment":      "",
+					"milepost":       "49.73"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-11-21",
+						"statusTime": "14:21:43"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-2-64.1-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Islip Saddle (Gate), Jct SR 39",
+					"nearbyPlace":    "Pearblossom",
+					"longitude":      "-117.850851",
+					"latitude":       "34.356937",
+					"elevation":      "6686",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.10",
+					"alignment":      "",
+					"milepost":       "53.83"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-11-21",
+						"statusTime": "14:21:43"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-5-59.5-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Lake Hughes Road",
+					"nearbyPlace":    "Pearblossom",
+					"longitude":      "-117.906839",
+					"latitude":       "34.347513",
+					"elevation":      "6702",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "59.50",
+					"alignment":      "",
+					"milepost":       "49.23"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-5-R55.192-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Castaic Junction",
+					"nearbyPlace":    "Valencia",
+					"longitude":      "-118.601512",
+					"latitude":       "34.441016",
+					"elevation":      "1026",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "55.19",
+					"alignment":      "",
+					"milepost":       "171.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-5-R78.1-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Hungry Valley Road",
+					"nearbyPlace":    "Lebec",
+					"longitude":      "-118.796930",
+					"latitude":       "34.709760",
+					"elevation":      "2900",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "78.10",
+					"alignment":      "",
+					"milepost":       "194.62"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-5-R88.6-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Frazier Mtn Park Rd",
+					"nearbyPlace":    "Lebec",
+					"longitude":      "-118.881730",
+					"latitude":       "34.817790",
+					"elevation":      "3841",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "88.60",
+					"alignment":      "",
+					"milepost":       "205.11"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-01-12",
+						"statusTime": "04:21:38"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-35.5-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Shadow Pines Blvd",
+					"nearbyPlace":    "Canyon Country",
+					"longitude":      "-118.389804",
+					"latitude":       "34.434059",
+					"elevation":      "1669",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.50",
+					"alignment":      "",
+					"milepost":       "10.66"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-35.71-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Soledad Canyon Overcrossing",
+					"nearbyPlace":    "Canyon Country",
+					"longitude":      "-118.386223",
+					"latitude":       "34.433757",
+					"elevation":      "1696",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.71",
+					"alignment":      "",
+					"milepost":       "10.87"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-39.8-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Agua Dulce Road",
+					"nearbyPlace":    "Santa Clarita",
+					"longitude":      "-118.330931",
+					"latitude":       "34.466635",
+					"elevation":      "2204",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.80",
+					"alignment":      "",
+					"milepost":       "14.96"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-R47.3-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Red Rover Mine Road",
+					"nearbyPlace":    "Acton",
+					"longitude":      "-118.219610",
+					"latitude":       "34.497350",
+					"elevation":      "3008",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "47.30",
+					"alignment":      "",
+					"milepost":       "22.46"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-R59.7-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Palmdale Blvd",
+					"nearbyPlace":    "Palmdale",
+					"longitude":      "-118.133740",
+					"latitude":       "34.579940",
+					"elevation":      "2706",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "59.70",
+					"alignment":      "",
+					"milepost":       "34.86"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-02",
+						"statusTime": "18:05:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-14-R77-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "LA-Kern countyline",
+					"nearbyPlace":    "Rosamond",
+					"longitude":      "-118.170440",
+					"latitude":       "34.820370",
+					"elevation":      "2326",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-14",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "77.00",
+					"alignment":      "",
+					"milepost":       "52.16"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-01-07",
+						"statusTime": "17:56:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-18.812-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Canyon Inn",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.887404",
+					"latitude":       "34.172123",
+					"elevation":      "1197",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.81",
+					"alignment":      "",
+					"milepost":       "21.88"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-34.5-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "2 miles north of Coldbrook reststop",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.834927",
+					"latitude":       "34.299643",
+					"elevation":      "3871",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.50",
+					"alignment":      "",
+					"milepost":       "37.36"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-36.2-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "1.5 miles north of Falling Springs",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.839628",
+					"latitude":       "34.304382",
+					"elevation":      "4356",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.20",
+					"alignment":      "",
+					"milepost":       "39.06"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-39.9-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "2 miles north of Crystal Lake Rd jct",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.861326",
+					"latitude":       "34.309810",
+					"elevation":      "5567",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.90",
+					"alignment":      "",
+					"milepost":       "42.76"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-44.4-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct SR 2 (Islip Saddle)",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.851021",
+					"latitude":       "34.356884",
+					"elevation":      "6686",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.40",
+					"alignment":      "",
+					"milepost":       "47.26"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-39-R31.5-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "1\/2 mile south of Coldbrook reststop",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.843920",
+					"latitude":       "34.282650",
+					"elevation":      "3100",
+					"direction":      "North",
+					"county":         "Los Angeles",
+					"route":          "SR-39",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "31.50",
+					"alignment":      "",
+					"milepost":       "34.57"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-27",
+						"statusTime": "17:42:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-138-0-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct I-5",
+					"nearbyPlace":    "Lebec",
+					"longitude":      "-118.795731",
+					"latitude":       "34.758738",
+					"elevation":      "3261",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-01-07",
+						"statusTime": "17:56:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-138-33-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct SR 14",
+					"nearbyPlace":    "Lancaster",
+					"longitude":      "-118.238760",
+					"latitude":       "34.776619",
+					"elevation":      "2395",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.00",
+					"alignment":      "",
+					"milepost":       "33.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-01-07",
+						"statusTime": "17:56:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-138-43.457-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct SR 14 (via Palmdale Bl)",
+					"nearbyPlace":    "Palmdale",
+					"longitude":      "-118.045116",
+					"latitude":       "34.559429",
+					"elevation":      "2687",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.46",
+					"alignment":      "",
+					"milepost":       "37.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-01-07",
+						"statusTime": "17:56:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-LA-138-69.3-E-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct SR 18",
+					"nearbyPlace":    "Llano",
+					"longitude":      "-117.740652",
+					"latitude":       "34.498513",
+					"elevation":      "3415",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "69.30",
+					"alignment":      "",
+					"milepost":       "62.82"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2022-02-16",
+						"statusTime": "19:45:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-SLO-33-2.802-S-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Jct SR 166",
+					"nearbyPlace":    "Maricopa",
+					"longitude":      "-119.444134",
+					"latitude":       "34.790278",
+					"elevation":      "3110",
+					"direction":      "South",
+					"county":         "San Luis Obispo",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.80",
+					"alignment":      "",
+					"milepost":       "68.52"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-12.8-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Fairview Road, Ojai",
+					"nearbyPlace":    "Ojai",
+					"longitude":      "-119.278276",
+					"latitude":       "34.456477",
+					"elevation":      "800",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "12.80",
+					"alignment":      "",
+					"milepost":       "12.86"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-24",
+						"statusTime": "16:22:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-19.2-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Wheeler Gorge Campground",
+					"nearbyPlace":    "Ojai",
+					"longitude":      "-119.273732",
+					"latitude":       "34.511820",
+					"elevation":      "1856",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.20",
+					"alignment":      "",
+					"milepost":       "19.26"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-01-24",
+						"statusTime": "16:22:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-24-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "2 mile south of Rose Valley Rd",
+					"nearbyPlace":    "Ojai",
+					"longitude":      "-119.246845",
+					"latitude":       "34.536338",
+					"elevation":      "3083",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.00",
+					"alignment":      "",
+					"milepost":       "24.06"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-04-08",
+						"statusTime": "13:32:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-38.9-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Pine Mountain Inn",
+					"nearbyPlace":    "Maricopa",
+					"longitude":      "-119.366486",
+					"latitude":       "34.609526",
+					"elevation":      "4179",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.90",
+					"alignment":      "",
+					"milepost":       "38.95"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-48.5-S-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Lockwood Valley Rd (Ozena Fire Station)",
+					"nearbyPlace":    "Ojai",
+					"longitude":      "-119.355916",
+					"latitude":       "34.686708",
+					"elevation":      "3553",
+					"direction":      "South",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.50",
+					"alignment":      "",
+					"milepost":       "48.55"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-33-57.508-S-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Ventura-Santa Barbara countyline",
+					"nearbyPlace":    "Maricopa",
+					"longitude":      "-119.444134",
+					"latitude":       "34.790278",
+					"elevation":      "3110",
+					"direction":      "South",
+					"county":         "Ventura",
+					"route":          "SR-33",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.51",
+					"alignment":      "",
+					"milepost":       "57.56"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-03-11",
+						"statusTime": "10:22:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-101-0-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "LA-Ventura countyline",
+					"nearbyPlace":    "Thousand Oaks",
+					"longitude":      "-118.814867",
+					"latitude":       "34.152266",
+					"elevation":      "980",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "US-101",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "39.52"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "16:21:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-101-9.1-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Camarillo",
+					"nearbyPlace":    "Newbury Park",
+					"longitude":      "-118.957281",
+					"latitude":       "34.199779",
+					"elevation":      "807",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "US-101",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.10",
+					"alignment":      "",
+					"milepost":       "48.62"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "16:21:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "7-VEN-101-30.9-N-",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "7",
+					"locationName":   "Ventura-Santa Barbara countyline",
+					"nearbyPlace":    "Ventura",
+					"longitude":      "-119.306320",
+					"latitude":       "34.279016",
+					"elevation":      "32",
+					"direction":      "North",
+					"county":         "Ventura",
+					"route":          "US-101",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.90",
+					"alignment":      "",
+					"milepost":       "70.42"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-01-07",
+						"statusTime": "17:56:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		}
+	]
+}

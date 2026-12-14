@@ -1,0 +1,3537 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html lang="en">
+<head>
+
+    <title>WYDOT 511 Service</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Keyword" content="roads, highways, conditions, Restrictions, Distances">
+    <meta name="Description" content="WYDOT 511 Service">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="cache-control" content="no-store">
+    <!-- header image, work for WYDOT - start -->
+    <meta property="og:image" content="https://wyoroad.info/images/Work-for-WYDOT.png" />
+    <meta property="og:image:secure_url" content="https://wyoroad.info/images/Work-for-WYDOT.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="950" />
+    <meta property="og:image:height" content="200" />
+    <meta property="og:image:alt" content="Index image for WYOROAD main website" />
+    <meta property="og:image:url" content="https://wyoroad.info/images/Work-for-WYDOT.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WYDOT Travel Information Service" />
+    <meta property="og:description" content="Wyoming Department of Transportation Travel Information Service" />
+    <!--<meta property="fb:app_id" content="" />-->
+    <!-- header image, work for WYDOT - end -->    <meta name="robots" content="noarchive,noindex,nofollow,noimageindex,noimageclick">
+    <link href="/css/body.css" rel="stylesheet" type="text/css">
+    <link href="/css/Header.css" rel="stylesheet" type="text/css">
+    <link href="/css/restrictions.css" rel="stylesheet" type="text/css">
+    <script language="JavaScript">
+
+        function popUpSSI(URL) {
+            window.open(URL, 'Popup', 'toolbar=0,scrollbars=1,location=0,statusbar=0,menubar=0,resizable=1,width=400,height=300,left=100,top=100');
+        }
+
+    </script>
+    <script language="JavaScript">
+
+        function popUpbig(URL) {
+            window.open(URL, 'Popup', 'toolbar=0,scrollbars=1,location=0,statusbar=0,menubar=0,resizable=1,width=750,height=620,left=100,top=100');
+        }
+
+    </script>
+    <script language="JavaScript">
+
+        function popUpsmall(URL) {
+            day = new Date();
+            id = day.getTime();
+            eval("page" + id + " = window.open(URL, \'" + id + "\', \'toolbar=0,scrollbars=1,location=0,statusbar=0,menubar=0,resizable=1,width=400,height=340,left = 100,top = 100\'); ");
+        }
+
+    </script>
+    
+    <!--[if !IE]><!-->
+    <style>
+     thead tr th.links, thead tr th.route, thead tr th.town, thead tr th.closurelocation, thead tr th.reason, thead tr th.closureadvisory, thead tr th.closurerestrictions, thead tr th.citylocation, thead tr th.conditions, thead tr th.advisory, thead tr th.restrictions, thead tr th.rpttime, thead tr th.cameras, thead tr th.sensors, thead tr th.projectname, thead tr th.projectnum, thead tr th.wydot, thead tr th.contractor, thead tr th.startdate, thead tr th.completedate, thead tr th.description, thead tr th.road, thead tr th.mileposts, thead tr th.surface, thead tr th.delays, thead tr th.lastupdate, thead tr th.impact, thead tr th.recommendation {
+               text-align:left;
+            }
+        /*
+        Max width before this PARTICULAR table gets nasty
+        This query will take effect for any screen smaller than 760px
+        and also iPads specifically.
+        */
+
+        
+           a {
+    color: #000080 !important;  /* Navy blue — very dark, contrasts well on white/light bg (~10:1+) */
+    /* Alternatives: #0000CC (darker blue), #006400 (dark green), or #000000 (black) */
+}
+
+a:visited {
+    color: #4B0082 !important;  /* Dark purple for visited — still high contrast */
+}
+
+/* Target specifically the problematic links if needed (by text or parent class) */
+td.left a,
+a[href*="chainlaw"],
+a[href*="ChainLaw"] {
+    color: #000080 !important;
+} 
+
+    td.left,
+table,  /* or .your-table-class */
+body {
+    background-color: #ffffff !important;  /* Pure white — safest */
+    /* If the page has a subtle bg image, add: background-image: none; */
+}
+
+    a {
+    text-decoration: underline;  /* WCAG recommends underlines for links in body text */
+}
+
+a:focus {
+    outline: 3px solid #000000;  /* Thick black outline on focus for keyboard users */
+    outline-offset: 2px;
+}
+
+
+        @media only screen and (max-width: 760px),
+        (min-device-width: 600px) and (max-device-width: 800px) {
+            /* Force table to not be like tables anymore */
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            /* Hide table headers (but not display: none;, for accessibility)*/
+            thead tr th.links, thead tr th.route, thead tr th.town, thead tr th.closurelocation, thead tr th.reason, thead tr th.closureadvisory, thead tr th.closurerestrictions, thead tr th.citylocation, thead tr th.conditions, thead tr th.advisory, thead tr th.restrictions, thead tr th.rpttime, thead tr th.cameras, thead tr th.sensors, thead tr th.projectname, thead tr th.projectnum, thead tr th.wydot, thead tr th.contractor, thead tr th.startdate, thead tr th.completedate, thead tr th.description, thead tr th.road, thead tr th.mileposts, thead tr th.surface, thead tr th.delays, thead tr th.lastupdate, thead tr th.impact, thead tr th.recommendation {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            .pageheader {
+                border: 0px;
+            }
+
+            #header {
+                display: none;
+            }
+
+            tr {
+                border: 1px solid #000000;
+            }
+
+            .pageheader tr, .linktable tr {
+                border: 0px;
+            }
+
+            .linktable tr td.left, .linktable tr td.right {
+                text-align: left;
+            }
+
+            td.region, td.comments {
+                /* Behave  like a "row" */
+                border: none;
+                position: relative;
+                padding-left: 1%;
+                text-align: left;
+            }
+
+            td.region {
+                white-space: nowrap;
+            }
+
+            td.comments {
+                white-space: wrap;
+            }
+
+            td.route, td.projectname {
+                /* Behave  like a "row" */
+                border: none;
+                border-bottom: 3px solid #000000;
+                background-color: #D1D1D1;
+                position: relative;
+                text-align: center;
+                font-weight: bold;
+                font-size: 18px;
+                text-decoration: underline;
+            }
+
+            td.citylocation, td.closedcond, td.lowimpactcond, td.modimpactcond, td.highimpactcond, td.extendedcond, td.noimpact, td.lowimpact, td.modimpact, td.highimpact, td.extendedimpact, td.noimpactrestrict, td.lowimpactrestrict, td.modimpactrestrict, td.highimpactrestrict, td.closedrestrict, td.rpttime, td.cameras, td.sensors, td.projectnum, td.wydot, td.contractor, td.startdate, td.completedate, td.description, td.road, td.mileposts, td.surface, td.delays, td.lastupdate {
+                /* Behave  like a "row" */
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 50%;
+                text-align: left;
+            }
+
+            td.citylocation:before, td.closedcond:before, td.lowimpactcond:before, td.modimpactcond:before, td.highimpactcond:before, td.extendedcond:before, td.noimpact:before, td.lowimpact:before, td.modimpact:before, td.highimpact:before, td.extendedimpact:before, td.noimpactrestrict:before, td.lowimpactrestrict:before, td.modimpactrestrict:before, td.highimpactrestrict:before, td.closedrestrict:before, td.rpttime:before, td.cameras:before, td.sensors:before, td.projectnum:before, td.wydot:before, td.contractor:before, td.startdate:before, td.completedate:before, td.description:before, td.road:before, td.mileposts:before, td.surface:before, td.delays:before, td.lastupdate:before {
+                /* Now like a table header */
+                position: absolute;
+                /* Top/left values mimic padding */
+                top: 6px;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: normal;
+            }
+
+            /* Label the data */
+            td.citylocation:before {
+                content: "Location";
+            }
+
+            td.closedcond:before {
+                content: "Conditions";
+            }
+
+            td.lowimpactcond:before {
+                content: "Conditions";
+            }
+
+            td.modimpactcond:before {
+                content: "Conditions";
+            }
+
+            td.highimpactcond:before {
+                content: "Conditions";
+            }
+
+            td.extendedcond:before {
+                content: "Conditions";
+            }
+
+            td.noimpact:before {
+                content: "Advisories";
+            }
+
+            td.lowimpact:before {
+                content: "Advisories";
+            }
+
+            td.modimpact:before {
+                content: "Advisories";
+            }
+
+            td.highimpact:before {
+                content: "Advisories";
+            }
+
+            td.extendedimpact:before {
+                content: "Advisories";
+            }
+
+            td.noimpactrestrict:before {
+                content: "Restrictions";
+            }
+
+            td.lowimpactrestrict:before {
+                content: "Restrictions";
+            }
+
+            td.modimpactrestrict:before {
+                content: "Restrictions";
+            }
+
+            td.highimpactrestrict:before {
+                content: "Restrictions";
+            }
+
+            td.closedrestrict:before {
+                content: "Restrictions";
+            }
+
+            td.rpttime:before {
+                content: "Last Report Time";
+            }
+
+            td.cameras:before {
+                content: "Cameras";
+            }
+
+            td.sensors:before {
+                content: "Sensors";
+            }
+
+            td.projectnum:before {
+                content: "Project Number";
+            }
+
+            td.wydot:before {
+                content: "WYDOT Contact";
+            }
+
+            td.contractor:before {
+                content: "Contractor Contact";
+            }
+
+            td.startdate:before {
+                content: "Start Date";
+            }
+
+            td.completedate:before {
+                content: "Completion Date";
+            }
+
+            td.description:before {
+                content: "Description";
+            }
+
+            td.road:before {
+                content: "Town(s)";
+            }
+
+            td.mileposts:before {
+                content: "Milepost(s)";
+            }
+
+            td.surface:before {
+                content: "Surface";
+            }
+
+            td.delays:before {
+                content: "Delays";
+            }
+
+            td.lastupdate:before {
+                content: "Last Updated";
+            }
+        }
+
+        /* Smartphones (portrait and landscape) ----------- */
+        @media only screen
+        and (min-device-width: 320px)
+        and (max-device-width: 480px) {
+            body {
+                padding: 0;
+                margin: 0;
+                width: 320px;
+            }
+        }
+
+        /* iPads (portrait and landscape) ----------- */
+        @media only screen and (width: 768px) {
+            body {
+                width: 495px;
+            }
+        }
+    
+           @media only screen and (min-width: 768px) {
+    .mobile-only {
+        display: none;
+    }
+}
+
+    </style>
+
+     <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var originalCSS = '';
+
+        function clearStyle() {
+            var styleTag = document.querySelector('style');
+            if (styleTag) {
+                // Store original CSS if it's not already stored
+                if (!originalCSS) {
+                    originalCSS = styleTag.innerHTML;
+                }
+                // Clear the content of the <style> tag
+                styleTag.innerHTML = '';
+            }
+        }
+
+        function restoreOriginalCSS() {
+            var styleTag = document.querySelector('style');
+            if (styleTag && originalCSS) {
+                // Restore original CSS
+                styleTag.innerHTML = originalCSS;
+            }
+        }
+
+        // Attach click event to the button to clear and restore CSS
+        var desktopButton = document.querySelector('.desktop');
+        if (desktopButton) {
+            desktopButton.addEventListener('click', function() {
+                if (desktopButton.textContent.trim() === 'Switch to Desktop version') {
+                    clearStyle();
+                    desktopButton.textContent = 'Switch to Mobile version';
+                } else if (desktopButton.textContent.trim() === 'Switch to Mobile version') {
+                    restoreOriginalCSS();
+                    desktopButton.textContent = 'Switch to Desktop version';
+                }
+            });
+        }
+    });
+</script>
+
+
+
+
+</head>
+<body>
+<center>
+    <div id="flag">
+      <!--
+      <table class="" style="width: 650px; margin-left: auto; margin-right: auto;">
+               <tbody>
+                  <tr>
+                     <td class="hdrText" colspan="3">&nbsp;&nbsp;Wyoming State Government:&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="https://www.wyo.gov/resources/citizen">Citizen</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="https://www.wyo.gov/resources/business">Business</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="https://www.wyo.gov/">Government</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="https://travelwyoming.com/">Visitor</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="https://wyoming.attract.neogov.com/wydot">Apply for WYDOT jobs</a>
+                     </td>
+                  </tr>
+
+                  <tr>
+                     <td>
+                        <img src="/Images/HeaderImage.gif" height="60px" width="100%">
+                     </td>
+                  </tr>
+               </tbody>
+      </table>
+      -->
+      <table class="" style="width: auto; margin-left: auto; margin-right: auto;" role="presentation">
+         <tbody>
+            <tr>
+               <td class="hdrText">
+                    <a href="https://wyoming.attract.neogov.com/wydot" aria-label="Work for WYDOT - Employment opportunities with the Wyoming Department of Transportation">
+          <img src="/images/Work-for-WYDOT.png" height="" width="100%" alt="Work for WYDOT - Employment opportunities with the Wyoming Department of Transportation">
+      </a>
+                </td>
+            </tr>
+         </tbody>
+      </table>   </div>
+
+
+        <!--The following section of code is for the breadcrumbs at the top of the body-->
+        <div class="breadcrumbs"><a href="http://www.dot.state.wy.us/">WYDOT</a> &gt;<a href="/Index.html">WYOROAD</a>
+            &gt;Closures &amp; Advisories<br><br></div>
+    
+    <div style="font-family: arial;">
+        <br>
+        <table class="linktable" role="presentation">
+            <tbody>
+            <tr>
+                <td class="left" style="font-weight: bold">
+                    <a href="/highway/FAQ.html">Frequently Asked Questions</a>
+                </td>
+                <td class="right" style="font-weight: bold">
+                    <a href="http://map.wyoroad.info/">Search Conditions By Map</a><br>
+                    <a href="/pls/Browse/WRR.ConditionsQuery">Search By City</a><br>
+                    <a href="/pls/Browse/WRR.RoutesQuery">Search By Route</a><br>
+                    <a href="/Highway/text_road.html">Search By District</a><br>
+                    <a href="/highway/conditions/VSL.html">Variable Speed Limits</a><br>
+                    <a href="/highway/conditions/ChainLaw.html">Chain Law</a><br>
+                    <a href="/Highway/rti_other.html">Neighboring States</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <br>
+        <h1>Closures / Advisories / Restrictions</h1>
+
+         <p class="mobile-only">
+        <button class="desktop" style="color:blue">Switch to Desktop version</button><br> 
+         </p>
+
+        <b>This page provides information about road closures and travel advisories only. For complete road condition
+            information, visit the road conditions by <a href="/Highway/text_road.html">district</a>, <a
+                    href="/pls/Browse/WRR.RoutesQuery">route</a>, or <a href="/pls/Browse/WRR.ConditionsQuery">city</a>
+            pages.</b>
+
+        <!--
+        <center><div title="Generated at: Dec 14, 2026, 09:37 AM [242]">Last update at: Dec 14, 2026, 09:36 AM</div></center>
+        -->
+        <br><br>
+
+        <table class="grid" role="presentation">
+            <thead>
+            <tr>
+                <th class="title" colspan="2" scope="colgroup">
+                    District Comments
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="region">District 1 (Southeast)</td>
+                    <td class="comments">I80: Bridge Damage, overpass closed at Higley Boulevard, exit 214, near Rawlins, use alternate route. <p></td>
+                </tr>
+                <tr>
+                    <td class="region">District 2 (Central)</td>
+                    <td class="comments"></td>
+                </tr>
+                <tr>
+                    <td class="region">District 3 (Southwest)</td>
+                    <td class="comments">WY22: Weight limit of 60,000 GVW is in effect over Teton Pass between Jackson and the Idaho state line from milepost 7 to 17.  <p>
+
+WY22 Teton Pass Safe Pass Program: All drivers operating an RV, towing a trailer, or driving a vehicle weighing or with a weight rating 10,000 pounds or more must self-certify their ability to safely navigate <a href="https://safepass.wyoroad.info/ ">Visit the WYDOT Safe Pass Program Website to complete your yearly online self-certification.</a></a><p>
+
+US191: 40,000 GVWR Restriction and no semi traffic is in effect between Rock Springs and the Utah state line from milepost 502.4 to 551.39. <p></td>
+                </tr>
+                <tr>
+                    <td class="region">District 4 (Northeast)</td>
+                    <td class="comments"></td>
+                </tr>
+                <tr>
+                    <td class="region">District 5 (Northwest)</td>
+                    <td class="comments"></td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+
+        <table class="grid" role="presentation">
+            <thead>
+            <tr>
+                <th class="route">
+                    Route
+                </th>
+                <th class="town">
+                    Nearest Town
+                </th>
+                <th class="closurelocation">
+                    Location
+                </th>
+                <th class="reason">
+                    Closure Reason
+                </th>
+                <th class="closureadvisory">
+                    Advisories
+                </th>
+                <th class="closurerestrictions">
+                    Restrictions
+                </th>
+                <th class="rpttime">
+                    Last Report Time
+                </th>
+                <th class="cameras">
+                    Cameras
+                </th>
+                <th class="sensors">
+                    Sensors
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    
+    <td rowspan="3">I 25</td>
+
+    <td rowspan="1">
+
+    
+        Chugwater<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.7631174470059&amp;lon&#x3D;-104.82879638671875" target="_blank" aria-label="NWS Forecast for Chugwater">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Laramie County Line and WY 321
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 25 SVRD at milepost 26.580<br />Single unit 6+ axles: 32T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25Whitaker&popUp=true')" class="tooltip" aria-label="Camera: Whitaker">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Whitaker')" class="tooltip" aria-label="Weather sensor: Whitaker">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Bear+Creek')" class="tooltip" aria-label="Weather sensor: Bear Creek">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="2">
+
+    
+        Casper<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.85960815223624&amp;lon&#x3D;-106.32465362548828" target="_blank" aria-label="NWS Forecast for Casper">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 259 and Ormsby Road
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 25 SVRD at milepost 0.650<br />Single unit 2-3 axles: 20T<br />, Single unit 4-5 axles: 20T<br />, Single unit 6+ axles: 24T<br />, Semi-trailer combos: 37T<br />, Truck & full trailer combos: 36T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Casper and Exit 210, Horse Ranch Creek Rd
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 25 / US 87 at milepost 191.640<br />Single unit 6+ axles: 36T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25FStreetHill&popUp=true')" class="tooltip" aria-label="Camera: F Street Hill">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25TwentyMileHill&popUp=true')" class="tooltip" aria-label="Camera: Twenty Mile Hill">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=F+Street+Hill')" class="tooltip" aria-label="Weather sensor: F Street Hill">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Twenty+Mile+Hill')" class="tooltip" aria-label="Weather sensor: Twenty Mile Hill">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="3">I 80</td>
+
+    <td rowspan="1">
+
+    
+        Elk Mountain<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.70470324689897&amp;lon&#x3D;-106.40876770019531" target="_blank" aria-label="NWS Forecast for Elk Mountain">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Exit 235, Walcott Jct and Exit 255, WY 72
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 08:56 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80Walcott&popUp=true')" class="tooltip" aria-label="Camera: Walcott Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80DanaRidge&popUp=true')" class="tooltip" aria-label="Camera: Dana Ridge">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80MM249&popUp=true')" class="tooltip" aria-label="Camera: Mile Marker 249.1">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80HalleckRidge&popUp=true')" class="tooltip" aria-label="Camera: Halleck Ridge">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80ElkMtn&popUp=true')" class="tooltip" aria-label="Camera: Elk Mountain">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Walcott+Junction')" class="tooltip" aria-label="Weather sensor: Walcott Junction">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Dana+Ridge')" class="tooltip" aria-label="Weather sensor: Dana Ridge">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Mile+Marker+249.1')" class="tooltip" aria-label="Weather sensor: Mile Marker 249.1">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Halleck+Ridge')" class="tooltip" aria-label="Weather sensor: Halleck Ridge">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Elk+Mountain')" class="tooltip" aria-label="Weather sensor: Elk Mountain">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Arlington<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.597986086554684&amp;lon&#x3D;-106.21479034423828" target="_blank" aria-label="NWS Forecast for Arlington">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Exit 267, Wagonhound Rd and Arlington
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80Wagonhound&popUp=true')" class="tooltip" aria-label="Camera: Wagonhound">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80FooteCreek&popUp=true')" class="tooltip" aria-label="Camera: Foote Creek">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80Arlington&popUp=true')" class="tooltip" aria-label="Camera: Arlington">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80ArlingtonEast&popUp=true')" class="tooltip" aria-label="Camera: Arlington East">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Wagonhound')" class="tooltip" aria-label="Weather sensor: Wagonhound">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Foote+Creek')" class="tooltip" aria-label="Weather sensor: Foote Creek">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Arlington')" class="tooltip" aria-label="Weather sensor: Arlington">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Cheyenne<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.14169157821065&amp;lon&#x3D;-104.8263931274414" target="_blank" aria-label="NWS Forecast for Cheyenne">NWS Forecast</a>
+    </td>
+
+    <td>
+        <strong>EASTBOUND</strong>  Between Exit 359, Junction I-25 and Exit 364, College Drive
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 80 from milepost 361.800 to 362.200<br />Width restriction: 16 ft<br /><p>Jersey barrier being installed in TCP until guardrail is repaired.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:21 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">I 90</td>
+
+    <td rowspan="1">
+
+    
+        Sundance<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.40300503763042&amp;lon&#x3D;-104.37784194946289" target="_blank" aria-label="NWS Forecast for Sundance">NWS Forecast</a>
+    </td>
+
+    <td>
+        <strong>WESTBOUND</strong>  Between Sundance and the South Dakota State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 90/US 14 from milepost 205.700 to 206.100<br />Height restriction: 15 ft 5 in<br /><p>Ramps are available to bypass limited clearance.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 05:25 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90SundancePOE&popUp=true')" class="tooltip" aria-label="Camera: Sundance East POE">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90SundanceEast&popUp=true')" class="tooltip" aria-label="Camera: Sundance East">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90MoskeeRd&popUp=true')" class="tooltip" aria-label="Camera: Moskee Road">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90Beulah&popUp=true')" class="tooltip" aria-label="Camera: Beulah Interchange">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Beulah')" class="tooltip" aria-label="Weather sensor: Beulah Interchange">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="7">US 14</td>
+
+    <td rowspan="3">
+
+    
+        Cody<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.53126931165007&amp;lon&#x3D;-109.05990600585938" target="_blank" aria-label="NWS Forecast for Cody">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the E Gate of Yellowstone Nat&#39;l Park and Pahaska
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between Pahaska and the Shoshone National Forest Boundary
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between the Shoshone National Forest Boundary and Cody
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US141620Cody&popUp=true')" class="tooltip" aria-label="Camera: Cody (West)">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Basin<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.38031204112625&amp;lon&#x3D;-108.04092407226562" target="_blank" aria-label="NWS Forecast for Basin">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Shell and Antelope Butte Mountain Recreation Area
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US14AntelopeButte&popUp=true')" class="tooltip" aria-label="Camera: Antelope Butte">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US14GranitePass&popUp=true')" class="tooltip" aria-label="Camera: Granite Pass">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Granite+Pass')" class="tooltip" aria-label="Weather sensor: Granite Pass">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Burgess Junction<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.77452392661551&amp;lon&#x3D;-107.52388000488281" target="_blank" aria-label="NWS Forecast for Burgess Junction">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Steamboat Rock and Dayton School
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 08:44 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="2">
+
+    
+        Sundance<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.40300503763042&amp;lon&#x3D;-104.37784194946289" target="_blank" aria-label="NWS Forecast for Sundance">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 24 and Sundance
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 14 from milepost 181.100 to 181.300<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />US 14 from milepost 181.100 to 181.300<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 05:45 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US14SunnyDivide&popUp=true')" class="tooltip" aria-label="Camera: Sunny Divide">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Sunny+Divide')" class="tooltip" aria-label="Weather sensor: Sunny Divide">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <strong>WESTBOUND</strong>  Between Sundance and the South Dakota State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 90/US 14 from milepost 205.700 to 206.100<br />Height restriction: 15 ft 5 in<br /><p>Ramps are available to bypass limited clearance.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 05:25 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90SundancePOE&popUp=true')" class="tooltip" aria-label="Camera: Sundance East POE">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90SundanceEast&popUp=true')" class="tooltip" aria-label="Camera: Sundance East">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90MoskeeRd&popUp=true')" class="tooltip" aria-label="Camera: Moskee Road">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I90Beulah&popUp=true')" class="tooltip" aria-label="Camera: Beulah Interchange">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Beulah')" class="tooltip" aria-label="Weather sensor: Beulah Interchange">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">US 14A</td>
+
+    <td rowspan="1">
+
+    
+        Lovell<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.83773445787507&amp;lon&#x3D;-108.39334487915039" target="_blank" aria-label="NWS Forecast for Lovell">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between 22 miles east of Lovell and the Sheridan&#x2F;Big Horn County Line
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Burgess Junction<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.77452392661551&amp;lon&#x3D;-107.52388000488281" target="_blank" aria-label="NWS Forecast for Burgess Junction">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the Sheridan&#x2F;Big Horn County Line and Bear Lodge
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 13, 2026, 07:44 PM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="5">US 16</td>
+
+    <td rowspan="3">
+
+    
+        Cody<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.53126931165007&amp;lon&#x3D;-109.05990600585938" target="_blank" aria-label="NWS Forecast for Cody">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the E Gate of Yellowstone Nat&#39;l Park and Pahaska
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between Pahaska and the Shoshone National Forest Boundary
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between the Shoshone National Forest Boundary and Cody
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US141620Cody&popUp=true')" class="tooltip" aria-label="Camera: Cody (West)">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Ten Sleep<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.03608469822068&amp;lon&#x3D;-107.44860649108887" target="_blank" aria-label="NWS Forecast for Ten Sleep">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 435 and Deer Haven Lodge
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US16BHCntyLine&popUp=true')" class="tooltip" aria-label="Camera: Big Horn County Line">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Big+Horn+County+Line')" class="tooltip" aria-label="Weather sensor: Big Horn County Line">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Newcastle<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.85619252622504&amp;lon&#x3D;-104.20652389526367" target="_blank" aria-label="NWS Forecast for Newcastle">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Upton and Newcastle
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            Single unit 6+ axles: 32T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:33 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="4">US 20</td>
+
+    <td rowspan="3">
+
+    
+        Cody<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.53126931165007&amp;lon&#x3D;-109.05990600585938" target="_blank" aria-label="NWS Forecast for Cody">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the E Gate of Yellowstone Nat&#39;l Park and Pahaska
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between Pahaska and the Shoshone National Forest Boundary
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between the Shoshone National Forest Boundary and Cody
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US141620Cody&popUp=true')" class="tooltip" aria-label="Camera: Cody (West)">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Thermopolis<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.645019610189216&amp;lon&#x3D;-108.21413040161133" target="_blank" aria-label="NWS Forecast for Thermopolis">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Thermopolis and Boysen Dam
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 20 BUS/WY 789 from milepost 116.100 to 116.500<br />Width restriction: 12 ft<br />Height restriction: 15 ft<br /><p>Wind River Canyon Tunnels on US 20/WY 789, Shoshoni - Thermopolis, Tunnel 1 RM 116.17, Tunnel 2 RM 116.29 and Tunnel 3 RM 116.39, both directions of travel, necessitates the restriction of <i>overheight</i> vehicles to a maximum of <strong>18 feet</strong> and <i>overwidth</i> vehicles to a maximum of <strong>24 feet</strong>.&nbsp;</p><p><i><u>Overheight</u></i> vehicles from <strong>15 feet to 18 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overheight vehicle to proceed down the center line of the road.&nbsp;</p><p><i><u>Overwidth</u></i> vehicles from <strong>12 feet to 24 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overwidth vehicle to proceed down the center line of the road.&nbsp;</p><p><strong>Prior to any movements that are over 12 foot wide and/or 15 foot in height, which requires a temporary road closure</strong>, the following individual needs to be notified. The permit holder is responsible to provide adequate traffic control for the temporary closure. WYDOT and the WHP will not provide traffic control assistance unless there are extenuating circumstances. WYDOT Contact: Kelly Erickson - (307) 864-3200</p><br />US 20 BUS/WY 789 from milepost 116.100 to 116.500<br />Width restriction: 12 ft<br />Height restriction: 15 ft<br /><p>Wind River Canyon Tunnels on US 20/WY 789, Shoshoni - Thermopolis, Tunnel 1 RM 116.17, Tunnel 2 RM 116.29 and Tunnel 3 RM 116.39, both directions of travel, necessitates the restriction of <i>overheight</i> vehicles to a maximum of <strong>18 feet</strong> and <i>overwidth</i> vehicles to a maximum of <strong>24 feet</strong>.&nbsp;</p><p><i><u>Overheight</u></i> vehicles from <strong>15 feet to 18 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overheight vehicle to proceed down the center line of the road.&nbsp;</p><p><i><u>Overwidth</u></i> vehicles from <strong>12 feet to 24 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overwidth vehicle to proceed down the center line of the road.&nbsp;</p><p><strong>Prior to any movements that are over 12 foot wide and/or 15 foot in height, which requires a temporary road closure</strong>, the following individual needs to be notified. The permit holder is responsible to provide adequate traffic control for the temporary closure. WYDOT and the WHP will not provide traffic control assistance unless there are extenuating circumstances. WYDOT Contact: Kelly Erickson - (307) 864-3200</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20BoysenDam&popUp=true')" class="tooltip" aria-label="Camera: Boysen Dam">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20WindRiverCanyon&popUp=true')" class="tooltip" aria-label="Camera: Wind River Canyon">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20Thermopolis&popUp=true')" class="tooltip" aria-label="Camera: Thermopolis (South)">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="3">US 26</td>
+
+    <td rowspan="3">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Alpine Jct and Hoback Jct
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89AlpineJct&popUp=true')" class="tooltip" aria-label="Camera: Alpine Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Hoback Jct and Jackson
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89WYO22Jct&popUp=true')" class="tooltip" aria-label="Camera: US 89 / WYO 22 Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Jackson and the S Boundary of Grand Teton Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">US 30</td>
+
+    <td rowspan="1">
+
+    
+        Cheyenne<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.14169157821065&amp;lon&#x3D;-104.8263931274414" target="_blank" aria-label="NWS Forecast for Cheyenne">NWS Forecast</a>
+    </td>
+
+    <td>
+        <strong>EASTBOUND</strong>  Between I-80 Exit 359, Junction I-25 and I-80 Exit 364, College Drive
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 80 from milepost 361.800 to 362.200<br />Width restriction: 16 ft<br /><p>Jersey barrier being installed in TCP until guardrail is repaired.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:21 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">US 85</td>
+
+    <td rowspan="1">
+
+    
+        Cheyenne<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.14169157821065&amp;lon&#x3D;-104.8263931274414" target="_blank" aria-label="NWS Forecast for Cheyenne">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the Colorado State Line and Cheyenne
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            Width restriction: 16 ft <br /><p>WYDOT Improvements US-85 Central Access</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:21 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">US 87</td>
+
+    <td rowspan="1">
+
+    
+        Casper<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.85960815223624&amp;lon&#x3D;-106.32465362548828" target="_blank" aria-label="NWS Forecast for Casper">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Casper and I-25 Exit 210, Horse Ranch Creek Rd
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            I 25 / US 87 at milepost 191.640<br />Single unit 6+ axles: 36T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25FStreetHill&popUp=true')" class="tooltip" aria-label="Camera: F Street Hill">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25TwentyMileHill&popUp=true')" class="tooltip" aria-label="Camera: Twenty Mile Hill">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=F+Street+Hill')" class="tooltip" aria-label="Weather sensor: F Street Hill">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Twenty+Mile+Hill')" class="tooltip" aria-label="Weather sensor: Twenty Mile Hill">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="5">US 89</td>
+
+    <td rowspan="1">
+
+    
+        Afton<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.72431706017358&amp;lon&#x3D;-110.93376159667969" target="_blank" aria-label="NWS Forecast for Afton">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the Idaho State Line and Afton
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:23 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89SaltPass&popUp=true')" class="tooltip" aria-label="Camera: Salt Pass">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="4">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Alpine Jct and Hoback Jct
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89AlpineJct&popUp=true')" class="tooltip" aria-label="Camera: Alpine Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Hoback Jct and Jackson
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89WYO22Jct&popUp=true')" class="tooltip" aria-label="Camera: US 89 / WYO 22 Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Jackson and the S Boundary of Grand Teton Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Flagg Ranch and the S Boundary of Yellowstone Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="3">US 189</td>
+
+    <td rowspan="1">
+
+    
+        La Barge<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.26816325848521&amp;lon&#x3D;-110.19424438476562" target="_blank" aria-label="NWS Forecast for La Barge">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between La Barge and Big Piney
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189 at milepost 104.840<br />Single unit 6+ axles: 34T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="2">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Bondurant and Hoback Jct
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:24 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Hoback Jct and Jackson
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89WYO22Jct&popUp=true')" class="tooltip" aria-label="Camera: US 89 / WYO 22 Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="7">US 191</td>
+
+    <td rowspan="2">
+
+    
+        Rock Springs<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.587458719528954&amp;lon&#x3D;-109.20753479003906" target="_blank" aria-label="NWS Forecast for Rock Springs">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Mile Marker 513 and Mile Marker 502, Southbound Closure Gate
+    </td>
+                    
+
+                        <td class="closedcond" colspan="3">
+                            Road Closed Due To Winter Conditions<br> As of December 12 at 08:12 a.m., the estimated opening time is unknown. Parking on the roadway is prohibited and delays opening the road.
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:23 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US191MinniesGap&popUp=true')" class="tooltip" aria-label="Camera: Minnies Gap">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between the Utah State Line and Mile Marker 513
+    </td>
+                    
+
+                        <td class="closedcond" colspan="3">
+                            Road Closed Due To Winter Conditions<br> As of December 12 at 08:12 a.m., the estimated opening time is unknown. Parking on the roadway is prohibited and delays opening the road.
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:23 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Pinedale<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.8699254870066&amp;lon&#x3D;-109.86671447753906" target="_blank" aria-label="NWS Forecast for Pinedale">NWS Forecast</a>
+    </td>
+
+    <td>
+        <em></em>  Between WY 351 and Pinedale
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 191 at milepost 88.230<br />Single unit 6+ axles: 33T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:54 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US191SandDraw&popUp=true')" class="tooltip" aria-label="Camera: Sand Draw">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="4">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Bondurant and Hoback Jct
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:24 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Hoback Jct and Jackson
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US2689HobackJct&popUp=true')" class="tooltip" aria-label="Camera: Hoback Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US89WYO22Jct&popUp=true')" class="tooltip" aria-label="Camera: US 89 / WYO 22 Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Jackson and the S Boundary of Grand Teton Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul><br />US 189/US 191/US 26/US 89/W BROADWAY AVE from milepost 152.090 to 155.210<br />Width restriction: 15 ft<br />Height restriction: 15 ft<br />Length restriction: 90 ft<br /><ul><li><strong>Same day notice - minimum 3 hours before</strong>. Avoid travel between 6-9 AM &amp; 4-7 PM.&nbsp;</li><li><span style="background-color:transparent;color:#1d1d00;"><strong>A&nbsp;</strong></span><span style="background-color:transparent;color:#272700;"><strong>police&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>escort&nbsp;</strong></span><span style="background-color:transparent;color:#252500;"><strong>through&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>town&nbsp;</strong></span><span style="background-color:transparent;color:#292900;"><strong>is&nbsp;</strong></span><span style="background-color:transparent;color:#2c2c00;"><strong>not&nbsp;</strong></span><span style="background-color:transparent;color:#262600;"><strong>required</strong></span><span style="background-color:transparent;color:#151500;"><strong>,&nbsp;</strong></span><span style="background-color:transparent;color:#282800;"><strong>nor&nbsp;</strong></span><span style="background-color:transparent;color:#2b2b00;"><strong>guaranteed</strong></span><span style="background-color:transparent;color:#232300;">. If an escort is provided it will be done so with the approval of the on-duty supervisor with consideration to the staffing levels. Vehicles under 90' in length will not be provided an escort without additional circumstances to justify the need.</span></li></ul>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Flagg Ranch and the S Boundary of Yellowstone Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">US 212</td>
+
+    <td rowspan="2">
+
+    
+        Cody<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.53126931165007&amp;lon&#x3D;-109.05990600585938" target="_blank" aria-label="NWS Forecast for Cody">NWS Forecast</a>
+    </td>
+
+    <td>
+        <em></em>  Between Mile Marker 4.5, Westbound Closure Gate and WY 296
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Falling Rock, Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+        <em></em>  Between WY 296 and Beartooth Pass
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="3">US 287</td>
+
+    <td rowspan="2">
+
+    
+        Laramie<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.31185540579858&amp;lon&#x3D;-105.6060791015625" target="_blank" aria-label="NWS Forecast for Laramie">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the Colorado State Line and Start of Divided Highway, Mile Marker 416
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:33 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US287Midway&popUp=true')" class="tooltip" aria-label="Camera: Midway">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US287PumpkinVine&popUp=true')" class="tooltip" aria-label="Camera: Pumpkin Vine">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Pumpkin+Vine')" class="tooltip" aria-label="Weather sensor: Pumpkin Vine">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Start of Divided Highway, Mile Marker 416 and Mile Marker 413, 4 Miles North of Tie Siding
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:33 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Flagg Ranch and the S Boundary of Yellowstone Nat&#39;l Park
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">US 310</td>
+
+    <td rowspan="1">
+
+    
+        Lovell<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.83773445787507&amp;lon&#x3D;-108.39334487915039" target="_blank" aria-label="NWS Forecast for Lovell">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between US 310 &#x2F; WY 789 and the Montana State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 310 / WY 789 at milepost 257.010<br />Single unit 4-5 axles: 26T<br />, Single unit 6+ axles: 30T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US310FranniePOE&popUp=true')" class="tooltip" aria-label="Camera: Frannie POE">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 12</td>
+
+    <td rowspan="1">
+
+    
+        Laramie<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.31185540579858&amp;lon&#x3D;-105.6060791015625" target="_blank" aria-label="NWS Forecast for Laramie">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 130 and Mandel Lane
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 12 at milepost 8.070<br />Single unit 2-3 axles: 22T<br />, Single unit 4-5 axles: 27T<br />, Single unit 6+ axles: 34T<br />, Semi-trailer combos: 39T<br />, Truck & full trailer combos: 40T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I80HerrickLn&popUp=true')" class="tooltip" aria-label="Camera: Herrick Lane">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Herrick+Lane')" class="tooltip" aria-label="Weather sensor: Herrick Lane">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">WY 22</td>
+
+    <td rowspan="2">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Jackson and Wilson
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 22 from milepost 6.000 to 17.490<br />Weight restriction: 60000 lbs<br /><ul><li><strong>This is a </strong><span style="color:#ff0000;"><strong>SAFE PASS CERTIFIED</strong></span><strong> highway</strong></li></ul><p><i><strong>Vehicles&nbsp;</strong></i><span style="color:#ff0000;"><i><strong>REQUIRED</strong></i></span><i><strong>&nbsp;to hold Safe Pass Certification</strong></i></p><ul><li><span style="color:#ff0000;"><i><strong>ANY</strong></i></span><i>&nbsp;vehicle towing a trailer</i></li><li><i>All vehicles over 10,000 GVWR</i></li><li><i>Recreational vehicles as defined by W.S. 31-5-235(a)(ii)&nbsp;</i></li><li><i>All commercial vehicles</i></li></ul><p><i>All drivers are<strong>&nbsp;recommended&nbsp;</strong>to complete the Safe Pass certification.</i></p><p><i><strong>Online Certification portal:&nbsp; &nbsp;&nbsp;</strong></i><a href="http://safepass.wyoroad.info/"><i><strong>safepass.wyoroad.info</strong></i></a></p><br />WY 22 from milepost 6.000 to 17.490<br />Weight restriction: 60000 lbs<br /><ul><li><strong>This is a </strong><span style="color:#ff0000;"><strong>SAFE PASS CERTIFIED</strong></span><strong> highway</strong></li></ul><p><i><strong>Vehicles&nbsp;</strong></i><span style="color:#ff0000;"><i><strong>REQUIRED</strong></i></span><i><strong>&nbsp;to hold Safe Pass Certification</strong></i></p><ul><li><span style="color:#ff0000;"><i><strong>ANY</strong></i></span><i>&nbsp;vehicle towing a trailer</i></li><li><i>All vehicles over 10,000 GVWR</i></li><li><i>Recreational vehicles as defined by W.S. 31-5-235(a)(ii)&nbsp;</i></li><li><i>All commercial vehicles</i></li></ul><p><i>All drivers are<strong>&nbsp;recommended&nbsp;</strong>to complete the Safe Pass certification.</i></p><p><i><strong>Online Certification portal:&nbsp; &nbsp;&nbsp;</strong></i><a href="http://safepass.wyoroad.info/"><i><strong>safepass.wyoroad.info</strong></i></a></p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO22WYO390Jct&popUp=true')" class="tooltip" aria-label="Camera: WYO 22 / WYO 390 Junction">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO22Wilson&popUp=true')" class="tooltip" aria-label="Camera: Wilson">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Wilson and the Idaho State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="extendedimpact">
+                            Falling Rock, No Trailer Traffic
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 22 from milepost 6.000 to 17.490<br />Weight restriction: 60000 lbs<br /><ul><li><strong>This is a </strong><span style="color:#ff0000;"><strong>SAFE PASS CERTIFIED</strong></span><strong> highway</strong></li></ul><p><i><strong>Vehicles&nbsp;</strong></i><span style="color:#ff0000;"><i><strong>REQUIRED</strong></i></span><i><strong>&nbsp;to hold Safe Pass Certification</strong></i></p><ul><li><span style="color:#ff0000;"><i><strong>ANY</strong></i></span><i>&nbsp;vehicle towing a trailer</i></li><li><i>All vehicles over 10,000 GVWR</i></li><li><i>Recreational vehicles as defined by W.S. 31-5-235(a)(ii)&nbsp;</i></li><li><i>All commercial vehicles</i></li></ul><p><i>All drivers are<strong>&nbsp;recommended&nbsp;</strong>to complete the Safe Pass certification.</i></p><p><i><strong>Online Certification portal:&nbsp; &nbsp;&nbsp;</strong></i><a href="http://safepass.wyoroad.info/"><i><strong>safepass.wyoroad.info</strong></i></a></p><br />WY 22 from milepost 6.000 to 17.490<br />Weight restriction: 60000 lbs<br /><ul><li><strong>This is a </strong><span style="color:#ff0000;"><strong>SAFE PASS CERTIFIED</strong></span><strong> highway</strong></li></ul><p><i><strong>Vehicles&nbsp;</strong></i><span style="color:#ff0000;"><i><strong>REQUIRED</strong></i></span><i><strong>&nbsp;to hold Safe Pass Certification</strong></i></p><ul><li><span style="color:#ff0000;"><i><strong>ANY</strong></i></span><i>&nbsp;vehicle towing a trailer</i></li><li><i>All vehicles over 10,000 GVWR</i></li><li><i>Recreational vehicles as defined by W.S. 31-5-235(a)(ii)&nbsp;</i></li><li><i>All commercial vehicles</i></li></ul><p><i>All drivers are<strong>&nbsp;recommended&nbsp;</strong>to complete the Safe Pass certification.</i></p><p><i><strong>Online Certification portal:&nbsp; &nbsp;&nbsp;</strong></i><a href="http://safepass.wyoroad.info/"><i><strong>safepass.wyoroad.info</strong></i></a></p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO22Wilson&popUp=true')" class="tooltip" aria-label="Camera: Wilson">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO22TetonPass&popUp=true')" class="tooltip" aria-label="Camera: Teton Pass">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO22IDStateLine&popUp=true')" class="tooltip" aria-label="Camera: Idaho State Line">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Teton+Pass')" class="tooltip" aria-label="Weather sensor: Teton Pass">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">WY 24</td>
+
+    <td rowspan="1">
+
+    
+        Hulett<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.68378916997173&amp;lon&#x3D;-104.60237503051758" target="_blank" aria-label="NWS Forecast for Hulett">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between US 14 and Hulett
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 24 from milepost 0.000 to 0.100<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 24 from milepost 0.000 to 0.100<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 24 from milepost 5.970 to 5.990<br />Height restriction: 20 ft 6 in<br /><p>Loads exceeding 20 feet 6 inches in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 24 from milepost 5.970 to 5.990<br />Height restriction: 20 ft 6 in<br /><p>Loads exceeding 20 feet 6 inches in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 08:04 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO24WYO110Jct&popUp=true')" class="tooltip" aria-label="Camera: WYO 24 / WYO 110 Junction - Devils Tower">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Sundance<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.40300503763042&amp;lon&#x3D;-104.37784194946289" target="_blank" aria-label="NWS Forecast for Sundance">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the east side of Bear Lodge and the South Dakota State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 24 from milepost 39.650 to 39.670<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 24 from milepost 39.650 to 39.670<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 05:59 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 51</td>
+
+    <td rowspan="1">
+
+    
+        Moorcroft<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.27077150858353&amp;lon&#x3D;-104.952392578125" target="_blank" aria-label="NWS Forecast for Moorcroft">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Rozet and Moorcroft
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 51 at milepost 143.600<br />Single unit 6+ axles: 33T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 08:43 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">WY 70</td>
+
+    <td rowspan="1">
+
+    
+        Baggs<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.04000226828485&amp;lon&#x3D;-107.65640258789062" target="_blank" aria-label="NWS Forecast for Baggs">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Mile Marker 27, Eastbound Closure Gate and Haskins Creek
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Saratoga<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.45842348844393&amp;lon&#x3D;-106.8065071105957" target="_blank" aria-label="NWS Forecast for Saratoga">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Haskins Creek and Mile Marker 50, Westbound Closure Gate
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 71</td>
+
+    <td rowspan="1">
+
+    
+        Rawlins<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.78360106648078&amp;lon&#x3D;-107.237548828125" target="_blank" aria-label="NWS Forecast for Rawlins">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Rawlins and End of State Route
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="closedrestrict">
+                            Road Closed to Thru Traffic, Local Traffic Permitted
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="3">WY 77</td>
+
+    <td rowspan="3">
+
+    
+        Shirley Basin<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.368183624385786&amp;lon&#x3D;-106.23504638671875" target="_blank" aria-label="NWS Forecast for Shirley Basin">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the South Jct WY 487 and Mile Marker 132, Northbound Closure Gate
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 77 from milepost 122.100 to 144.200<br />Weight restriction: 80000 lbs<br />WY 77 from milepost 122.100 to 144.200<br />Weight restriction: 80000 lbs
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Mile Marker 132, Northbound Closure Gate and Mile Marker 142, Southbound Closure Gate
+    </td>
+                    
+
+                        <td class="closedcond" colspan="3">
+                            Road Closed Due To Winter Conditions<br> As of December 13 at 08:01 a.m., the estimated opening time is unknown. Parking on the roadway is prohibited and delays opening the road.
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Mile Marker 142, Southbound Closure Gate and the North Jct WY 487
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 77 from milepost 122.100 to 144.200<br />Weight restriction: 80000 lbs<br />WY 77 from milepost 122.100 to 144.200<br />Weight restriction: 80000 lbs
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 110</td>
+
+    <td rowspan="1">
+
+    
+        Hulett<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.68378916997173&amp;lon&#x3D;-104.60237503051758" target="_blank" aria-label="NWS Forecast for Hulett">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 24 and Devils Tower Nat&#39;l Monument
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 110 from milepost 0.000 to 0.020<br />Height restriction: 20 ft 6 in<br /><p>Loads exceeding 20 feet 6 inches in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 110 from milepost 0.000 to 0.020<br />Height restriction: 20 ft 6 in<br /><p>Loads exceeding 20 feet 6 inches in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 08:04 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO110DevilsTower&popUp=true')" class="tooltip" aria-label="Camera: WYO 110 Devils Tower">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 111</td>
+
+    <td rowspan="1">
+
+    
+        Sundance<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.40300503763042&amp;lon&#x3D;-104.37784194946289" target="_blank" aria-label="NWS Forecast for Sundance">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Aladdin and I-90
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 111 from milepost 0.000 to 0.050<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p><br />WY 111 from milepost 0.000 to 0.050<br />Height restriction: 19 ft<br /><p>Loads exceeding 19 feet in height may be accommodated with 48 hour advance notice and approval by contacting Erik Brannigan (WYDOT Area Traffic Supervisor) or Michelle Edwards (Traffic Engineer) between 7:30 a.m. and 4:00 p.m., Monday thru Friday at (307) 674-2300. Specific instructions and authorization may be granted to lift the wires.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 05:31 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 120</td>
+
+    <td rowspan="1">
+
+    
+        Meeteetse<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.15807082696551&amp;lon&#x3D;-108.87313842773438" target="_blank" aria-label="NWS Forecast for Meeteetse">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Meeteetse and Cody
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO120MeeteetseRim&popUp=true')" class="tooltip" aria-label="Camera: Meeteetse Rim">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Meeteetse')" class="tooltip" aria-label="Weather sensor: Meeteetse Rim">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="4">WY 130</td>
+
+    <td rowspan="2">
+
+    
+        Saratoga<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.45842348844393&amp;lon&#x3D;-106.8065071105957" target="_blank" aria-label="NWS Forecast for Saratoga">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 230 and Mile Marker 48, Eastbound Closure Gate
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 130 from milepost 34.500 to 68.020<br />Weight restriction: 80000 lbs<br /><p>Legal weights with a maximum gross weight of 80,000 pounds between April 1 to June 30th.</p><br />WY 130 from milepost 34.500 to 68.020<br />Weight restriction: 80000 lbs<br /><p>Legal weights with a maximum gross weight of 80,000 pounds between April 1 to June 30th</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Mile Marker 48, Eastbound Closure Gate and Mirror Lake
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="2">
+
+    
+        Laramie<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.31185540579858&amp;lon&#x3D;-105.6060791015625" target="_blank" aria-label="NWS Forecast for Laramie">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Mirror Lake and Green Rock
+    </td>
+                    
+
+                        <td class="extendedcond" colspan="3">
+                            Road Closed Due To Seasonal Closure
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+
+    <td>
+         Between Green Rock and Centennial
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 130 from milepost 34.500 to 68.020<br />Weight restriction: 80000 lbs<br /><p>Legal weights with a maximum gross weight of 80,000 pounds between April 1 to June 30th.</p><br />WY 130 from milepost 34.500 to 68.020<br />Weight restriction: 80000 lbs<br /><p>Legal weights with a maximum gross weight of 80,000 pounds between April 1 to June 30th</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:46 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO130GreenrockTH&popUp=true')" class="tooltip" aria-label="Camera: Green Rock Trailhead">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 192</td>
+
+    <td rowspan="1">
+
+    
+        Kaycee<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.711812409337&amp;lon&#x3D;-106.63690567016602" target="_blank" aria-label="NWS Forecast for Kaycee">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Kaycee and Linch
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 192 at milepost 21.100<br />Single unit 4-5 axles: 23T<br />, Single unit 6+ axles: 27T<br />, Semi-trailer combos: 37T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 211</td>
+
+    <td rowspan="1">
+
+    
+        Cheyenne<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.14169157821065&amp;lon&#x3D;-104.8263931274414" target="_blank" aria-label="NWS Forecast for Cheyenne">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 219, Yellowstone Rd and Jordan Road
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 211 at milepost 20.460<br />Single unit 2-3 axles: 21T<br />, Single unit 4-5 axles: 24T<br />, Single unit 6+ axles: 27T<br />, Truck & full trailer combos: 39T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:11 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=I25CheyenneNorth&popUp=true')" class="tooltip" aria-label="Camera: Cheyenne North">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 239</td>
+
+    <td rowspan="1">
+
+    
+        Afton<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.72431706017358&amp;lon&#x3D;-110.93376159667969" target="_blank" aria-label="NWS Forecast for Afton">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between US 89 and Freedom
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 239 at milepost 0.940<br />Single unit 6+ axles: 32T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:23 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 258</td>
+
+    <td rowspan="1">
+
+    
+        Casper<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.85960815223624&amp;lon&#x3D;-106.32465362548828" target="_blank" aria-label="NWS Forecast for Casper">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Mills and Evansville
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 258/WYOMING BLVD from milepost 7.850 to 8.730<br />Width restriction: 14 ft
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO258OuterDrive&popUp=true')" class="tooltip" aria-label="Camera: WYO 258 Outer Drive">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Outer+Drive')" class="tooltip" aria-label="Weather sensor: WYO 258">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 270</td>
+
+    <td rowspan="1">
+
+    
+        Lusk<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.76314586689494&amp;lon&#x3D;-104.4525146484375" target="_blank" aria-label="NWS Forecast for Lusk">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between the Niobrara&#x2F;Platte Cty Line and Manville
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 270 from milepost 499.000 to 535.800<br />Width restriction: 8 ft 6 in<br /><p>Legal width loads only.</p><br />WY 270 from milepost 499.000 to 535.800<br />Width restriction: 8 ft 6 in<br /><p>Legal width loads only.</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 296</td>
+
+    <td rowspan="1">
+
+    
+        Cody<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.53126931165007&amp;lon&#x3D;-109.05990600585938" target="_blank" aria-label="NWS Forecast for Cody">NWS Forecast</a>
+    </td>
+
+    <td>
+        <em></em>  Between US 212 and WY 120
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Falling Rock, Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO296ChiefJoseph&popUp=true')" class="tooltip" aria-label="Camera: Chief Joseph">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Chief+Joseph')" class="tooltip" aria-label="Weather sensor: Chief Joseph">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">WY 319</td>
+
+    <td rowspan="1">
+
+    
+        Wheatland<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.054901088559106&amp;lon&#x3D;-104.95634078979492" target="_blank" aria-label="NWS Forecast for Wheatland">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between I-25 &#x2F; US 26&#x2F;87 and US 18&#x2F;20
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 319 at milepost 106.350<br />Single unit 4-5 axles: 28T<br />, Single unit 6+ axles: 30T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                         <a href="javascript:popUpSSI('http://www.wyoroad.info/pls/Browse/Sensors.StationResults?SelectedStation=Coleman')" class="tooltip" aria-label="Weather sensor: Coleman">
+                             <img src="/images/weatherstation.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Douglas<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.76856483709167&amp;lon&#x3D;-105.3834342956543" target="_blank" aria-label="NWS Forecast for Douglas">NWS Forecast</a>
+    </td>
+
+    <td>
+        <em></em>  Between Glendo and Jct US 18&#x2F;20
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            Single unit 4-5 axles: 26T<br />, Single unit 6+ axles: 26T<br />, Semi-trailer combos: 39T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 320</td>
+
+    <td rowspan="1">
+
+    
+        Wheatland<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;42.054901088559106&amp;lon&#x3D;-104.95634078979492" target="_blank" aria-label="NWS Forecast for Wheatland">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Grey Rocks Closure Gate and US 26
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 320 at milepost 2.520<br />Single unit 6+ axles: 34T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:07 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 390</td>
+
+    <td rowspan="1">
+
+    
+        Jackson<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.47995448044043&amp;lon&#x3D;-110.76261520385742" target="_blank" aria-label="NWS Forecast for Jackson">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between WY 22 and Teton Village
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:20 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 410</td>
+
+    <td rowspan="1">
+
+    
+        Lyman<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.32784195426916&amp;lon&#x3D;-110.29346466064453" target="_blank" aria-label="NWS Forecast for Lyman">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Mountain View and End of State Route
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            WY 410 at milepost 15.540<br />Single unit 4-5 axles: 25T<br />, Single unit 6+ axles: 31T<br />, Semi-trailer combos: 39T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 06:05 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="1">WY 430</td>
+
+    <td rowspan="1">
+
+    
+        Rock Springs<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;41.587458719528954&amp;lon&#x3D;-109.20753479003906" target="_blank" aria-label="NWS Forecast for Rock Springs">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Rock Springs and the Colorado State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="highimpact">
+                            Black Ice
+                        </td>
+                        <td class="noimpactrestrict">
+                            None
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 07:23 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=WYO430RifeRidge&popUp=true')" class="tooltip" aria-label="Camera: Rife Ridge">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+    <td rowspan="2">WY 789</td>
+
+    <td rowspan="1">
+
+    
+        Thermopolis<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;43.645019610189216&amp;lon&#x3D;-108.21413040161133" target="_blank" aria-label="NWS Forecast for Thermopolis">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Boysen Dam and Thermopolis
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="modimpact">
+                            Falling Rock
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 20 BUS/WY 789 from milepost 116.100 to 116.500<br />Width restriction: 12 ft<br />Height restriction: 15 ft<br /><p>Wind River Canyon Tunnels on US 20/WY 789, Shoshoni - Thermopolis, Tunnel 1 RM 116.17, Tunnel 2 RM 116.29 and Tunnel 3 RM 116.39, both directions of travel, necessitates the restriction of <i>overheight</i> vehicles to a maximum of <strong>18 feet</strong> and <i>overwidth</i> vehicles to a maximum of <strong>24 feet</strong>.&nbsp;</p><p><i><u>Overheight</u></i> vehicles from <strong>15 feet to 18 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overheight vehicle to proceed down the center line of the road.&nbsp;</p><p><i><u>Overwidth</u></i> vehicles from <strong>12 feet to 24 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overwidth vehicle to proceed down the center line of the road.&nbsp;</p><p><strong>Prior to any movements that are over 12 foot wide and/or 15 foot in height, which requires a temporary road closure</strong>, the following individual needs to be notified. The permit holder is responsible to provide adequate traffic control for the temporary closure. WYDOT and the WHP will not provide traffic control assistance unless there are extenuating circumstances. WYDOT Contact: Kelly Erickson - (307) 864-3200</p><br />US 20 BUS/WY 789 from milepost 116.100 to 116.500<br />Width restriction: 12 ft<br />Height restriction: 15 ft<br /><p>Wind River Canyon Tunnels on US 20/WY 789, Shoshoni - Thermopolis, Tunnel 1 RM 116.17, Tunnel 2 RM 116.29 and Tunnel 3 RM 116.39, both directions of travel, necessitates the restriction of <i>overheight</i> vehicles to a maximum of <strong>18 feet</strong> and <i>overwidth</i> vehicles to a maximum of <strong>24 feet</strong>.&nbsp;</p><p><i><u>Overheight</u></i> vehicles from <strong>15 feet to 18 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overheight vehicle to proceed down the center line of the road.&nbsp;</p><p><i><u>Overwidth</u></i> vehicles from <strong>12 feet to 24 feet</strong> require adequate traffic control to temporarily close and stop all traffic to allow the overwidth vehicle to proceed down the center line of the road.&nbsp;</p><p><strong>Prior to any movements that are over 12 foot wide and/or 15 foot in height, which requires a temporary road closure</strong>, the following individual needs to be notified. The permit holder is responsible to provide adequate traffic control for the temporary closure. WYDOT and the WHP will not provide traffic control assistance unless there are extenuating circumstances. WYDOT Contact: Kelly Erickson - (307) 864-3200</p>
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20BoysenDam&popUp=true')" class="tooltip" aria-label="Camera: Boysen Dam">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20WindRiverCanyon&popUp=true')" class="tooltip" aria-label="Camera: Wind River Canyon">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US20Thermopolis&popUp=true')" class="tooltip" aria-label="Camera: Thermopolis (South)">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    
+
+    <td rowspan="1">
+
+    
+        Lovell<br>
+        <a href="http:&#x2F;&#x2F;forecast.weather.gov&#x2F;MapClick.php?lat&#x3D;44.83773445787507&amp;lon&#x3D;-108.39334487915039" target="_blank" aria-label="NWS Forecast for Lovell">NWS Forecast</a>
+    </td>
+
+    <td>
+         Between Lovell and the Montana State Line
+    </td>
+                    
+
+                        <td class="noimpactcond" colspan="1">
+                            Road Open
+                        </td>
+                        <td class="noimpact">
+                            None
+                        </td>
+                        <td class="noimpactrestrict">
+                            US 310 / WY 789 at milepost 257.010<br />Single unit 4-5 axles: 26T<br />, Single unit 6+ axles: 30T
+                        </td>
+
+                    <td class="rpttime">
+                        Dec 14, 2026, 09:09 AM
+                    </td>
+                    <td class="cameras"> &nbsp;
+                         <a href="javascript:popUpbig('/highway/webcameras/view?site=US310FranniePOE&popUp=true')" class="tooltip" aria-label="Camera: Frannie POE">
+                             <img src="/images/webcam.png" border="0" width="20px" height="20px" alt="">
+                         </a>
+                     </td>
+                    <td class="sensors"> &nbsp;
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+
+
+        <table class="linktable" role="presentation">
+            <tr>
+                <td class="left">
+                    <a href="&#x2F;ext&#x2F;chainlaw.html">*Chain Law - Level 1 Definition</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="left">
+                    <a href="&#x2F;ext&#x2F;chainlaw.html">**Chain Law - Level 2 Definition</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="left">
+                    <a href="&#x2F;Highway&#x2F;definitions.html">Other Definitions</a>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <table class="grid" role="presentation">
+            <thead>
+            <tr>
+                <th class="impact">
+                    Impact Levels
+                </th>
+                <th class="recommendation">
+                    Description / Recommended Action
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="low">
+                    Low
+                </td>
+                <td>
+                    Minimal impacts expected, use general caution.
+                </td>
+            </tr>
+            <tr>
+                <td class="moderate">
+                    Moderate
+                </td>
+                <td>
+                    Some impacts expected, use extra caution. Stay alert for changing road and weather conditions.
+                </td>
+            </tr>
+            <tr>
+                <td class="high">
+                    High
+                </td>
+                <td>
+                    Dangerous impacts expected, use extreme caution, delay travel or consider alternate route. If travel
+                    is necessary, slow down and allow extra time.
+                </td>
+            </tr>
+            <tr>
+                <td class="closed">
+                    CLOSED
+                </td>
+                <td>Per <a href="javascript:popUpbig('http:&#x2F;&#x2F;legisweb.state.wy.us&#x2F;statutes&#x2F;statutes.aspx?file&#x3D;titles&#x2F;Title24&#x2F;T24CH1.htm')">W.S. 24-1-109</a>,
+                    motorists
+                    traveling on a closed road without permission from WYDOT or WHP may be subject to a fine of up to
+                    $750
+                    and/or up to 30 days imprisonment.
+                </td>
+            </tr>
+            <tr>
+                <td class="extended">Seasonal / Long-Duration Event</td>
+                <td>Impact level used to distinguish long-duration events from emergent events.</td>
+            </tr>
+            <tr>
+                <td colspan="2" style="font-weight: bold">
+                    <center>
+                        All travelers are encouraged to check present conditions and forecasts before departing.
+                    </center>
+                </td>
+            </tr>
+        </table>
+
+        <br>
+        <br>
+        <div>
+            <!--<table class="linktable" style="width: 650px">-->
+            <table class="linktable footer" style="" role="presentation">
+                <tbody>
+                <tr>
+                    <td><a href="https://www.wyo.gov/resources/citizen">Citizen</a></td>
+                    <td><a href="https://www.wyo.gov/resources/business">Business</a></td>
+                    <td><a href="https://www.wyo.gov/">Government</a></td>
+                    <td><a href="https://travelwyoming.com/">Visitor</a></td>
+                    <td>
+                        <a href="#contactpopup">Contact Us</a>
+                        <div id="contactpopup" class="overlay">
+                            <div class="popup">
+                                <a class="close" href="#">&times;</a>
+                                <div class="content">To contact WYDOT please send an email to wyoroad@wyo.gov.</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        Copyright &copy; 2026 State of Wyoming
+                    </td>
+                    <td>
+                        <a href="/disclaimer.html">Disclaimer</a>
+                    </td>
+                    <td>
+                        <a href="https://ag.wyo.gov/privacy">Privacy Policy</a>
+                    </td>
+                    <td>
+                        <a href="/pls/Browse/MEDIA.Statewide">Media</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center;">
+                        Production Laramie v. 1.2.0.2780-20261006&nbsp;
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+
+        </div>
+
+    </div>
+</center>
+</body>
+</html>

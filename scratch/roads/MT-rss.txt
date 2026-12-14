@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Data Feeds and Google Earth Available | Montana Department of Transportation (MDT)</title>
+		<meta charset="utf-8"/>
+		
+		<!-- header items include -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">		
+<link href="/favicon.ico" rel="SHORTCUT ICON" type="image/x-icon" />
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" />
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
+<!--<link rel="manifest" href="/site.webmanifest">--> 
+<link color="#5bbad5" href="/safari-pinned-tab.svg" rel="mask-icon" />
+<!-- mt.gov template -->
+<!-- PROD links -->
+<link href="https://template.mt.gov/resources/template/template-min.css?vers=1" rel="stylesheet" type="text/css" />
+<script src="https://template.mt.gov/resources/template/template-min.js?vers=1" type="text/javascript"></script>
+
+<!-- stylesheets -->
+<link href="/_resources/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="/_resources/bootstrap/css/bootstrap-ie11.min.css" rel="stylesheet" media="all and (-ms-high-contrast: active), (-ms-high-contrast: none)">
+ 
+<link href="/_resources/css/default.css?ver=5" rel="stylesheet" />
+
+<!-- scripts -->
+<script src="/_resources/js/jquery.min.js"></script>
+<!-- bs 5 bundle -->
+
+<!-- required JavaScript polyfills for IE11 -->
+<script nomodule crossorigin="anonymous"
+    src="/_resources/js/polyfill.min.js?features=default%2CNumber.parseInt%2CNumber.parseFloat%2CArray.prototype.find%2CArray.prototype.includes">
+    </script>
+<!--
+ <script
+    nomodule>window.MSInputMethodContext && document.documentMode && document.write('<script src="_resources/js/jsDistiller.js"><\/script>');</script>
+
+<script nomodule crossorigin="anonymous"
+    src="https://polyfill.io/v3/polyfill.min.js?features=default%2CNumber.parseInt%2CNumber.parseFloat%2CArray.prototype.find%2CArray.prototype.includes">
+    </script>
+-->
+ <script
+    nomodule>window.MSInputMethodContext && document.documentMode && document.write('<script src="https://cdn.jsdelivr.net/combine/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js,npm/ie11-custom-properties@4,npm/element-qsa-scope@1"><\/script>');</script>
+		<!-- header items include end -->
+	</head>
+	<body class="inner-page">
+		<div id="cookieBannerHolder"></div>
+		<header id="template-header"></header>
+		<div id="template-page-wrapper">
+			<div id="pagecontent-wrapper">
+				<div id="siteContainer">
+					<div id="emergencyBannerHolder"></div>				
+					<!-- menu include -->
+					
+					<nav class="navbar navbar-expand-xl navbar-dark" id="mainNav">
+						<div class="container-fluid">
+							<a class="navbar-brand" href="/">
+								<img class="d-none d-md-block" alt="Montana Department of Transportation logo" height="40" src="/_resources/images/mdtLogo-white.png"/>
+								<img class="d-sm-block d-md-none" alt="Montana Department of Transportation logo" height="40" src="/_resources/images/mdtLogo-white-star.png"/>
+							</a>
+							<button aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarNavDropdown" data-bs-toggle="collapse" type="button">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+							<div class="collapse navbar-collapse" id="navbarNavDropdown">
+								<ul class="navbar-nav me-auto">
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="TravelerDropdownMenuLink" role="button">Traveler Info</a>
+										<ul aria-labelledby="TravelerDropdownMenuLink" class="dropdown-menu">
+											<li><a class="dropdown-item" href="/travinfo/">Overview</a></li>
+											<li><a class="dropdown-item" href="https://www.511mt.net" target="_blank">Traveler Info Map</a></li>
+											<li><a class="dropdown-item" href="/travinfo/detailed.aspx">Road Condition Report</a></li>
+											<li><a class="dropdown-item" href="/travinfo/weather/rwis.aspx">Cameras</a></li>
+											<li><a class="dropdown-item" href="/travinfo/alerts.aspx">Alerts, Closures, &amp; Incidents</a></li>
+											<li><a class="dropdown-item" href="/travinfo/report-hazards.aspx">Reporting Problems</a></li>
+										</ul>
+									</li>
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="PublicDropdownMenuLink" role="button" data-bs-toggle="dropdown" >Public Involvement</a>
+										<div aria-labelledby="PublicDropdownMenuLink" class="dropdown-menu">
+											<a class="dropdown-item" href="/pubinvolve/">Overview</a>
+											<a class="dropdown-item" href="/pubinvolve/projects.aspx">Project Development & Construction</a>
+											<a class="dropdown-item" href="/pubinvolve/trans-comm/">Transportation Commission</a>
+											<a class="dropdown-item" href="/pubinvolve/hwy-adoption.aspx">Adopt-A Highway</a>
+											<a class="dropdown-item" href="/pubinvolve/stip.aspx">Statewide Transportation Improvement Program (STIP)</a>
+										</div>
+									</li>
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="BusinessDropdownMenuLink" role="button">Doing Business</a>
+										<div aria-labelledby="BusinessDropdownMenuLink" class="dropdown-menu">
+											<a class="dropdown-item" href="/business/">Overview</a>
+											<a class="dropdown-item" href="/business/contracting/">Contracting &amp; Bidding</a>
+											<a class="dropdown-item" href="/business/mcs/">Motor Carrier Services</a>
+											<a class="dropdown-item" href="/business/consulting/">Design Consulting</a>
+											<a class="dropdown-item" href="/business/surplus-equip.aspx">Property &amp; Equipment</a>
+											<a class="dropdown-item" href="/business/fueltax/">Fuel Taxes</a>
+										</div>
+									</li>
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="PublicationsDropdownMenuLink" role="button">Publications</a>
+										<div aria-labelledby="PublicationsDropdownMenuLink" class="dropdown-menu">
+											<a class="dropdown-item" href="/publications/">Overview</a>
+											<a class="dropdown-item" href="/publications/maps.aspx">Maps</a>
+											<a class="dropdown-item" href="/publications/forms.aspx">Forms</a>
+											<a class="dropdown-item" href="/publications/manuals.aspx">Manuals &amp; Guides</a>
+											<a class="dropdown-item" href="/publications/datastats.aspx">Statistics &amp; Data</a>
+										</div>
+									</li>
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="VisionZeroDropdownMenuLink" role="button">Vision Zero</a>
+										<div aria-labelledby="VisionZeroDropdownMenuLink" class="dropdown-menu">
+											<a class="dropdown-item" href="/visionzero/default.aspx">Overview</a>
+											<a class="dropdown-item" href="/visionzero/roads">Safer Roads</a>
+											<a class="dropdown-item" href="/visionzero/people">Safer People</a>
+											<a class="dropdown-item" href="/visionzero/plans">Plans &amp; Programs</a>
+										</div>
+									</li>
+									<li class="nav-item dropdown">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="infoDropdownMenuLink" role="button">About</a>
+										<div aria-labelledby="infoDropdownMenuLink" class="dropdown-menu">
+											<a class="dropdown-item" href="/about.aspx">About MDT</a>
+											<a class="dropdown-item" href="/jobs/">Careers</a>
+											<a class="dropdown-item" href="https://mdtnews.mt.gov/news/">News</a>
+											<a class="dropdown-item" href="https://mdtnews.mt.gov/news/arm">Administrative Rules</a>
+											<a class="dropdown-item" href="/meetings.aspx">Meetings &amp; Events</a>
+											<a class="dropdown-item" href="/contact/">Contacts</a>
+										</div>
+									</li>
+								</ul>
+								<ul class="navbar-nav utils">
+									<li class="nav-item">&#160;</li>
+									<li class="nav-item dropdown ">
+										<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="accessableItemsTogglr" role="button" title="Accessibility Tools">
+											<i class="fab fa-accessible-icon  fa-lg"></i>
+										</a>
+										<div aria-labelledby="accessableItemsTogglr" class="dropdown-menu dropdown-menu-end">
+											<a class="dropdown-item" href="#" id="highContrastBtn">
+												<i class="fas fa-adjust fa-lg"></i> &#160;&#160;High Contrast
+											</a>
+											<a class="dropdown-item" href="#" id="largeTextBtn">
+												<i class="fas fa-text-height fa-lg"></i> &#160;&#160;Large Text
+											</a>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</nav>
+					<!-- menu include end-->
+					<div id="inner-banner">
+						<img class="d-block img-fluid bannerImage" src="/_resources/images/2014-05-05_1-wide.jpg" alt=""/>
+					</div>
+	
+					<div id="innerHeader">
+						<div id="breadcrumb-holder">
+							<a href="/" title="Go to Home"><i class="fas fa-home"></i></a> 
+							<span class='breadcrumb-divider'><i class='fas fa-chevron-right'></i></span>
+							Data Feeds and Google Earth Available
+						</div>
+						<div class="header-search-holder">				
+							<!-- search include -->
+							
+	<form class="form-inline" id="mdtSiteSearchFrom" method="get" action="/search/default.aspx" role="search" aria-label="MDT Search Form">
+		<label class="sr-only" for="inlineFormInputName2">Search MDT</label>
+		<div class="input-group">
+			<input class="form-control" id="inlineFormInputName2" placeholder="Search MDT..." type="text" name="q" aria-label="Search MDT keyword input"/>
+			<button class="btn btn-danger btn-mdt" type="submit" id="searchSubmit-MDT" aria-label="Search MDT submit">
+				<i class="fas fa-search">&#160;</i>
+			</button>
+		</div>
+		<input type="hidden" name="cx" value="013380590290877010950:rrywygcwysq" />
+	</form>
+							<!-- search include end-->
+						</div>
+					</div>	
+					<div class="container-fluid" id="siteMainContent">
+						<div class="row">
+							<div class="col-12">
+								<h1>Data Feeds and Google Earth Available</h1>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="mainContentInnerHolder"  role="main">
+									<h2>Road Weather Information System (RWIS)</h2>
+										<p><a href="/other/webdata/external/rrs/roadinfo/RWIS_output.xml" target="_blank">RWIS (air/camera/surface) XML</a></p>
+									<h2>Travel Information</h2>
+										<p><a href="https://mt.cdn.iteris-atis.com/kml/mdt_conditions.kml" target="_blank">Road conditions - Google Earth KML</a><br>
+											<a href="https://mt.cdn.iteris-atis.com/geojson/icons/metadata/icons.events.geojson" target="_blank">Alerts, Closures and Incidents</a><br>
+											<a href="https://mt.cdn.iteris-atis.com/geojson/icons/metadata/icons.construction.geojson" target="_blank">Construction</a><br>
+											<a href="https://mt.cdn.iteris-atis.com/geojson/icons/metadata/icons.restrictions.geojson" target="_blank">Restrictions</a></p>
+								</div>
+							</div>
+						</div>
+					</div>						
+
+					<!-- footer include -->
+					
+	<div class="mdtFooterBlue" id="mdtFooter" role="region" aria-label="MDT Site Footer">
+		<div class="container-fluid">
+			<div class="row mdtFooterRow">
+				<div class="col-md-4 col-lg-4">
+						<h3>MDT Locations</h3>
+						<p><strong><a href="/contact/">Helena Headquarters</a></strong><br>
+						2701 Prospect Avenue<br>
+						PO Box 201001<br>
+						Helena, MT 59620-1001</p>
+					<p><a href="/contact/organization/districts.aspx"><strong>District Offices</strong></a></p>
+					<p><a href="/mdt/terms-of-use.aspx">Terms of Use</a></p>
+				</div>
+				<div class="col-md-8 col-lg-8">
+					<div class="row">
+						<div class="col-md-6 col-lg-6">
+							<h3>Agency Links</h3>
+								<p><a href="/jobs/current-openings.aspx">Current Job Openings</a><br>
+									<a href="/tranplan">TranPlanMT</a><br>
+									<a href="/aviation">Aviation in Montana</a><br>
+									<a href="/business/contracting/civil/dbe.aspx">DBE & SBE Programs</a><br>
+									<a href="/business/contracting/civil/external-ada.aspx">External ADA</a>
+								</p>
+						</div>
+						<div class="col-md-6 col-lg-6">
+							<h3>State Resources</h3>
+								<p><a href="https://yellowstoneairport.mdt.mt.gov" target="_blank">Yellowstone Airport</a><br>
+									<a href="https://www.visitmt.com/ " target="_blank">Visit Montana</a><br>
+									<a href="https://directory.mt.gov/govt/state-dir/agency/mdt" target="_blank">MDT Employee Directory</a></p>
+						</div>
+					</div>
+					<div class="row">
+						<ul class="heroinfo" id="socialLinksFoot">
+							<li>
+								<a target="_blank" href="https://www.facebook.com/montanadot" aria-label="MDT on Facebook">
+									<i class="fab fa-facebook-square fa-3x">&#160;</i>
+								</a>
+							</li>
+							<!--
+							<li>
+								<a target="_blank" href="https://twitter.com/mdtroadreport" aria-label="MDT on Twitter">
+									<i class="fab fa-twitter-square fa-3x">&#160;</i>
+								</a>
+							</li>
+							-->
+							<li>
+								<a target="_blank" href="https://www.instagram.com/mtdot/" aria-label="MDT on Instagram">
+									<i class="fab fa-instagram-square fa-3x">&#160;</i>
+								</a>
+							</li>
+							<li>
+								<a target="_blank" href="https://www.youtube.com/montanadot" aria-label="MDT on YouTube">
+									<i class="fab fa-youtube-square fa-3x">&#160;</i>
+								</a>
+							</li>
+							<li>
+								<a target="_blank" href="https://www.linkedin.com/company/montana-department-of-transportation" aria-label="MDT on LinkedIn">
+									<i class="fab fa-linkedin fa-3x">&#160;</i>
+								</a>
+							</li>
+							<!--
+							<li>
+								<a href="/mdt/rss.aspx">
+									<i class="fas fa-rss-square fa-3x">&#160;</i>
+								</a>
+							</li>
+							-->
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!--<div class="row mdtFooterRow center">
+				<div class="col-md-4">
+					<ul class="footerMenuList">
+						<li>
+							<a href="/mdt/accessibility.aspx">Accessibility</a>
+						</li>
+						<li>
+							<a href="/mdt/security-policy.aspx" target="_blank">Privacy &amp; Security</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-4">
+					<ul class="footerMenuList">
+						<li>
+							<a href="/">&#169; Montana Department of Transportation</a>
+						</li>
+						<li>
+							
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-4">
+					<ul class="footerMenuList">
+						<li>
+							<a href="/contact/">Contacts</a>
+						</li>
+						<li>
+							<a href="/mdt/terms-of-use.aspx">Terms of Use</a>
+						</li>
+					</ul>
+				</div>
+			</div>-->
+			<div class="row mdtFooterRow center">
+				<div class="col-12">
+					<ul class="heroinfo" id="socialLinksFoot">
+						<li>&#160;</li>
+						<li>&#160;</li>
+						<li>&#160;</li>
+						<li>&#160;</li>
+						<li>&#160;</li>
+						<li>&#160;</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<a aria-label="back to top button" class="btn btn-default" href="#" id="goTop" style="display: none;" title="Go to Top">
+			<i aria-hidden="true" class="fa fa-angle-double-up  fa-lg">&#160;</i>
+		</a>
+	</div>
+					<!-- footer include end -->
+				</div>
+			</div>
+		</div>
+		<div id="template-footer-wrapper">
+			<footer id="template-footer"></footer>
+		</div>
+		<!-- scripts include -->
+		
+<script src="/_resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="/_resources/fontawesome/js/all.min.js"></script>
+<script src="/_resources/js/default.js?ver=4"></script>
+
+<!-- Google Analytics GA4 tag added 3/1/23-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B0VMXDZGHL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-B0VMXDZGHL');
+</script>
+		<!-- scripts include end -->
+	</body>
+</html>

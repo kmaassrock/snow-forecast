@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1">
+		<meta name="description" content="Contains documentation related to Caltrans Chain Control Sign Status data">
+		<title>Chain Control Status Chart</title>
+		<link rel="stylesheet" type="text/css" href="../cwwp2.css" />
+	</head>
+	<body>
+		<main>
+			<h1>Chain Control Status Chart</h1>
+			<hr />
+			<table class="tableCSS" style="width:585px">
+				<caption>Chain Control status code and description</caption>
+				<tr>
+					<th>Status</th>
+					<th>Status Description</th>
+				</tr>
+				<tr>
+					<td>R-0</td>
+					<td>No chain controls are in effect at this time.</td>
+				</tr>
+				<tr>
+					<td>R-1</td>
+					<td>Chains, traction devices or snow tires are required on the drive axle of all vehicles except four wheel or all wheel drive vehicles.</td>
+				</tr>
+				<tr>
+					<td>R-1 MODIFIED</td>
+					<td>Trucks and vehicles pulling trailers require chains, traction devices or snow tires on the drive axle of all vehicles except four wheel or all wheel drive vehicles.</td>
+				</tr>
+				<tr>
+					<td>R-2</td>
+					<td>Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow treaded tires on all wheels.</td>
+				</tr>
+				<tr>
+					<td>R-3</td>
+					<td>Chains or traction devices are required on all vehicles, no exceptions.</td>
+				</tr>
+				<tr>
+					<td>ESC</td>
+					<td>The California Highway Patrol is escorting all traffic due to weather conditions.</td>
+				</tr>
+				<tr>
+					<td>TH</td>
+					<td>All truck trailer combinations are being held at the chain control camper due to incidents or weather related conditions.</td>
+				</tr>
+				<tr>
+					<td>TS</td>
+					<td>All trucks must stop at the chain check point, Caltrans is currently screening for chains. Drivers must have maximum chains in their possession in order to proceed. Trucks without chains will be turned around. Permit loads are prohibited over the summit.</td>
+				</tr>
+				<tr>
+					<td>TTA</td>
+					<td>All truck trailer combinations are being turned around at the chain control camper due to traction problems over Donner Summit.</td>
+				</tr>
+				<tr>
+					<td>TTS</td>
+					<td>All single axle drive trucks pulling a trailer are being turned around at the chain control camper due to traction problems over Donner Summit.</td>
+				</tr>
+				<tr>
+					<td>TTSD</td>
+					<td>All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit.</td>
+				</tr>
+				<tr>
+					<td>VM</td>
+					<td>A traffic control is in effect to meter vehicles at the chain check point in order to reduce traffic congestion in the mountain areas.</td>
+				</tr>
+				<tr>
+					<td>HT</td>
+					<td>All traffic is being held at the chain control check point due to incidents or weather related conditions.</td>
+				</tr>
+				<tr>
+					<td>MIN</td>
+					<td>Truck chain requirements are minimum for all trucks using Donner Summit.</td>
+				</tr>
+				<tr>
+					<td>MAX</td>
+					<td>Truck chain requirements are maximum for all trucks using Donner Summit.</td>
+				</tr>
+				<tr>
+					<td>W</td>
+					<td>No Restrictions - Watch for snow on pavement.</td>
+				</tr>
+				<tr>
+					<td>RC</td>
+					<td>Closed to traffic.</td>
+				</tr>
+				<tr>
+					<td>Road Closed</td>
+					<td>Closed to traffic.</td>
+				</tr>
+				<tr>
+					<td>Not Reported</td>
+					<td>Condition Not Reported</td>
+				</tr>
+			</table>
+			<p>&nbsp;</p>
+			<p>&nbsp;</p>
+			<h1>Chain Control Status Reporting Matrix</h1>
+			<hr />
+			<table class="tableCSS" style="width:585px">
+				<caption>Chain Control status code and distict using the status</caption>
+				<tr>
+					<td colspan="1"></td>
+					<td colspan="12">R = District using this status code</td>
+				</tr>
+				<tr>
+					<th style="width:115px;">Condition</th>
+					<th style="width:19px;">1</th>
+					<th style="width:19px;">2</th>
+					<th style="width:19px;">3</th>
+					<th style="width:19px;">4</th>
+					<th style="width:19px;">5</th>
+					<th style="width:19px;">6</th>
+					<th style="width:19px;">7</th>
+					<th style="width:19px;">8</th>
+					<th style="width:19px;">9</th>
+					<th style="width:28px;">10</th>
+					<th style="width:28px;">11</th>
+					<th style="width:29px;">12</th>
+				</tr>
+				<tr>
+					<td>R-0</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>R-1</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>R-1 Modified</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>R-2</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>R-3</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>ESC</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>TH</td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>TS</td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>TTA</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>TTS</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>TTSD</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>VM</td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>HT</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>MIN</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>MAX</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>W</td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>RC</td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>Road Closed</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>Not Reported</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td>R</td>
+					<td></td>
+				</tr>
+			</table>
+		</main>
+	</body>
+</html>

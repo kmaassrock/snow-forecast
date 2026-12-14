@@ -1,0 +1,2618 @@
+{
+	"data":
+	[
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-27.925-E-1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3.4 MI E\/O PRATHER",
+					"nearbyPlace":    "Auberry",
+					"longitude":      "-119.465272",
+					"latitude":       "37.049499",
+					"elevation":      "1794",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "27.93",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-02-10",
+						"statusTime": "16:31:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-30.866-E-2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "6.4 MI E\/O PRATHER",
+					"nearbyPlace":    "Tollhouse",
+					"longitude":      "-119.432532",
+					"latitude":       "37.047972",
+					"elevation":      "2772",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-17",
+						"statusTime": "10:30:11"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-33.034-E-3",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "8.6 MI E\/O PRATHER",
+					"nearbyPlace":    "Auberry",
+					"longitude":      "-119.403898",
+					"latitude":       "37.043998",
+					"elevation":      "3471",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.03",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-26",
+						"statusTime": "14:42:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-34.905-E-4",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "10.3 MI E\/O PRATHER",
+					"nearbyPlace":    "Auberry",
+					"longitude":      "-119.387922",
+					"latitude":       "37.054535",
+					"elevation":      "3989",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.91",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-35.981-E-6",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "PINERIDGE",
+					"nearbyPlace":    "Auberry",
+					"longitude":      "-119.370147",
+					"latitude":       "37.058674",
+					"elevation":      "4360",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.98",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-36.133-W-5",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "11.6 MI E\/O PRATHER",
+					"nearbyPlace":    "Auberry",
+					"longitude":      "-119.367827",
+					"latitude":       "37.059838",
+					"elevation":      "4484",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.13",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-41.878-E-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.1 MI E\/O PINERIDGE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.341878",
+					"latitude":       "37.076435",
+					"elevation":      "5403",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "41.88",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-44.788-W-8",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "5.8 MI E\/O PINERIDGE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.318680",
+					"latitude":       "37.099176",
+					"elevation":      "5600",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.79",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-45.865-E-9",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "0.3 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.320927",
+					"latitude":       "37.113587",
+					"elevation":      "5616",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-47.943-W-10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2.0 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.308197",
+					"latitude":       "37.140615",
+					"elevation":      "5419",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "47.94",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-48.096-E-11",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2.1 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.308125",
+					"latitude":       "37.142876",
+					"elevation":      "5341",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.10",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-49.874-E-13",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.0 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.293260",
+					"latitude":       "37.154784",
+					"elevation":      "5587",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-49.874-W-12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.0 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.293260",
+					"latitude":       "37.154784",
+					"elevation":      "5587",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "16:39:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-54.042-E-14",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "8.4 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.241559",
+					"latitude":       "37.159063",
+					"elevation":      "6755",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "54.04",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-56.053-E-15",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "10.8 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Shaver Lake",
+					"longitude":      "-119.209909",
+					"latitude":       "37.159001",
+					"elevation":      "7483",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "56.05",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-59.214-E-16",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "13.8 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Lakeshore",
+					"longitude":      "-119.209454",
+					"latitude":       "37.197204",
+					"elevation":      "7293",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "59.21",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-64.13-W-17",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "19.7 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Lakeshore",
+					"longitude":      "-119.159406",
+					"latitude":       "37.235147",
+					"elevation":      "7073",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.13",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-168-65.901-W-18",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "21.4 MI E\/O SHAVER LAKE",
+					"nearbyPlace":    "Lakeshore",
+					"longitude":      "-119.161027",
+					"latitude":       "37.255203",
+					"elevation":      "6994",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-168",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "65.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "01:16:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-98.898-E-1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "9.3 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Dunlap",
+					"longitude":      "-119.109233",
+					"latitude":       "36.760801",
+					"elevation":      "2919",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "98.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-27",
+						"statusTime": "12:50:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-101.811-E-2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "6.3 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Dunlap",
+					"longitude":      "-119.067526",
+					"latitude":       "36.743760",
+					"elevation":      "3756",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "101.81",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-27",
+						"statusTime": "12:50:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-104.09-E-3",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.0 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.051344",
+					"latitude":       "36.747678",
+					"elevation":      "4320",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "104.09",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-27",
+						"statusTime": "12:50:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-105.774-E-4",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2.3 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.030144",
+					"latitude":       "36.741485",
+					"elevation":      "4845",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "105.77",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-106.468-E-5",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1.6 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.022173",
+					"latitude":       "36.735003",
+					"elevation":      "4983",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "106.47",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-107.849-E-6",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "0.2 MI W\/O JCT 180\/245",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.004288",
+					"latitude":       "36.721624",
+					"elevation":      "5357",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "107.85",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-108.676-E-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "0.6 MI E\/O JCT 180\/245",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-118.993203",
+					"latitude":       "36.721925",
+					"elevation":      "5597",
+					"direction":      "East",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "108.68",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-180-116.955-W-10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "HUME LAKE RD",
+					"nearbyPlace":    "Hume",
+					"longitude":      "-118.933668",
+					"latitude":       "36.801934",
+					"elevation":      "5859",
+					"direction":      "West",
+					"county":         "Fresno",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "116.95",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-245-2.801-N-13",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "6.2 MI S\/O JCT 245\/180",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.022380",
+					"latitude":       "36.684245",
+					"elevation":      "3815",
+					"direction":      "North",
+					"county":         "Fresno",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.80",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-25",
+						"statusTime": "22:50:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-245-4.983-N-14",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.0 MI S\/O JCT 245\/180",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.005933",
+					"latitude":       "36.693475",
+					"elevation":      "4379",
+					"direction":      "North",
+					"county":         "Fresno",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.98",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-28",
+						"statusTime": "08:54:54"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-245-5.983-N-15",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2.9 MI S\/O JCT 245\/180",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-119.006745",
+					"latitude":       "36.704414",
+					"elevation":      "4639",
+					"direction":      "North",
+					"county":         "Fresno",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.98",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-FRE-245-8.899-S-16",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "JCT 245\/180",
+					"nearbyPlace":    "Miramonte",
+					"longitude":      "-118.999185",
+					"latitude":       "36.719449",
+					"elevation":      "5374",
+					"direction":      "South",
+					"county":         "Fresno",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-33.186-E-1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3 MI E\/O WOODY",
+					"nearbyPlace":    "Woody",
+					"longitude":      "-118.798318",
+					"latitude":       "35.719615",
+					"elevation":      "2431",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.19",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-17",
+						"statusTime": "14:00:06"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-42.768-E-2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3.3 MI E\/O GLENNVILLE",
+					"nearbyPlace":    "Glennville",
+					"longitude":      "-118.669567",
+					"latitude":       "35.733496",
+					"elevation":      "3585",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.77",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "15:59:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-45.641-E-3",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "9.4 MI E\/O GLENNVILLE",
+					"nearbyPlace":    "Glennville",
+					"longitude":      "-118.630775",
+					"latitude":       "35.738054",
+					"elevation":      "4560",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.64",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "15:59:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-49.328-E-4",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "10.6 MI E\/O GLENNVILLE",
+					"nearbyPlace":    "Posey",
+					"longitude":      "-118.585950",
+					"latitude":       "35.746841",
+					"elevation":      "4858",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.33",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-08",
+						"statusTime": "15:59:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-50.537-E-5",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "GREENHORN SUMMIT",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.575168",
+					"latitude":       "35.742016",
+					"elevation":      "5082",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.54",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-11",
+						"statusTime": "17:30:32"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-52.871-E-6",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "GREENHORN SUMMIT",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.556366",
+					"latitude":       "35.738951",
+					"elevation":      "6135",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "52.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-11",
+						"statusTime": "17:30:32"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-52.901-E-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "5.5 MI W\/O WOFFORD HEIGHTS",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.556279",
+					"latitude":       "35.738625",
+					"elevation":      "6131",
+					"direction":      "East",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "52.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-10",
+						"statusTime": "15:06:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-54.709-W-8",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4 MI W\/O WOFFORD HEIGHTS",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.535920",
+					"latitude":       "35.730852",
+					"elevation":      "5557",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "54.71",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-10",
+						"statusTime": "15:06:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-56.295-W-9",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1 MI W\/O WOFFORD HEIGHTS",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.506488",
+					"latitude":       "35.721845",
+					"elevation":      "4143",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "56.30",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-10",
+						"statusTime": "15:06:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-KER-155-58.3-W-10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "CALGARY DR",
+					"nearbyPlace":    "Wofford Heights",
+					"longitude":      "-118.492399",
+					"latitude":       "35.717059",
+					"elevation":      "3638",
+					"direction":      "West",
+					"county":         "Kern",
+					"route":          "SR-155",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "58.30",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-10",
+						"statusTime": "15:06:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-25.403-N-1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3 MI S\/O COARSEGOLD",
+					"nearbyPlace":    "Coarsegold",
+					"longitude":      "-119.707603",
+					"latitude":       "37.224336",
+					"elevation":      "1945",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.40",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-16",
+						"statusTime": "20:45:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-28.285-N-2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "COARSEGOLD",
+					"nearbyPlace":    "Coarsegold",
+					"longitude":      "-119.696862",
+					"latitude":       "37.262665",
+					"elevation":      "2237",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "28.29",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-03-16",
+						"statusTime": "20:45:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-30.948-N-3",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3 MI N\/O COARSEGOLD",
+					"nearbyPlace":    "Coarsegold",
+					"longitude":      "-119.665925",
+					"latitude":       "37.282135",
+					"elevation":      "2654",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.95",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-35.036-S-4",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "OAKHURST",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.660231",
+					"latitude":       "37.326230",
+					"elevation":      "2378",
+					"direction":      "South",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.04",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-38.996-N-5",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3 MI N\/O OAKHURST JNO RD 222",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.629499",
+					"latitude":       "37.368292",
+					"elevation":      "2900",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-40.874-N-6",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "BIG CEDAR SPRINGS",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.635571",
+					"latitude":       "37.389855",
+					"elevation":      "3408",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "40.87",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-42.921-N-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2 MI N\/O BIG CEDAR SPRINGS",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.627417",
+					"latitude":       "37.417167",
+					"elevation":      "3999",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.92",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-41-44.415-N-8",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3.5 MI N\/O BIG CEDAR SPRINGS",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.639310",
+					"latitude":       "37.432162",
+					"elevation":      "4366",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.41",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "07:13:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-49-0.056-N-12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "JUNCTION 41\/49",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.656385",
+					"latitude":       "37.331549",
+					"elevation":      "2286",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.06",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-49-3.379-S-13",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3 1\/4 MI N\/O OAKHURST",
+					"nearbyPlace":    "Oakhurst",
+					"longitude":      "-119.710684",
+					"latitude":       "37.343612",
+					"elevation":      "2221",
+					"direction":      "South",
+					"county":         "Madera",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.38",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-49-6.211-N-14",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "6 1\/2 MI N\/O OAKHURST",
+					"nearbyPlace":    "Ahwahnee",
+					"longitude":      "-119.730660",
+					"latitude":       "37.377304",
+					"elevation":      "2362",
+					"direction":      "North",
+					"county":         "Madera",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.21",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MAD-49-9.255-S-15",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "MADERA\/MARIPOSA COUNTY LINE",
+					"nearbyPlace":    "Ahwahnee",
+					"longitude":      "-119.730523",
+					"latitude":       "37.416776",
+					"elevation":      "3323",
+					"direction":      "South",
+					"county":         "Madera",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.26",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MPA-41-2.003-N-9",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "3\/4 MI S\/O FISH CAMP",
+					"nearbyPlace":    "Fish Camp",
+					"longitude":      "-119.644600",
+					"latitude":       "37.463310",
+					"elevation":      "5003",
+					"direction":      "North",
+					"county":         "Mariposa",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:33:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MPA-41-3-S-10",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1\/4 MI S\/O FISH CAMP",
+					"nearbyPlace":    "Fish Camp",
+					"longitude":      "-119.638360",
+					"latitude":       "37.473390",
+					"elevation":      "5196",
+					"direction":      "South",
+					"county":         "Mariposa",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:33:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-MPA-41-4.499-S-11",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1\/4 MI S\/O YOSEMITE PARK",
+					"nearbyPlace":    "Fish Camp",
+					"longitude":      "-119.632010",
+					"latitude":       "37.491810",
+					"elevation":      "5111",
+					"direction":      "South",
+					"county":         "Mariposa",
+					"route":          "SR-41",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-06",
+						"statusTime": "13:33:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-180-110.801-W-8",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2.7 MI E\/O JCT 180\/245",
+					"nearbyPlace":    "Kings Canyon National Pk",
+					"longitude":      "-118.966388",
+					"latitude":       "36.714647",
+					"elevation":      "6227",
+					"direction":      "West",
+					"county":         "Tulare",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "110.80",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-180-110.828-E-9",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "NORTH PARK BOUNDARY",
+					"nearbyPlace":    "Kings Canyon National Pk",
+					"longitude":      "-118.965948",
+					"latitude":       "36.714507",
+					"elevation":      "6181",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-180",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "110.83",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-04-09",
+						"statusTime": "11:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-38.503-E-1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "10 MI W\/O CAMP NELSON",
+					"nearbyPlace":    "Springville",
+					"longitude":      "-118.730371",
+					"latitude":       "36.156183",
+					"elevation":      "2132",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-03-28",
+						"statusTime": "09:28:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-39.102-E-2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "9 MI W\/O CAMP NELSON",
+					"nearbyPlace":    "Springville",
+					"longitude":      "-118.721089",
+					"latitude":       "36.158148",
+					"elevation":      "2375",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.10",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-02-18",
+						"statusTime": "16:48:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-41.198-E-3",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "7 MI W\/O CAMP NELSON",
+					"nearbyPlace":    "Camp Nelson",
+					"longitude":      "-118.696299",
+					"latitude":       "36.159238",
+					"elevation":      "2844",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "41.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-12-02",
+						"statusTime": "12:59:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-43.693-E-4",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.5 MI W\/O CAMP NELSON",
+					"nearbyPlace":    "Camp Nelson",
+					"longitude":      "-118.663959",
+					"latitude":       "36.156616",
+					"elevation":      "3825",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.69",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-12-02",
+						"statusTime": "12:59:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-47.203-E-5",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1 MI W\/O CAMP NELSON",
+					"nearbyPlace":    "Camp Nelson",
+					"longitude":      "-118.624781",
+					"latitude":       "36.139653",
+					"elevation":      "4648",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "47.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-12-02",
+						"statusTime": "12:59:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-47.896-E-6",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "1 MI E\/O CAMP NELSON",
+					"nearbyPlace":    "Springville",
+					"longitude":      "-118.617163",
+					"latitude":       "36.139040",
+					"elevation":      "4914",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "47.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-12-02",
+						"statusTime": "12:59:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-50.072-E-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "2 MI E\/O CAMP NELSON",
+					"nearbyPlace":    "Springville",
+					"longitude":      "-118.600697",
+					"latitude":       "36.152953",
+					"elevation":      "5551",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.07",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-05-19",
+						"statusTime": "18:11:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-190-52.357-E-8",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "4.5 MI E\/O CAMP NELSON",
+					"nearbyPlace":    "Camp Nelson",
+					"longitude":      "-118.574554",
+					"latitude":       "36.146444",
+					"elevation":      "5997",
+					"direction":      "East",
+					"county":         "Tulare",
+					"route":          "SR-190",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "52.36",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-05-19",
+						"statusTime": "18:11:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-245-30.001-N-11",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "11.7 MI S\/O JCT 245\/180",
+					"nearbyPlace":    "Orosi",
+					"longitude":      "-119.019603",
+					"latitude":       "36.619710",
+					"elevation":      "3018",
+					"direction":      "North",
+					"county":         "Tulare",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "30.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-11-30",
+						"statusTime": "11:56:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "6-TUL-245-32.334-N-12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "6",
+					"locationName":   "9.7 MI S\/O JCT 245\/180",
+					"nearbyPlace":    "Orosi",
+					"longitude":      "-119.013392",
+					"latitude":       "36.647427",
+					"elevation":      "3182",
+					"direction":      "North",
+					"county":         "Tulare",
+					"route":          "SR-245",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.33",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-11-30",
+						"statusTime": "11:56:07"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		}
+	]
+}

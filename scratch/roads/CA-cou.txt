@@ -1,0 +1,519 @@
+
+
+
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9 oldie" lang="en"> <![endif]-->
+<!--[if (gt IE 9)]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+    <!--
+    California State Template
+    Version 5.0.5
+
+            Based on Twitter Bootstrap
+        -->
+    <meta charset="utf-8">
+            <title property="og:title">Conditions of Use | Caltrans</title>
+            <meta property="og:image" content="">
+            <meta property="og:description" content="State of California">
+    <meta name="Author" content="State of California" />
+    <meta name="Description" content="State of California" />
+    <meta name="Keywords" content="California, government" />
+    
+
+    <!-- head content, for all pages -->
+    <!-- Use highest compatibility mode -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- http://t.co/dKP3o1e -->
+    <meta name="HandheldFriendly" content="True">
+    <!-- for Blackberry, AvantGo -->
+    <meta name="MobileOptimized" content="320">
+    <!-- for Windows mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    
+<!-- Google Fonts -->
+<script type="text/javascript" src="/ruxitagentjs_ICA7NVfqrux_10351261123132658.js" data-dtconfig="rid=RID_-1433541206|rpid=726461550|domain=ca.gov|reportUrl=/rb_bf84802mhz|app=ac09c9fedeecc4e2|srtbv=4|owasp=1|featureHash=ICA7NVfqrux|srsr=25000|rdnt=1|uxrgce=1|cuc=lxc2r0ou|mel=100000|expw=1|dpvc=1|lastModification=1796836778806|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfqrux_10351261123132658.js"></script><link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700' rel='stylesheet' type='text/css'>
+<!-- For all browsers -->
+<link rel="stylesheet" href="/css/cagov.core.min.css">
+<link rel="stylesheet" href="/css/custom.css?rel=1222211266">
+<link rel="stylesheet" href="/css/sitecore-forms.css">
+<script src="/js/search.js"></script>
+<link rel="stylesheet" href="/css/AuthoringUIExperience/sitecore-extra.css">
+<link rel="stylesheet" href="/css/cagov.font-only.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+<!--Below link is for Non-prod environments-->
+<!--<script defer src="https://calerts.azurewebsites.net" crossorigin="anonymous"></script>-->
+<!--Below link for Prod Environment-->
+<script defer src="https://alert.cdt.ca.gov" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="/css/colorscheme-oceanside.min.css">
+<!-- For iPad 3-->
+<link rel="apple-touch-icon" sizes="144x144" href="/images/template2014/apple-touch-icon-144x144.png">
+<!-- For iPhone 4 -->
+<link rel="apple-touch-icon" sizes="114x114" href="/images/template2014/apple-touch-icon-114x114.png">
+<!-- For iPad 1-->
+<link rel="apple-touch-icon" sizes="72x72" href="/images/template2014/apple-touch-icon-72x72.png">
+<!-- For iPhone 3G, iPod Touch and Android -->
+<link rel="apple-touch-icon" href="/images/template2014/apple-touch-icon-57x57.png">
+<!-- For everything else -->
+<link rel="shortcut icon" href="/-/media/d618dccb772c461cbc2d2f0f79b749e5.ashx">
+<!-- Activate ClearType for Mobile IE -->
+<!--[if IE]>
+<meta http-equiv="cleartype" content="on">
+<![endif]-->
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+  <script src="/js/libs/html5shiv.min.js"></script>
+  <script src="/js/libs/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+
+</head>
+<!-- Set thet  two-column-->
+<body>
+    <header role="banner" id="header" class="global-header fixed">
+        <div id="skip-to-content">
+            <a href="#main-content">Skip to Main Content</a>
+        </div>
+        <!-- Alert Bar -->
+        
+
+
+        <!-- Utility Header-->
+        
+<div class="utility-header">
+    <div class="container">
+        <div class="group flex-row">
+            <div class="social-media-links">
+                
+                
+                <div class="header-cagov-logo"><a href="https://www.ca.gov/"><img src="/images/Ca-Gov-Logo-White.svg" class="pos-rel" alt="CA.gov homepage"></a></div>
+            </div>
+            <div class="settings-links" role="tablist">
+
+                            <a href="/about-caltrans" >About Caltrans</a>
+                            <a href="/contact-us" >Contact Us</a>
+                            <a href="https://dot.ca.gov/-/media/dot-media/documents/simm-25B-web-accessibility-certificate_2025-caltrans- final-a11y" >ADA Certification</a>
+                            <a href="/request-ada-compliant-documents" >Request ADA Compliant Documents</a>
+                <button class="btn btn-xs btn-primary" data-toggle="collapse" data-target="#siteSettings" aria-expanded="false" aria-controls="siteSettings" aria-selected="false"><span class="ca-gov-icon-gear" aria-hidden="true"></span> Settings</button>
+                    <button class="btn btn-xs btn-primary" data-toggle="collapse" data-target="#translate" aria-expanded="false" aria-controls="translate" aria-selected="false"><span class="ca-gov-icon-globe" aria-hidden="true"></span> Translate</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+        <!-- Settings Bar -->
+        <div class="site-settings section section-standout collapse collapsed" role="alert" id="siteSettings">
+    <div class="container  p-y">
+        <button type="button" class="close" data-toggle="collapse" data-target="#siteSettings" aria-expanded="false" aria-controls="siteSettings" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <div class="btn-group btn-group-justified-sm" role="group" aria-label="contrastMode">
+            <div class="btn-group"><button type="button" class="btn btn-standout disableHighContrastMode">Default</button></div>
+            <div class="btn-group"><button type="button" class="btn btn-standout enableHighContrastMode">High Contrast</button></div>
+        </div>
+        <div class="btn-group" role="group" aria-label="textSizeMode">
+            <div class="btn-group"><button type="button" class="btn btn-standout resetTextSize">Reset</button></div>
+            <div class="btn-group"><button type="button" class="btn btn-standout increaseTextSize"><span class="hidden-xs">Increase Font Size</span><span class="visible-xs">Font <small class="ca-gov-icon-plus-line"></small></span></button></div>
+            <div class="btn-group"><button type="button" class="btn btn-standout decreaseTextSize"><span class="hidden-xs">Decrease Font Size</span><span class="visible-xs">Font <small class="ca-gov-icon-minus-line"></small></span></button></div>
+        </div>
+        <!-- <button type="button" class="btn btn-primary clipboard-activeonhover">Save links on hover</button> -->
+    </div>
+</div>
+        <div class="site-settings section section-standout collapse collapsed" role="alert" id="translate">
+    <div class="container  p-y">
+        <button type="button" class="close" data-toggle="collapse" data-target="#translate" aria-expanded="false" aria-controls="translate" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        Translate this website to your preferred language:<br>
+        <div id="google_translate_element"></div>
+    </div>
+</div>
+        <div class="branding">
+            <div class="header-organization-banner">
+                <a href="/">
+                    <img src="/-/media/dot-media/images/logos/caltrans/caltranslogo.png?mw=300&amp;hash=0540FA4538E34376D54F5CE31E454E45" alt="Caltrans Logo" />
+                </a>
+            </div>
+        </div>
+        <!-- Include Mobile Controls -->
+        <!-- mobile navigation controls -->
+        <div class="mobile-controls">
+            
+            <span class="mobile-control-group mobile-header-icons">
+                
+                <!-- Add more mobile controls here. These will be on the right side of the mobile page header section -->
+            </span>
+            <div class="mobile-control-group main-nav-icons float-right">
+                <button id="nav-icon3" class="mobile-control toggle-menu float-right" aria-expanded="false" aria-controls="navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="sr-only">Menu</span>
+                </button>
+                <button class="mobile-control toggle-search">
+                    <span class="ca-gov-icon-search hidden-print" aria-hidden="true"></span><span class="sr-only">Search</span>
+                </button>
+            </div>
+        </div>
+        <div class="navigation-search">
+            
+
+<nav id="navigation" class="main-navigation megadropdown auto-highlight">
+    <ul id="nav_list" class="top-level-nav">
+        
+        <li class="home-link nav-item">
+            <a href="/" class="first-level-link"><span class="ca-gov-icon-home" aria-hidden="true"></span>Home</a>
+        </li>
+       
+
+        <li class="nav-item ">
+            <a href="/news-releases" class="first-level-link" title="News"><span class="ca-gov-icon-loud-speaker" aria-hidden="true"></span>News</a>
+        </li>
+
+        <li class="nav-item ">
+            <a href="/work-with-caltrans" class="first-level-link" title="Work with Caltrans"><span class="ca-gov-icon-clipboard" aria-hidden="true"></span>Work with Caltrans</a>
+        </li>
+
+        <li class="nav-item ">
+            <a href="/programs" class="first-level-link" title="Programs"><span class="ca-gov-icon-flowchart" aria-hidden="true"></span>Programs</a>
+        </li>
+
+        <li class="nav-item ">
+            <a href="/caltrans-near-me" class="first-level-link" title="Caltrans Near Me"><span class="ca-gov-icon-state" aria-hidden="true"></span>Caltrans Near Me</a>
+        </li>
+
+    <li class="nav-item " id="nav-item-search">
+        <a href="javascript:;" class="first-level-link"><span class="ca-gov-icon-search" aria-hidden="true"></span>Search</a>
+    </li>
+    </ul>
+</nav>
+
+            
+<div id="head-search" class="search-container  fade">
+    <!-- Include Search -->
+    <!-- Google Custom Search - /ssi/search.html-->
+
+    <div class="container">
+        <form id="Search" class="pos-rel" action="/SearchResults">
+            <span class="sr-only" id="SearchInput">Custom Google Search</span>
+            <input type="text" id="q" name="q" aria-labelledby="SearchInput" placeholder="Search this website" class="search-textfield height-50 border-0 p-x-sm w-100" tabindex="-1" />
+            <button type="submit" class="pos-abs gsc-search-button top-0 width-50 height-50 border-0 bg-transparent" tabindex="-1"><span class="ca-gov-icon-search font-size-30 color-gray" aria-hidden="true"></span><span class="sr-only">Submit</span></button>
+            <div class="width-50 height-50 close-search-btn"><button class="close-search gsc-clear-button width-50 height-50 border-0 bg-transparent pos-rel" type="reset" tabindex="-1"><span class="sr-only">Close Search</span><span class="ca-gov-icon-close-mark" aria-hidden="true"></span></button></div>
+        </form>
+    </div>
+
+</div>
+
+        </div>
+        <div class="header-decoration"></div>
+    </header>
+    
+<div id="main-content" class="main-content">
+    <div class="section">
+        
+
+
+<ol class="breadcrumb"><li><a href="/">Home</a></li><li class='active'>California Department of Transportation Conditions of Use</li></ol>
+        <main class="main-primary">
+                <h1>California Department of Transportation Conditions of Use</h1>
+                <div class="rich-text">
+                    <p><strong>Conditions of Use Agreement</strong></p>
+<p>Thank you for visiting the California Department of Transportation websites and reviewing our Conditions of Use Agreement. You agree that the terms of the Conditions of Use govern your use of the Caltrans websites, and that the California Department of Transportation Privacy Policy also governs your use of the Caltrans websites. The California Department of Transportation wants you to know about the collection, use, security, and access to information that pertain to the use of the California Department of Transportation websites. &nbsp;By visiting this or any Caltrans website, you agree to the policies and practices described in this Conditions of Use Agreement. This Agreement covers the following topics:</p>
+<ul style="list-style-type: disc;">
+    <li><strong>Personal Information and Choice</strong></li>
+    <li><strong>A Special Note about Children</strong></li>
+    <li><strong>Use of Internet Request for Assistance Form Information</strong></li>
+    <li><strong>Surveys</strong></li>
+    <li><strong>If You Send Us E-mail</strong></li>
+    <li><strong>Order Forms</strong></li>
+    <li><strong>Public Disclosure</strong></li>
+    <li><strong>Automatic Collection of Information/Cookies</strong></li>
+    <li><strong>Security</strong></li>
+    <li><strong>Links to Other Sites</strong></li>
+    <li><strong>Limitation of Liability</strong></li>
+    <li><strong>Ownership</strong></li>
+</ul>
+<p>Please note that this Conditions of Use Agreement is subject to change without notice, and that it reflects the California Department of Transportation current business practices. This Conditions of Use Agreement is dated July 19, 2021.</p>
+<p><strong>PERSONAL INFORMATION AND CHOICE</strong></p>
+<p>&ldquo;Personal Information&rdquo; is information about a natural person that identifies or describes an individual, including, but not limited to, his or her name, social security number, physical description, home address, home telephone number, education, financial matters, and medical or employment history, readily identifiable to that specific individual. A domain name or Internet Protocol address is not considered personal information, however, it is considered to be Caltrans electronically collected personal information.</p>
+<p>According to Government Code &sect; 11015.5., &ldquo;electronically collected personal information&rdquo; means any information that is maintained by an agency that identifies or describes an individual user, including, but not limited to, his or her name, social security number, physical description, home address, home telephone number, education, financial matters, medical or employment history, password, electronic mail address, and information that reveals any network location or identity, but excludes any information manually submitted to a State agency by a user, whether electronically or in written form, and information on or relating to individuals who are users, serving in a business capacity, including, but not limited to, business owners, officers, or principals of that business.</p>
+<p>&ldquo;Caltrans electronically collected personal information&rdquo; means any electronically collected personal information that we collect, including your domain name or Internet Protocol address, and statistical information about which web pages you visit. If you voluntarily participate in an activity that asks for specific information (i.e., completing a request for assistance, personalizing the content of the website, sending an e-mail, or participating in a survey) more detailed data will be collected. If you choose not to participate in these activities, your choice will probably not affect your ability to use any other feature of the website.</p>
+<p>If any type of personal information is requested on the website or volunteered by the user, State law, including the Information Practices Act of 1977, Government Code Section 11015.5, and the federal Privacy Act of 1974, may protect it. &nbsp;However, this information may also be a public record once you provide it, and the information may be subject to public inspection and copying if not otherwise protected by federal or State law.</p>
+<p><strong>A SPECIAL NOTE ABOUT CHILDREN</strong></p>
+<p>Children are not eligible to use services that require submission of personal information, and we require that minors (under the age of 18) do not submit any personal information to us. This includes submitting personal information to Caltrans as part of a user profile or personalization profile. If you are a minor, you can use these services only if used together with your parents or legal guardians. If you are a minor, you should seek guidance from your parents or legal guardians.&nbsp; Notwithstanding the foregoing, Caltrans may collect personal information if prior consent is provided by a parent or legal guardian.</p>
+<p><strong>USE OF INTERNET REQUEST FOR ASSISTANCE FORM INFORMATION</strong></p>
+<p>Any information you provide to us will only be shared with entities to address your case. Information you provide may be included with other consumers&rsquo; information and may be used for statistical reporting, trending data, and/or investigative actions. For example, we may need to retain information that becomes part of an enforcement action or consumer complaint case for a period of time after the closing date of the case.</p>
+<p>If you provide us with information regarding an issue that does not fall within our regulatory jurisdiction, we may refer your information to the appropriate local, State, or federal agency on your behalf.</p>
+<p><strong>SURVEYS</strong></p>
+<p>If you participate in a survey or send an e-mail during your visit to the California Department of Transportation website, the following additional information may be collected:</p>
+<ol>
+    <li>The email address and contents of the e-mail.</li>
+    <li>The Information volunteered in response to the survey.</li>
+    <li>The information collected is not limited to text characters and may include audio, video, and graphic information formats you send us.</li>
+    <li>The information is retained in accordance with Government Code &sect; 11015.5.</li>
+</ol>
+<p><strong>IF YOU SEND US E-MAIL</strong></p>
+<p>You may choose to provide us with personal information, as in email with a comment or question. We may use the information to improve our service to you or to respond to your request. &nbsp;We forward your email to other State employees who may be better able to help you, and this staff may be employed by a different agency within the State. </p>
+<p>We use the data and information contained in your email. &nbsp;&nbsp;We may use this data and information to respond to you, to address issues you identify, to further improve our website, and/or to forward the email to other parties for appropriate action.</p>
+<p><strong>ORDER FORMS</strong></p>
+<p>If you place an order with us, we request information from the user on our order form. A user may be required to provide contact information (like name and shipping address) and financial information (like credit card number and expiration date). This information is used for billing purposes and to fill your order/request. If we have trouble processing an order, this contact information may be used to contact you.</p>
+<p><strong>PUBLIC DISCLOSURE</strong></p>
+<p>In the State of California, laws exist to ensure that government is open and transparent, and to ensure that the public can access some records and information possessed by State government. At the same time, there are exceptions (under federal and State law) to the public&rsquo;s right to access public records, and these exceptions serve various needs including maintaining the privacy of individuals. &nbsp;</p>
+<p>All information collected at this site becomes public record that may be subject to inspection and copying by the public, unless, a disclosure exemption applies to the information. In the event of a conflict between this Conditions of Use Agreement and the California Public Records Act, the Information Practices Act, or other law governing the disclosure of records, the California Public Records Act, the Information Practices Act, or other applicable law will control.</p>
+<p><strong>PERSONAL INFORMATION</strong></p>
+<p>Under Government Code &sect; 11015.5, if you choose, you may have personal information collected about you discarded without reuse or distribution, provided we are contacted in a timely fashion.</p>
+<p><strong>AUTOMATIC COLLECTION OF INFORMATION/COOKIES</strong></p>
+<p>Cookies are simple text files stored on your computer by your web browser. The California Department of Transportation website uses cookies. &nbsp;No personal information is stored. Cookies expire after the user&rsquo;s session ends. In other words, Department of Transportation only uses cookies during the session in which you access our interactive applications.</p>
+<p>In addition to the Caltrans cookies, the following are a list of third-party cookies being used: </p>
+<ul>
+    <li>Google Analytics (Standard in all CA State Department Websites)</li>
+    <li>Google Search (Standard in all CA State Department Websites)</li>
+    <li>Twitter</li>
+    <li>YouTube </li>
+    <li>Facebook</li>
+    <li>Siteimprove</li>
+</ul>
+<p>Cookies created on your computer by using this website do not contain &ldquo;personal information&rdquo; and do not compromise your privacy or security. We use the cookie feature only to store a randomly generated identifying temporary tag on your computer. You can refuse the cookie or delete the cookie file from your computer by using any of the widely available methods. </p>
+<p>You can find out more about how to manage your browser cookies below:</p>
+<ul>
+    <li><a rel="noopener noreferrer" rel="external" href="https://support.google.com/accounts/answer/61416?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank">Google Chrome</a></li>
+    <li><a rel="noopener noreferrer" rel="external" href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer" target="_blank">Mozilla Firefox</a></li>
+    <li><a rel="noopener noreferrer" rel="external" href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" target="_blank">Apple Safari</a></li>
+    <li><a rel="noopener noreferrer" rel="external" href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank">MS Edge</a></li>
+</ul>
+<p>However, if you turn your cookie option off, you may not be able to access some of the features in our interactive applications.</p>
+<p><strong>SECURITY</strong></p>
+<p>The California Department of Transportation has taken several steps to safeguard the integrity of its telecommunications and computing infrastructure, including but not limited to authentication, monitoring, auditing, and encryption. Security measures have been integrated into the design, implementation, and day-to-day practices of the entire Caltrans operating environment as a part of its continuing commitment to risk management. This general disclosure shall not be construed in any way as giving business, legal, or other advice, or as guaranteeing or warranting the security of information provided to us. The technical standards governing security are enforced by the Department of Finance.</p>
+<p><strong>LINKS TO OTHER SITES</strong></p>
+<p>Our website has links to sites that may be useful to you and which may provide services. When you link to another site, you are no longer on our site and you are subject to the conditions of use and privacy policy of the new site.</p>
+<p>The California Department of Transportation accepts no responsibility for the content or accessibility of the external websites or external documents linked to by Caltrans websites.</p>
+<p>The Caltrans websites and the information they contain are provided as a public service by the California Department of Transportation. This system is monitored to better ensure proper operation, to verify the functioning of applicable security features, and for comparable purposes. Anyone accessing a Caltrans website or using this system expressly consents to such monitoring. Unauthorized attempts to modify any information stored on this system, to defeat or circumvent security features, or to utilize this system for other than its intended purposes are prohibited and may result in criminal prosecution.</p>
+<p><strong>LIMITATION OF LIABILITY</strong></p>
+<p>The California Department of Transportation attempts to maintain high content accuracy on its website. Any errors or omissions should be reported for investigation.</p>
+<p>The California Department of Transportation makes no claims, promises, or guarantees about the absolute accuracy, completeness, or adequacy of the contents of this website, and the Department expressly disclaims liability for errors and omissions in the contents of this website. No warranty of any kind, implied, expressed, or statutory, including but not limited to the warranties of non-infringement of third-party rights, title, merchantability, fitness for a particular purpose, and freedom from computer virus, is given with respect to the contents of this website or its hyperlinks to other Internet resources. Reference in this website to any specific commercial products, processes, or services, or the use of any trade, firm, or corporation name is for the information and convenience of the public, and does not constitute an endorsement, recommendation, or preference by the State of California, or its employees or agents.</p>
+<p><strong>OWNERSHIP</strong></p>
+<p>In general, information presented on this website, unless otherwise indicated, is considered in the public domain. It may be distributed or copied as permitted by law. However, the California Department of Transportation does make use of copyrighted data (e.g., photographs) which may require additional permissions prior to your use. In order to use any information on this website that is not owned or created by the California Department of Transportation, you must seek permission directly from the owner of these items of property and sources. The California Department of Transportation shall have the unlimited right to use for any purpose, free of any charge, all information submitted via this website except those submissions made under separate legal contract. You agree that the California Department of Transportation shall own and be free to use, for any purpose, any ideas, concepts, or techniques contained in information provided through this website, and you hereby transfer ownership of such items to the California Department of Transportation.</p>
+                </div>
+                <div class="pagePlaceholder">
+                    
+                </div>
+        </main>
+    </div>
+</div>
+
+    
+    <div class="section section-impact p-b-lg">
+        <div class="container">
+            <div class="row group">
+                        <div class="quarter">
+                                        <div class="rich-text">
+<h2>Statewide Campaigns</h2>
+<ul class="list-understated">
+    <li><a href="/programs/civil-rights/ada-infrastructure-program" style="transition: none 0s ease 0s;">ADA Access</a></li>
+    <li><a href="/programs/maintenance/adopt-a-highway" style="transition: none 0s ease 0s;">Adopt-A-Highway</a></li>
+    <li><a href="https://www.chp.ca.gov/news-alerts/Amber-Alert/amber-alert2/" target="_blank" rel="external">Amber Alert</a></li>
+    <li style="transition: none 0s ease 0s;"><a rel="external" href="http://beworkzonealert.com/" target="_blank" style="transition: none 0s ease 0s;">Be Work Zone Alert</a></li>
+    <li><a rel="external" href="https://www.fire.ca.gov/incidents/" target="_blank" style="transition: none 0s ease 0s;">CAL FIRE</a></li>
+</ul>            </div>
+
+
+                        </div>
+                        <div class="quarter">
+                                        <div class="rich-text">
+<h2>&nbsp;<span style="position: absolute; left: -2500px; top: -2500px; transition: none;">Statewide Campaigns</span></h2>
+<ul class="list-understated">
+    <li><a rel="noopener noreferrer" href="http://caloes.ca.gov/" target="_blank" style="transition: none 0s ease 0s;">Cal OES: Power Outage and Fire Recovery Resources</a></li>
+    <li><a rel="noopener noreferrer" href="http://www.caclimateinvestments.ca.gov/" target="_blank" style="transition: none 0s ease 0s;">California Climate Investments</a></li>
+    <li><a rel="noopener noreferrer" href="https://covid19.ca.gov/" target="_blank" style="transition: none 0s ease 0s;">California Connected</a></li>
+    <li style="transition: none 0s ease 0s;"><a href="/programs/transportation-planning">California Transportation Plan 2050</a></li>
+</ul>            </div>
+
+
+                        </div>
+                        <div class="quarter">
+                                        <div class="rich-text">
+<h2>&nbsp;<span style="position: absolute; left: -2500px; top: -2500px; transition: none;">Statewide Campaigns</span></h2>
+<ul class="list-understated">
+    <li><a href="https://cleanca.com/">Clean California</a></li>
+    <!--  <li><a rel="noopener noreferrer" href="https://www.energyupgradeca.org/" target="_blank" style="transition: none 0s ease 0s;">Energy Upgrade</a></li> -->
+    <li><a rel="noopener noreferrer" href="https://www.gosafelyca.org/" target="_blank" style="transition: none 0s ease 0s;">Go Safely California</a></li>
+    <li><a rel="noopener noreferrer" href="https://www.cdph.ca.gov/Programs/OHE/Pages/Climate-Health-Equity/Extreme-Heat/HeatReadyCA.aspx" target="_blank">HeatReadyCA.com</a></li>
+    <li style="transition: none 0s ease 0s;"><a rel="noopener noreferrer" href="https://beworkzonealert.dot.ca.gov/move-over.html" target="_blank">Move Over Law</a></li>
+</ul>            </div>
+
+
+                        </div>
+                        <div class="quarter">
+                                        <div class="rich-text">
+<h2>&nbsp;<span style="position: absolute; left: -2500px; top: -2500px; transition: none;">Statewide Campaigns</span></h2>
+<ul class="list-understated">
+    <li><a rel="noopener noreferrer" href="https://www.dmv.ca.gov/portal/dmv/detail/realid" target="_blank">REAL ID</a></li>
+    <li><a rel="noopener noreferrer" href="https://saveourwater.com/" target="_blank" style="transition: none 0s ease 0s;">Save Our Water</a></li>
+    <li><a href="/programs/stormwater">Stormwater Education Campaign</a></li>
+    <!--
+  <li><a rel="noopener noreferrer" href="https://landlordtenant.dre.ca.gov/" target="_blank" style="transition: none 0s ease 0s;">Tenant and Landlord Resources</a></li>
+-->
+    <li style="transition: none 0s ease 0s;"><a rel="noopener noreferrer" href="https://www.sco.ca.gov/search_upd.html" target="_blank">Unclaimed Property</a></li>
+</ul>            </div>
+
+
+                        </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+
+<!-- Global Footer -->
+<footer id="footer" class="global-footer">
+    <div class="container">
+        <div class="row">
+
+            <div class="three-quarters">
+                <ul class="footer-links">
+                    <li><a href="#skip-to-content">Back to Top</a></li>
+                            <li><a href="/accessibility" target="">Accessibility</a></li>
+                            <li><a href="/privacy-policy" target="">Privacy Policy</a></li>
+                            <li><a href="/conditions-of-use" target="">Conditions of Use</a></li>
+                            <li><a href="https://registertovote.ca.gov/" target="">Register to Vote</a></li>
+                </ul>
+            </div>
+
+                <div class="quarter text-right">
+                    <ul class="socialsharer-container">
+                            <li><a href="http://www.facebook.com/CaltransHQ" title="Facebook"><span class="ca-gov-icon-facebook" aria-hidden="true"></span><span class="sr-only">Facebook</span></a></li>
+                            <li><a href="https://twitter.com/CaltransHQ?ref_src=twsrc%5Etfw" title="Twitter"><span class="ca-gov-icon-twitter" aria-hidden="true"></span><span class="sr-only">Twitter</span></a></li>
+                    </ul>
+                </div>
+        </div>
+    </div>
+    <!-- Copyright Statement -->
+    <div class="copyright">
+        <div class="container">
+            Copyright &copy; 2026  State of California
+        </div>
+    </div>
+</footer>
+<!-- Extra Decorative Content -->
+<div class="decoration-last">&nbsp;</div>
+
+    <!-- Extra Decorative Content -->
+    <div class="decoration-last">&nbsp;</div>
+        <!-- Load jQuery from CDN with fallback to local copy -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+            integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+            crossorigin="anonymous"></script>
+    <script>
+    //Fall back to local copy if no jquery found
+    if (typeof jQuery == 'undefined') {
+        document.write(unescape("%3Cscript src='/js/libs/jquery-3.4.1.min' type='text/javascript'%3E%3C/script%3E"));
+    }
+    </script>
+    <!-- Load jQuery migrate from CDN with fallback to local copy -->
+    <script src="https://code.jquery.com/jquery-migrate-3.0.1.min.js"></script>
+    <script>
+        //Fall back to local copy if no jQuery migrate found
+        if (typeof jQuery.migrateWarnings == 'undefined') { // or typeof jQuery.fn.live == 'undefined'
+            document.write(unescape("%3Cscript src='/js/libs/jquery-migrate-3.0.1.js' type='text/javascript'%3E%3C/script%3E"));
+        }
+
+    </script>
+    <!-- Load template core -->
+    <script src="/js/cagov.core.min.js"></script>
+    <script src="/js/eqheight.js"></script>
+    <script src="/js/responsive-tables.js"></script>
+    <script src="/js/custom.js?rel=1222211278"></script>
+    <!-- Plotly JS -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <!-- Circles JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/circles/0.0.6/circles.min.js"></script>
+         <!-- Google Analytics GA4 -->
+        <script>            
+            var gaid = 'G-WLDEF7NZZ2, G-PXR8P55JR4';
+            var gaidvariables = gaid.split(',');
+            var firstgaid = gaidvariables[0];
+            var tag = document.createElement('script');
+            tag.type = "text/javascript";
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + firstgaid;
+            document.head.appendChild(tag);
+            tag.addEventListener("load", () => {
+                console.log("GA4 Google Tag Manager Script added successfully");
+                resolve();
+                
+            });
+
+	function configureIndividualGA4() {
+        var individualGaIds = gaidvariables;
+        individualGaIds.forEach(function(indvgaId) {
+            gtag('config', indvgaId);
+        });
+    }
+            
+        </script>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-69TD0KNT0F'); // statewide CDT GA4 ID            
+            // After the GA4 script is loaded, execute the configuration for individual agency GA4 ID
+            configureIndividualGA4();
+        
+        </script>
+        <!-- Google Tag Manager -->
+        <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-573PLG9');</script>
+        <!-- End Google Tag Manager -->
+        <script type="text/javascript">
+            // Google Translate
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <!-- modernizr.com, feature detection -->
+    <script src="/js/libs/modernizr-3.6.0.min.js"></script>
+    <!--Render custom script blocks-->
+        <script type="text/javascript">
+        // Search ID
+        var cx = '001779225245372747843:uh1ozfcfcdu';// Update this value with your search engine unique ID. Submit a request to the CDT Service Desk if you don't already know your unique search engine ID.
+        var gcse = document.createElement('script');
+        gcse.type = 'text/javascript';
+        gcse.async = true;
+        gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+        var s = document.getElementsByTagName('script');
+        s[s.length - 1].parentNode.insertBefore(gcse, s[s.length - 1]);
+
+        // extracting search query from the url parameter and applying it to the searchbox
+        jQuery.urlParam = function (name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)')
+                .exec(window.location.search);
+
+            return (results !== null) ? results[1] || 0 : '';
+        }
+        var query = jQuery.urlParam('q');
+        $('input[name=q]').val(query);
+        </script>
+
+
+</body>
+</html>

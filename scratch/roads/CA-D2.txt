@@ -1,0 +1,8117 @@
+{
+	"data":
+	[
+		{
+			"cc":
+			{
+				"index": "2-BUT-32-36.92-E-1-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Lomo (13 miles east of Forest Ranch\/District 3)",
+					"nearbyPlace":    "Forest Ranch",
+					"longitude":      "-121.617057",
+					"latitude":       "40.038766",
+					"elevation":      "3835",
+					"direction":      "East",
+					"county":         "Butte",
+					"route":          "SR-32",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.92",
+					"alignment":      "",
+					"milepost":       "48.71"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "23:43:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-BUT-70-29.6-E-1-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "15 miles east of Oroville",
+					"nearbyPlace":    "Oroville",
+					"longitude":      "-121.533055",
+					"latitude":       "39.676172",
+					"elevation":      "1174",
+					"direction":      "East",
+					"county":         "Butte",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "29.60",
+					"alignment":      "",
+					"milepost":       "62.04"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:13:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-BUT-70-31-E-2-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "17 miles east of Oroville",
+					"nearbyPlace":    "Oroville",
+					"longitude":      "-121.532109",
+					"latitude":       "39.693883",
+					"elevation":      "1669",
+					"direction":      "East",
+					"county":         "Butte",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "31.00",
+					"alignment":      "",
+					"milepost":       "63.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:17:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-BUT-70-32.7-E-3-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "19 miles east of Oroville",
+					"nearbyPlace":    "Oroville",
+					"longitude":      "-121.521814",
+					"latitude":       "39.714812",
+					"elevation":      "2030",
+					"direction":      "East",
+					"county":         "Butte",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.70",
+					"alignment":      "",
+					"milepost":       "65.14"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:40:01"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-BUT-70-41.4-W-4-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Pulga",
+					"nearbyPlace":    "Oroville",
+					"longitude":      "-121.448263",
+					"latitude":       "39.798463",
+					"elevation":      "1492",
+					"direction":      "West",
+					"county":         "Butte",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "41.40",
+					"alignment":      "",
+					"milepost":       "73.83"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:48:21"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-9.8-E-13-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles east of Westwood",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.895796",
+					"latitude":       "40.350882",
+					"elevation":      "5249",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.80",
+					"alignment":      "",
+					"milepost":       "229.19"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "17:47:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-11.7-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "FREDONYER SUMMIT (5,748 ft)",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.867951",
+					"latitude":       "40.358022",
+					"elevation":      "5728",
+					"direction":      "*",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "11.70",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-15-W-14-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9.4 miles west of Susanville",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.816433",
+					"latitude":       "40.374482",
+					"elevation":      "4885",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "15.00",
+					"alignment":      "",
+					"milepost":       "234.39"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "17:47:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-19.3-W-15-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5.1 miles west of Susanville",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.751447",
+					"latitude":       "40.412081",
+					"elevation":      "4970",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.30",
+					"alignment":      "",
+					"milepost":       "240.05"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "15:10:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-24.4-W-16-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Susanville",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.665322",
+					"latitude":       "40.417521",
+					"elevation":      "4317",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.40",
+					"alignment":      "",
+					"milepost":       "243.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "13:08:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-36-26.5-W-17-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Junction US 395 (Susanville)",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.632904",
+					"latitude":       "40.406034",
+					"elevation":      "4156",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "26.50",
+					"alignment":      "",
+					"milepost":       "245.87"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "13:31:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-44-6-E-8-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8.4 miles west of Bogard Ranger Station",
+					"nearbyPlace":    "Halls Flat",
+					"longitude":      "-121.215148",
+					"latitude":       "40.648050",
+					"elevation":      "5606",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.00",
+					"alignment":      "",
+					"milepost":       "75.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-11",
+						"statusTime": "07:01:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-44-14.4-W-8B-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Bogard Ranger Station",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-121.092816",
+					"latitude":       "40.590864",
+					"elevation":      "5774",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.40",
+					"alignment":      "",
+					"milepost":       "83.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-11",
+						"statusTime": "07:01:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-44-14.5-E-9-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Bogard Ranger Station",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-121.091775",
+					"latitude":       "40.589595",
+					"elevation":      "5757",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.50",
+					"alignment":      "",
+					"milepost":       "84.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:39:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-44-37.2-W-10-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 36 - (6 miles west of Susanville)",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.755913",
+					"latitude":       "40.411698",
+					"elevation":      "4967",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "37.20",
+					"alignment":      "",
+					"milepost":       "106.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:39:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-70-3.6-W-27-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction US 395 @ Hallelujah Jct.",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.044034",
+					"latitude":       "39.776549",
+					"elevation":      "4977",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.60",
+					"alignment":      "",
+					"milepost":       "179.59"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:25:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-139-2.3-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles north of Susanville",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.626982",
+					"latitude":       "40.443948",
+					"elevation":      "4438",
+					"direction":      "North",
+					"county":         "Lassen",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.30",
+					"alignment":      "",
+					"milepost":       "2.30"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "15:25:06"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-139-7.4-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "ANTELOPE GRADE (5,434 ft)",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.568840",
+					"latitude":       "40.462940",
+					"elevation":      "5492",
+					"direction":      "*",
+					"county":         "Lassen",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.40",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-139-55.2-S-2-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "13 miles south of Adin",
+					"nearbyPlace":    "Avila Place",
+					"longitude":      "-120.858731",
+					"latitude":       "41.037297",
+					"elevation":      "4780",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "55.20",
+					"alignment":      "",
+					"milepost":       "55.15"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "10:25:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-299-0.5-E-15-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles east of McArthur",
+					"nearbyPlace":    "Mcarthur",
+					"longitude":      "-121.323376",
+					"latitude":       "41.075488",
+					"elevation":      "3333",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.50",
+					"alignment":      "",
+					"milepost":       "214.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "12:35:43"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-299-3.8-E-16-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8 miles west of Nubieber",
+					"nearbyPlace":    "Mcarthur",
+					"longitude":      "-121.279579",
+					"latitude":       "41.094920",
+					"elevation":      "3845",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.80",
+					"alignment":      "",
+					"milepost":       "217.31"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "08:35:18"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-299-6-E-16A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5.8 miles west of Nubieber",
+					"nearbyPlace":    "Mcarthur",
+					"longitude":      "-121.254681",
+					"latitude":       "41.070356",
+					"elevation":      "4389",
+					"direction":      "East",
+					"county":         "Lassen",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.00",
+					"alignment":      "",
+					"milepost":       "219.51"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "08:35:18"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-299-8.2-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "BIG VALLEY SUMMIT (4,603 ft)",
+					"nearbyPlace":    "Mcarthur",
+					"longitude":      "-121.220474",
+					"latitude":       "41.062050",
+					"elevation":      "4576",
+					"direction":      "*",
+					"county":         "Lassen",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-299-10.8-W-17-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile west of Nubieber",
+					"nearbyPlace":    "Nubieber",
+					"longitude":      "-121.191157",
+					"latitude":       "41.089170",
+					"elevation":      "4120",
+					"direction":      "West",
+					"county":         "Lassen",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "10.80",
+					"alignment":      "",
+					"milepost":       "224.31"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "08:35:18"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-4.4-S-2-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 70 at Hallelujah Junction",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.038735",
+					"latitude":       "39.771983",
+					"elevation":      "5045",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.40",
+					"alignment":      "",
+					"milepost":       "361.53"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "02:56:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-4.85-N-3-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 70 at Hallelujah Junction",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.038571",
+					"latitude":       "39.778605",
+					"elevation":      "5039",
+					"direction":      "North",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.85",
+					"alignment":      "",
+					"milepost":       "361.97"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "06:28:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-14.35-N-5-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles north of Junction SR 70",
+					"nearbyPlace":    "Doyle",
+					"longitude":      "-120.012970",
+					"latitude":       "39.908993",
+					"elevation":      "4488",
+					"direction":      "North",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.35",
+					"alignment":      "",
+					"milepost":       "371.47"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "13:58:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-14-S-4-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles north of Junction SR 70",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.013290",
+					"latitude":       "39.904636",
+					"elevation":      "4488",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.00",
+					"alignment":      "",
+					"milepost":       "371.12"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "13:58:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-24.8-S-6-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile north of Doyle",
+					"nearbyPlace":    "Doyle",
+					"longitude":      "-120.106330",
+					"latitude":       "40.024590",
+					"elevation":      "4320",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.80",
+					"alignment":      "",
+					"milepost":       "381.95"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "13:58:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-50.6-S-7-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles south of Junction SR 36",
+					"nearbyPlace":    "Janesville",
+					"longitude":      "-120.470697",
+					"latitude":       "40.261995",
+					"elevation":      "4130",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.60",
+					"alignment":      "",
+					"milepost":       "407.73"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "13:42:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-57.5-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "TOP OF BASS HILL (4,358 ft)",
+					"nearbyPlace":    "Janesville",
+					"longitude":      "-120.560883",
+					"latitude":       "40.339493",
+					"elevation":      "4370",
+					"direction":      "*",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-61.06-S-8-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 36",
+					"nearbyPlace":    "Susanville",
+					"longitude":      "-120.591738",
+					"latitude":       "40.380421",
+					"elevation":      "4160",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "61.06",
+					"alignment":      "",
+					"milepost":       "418.22"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "13:42:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-92.25-N-9-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "16 miles south of Ravendale",
+					"nearbyPlace":    "Litchfield",
+					"longitude":      "-120.252005",
+					"latitude":       "40.577476",
+					"elevation":      "4475",
+					"direction":      "North",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.25",
+					"alignment":      "",
+					"milepost":       "449.35"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "11:04:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-129.3-N-10-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Madeline",
+					"nearbyPlace":    "Madeline",
+					"longitude":      "-120.473787",
+					"latitude":       "41.054731",
+					"elevation":      "5377",
+					"direction":      "North",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "129.30",
+					"alignment":      "",
+					"milepost":       "486.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "13:51:01"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-133.3-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SAGE HEN SUMMIT (5,555 ft)",
+					"nearbyPlace":    "Likely",
+					"longitude":      "-120.482332",
+					"latitude":       "41.110965",
+					"elevation":      "5564",
+					"direction":      "*",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "133.30",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-LAS-395-138.3-S-11-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles south of Likely",
+					"nearbyPlace":    "Likely",
+					"longitude":      "-120.506014",
+					"latitude":       "41.174246",
+					"elevation":      "4921",
+					"direction":      "South",
+					"county":         "Lassen",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "138.30",
+					"alignment":      "",
+					"milepost":       "495.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "22:32:46"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-139-4.8-N-3-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles north of Canby",
+					"nearbyPlace":    "Canby",
+					"longitude":      "-120.948732",
+					"latitude":       "41.476115",
+					"elevation":      "4534",
+					"direction":      "North",
+					"county":         "Modoc",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.80",
+					"alignment":      "",
+					"milepost":       "73.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "21:59:55"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-139-20.2-S-4-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "20 miles north of Canby",
+					"nearbyPlace":    "Meares",
+					"longitude":      "-121.182891",
+					"latitude":       "41.573708",
+					"elevation":      "4543",
+					"direction":      "South",
+					"county":         "Modoc",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.20",
+					"alignment":      "",
+					"milepost":       "86.31"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:16:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-139-39.65-S-5-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles south of Newell (Watch Sign Only)",
+					"nearbyPlace":    "Tulelake",
+					"longitude":      "-121.306562",
+					"latitude":       "41.834149",
+					"elevation":      "4104",
+					"direction":      "South",
+					"county":         "Modoc",
+					"route":          "SR-139",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.65",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-5.8-E-18-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles east of Adin",
+					"nearbyPlace":    "Adin",
+					"longitude":      "-120.900639",
+					"latitude":       "41.256825",
+					"elevation":      "4347",
+					"direction":      "East",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.80",
+					"alignment":      "",
+					"milepost":       "244.94"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-10",
+						"statusTime": "00:55:14"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-11.7-E-18-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles west of Canby",
+					"nearbyPlace":    "Adin",
+					"longitude":      "-120.908160",
+					"latitude":       "41.338333",
+					"elevation":      "4924",
+					"direction":      "East",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "11.70",
+					"alignment":      "",
+					"milepost":       "250.84"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "07:41:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-12.7-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "ADIN MOUNTAIN (5,172 ft)",
+					"nearbyPlace":    "Canby",
+					"longitude":      "-120.921257",
+					"latitude":       "41.345962",
+					"elevation":      "5203",
+					"direction":      "*",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "12.70",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-14.6-W-19",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7 miles west of Canby",
+					"nearbyPlace":    "Canby",
+					"longitude":      "-120.949616",
+					"latitude":       "41.361205",
+					"elevation":      "4717",
+					"direction":      "West",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.60",
+					"alignment":      "",
+					"milepost":       "253.74"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "07:41:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-17.8-W-20-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles west of Canby",
+					"nearbyPlace":    "Canby",
+					"longitude":      "-120.934426",
+					"latitude":       "41.399319",
+					"elevation":      "4284",
+					"direction":      "West",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "17.80",
+					"alignment":      "",
+					"milepost":       "256.94"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "05:06:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-48.4-E-21-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles west of Cedarville",
+					"nearbyPlace":    "Alturas",
+					"longitude":      "-120.323764",
+					"latitude":       "41.560574",
+					"elevation":      "5495",
+					"direction":      "East",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.40",
+					"alignment":      "",
+					"milepost":       "287.78"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "12:36:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-51.2-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "CEDAR PASS (6,305 ft)",
+					"nearbyPlace":    "Alturas",
+					"longitude":      "-120.271580",
+					"latitude":       "41.562740",
+					"elevation":      "6315",
+					"direction":      "*",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-53.4-W-22A-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles west of Cedarville",
+					"nearbyPlace":    "Cedarville",
+					"longitude":      "-120.239586",
+					"latitude":       "41.544716",
+					"elevation":      "5688",
+					"direction":      "West",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "53.40",
+					"alignment":      "",
+					"milepost":       "292.55"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "12:36:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-299-56.5-W-22-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Cedarville",
+					"nearbyPlace":    "Cedarville",
+					"longitude":      "-120.187807",
+					"latitude":       "41.529705",
+					"elevation":      "4750",
+					"direction":      "West",
+					"county":         "Modoc",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "56.50",
+					"alignment":      "",
+					"milepost":       "295.64"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "09:49:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-MOD-395-546.157-50.9-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SUGAR HILL SUMMIT (5,146 ft)",
+					"nearbyPlace":    "Davis Creek",
+					"longitude":      "-120.358952",
+					"latitude":       "41.845819",
+					"elevation":      "5141",
+					"direction":      "",
+					"county":         "Modoc",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "546.16",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-12-26",
+						"statusTime": "10:16:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-36-6.4-W-10-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Chester",
+					"nearbyPlace":    "Chester",
+					"longitude":      "-121.252972",
+					"latitude":       "40.279458",
+					"elevation":      "4547",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.40",
+					"alignment":      "",
+					"milepost":       "207.37"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "06:46:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-36-9.3-E-11-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Chester",
+					"nearbyPlace":    "Chester",
+					"longitude":      "-121.220896",
+					"latitude":       "40.312814",
+					"elevation":      "4514",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.30",
+					"alignment":      "",
+					"milepost":       "210.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "05:51:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-36-18.3-W-12-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles west of Westwood",
+					"nearbyPlace":    "Westwood",
+					"longitude":      "-121.063215",
+					"latitude":       "40.314676",
+					"elevation":      "5052",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.30",
+					"alignment":      "",
+					"milepost":       "219.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "05:51:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-49-0.1-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7.3 miles south of Vinton",
+					"nearbyPlace":    "Vinton",
+					"longitude":      "-120.221793",
+					"latitude":       "39.709489",
+					"elevation":      "4954",
+					"direction":      "North",
+					"county":         "Plumas",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.10",
+					"alignment":      "",
+					"milepost":       "287.09"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "05:22:37"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-49-7.4-S-2-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Vinton",
+					"nearbyPlace":    "Vinton",
+					"longitude":      "-120.178193",
+					"latitude":       "39.803032",
+					"elevation":      "4950",
+					"direction":      "South",
+					"county":         "Plumas",
+					"route":          "SR-49",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.40",
+					"alignment":      "",
+					"milepost":       "294.39"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "05:22:37"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-8.9-E-5-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles west of Belden",
+					"nearbyPlace":    "Belden",
+					"longitude":      "-121.294807",
+					"latitude":       "39.955564",
+					"elevation":      "2083",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.90",
+					"alignment":      "",
+					"milepost":       "89.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "13:59:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-13.9-E-6-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile west of Belden",
+					"nearbyPlace":    "Belden",
+					"longitude":      "-121.267104",
+					"latitude":       "40.004946",
+					"elevation":      "2332",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "13.90",
+					"alignment":      "",
+					"milepost":       "94.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "07:17:06"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-24.5-E-8-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles west of Jct. SR 89",
+					"nearbyPlace":    "Twain",
+					"longitude":      "-121.109047",
+					"latitude":       "40.023010",
+					"elevation":      "2801",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.50",
+					"alignment":      "",
+					"milepost":       "105.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:17:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-24.5-W-7-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles west of Jct. SR 89",
+					"nearbyPlace":    "Twain",
+					"longitude":      "-121.109047",
+					"latitude":       "40.023010",
+					"elevation":      "2801",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.50",
+					"alignment":      "",
+					"milepost":       "105.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "07:43:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-32.9-W-9-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 89 at Greenville Wye",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.986105",
+					"latitude":       "40.035957",
+					"elevation":      "2952",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.90",
+					"alignment":      "",
+					"milepost":       "113.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:41:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-33-E-11-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 89 at Greenville Wye",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.984986",
+					"latitude":       "40.037122",
+					"elevation":      "2982",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.00",
+					"alignment":      "",
+					"milepost":       "113.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:41:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-36.5-E-11-AE",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Keddie",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.966100",
+					"latitude":       "40.013500",
+					"elevation":      "3162",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.50",
+					"alignment":      "",
+					"milepost":       "116.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "09:32:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-37-W-12A-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Butterfly Rd",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.962900",
+					"latitude":       "40.007300",
+					"elevation":      "3166",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "37.00",
+					"alignment":      "",
+					"milepost":       "116.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:57:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-42.9-W-12-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Quincy",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.951682",
+					"latitude":       "39.940009",
+					"elevation":      "3418",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.90",
+					"alignment":      "",
+					"milepost":       "123.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "22:00:11"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-43.7-E-13-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Quincy",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.939302",
+					"latitude":       "39.937502",
+					"elevation":      "3415",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.70",
+					"alignment":      "",
+					"milepost":       "124.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "22:00:11"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-50.1-E-14-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7 miles east of Quincy",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.830757",
+					"latitude":       "39.918425",
+					"elevation":      "3707",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.10",
+					"alignment":      "",
+					"milepost":       "130.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:12:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-53.3-E-15-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles east of Quincy",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.785963",
+					"latitude":       "39.893640",
+					"elevation":      "4019",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "53.30",
+					"alignment":      "",
+					"milepost":       "133.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:57:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-55.2-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "LEE SUMMIT (4,439 ft)",
+					"nearbyPlace":    "Taylorsville",
+					"longitude":      "-120.759913",
+					"latitude":       "39.878740",
+					"elevation":      "4481",
+					"direction":      "*",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "55.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-58.2-E-17-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8 miles west of Blairsden",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.709316",
+					"latitude":       "39.870833",
+					"elevation":      "4248",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "58.20",
+					"alignment":      "",
+					"milepost":       "138.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:40:41"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-58-W-16-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8 miles west of Blairsden",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.712655",
+					"latitude":       "39.871989",
+					"elevation":      "4261",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "58.00",
+					"alignment":      "",
+					"milepost":       "138.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:40:41"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-66.7-W-18-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Blairsden",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.618964",
+					"latitude":       "39.783854",
+					"elevation":      "4452",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "66.70",
+					"alignment":      "",
+					"milepost":       "146.84"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:16:37"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-66.8-E-20-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Blairsden",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.617374",
+					"latitude":       "39.783062",
+					"elevation":      "4458",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "66.80",
+					"alignment":      "",
+					"milepost":       "146.84"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:14:40"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-75.6-W-21-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Portola",
+					"nearbyPlace":    "Portola",
+					"longitude":      "-120.475110",
+					"latitude":       "39.807894",
+					"elevation":      "4842",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "75.60",
+					"alignment":      "",
+					"milepost":       "155.82"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:58:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-76.5-E-22-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile east of Portola",
+					"nearbyPlace":    "Portola",
+					"longitude":      "-120.460124",
+					"latitude":       "39.813597",
+					"elevation":      "4875",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "76.50",
+					"alignment":      "",
+					"milepost":       "156.82"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:28:45"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-80.1-W-23-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Beckwourth",
+					"nearbyPlace":    "Portola",
+					"longitude":      "-120.396303",
+					"latitude":       "39.821981",
+					"elevation":      "4914",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "80.10",
+					"alignment":      "",
+					"milepost":       "161.14"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:23:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-80.5-E-24-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Beckwourth",
+					"nearbyPlace":    "Portola",
+					"longitude":      "-120.388960",
+					"latitude":       "39.820696",
+					"elevation":      "4895",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "80.50",
+					"alignment":      "",
+					"milepost":       "161.14"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:23:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-92.2-E-26-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Vinton",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.175682",
+					"latitude":       "39.803672",
+					"elevation":      "4957",
+					"direction":      "East",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.20",
+					"alignment":      "",
+					"milepost":       "172.23"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "12:25:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-92-W-25-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Vinton",
+					"nearbyPlace":    "Vinton",
+					"longitude":      "-120.179246",
+					"latitude":       "39.804905",
+					"elevation":      "4944",
+					"direction":      "West",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.00",
+					"alignment":      "",
+					"milepost":       "172.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "03:05:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-95.7-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "BECKWOURTH PASS (5,212 ft)",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.113319",
+					"latitude":       "39.791860",
+					"elevation":      "5200",
+					"direction":      "*",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "95.70",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-113.403-32.9-10- E/W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 89 at Greenville Wye",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.985977",
+					"latitude":       "40.036065",
+					"elevation":      "2952",
+					"direction":      "",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "113.40",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:41:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-70-146.843-66.6-19-E/W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Blairsden",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.620523",
+					"latitude":       "39.784660",
+					"elevation":      "4445",
+					"direction":      "",
+					"county":         "Plumas",
+					"route":          "SR-70",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "146.84",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:16:37"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-8.5-S-1-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Graeagle",
+					"nearbyPlace":    "Blairsden Graeagle",
+					"longitude":      "-120.621596",
+					"latitude":       "39.781869",
+					"elevation":      "4376",
+					"direction":      "South",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.50",
+					"alignment":      "",
+					"milepost":       "127.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "08:20:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-8.9-N-2-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 70 at Greenville Wye",
+					"nearbyPlace":    "Quincy",
+					"longitude":      "-120.983304",
+					"latitude":       "40.041273",
+					"elevation":      "3074",
+					"direction":      "North",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.90",
+					"alignment":      "",
+					"milepost":       "127.68"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "09:12:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-16.9-N-3-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile north of Crescent Mills",
+					"nearbyPlace":    "Greenville",
+					"longitude":      "-120.906463",
+					"latitude":       "40.113277",
+					"elevation":      "3572",
+					"direction":      "North",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "16.90",
+					"alignment":      "",
+					"milepost":       "135.68"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "10:16:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-18.8-S-4-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile south of Greenville",
+					"nearbyPlace":    "Greenville",
+					"longitude":      "-120.920694",
+					"latitude":       "40.134456",
+					"elevation":      "3612",
+					"direction":      "South",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.80",
+					"alignment":      "",
+					"milepost":       "137.58"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "10:16:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-23-N-5-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles north of Greenville",
+					"nearbyPlace":    "Greenville",
+					"longitude":      "-120.960526",
+					"latitude":       "40.167377",
+					"elevation":      "3697",
+					"direction":      "North",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "23.00",
+					"alignment":      "",
+					"milepost":       "141.78"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:55:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-29-S-6-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Canyon Dam",
+					"nearbyPlace":    "Westwood",
+					"longitude":      "-121.069901",
+					"latitude":       "40.172307",
+					"elevation":      "4648",
+					"direction":      "South",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "29.00",
+					"alignment":      "",
+					"milepost":       "147.78"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:32:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-PLU-89-42.1-S-7-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 36 near Chester (Watch sign only)",
+					"nearbyPlace":    "Chester",
+					"longitude":      "-121.252680",
+					"latitude":       "40.277680",
+					"elevation":      "4547",
+					"direction":      "South",
+					"county":         "Plumas",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.10",
+					"alignment":      "",
+					"milepost":       "160.85"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-13",
+						"statusTime": "12:13:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-25.8-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles north of Redding (Fawndale)",
+					"nearbyPlace":    "Redding",
+					"longitude":      "-122.322047",
+					"latitude":       "40.727861",
+					"elevation":      "980",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.80",
+					"alignment":      "",
+					"milepost":       "688.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "00:07:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-40.7-S-2-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "24 miles north of Redding (Antlers)",
+					"nearbyPlace":    "Lakehead",
+					"longitude":      "-122.383623",
+					"latitude":       "40.886891",
+					"elevation":      "1092",
+					"direction":      "South",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "40.70",
+					"alignment":      "",
+					"milepost":       "702.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-13",
+						"statusTime": "08:03:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-42.9-N-3-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "26 miles north of Redding (Lakehead)",
+					"nearbyPlace":    "Lakehead",
+					"longitude":      "-122.393337",
+					"latitude":       "40.915842",
+					"elevation":      "1227",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.90",
+					"alignment":      "",
+					"milepost":       "704.07"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-13",
+						"statusTime": "08:03:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-50.3-N-4-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "19 miles south of Dunsmuir",
+					"nearbyPlace":    "Lakehead",
+					"longitude":      "-122.422880",
+					"latitude":       "40.992850",
+					"elevation":      "1519",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.30",
+					"alignment":      "",
+					"milepost":       "711.12"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "17:02:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-53.7-N-4A-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "16 miles south of Dunsmuir",
+					"nearbyPlace":    "Lakehead",
+					"longitude":      "-122.397364",
+					"latitude":       "41.031703",
+					"elevation":      "1637",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "53.70",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-57.21-N-4B-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Sims Road NB Off Ramp",
+					"nearbyPlace":    "Lakehead",
+					"longitude":      "-122.422880",
+					"latitude":       "40.992850",
+					"elevation":      "1519",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "57.21",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-63.2-N-5-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles south of Dunsmuir (Watch Sign Only)",
+					"nearbyPlace":    "Castella",
+					"longitude":      "-122.317894",
+					"latitude":       "41.143173",
+					"elevation":      "2040",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "63.20",
+					"alignment":      "",
+					"milepost":       "723.84"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-05",
+						"statusTime": "10:12:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-5-67-S-5A-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles south of Dunsmuir (Watch Sign Only)",
+					"nearbyPlace":    "Dunsmuir",
+					"longitude":      "-122.289396",
+					"latitude":       "41.183751",
+					"elevation":      "2257",
+					"direction":      "South",
+					"county":         "Shasta",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "67.00",
+					"alignment":      "",
+					"milepost":       "727.64"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2021-01-24",
+						"statusTime": "23:58:20"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-36-3.6-W-3B-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles west of Platina",
+					"nearbyPlace":    "Platina",
+					"longitude":      "-122.972628",
+					"latitude":       "40.368743",
+					"elevation":      "2719",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.60",
+					"alignment":      "",
+					"milepost":       "88.11"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "00:11:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-36-8.5-W-4-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Platina",
+					"nearbyPlace":    "Igo",
+					"longitude":      "-122.893919",
+					"latitude":       "40.359102",
+					"elevation":      "2280",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.50",
+					"alignment":      "",
+					"milepost":       "93.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "14:18:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-22.6-E-1-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles west of Shingletown",
+					"nearbyPlace":    "Shingletown",
+					"longitude":      "-121.972740",
+					"latitude":       "40.499545",
+					"elevation":      "2155",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "22.60",
+					"alignment":      "",
+					"milepost":       "24.41"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:04:32"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-25.2-E-2-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles west of Shingletown",
+					"nearbyPlace":    "Shingletown",
+					"longitude":      "-121.930456",
+					"latitude":       "40.502719",
+					"elevation":      "2890",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.20",
+					"alignment":      "",
+					"milepost":       "27.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "13:00:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-34.5-E-3-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles east of Shingletown",
+					"nearbyPlace":    "Shingletown",
+					"longitude":      "-121.836601",
+					"latitude":       "40.504065",
+					"elevation":      "3720",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.50",
+					"alignment":      "",
+					"milepost":       "32.51"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "02:07:55"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-42.5-E-4-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Viola",
+					"nearbyPlace":    "Shingletown",
+					"longitude":      "-121.691802",
+					"latitude":       "40.517733",
+					"elevation":      "4379",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.50",
+					"alignment":      "",
+					"milepost":       "40.51"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-11",
+						"statusTime": "11:31:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-50.5-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "ESKIMO HILL (5,926 ft)",
+					"nearbyPlace":    "Old Station",
+					"longitude":      "-121.577431",
+					"latitude":       "40.557773",
+					"elevation":      "5902",
+					"direction":      "*",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-54.3-W-5-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7.7 miles west of Old Station",
+					"nearbyPlace":    "Old Station",
+					"longitude":      "-121.530537",
+					"latitude":       "40.602204",
+					"elevation":      "5242",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "54.30",
+					"alignment":      "",
+					"milepost":       "52.41"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-11",
+						"statusTime": "11:21:41"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-62-W-6-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Old Station",
+					"nearbyPlace":    "Old Station",
+					"longitude":      "-121.433758",
+					"latitude":       "40.674758",
+					"elevation":      "4409",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "62.00",
+					"alignment":      "",
+					"milepost":       "60.12"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:20:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-44-63.5-E-7-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1.5 miles east of Old Station",
+					"nearbyPlace":    "Hat Creek",
+					"longitude":      "-121.411490",
+					"latitude":       "40.678034",
+					"elevation":      "4376",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-44",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "63.50",
+					"alignment":      "",
+					"milepost":       "61.62"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "05:44:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-89-34.9-N-7-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "13 miles north of Junction SR 299 (Red Hill)",
+					"nearbyPlace":    "Burney",
+					"longitude":      "-121.639632",
+					"latitude":       "41.092999",
+					"elevation":      "3562",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.90",
+					"alignment":      "",
+					"milepost":       "200.26"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "09:56:30"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-89-38.8-N-8-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "18 miles north of Junction SR 299 (Dana Rd)",
+					"nearbyPlace":    "Burney",
+					"longitude":      "-121.647258",
+					"latitude":       "41.146019",
+					"elevation":      "4163",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.80",
+					"alignment":      "",
+					"milepost":       "204.15"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "09:56:30"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-89-42-N-8A-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "19.5 miles north of Junction SR 299",
+					"nearbyPlace":    "Fall River Mills",
+					"longitude":      "-121.694832",
+					"latitude":       "41.173225",
+					"elevation":      "4301",
+					"direction":      "North",
+					"county":         "Shasta",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.00",
+					"alignment":      "",
+					"milepost":       "207.35"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "09:13:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-151-3.7-W-1-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Junction I 5",
+					"nearbyPlace":    "Shasta Lake",
+					"longitude":      "-122.404043",
+					"latitude":       "40.691469",
+					"elevation":      "935",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-151",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.70",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-0-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "BUCKHORN SUMMIT (3,212 ft)",
+					"nearbyPlace":    "Lewiston",
+					"longitude":      "-122.733841",
+					"latitude":       "40.635122",
+					"elevation":      "3277",
+					"direction":      "*",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-2.7-W-6-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "21 miles west of Redding",
+					"nearbyPlace":    "Shasta",
+					"longitude":      "-122.707767",
+					"latitude":       "40.651307",
+					"elevation":      "2503",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.70",
+					"alignment":      "",
+					"milepost":       "116.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "07:23:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-5.3-W-7-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "19 miles west of Redding",
+					"nearbyPlace":    "Shasta",
+					"longitude":      "-122.691274",
+					"latitude":       "40.669236",
+					"elevation":      "1765",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "5.30",
+					"alignment":      "",
+					"milepost":       "119.49"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "09:02:08"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-16.6-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SHASTA DIVIDE (1,385 ft)",
+					"nearbyPlace":    "Shasta",
+					"longitude":      "-122.518202",
+					"latitude":       "40.613202",
+					"elevation":      "1407",
+					"direction":      "*",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "16.60",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-17.8-W-8-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles west of Redding",
+					"nearbyPlace":    "Shasta",
+					"longitude":      "-122.500639",
+					"latitude":       "40.604095",
+					"elevation":      "1076",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "17.80",
+					"alignment":      "",
+					"milepost":       "131.96"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-13",
+						"statusTime": "09:21:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-49-E-9-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8 miles west of Montgomery Creek",
+					"nearbyPlace":    "Round Mountain",
+					"longitude":      "-122.005201",
+					"latitude":       "40.776652",
+					"elevation":      "1450",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.00",
+					"alignment":      "",
+					"milepost":       "163.16"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:19:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-56.9-E-10-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Montgomery Creek",
+					"nearbyPlace":    "Montgomery Creek",
+					"longitude":      "-121.922195",
+					"latitude":       "40.843420",
+					"elevation":      "2185",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "56.90",
+					"alignment":      "",
+					"milepost":       "171.06"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "12:58:21"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-60.1-E-11-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles east of Montgomery Creek",
+					"nearbyPlace":    "Montgomery Creek",
+					"longitude":      "-121.906457",
+					"latitude":       "40.865525",
+					"elevation":      "3152",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "60.10",
+					"alignment":      "",
+					"milepost":       "174.26"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "08:45:19"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-64.9-E-12-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles west of Burney",
+					"nearbyPlace":    "Montgomery Creek",
+					"longitude":      "-121.819972",
+					"latitude":       "40.865062",
+					"elevation":      "3841",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.90",
+					"alignment":      "",
+					"milepost":       "179.04"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "08:37:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-64.9-W-12A-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles west of Burney",
+					"nearbyPlace":    "Montgomery Creek",
+					"longitude":      "-121.819972",
+					"latitude":       "40.865062",
+					"elevation":      "3841",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.90",
+					"alignment":      "",
+					"milepost":       "179.04"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "08:37:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-68.5-W-13-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles west of Burney",
+					"nearbyPlace":    "Burney",
+					"longitude":      "-121.756738",
+					"latitude":       "40.853309",
+					"elevation":      "4281",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "68.50",
+					"alignment":      "",
+					"milepost":       "182.65"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "08:37:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-71.6-W-14-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Burney",
+					"nearbyPlace":    "Burney",
+					"longitude":      "-121.725922",
+					"latitude":       "40.877192",
+					"elevation":      "3280",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "71.60",
+					"alignment":      "",
+					"milepost":       "185.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "08:37:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-82.3-E-14A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles east of Junction SR 89",
+					"nearbyPlace":    "Cassel",
+					"longitude":      "-121.578491",
+					"latitude":       "40.962406",
+					"elevation":      "3116",
+					"direction":      "East",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "82.30",
+					"alignment":      "",
+					"milepost":       "196.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "12:24:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-84.3-W-14B-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles east of Junction SR 89",
+					"nearbyPlace":    "Burney",
+					"longitude":      "-121.551804",
+					"latitude":       "40.978185",
+					"elevation":      "2769",
+					"direction":      "West",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "84.30",
+					"alignment":      "",
+					"milepost":       "198.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "06:12:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SHA-299-182.245-68.1-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "HATCHET MOUNTAIN (4,366 ft)",
+					"nearbyPlace":    "Montgomery Creek",
+					"longitude":      "-121.763764",
+					"latitude":       "40.852297",
+					"elevation":      "4393",
+					"direction":      "",
+					"county":         "Shasta",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "182.25",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2021-03-14",
+						"statusTime": "23:39:50"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIE-395-0.4-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Nevada Border",
+					"nearbyPlace":    "Chilcoot",
+					"longitude":      "-120.005907",
+					"latitude":       "39.677583",
+					"elevation":      "5104",
+					"direction":      "North",
+					"county":         "Sierra",
+					"route":          "US-395",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.40",
+					"alignment":      "",
+					"milepost":       "354.05"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-04-12",
+						"statusTime": "02:56:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-3-6.5-S-12A-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3.3 miles south of Callahan",
+					"nearbyPlace":    "Callahan",
+					"longitude":      "-122.762010",
+					"latitude":       "41.307200",
+					"elevation":      "3326",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.50",
+					"alignment":      "",
+					"milepost":       "95.95"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "16:47:59"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-3-38.3-N-12-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles north of Fort Jones",
+					"nearbyPlace":    "Fort Jones",
+					"longitude":      "-122.752344",
+					"latitude":       "41.633290",
+					"elevation":      "2942",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.30",
+					"alignment":      "",
+					"milepost":       "127.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "08:50:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-3-41.6-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "FOREST MOUNTAIN (4,097 ft.)",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.719648",
+					"latitude":       "41.680956",
+					"elevation":      "3989",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "41.60",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-3-45-S-13-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles south of Junction I 5 and SR 3",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.678708",
+					"latitude":       "41.676875",
+					"elevation":      "3001",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.00",
+					"alignment":      "",
+					"milepost":       "134.46"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "08:50:28"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-0.1-N-6-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles south of Dunsmuir (South Dunsmuir)",
+					"nearbyPlace":    "Dunsmuir",
+					"longitude":      "-122.288274",
+					"latitude":       "41.185212",
+					"elevation":      "2273",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.10",
+					"alignment":      "",
+					"milepost":       "727.76"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:43:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-3.2-N-7-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Dunsmuir (Watch Sign Only)",
+					"nearbyPlace":    "Dunsmuir",
+					"longitude":      "-122.275449",
+					"latitude":       "41.228384",
+					"elevation":      "2480",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.20",
+					"alignment":      "",
+					"milepost":       "730.86"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:43:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-6.5-N-8-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4 miles north of Dunsmuir (Mott Road)",
+					"nearbyPlace":    "Mount Shasta",
+					"longitude":      "-122.276183",
+					"latitude":       "41.265712",
+					"elevation":      "3228",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.50",
+					"alignment":      "",
+					"milepost":       "733.42"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:43:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-13.3-N-10-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles north of Mt Shasta (Watch Sign Only)",
+					"nearbyPlace":    "Mount Shasta",
+					"longitude":      "-122.346043",
+					"latitude":       "41.345525",
+					"elevation":      "3825",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "13.30",
+					"alignment":      "",
+					"milepost":       "741.02"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:43:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-19.5-S-11-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Weed (South Weed)",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.390580",
+					"latitude":       "41.421842",
+					"elevation":      "3484",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.50",
+					"alignment":      "",
+					"milepost":       "744.86"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "11:43:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-22.7-S-12-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles north of Weed (Edgewood)",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.435333",
+					"latitude":       "41.442353",
+					"elevation":      "3041",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "22.70",
+					"alignment":      "",
+					"milepost":       "750.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "12:14:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-45.5-S-***",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SOUTH YREKA INTERCHANGE (SB)",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.642469",
+					"latitude":       "41.707803",
+					"elevation":      "2696",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.50",
+					"alignment":      "",
+					"milepost":       "772.86"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-10",
+						"statusTime": "09:08:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-48-N-***",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "NORTH YREKA INTERCHANGE (NB)",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.625595",
+					"latitude":       "41.741292",
+					"elevation":      "2644",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.00",
+					"alignment":      "",
+					"milepost":       "775.46"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-05",
+						"statusTime": "12:07:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-50.9-N-13-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles north of Yreka",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.588435",
+					"latitude":       "41.763801",
+					"elevation":      "2539",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.90",
+					"alignment":      "",
+					"milepost":       "778.23"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "05:53:08"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-53.8-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "ANDERSON GRADE (3,067 ft)",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.582137",
+					"latitude":       "41.801504",
+					"elevation":      "3152",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "53.80",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-62.5-S-15-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "14.5 miles north of Central Yreka",
+					"nearbyPlace":    "Hornbrook",
+					"longitude":      "-122.576051",
+					"latitude":       "41.816646",
+					"elevation":      "2798",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "62.50",
+					"alignment":      "",
+					"milepost":       "789.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "06:21:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-64.9-N-16-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles south of Oregon State Line",
+					"nearbyPlace":    "Hornbrook",
+					"longitude":      "-122.588208",
+					"latitude":       "41.946144",
+					"elevation":      "2457",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.90",
+					"alignment":      "",
+					"milepost":       "792.08"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "14:05:08"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-65.5-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "BAILEY HILL",
+					"nearbyPlace":    "Hornbrook",
+					"longitude":      "-122.592209",
+					"latitude":       "41.954337",
+					"elevation":      "2539",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "65.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-68.3-*-***",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "HILT INTERCHANGE (NB)",
+					"nearbyPlace":    "Hornbrook",
+					"longitude":      "-122.609499",
+					"latitude":       "41.992358",
+					"elevation":      "3126",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "68.30",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-5-743.572-14.2-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "BLACK BUTTE SUMMIT (3,917 ft)",
+					"nearbyPlace":    "Mount Shasta",
+					"longitude":      "-122.357291",
+					"latitude":       "41.355341",
+					"elevation":      "3923",
+					"direction":      "",
+					"county":         "Siskiyou",
+					"route":          "I-5",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "743.57",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "12:14:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-3.2-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "DEADHORSE SUMMIT (4,535 ft)",
+					"nearbyPlace":    "Mccloud",
+					"longitude":      "-121.768933",
+					"latitude":       "41.201941",
+					"elevation":      "4553",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-6.8-S-9-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1.5 mile south of Bartle",
+					"nearbyPlace":    "Mccloud",
+					"longitude":      "-121.804903",
+					"latitude":       "41.243417",
+					"elevation":      "4012",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.80",
+					"alignment":      "",
+					"milepost":       "215.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-22",
+						"statusTime": "09:13:12"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-24.7-N-10-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "McCloud",
+					"nearbyPlace":    "Mccloud",
+					"longitude":      "-122.134763",
+					"latitude":       "41.251104",
+					"elevation":      "3238",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.70",
+					"alignment":      "",
+					"milepost":       "233.14"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "06:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-25.9-N-11-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "McCloud",
+					"nearbyPlace":    "Mccloud",
+					"longitude":      "-122.152992",
+					"latitude":       "41.261497",
+					"elevation":      "3553",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.90",
+					"alignment":      "",
+					"milepost":       "234.34"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "06:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-34-S-12-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "0.5 mile south of Junction I 5 and SR 89",
+					"nearbyPlace":    "Mount Shasta",
+					"longitude":      "-122.291402",
+					"latitude":       "41.288254",
+					"elevation":      "3664",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.00",
+					"alignment":      "",
+					"milepost":       "242.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "06:36:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-89-237.639-29.2-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "McCLOUD SUMMIT (SNOWMANS) (4,470 ft)",
+					"nearbyPlace":    "Mount Shasta",
+					"longitude":      "-122.211103",
+					"latitude":       "41.269759",
+					"elevation":      "4465",
+					"direction":      "",
+					"county":         "Siskiyou",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "237.64",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2021-01-25",
+						"statusTime": "01:46:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-96-42.7-E-1-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles east of Happy Camp",
+					"nearbyPlace":    "Happy Camp",
+					"longitude":      "-123.362642",
+					"latitude":       "41.809587",
+					"elevation":      "1210",
+					"direction":      "East",
+					"county":         "Siskiyou",
+					"route":          "SR-96",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.70",
+					"alignment":      "",
+					"milepost":       "83.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-13",
+						"statusTime": "11:46:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-96-46-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "CADE MOUNTAIN (1,748 ft)",
+					"nearbyPlace":    "Seiad Valley",
+					"longitude":      "-123.336033",
+					"latitude":       "41.796500",
+					"elevation":      "1797",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "SR-96",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "46.00",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-96-49.2-W-2-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "10 miles east of Happy Camp",
+					"nearbyPlace":    "Happy Camp",
+					"longitude":      "-123.304643",
+					"latitude":       "41.818616",
+					"elevation":      "1286",
+					"direction":      "West",
+					"county":         "Siskiyou",
+					"route":          "SR-96",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.20",
+					"alignment":      "",
+					"milepost":       "92.94"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-13",
+						"statusTime": "11:46:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-2.5-S-0-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2.6 miles north of Weed",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.365585",
+					"latitude":       "41.447028",
+					"elevation":      "3490",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.50",
+					"alignment":      "",
+					"milepost":       "2.88"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2022-12-08",
+						"statusTime": "22:57:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-14.2-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "14 miles north of Weed",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.214247",
+					"latitude":       "41.555017",
+					"elevation":      "4340",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.20",
+					"alignment":      "",
+					"milepost":       "14.95"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "19:14:15"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-18.5-N-2-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "19 miles north of Weed",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.200888",
+					"latitude":       "41.614405",
+					"elevation":      "4891",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.50",
+					"alignment":      "",
+					"milepost":       "18.78"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:04:13"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-19.8-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "GRASS LAKE GRADE (5,101 ft)",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.192211",
+					"latitude":       "41.634399",
+					"elevation":      "5059",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "19.80",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-22.8-N-3-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "24 miles north of Weed",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.143229",
+					"latitude":       "41.643391",
+					"elevation":      "5075",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "22.80",
+					"alignment":      "",
+					"milepost":       "23.08"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-15",
+						"statusTime": "13:25:21"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-27.7-N-4-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "13 miles south of Macdoel",
+					"nearbyPlace":    "Weed",
+					"longitude":      "-122.069209",
+					"latitude":       "41.677837",
+					"elevation":      "4888",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "27.70",
+					"alignment":      "",
+					"milepost":       "27.98"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "09:24:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-29.9-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "MT. HEBRON (5,202 ft)",
+					"nearbyPlace":    "Macdoel",
+					"longitude":      "-122.039456",
+					"latitude":       "41.693597",
+					"elevation":      "5190",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "29.90",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-35-S-5-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6 miles south of Macdoel",
+					"nearbyPlace":    "Macdoel",
+					"longitude":      "-122.059137",
+					"latitude":       "41.764842",
+					"elevation":      "4265",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.00",
+					"alignment":      "",
+					"milepost":       "35.28"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "09:24:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-51.8-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "DORRIS HILL (4,346 ft)",
+					"nearbyPlace":    "Dorris",
+					"longitude":      "-121.909100",
+					"latitude":       "41.974394",
+					"elevation":      "4376",
+					"direction":      "*",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.80",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-51-N-6-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Dorris",
+					"nearbyPlace":    "Dorris",
+					"longitude":      "-121.916413",
+					"latitude":       "41.967067",
+					"elevation":      "4251",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.00",
+					"alignment":      "",
+					"milepost":       "51.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "07:48:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-97-52.9-S-7-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2 miles north of Dorris",
+					"nearbyPlace":    "Dorris",
+					"longitude":      "-121.898873",
+					"latitude":       "41.987406",
+					"elevation":      "4094",
+					"direction":      "South",
+					"county":         "Siskiyou",
+					"route":          "US-97",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "52.90",
+					"alignment":      "",
+					"milepost":       "53.17"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-19",
+						"statusTime": "07:48:53"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-SIS-263-49.2-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Yreka",
+					"nearbyPlace":    "Yreka",
+					"longitude":      "-122.632776",
+					"latitude":       "41.742262",
+					"elevation":      "2572",
+					"direction":      "North",
+					"county":         "Siskiyou",
+					"route":          "SR-263",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-32-12.9-W-2-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9.5 miles west of Jct SR 36",
+					"nearbyPlace":    "Mill Creek",
+					"longitude":      "-121.556334",
+					"latitude":       "40.172510",
+					"elevation":      "3277",
+					"direction":      "West",
+					"county":         "Tehama",
+					"route":          "SR-32",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "12.90",
+					"alignment":      "",
+					"milepost":       "62.43"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "23:43:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-32-24.4-W-3-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 36",
+					"nearbyPlace":    "Mill Creek",
+					"longitude":      "-121.428022",
+					"latitude":       "40.274482",
+					"elevation":      "4671",
+					"direction":      "West",
+					"county":         "Tehama",
+					"route":          "SR-32",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.40",
+					"alignment":      "",
+					"milepost":       "73.93"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "23:43:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-32-24.5-E-3E-B",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 36",
+					"nearbyPlace":    "Mill Creek",
+					"longitude":      "-121.426630",
+					"latitude":       "40.275570",
+					"elevation":      "4632",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-32",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "24.50",
+					"alignment":      "",
+					"milepost":       "73.99"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "11:55:05"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-75-E-5-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8.3 miles west of Mineral",
+					"nearbyPlace":    "Paynes Creek",
+					"longitude":      "-121.736040",
+					"latitude":       "40.344811",
+					"elevation":      "3809",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "75.00",
+					"alignment":      "",
+					"milepost":       "172.26"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "10:45:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-76.7-E-6-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "6.6 miles west of Mineral",
+					"nearbyPlace":    "Paynes Creek",
+					"longitude":      "-121.710299",
+					"latitude":       "40.345566",
+					"elevation":      "4225",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "76.70",
+					"alignment":      "",
+					"milepost":       "173.69"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:32:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-79-E-7-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "4.3 miles west of Mineral",
+					"nearbyPlace":    "Paynes Creek",
+					"longitude":      "-121.670835",
+					"latitude":       "40.344659",
+					"elevation":      "4438",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "79.00",
+					"alignment":      "",
+					"milepost":       "175.99"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "01:38:49"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-83.3-E-8-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Mineral",
+					"nearbyPlace":    "Mineral",
+					"longitude":      "-121.595087",
+					"latitude":       "40.348090",
+					"elevation":      "4934",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "83.30",
+					"alignment":      "",
+					"milepost":       "180.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:37:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-92.2-E-9A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles east of Mineral",
+					"nearbyPlace":    "Mill Creek",
+					"longitude":      "-121.496379",
+					"latitude":       "40.361785",
+					"elevation":      "4914",
+					"direction":      "East",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.20",
+					"alignment":      "",
+					"milepost":       "189.19"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-03",
+						"statusTime": "14:42:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-92.3-W-9-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles east of Mineral",
+					"nearbyPlace":    "Mill Creek",
+					"longitude":      "-121.495007",
+					"latitude":       "40.360835",
+					"elevation":      "4931",
+					"direction":      "West",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "92.30",
+					"alignment":      "",
+					"milepost":       "189.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "11:37:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-36-184.691-87.7-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "MORGAN SUMMIT (5,753 ft)",
+					"nearbyPlace":    "Platina",
+					"longitude":      "-122.864854",
+					"latitude":       "40.347553",
+					"elevation":      "1364",
+					"direction":      "",
+					"county":         "Tehama",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "184.69",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-04-02",
+						"statusTime": "12:00:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-89-4.4-N-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "LASSEN SO. PARK BOUNDARY (6,550 ft)",
+					"nearbyPlace":    "Mineral",
+					"longitude":      "-121.534238",
+					"latitude":       "40.424843",
+					"elevation":      "6597",
+					"direction":      "North",
+					"county":         "Tehama",
+					"route":          "SR-89",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "4.40",
+					"alignment":      "",
+					"milepost":       "165.36"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-04-02",
+						"statusTime": "12:13:20"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TEH-172-0.1-0.1-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "0.2 miles south of Mineral to Mill Creek Post Office",
+					"nearbyPlace":    "Mineral",
+					"longitude":      "-121.593852",
+					"latitude":       "40.346213",
+					"elevation":      "4937",
+					"direction":      "",
+					"county":         "Tehama",
+					"route":          "SR-172",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.10",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2022-12-02",
+						"statusTime": "09:27:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-14-N-1-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7 miles north of Hayfork",
+					"nearbyPlace":    "Hayfork",
+					"longitude":      "-123.073084",
+					"latitude":       "40.583590",
+					"elevation":      "2595",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.00",
+					"alignment":      "",
+					"milepost":       "18.79"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "11:28:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-16.3-N-2-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "9 miles north of Hayfork",
+					"nearbyPlace":    "Hayfork",
+					"longitude":      "-123.039109",
+					"latitude":       "40.582681",
+					"elevation":      "3090",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "16.30",
+					"alignment":      "",
+					"milepost":       "21.09"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "12:02:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-18.6-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "HAYFORK MOUNTAIN (3,654 ft)",
+					"nearbyPlace":    "Hayfork",
+					"longitude":      "-123.010143",
+					"latitude":       "40.594277",
+					"elevation":      "3671",
+					"direction":      "*",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "18.60",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-22.5-S-3-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "8 miles south of Douglas City",
+					"nearbyPlace":    "Douglas City",
+					"longitude":      "-122.996834",
+					"latitude":       "40.617976",
+					"elevation":      "2683",
+					"direction":      "South",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "22.50",
+					"alignment":      "",
+					"milepost":       "27.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "08:07:56"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-26.1-S-4-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles south of Douglas City",
+					"nearbyPlace":    "Douglas City",
+					"longitude":      "-122.958577",
+					"latitude":       "40.625276",
+					"elevation":      "1771",
+					"direction":      "South",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "26.10",
+					"alignment":      "",
+					"milepost":       "30.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-13",
+						"statusTime": "14:50:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-29.8-S-5-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile south of Douglas City",
+					"nearbyPlace":    "Douglas City",
+					"longitude":      "-122.948017",
+					"latitude":       "40.639284",
+					"elevation":      "1669",
+					"direction":      "South",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "29.80",
+					"alignment":      "",
+					"milepost":       "34.59"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "08:02:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-31.9-N-6-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile north of Weaverville (Watch Sign Only)",
+					"nearbyPlace":    "Weaverville",
+					"longitude":      "-122.925092",
+					"latitude":       "40.741170",
+					"elevation":      "2178",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "31.90",
+					"alignment":      "",
+					"milepost":       "36.72"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-10-31",
+						"statusTime": "02:37:50"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-38.6-S-7-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7 miles north of Weaverville (Watch Sign Only)",
+					"nearbyPlace":    "Weaverville",
+					"longitude":      "-122.890409",
+					"latitude":       "40.804128",
+					"elevation":      "2591",
+					"direction":      "South",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.60",
+					"alignment":      "",
+					"milepost":       "43.42"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-02-07",
+						"statusTime": "18:37:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-38.7-N-8-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "7 miles north of Weaverville (Watch Sign Only)",
+					"nearbyPlace":    "Weaverville",
+					"longitude":      "-122.889257",
+					"latitude":       "40.804819",
+					"elevation":      "2549",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "38.70",
+					"alignment":      "",
+					"milepost":       "43.52"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-02-07",
+						"statusTime": "13:46:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-59.7-S-9-S",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Trinity Center (Watch Sign Only)",
+					"nearbyPlace":    "Trinity Center",
+					"longitude":      "-122.710257",
+					"latitude":       "40.981885",
+					"elevation":      "2575",
+					"direction":      "South",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "59.70",
+					"alignment":      "",
+					"milepost":       "64.52"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-20",
+						"statusTime": "12:45:39"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-60.1-N-10-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile north of Trinity Center (Watch Sign Only)",
+					"nearbyPlace":    "Trinity Center",
+					"longitude":      "-122.708354",
+					"latitude":       "40.986615",
+					"elevation":      "2477",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "60.10",
+					"alignment":      "",
+					"milepost":       "64.92"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-11-13",
+						"statusTime": "12:21:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-70.4-N-11-N",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "11 miles north of Trinity Center",
+					"nearbyPlace":    "Trinity Center",
+					"longitude":      "-122.702869",
+					"latitude":       "41.121129",
+					"elevation":      "2624",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "70.40",
+					"alignment":      "",
+					"milepost":       "75.22"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-11-13",
+						"statusTime": "12:21:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-3-85.1-N-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SCOTT MOUNTAIN (5,052 ft)",
+					"nearbyPlace":    "Callahan",
+					"longitude":      "-122.697550",
+					"latitude":       "41.275510",
+					"elevation":      "5442",
+					"direction":      "North",
+					"county":         "Trinity",
+					"route":          "SR-3",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "85.10",
+					"alignment":      "",
+					"milepost":       "87.36"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-14",
+						"statusTime": "13:59:36"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-0.7-E-1A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Mad River (Zenia Road)",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.532323",
+					"latitude":       "40.464055",
+					"elevation":      "2522",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.70",
+					"alignment":      "",
+					"milepost":       "46.34"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:42:13"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-2.7-W-1B-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Mad River",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.504214",
+					"latitude":       "40.449585",
+					"elevation":      "2467",
+					"direction":      "West",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "2.70",
+					"alignment":      "",
+					"milepost":       "47.96"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:42:13"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-3.7-E-2A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Mad River (Ruth Road)",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.490416",
+					"latitude":       "40.441559",
+					"elevation":      "2667",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "3.70",
+					"alignment":      "",
+					"milepost":       "49.45"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:42:13"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-6.8-E-2B-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles east of Mad River",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.461821",
+					"latitude":       "40.421011",
+					"elevation":      "3572",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "6.80",
+					"alignment":      "",
+					"milepost":       "52.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:05:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-10.2-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "SOUTH FORK MOUNTAIN (4,077 ft)",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.434180",
+					"latitude":       "40.394770",
+					"elevation":      "4081",
+					"direction":      "*",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "10.20",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-13.5-W-2C-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "5 miles west of Forest Glen",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.380576",
+					"latitude":       "40.381232",
+					"elevation":      "3211",
+					"direction":      "West",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "13.50",
+					"alignment":      "",
+					"milepost":       "58.29"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "09:05:29"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-17.1-W-2D-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Forest Glen",
+					"nearbyPlace":    "Mad River",
+					"longitude":      "-123.324624",
+					"latitude":       "40.373352",
+					"elevation":      "2299",
+					"direction":      "West",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "17.10",
+					"alignment":      "",
+					"milepost":       "61.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-11-18",
+						"statusTime": "08:15:09"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-36-28.7-E-3A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Junction SR 3",
+					"nearbyPlace":    "Hayfork",
+					"longitude":      "-123.174235",
+					"latitude":       "40.419944",
+					"elevation":      "3579",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-36",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "28.70",
+					"alignment":      "",
+					"milepost":       "71.69"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-04",
+						"statusTime": "06:55:17"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-44.8-E-1-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "1 mile east of Junction City",
+					"nearbyPlace":    "Junction City",
+					"longitude":      "-123.036253",
+					"latitude":       "40.729510",
+					"elevation":      "1620",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.80",
+					"alignment":      "",
+					"milepost":       "86.85"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "08:45:42"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-46.7-E-2-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles east of Junction City",
+					"nearbyPlace":    "Junction City",
+					"longitude":      "-123.005250",
+					"latitude":       "40.739428",
+					"elevation":      "2145",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "46.70",
+					"alignment":      "",
+					"milepost":       "88.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-08",
+						"statusTime": "06:21:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-47.7-E-2A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles west of Weaverville",
+					"nearbyPlace":    "Junction City",
+					"longitude":      "-122.997421",
+					"latitude":       "40.738272",
+					"elevation":      "2604",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "47.70",
+					"alignment":      "",
+					"milepost":       "89.75"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-05",
+						"statusTime": "10:59:04"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-48.4-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "OREGON MOUNTAIN (2,897 ft)",
+					"nearbyPlace":    "Weaverville",
+					"longitude":      "-122.985989",
+					"latitude":       "40.737936",
+					"elevation":      "2946",
+					"direction":      "*",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.40",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-51.2-W-3-W",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Weaverville",
+					"nearbyPlace":    "Weaverville",
+					"longitude":      "-122.945803",
+					"latitude":       "40.735792",
+					"elevation":      "2066",
+					"direction":      "West",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.20",
+					"alignment":      "",
+					"milepost":       "93.25"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "08:45:42"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-60.6-E-4-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "3 miles east of Douglas City",
+					"nearbyPlace":    "Douglas City",
+					"longitude":      "-122.898479",
+					"latitude":       "40.653489",
+					"elevation":      "1791",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "60.60",
+					"alignment":      "",
+					"milepost":       "102.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "08:41:54"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-62.5-*-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "VITZTHUM GRADE",
+					"nearbyPlace":    "Douglas City",
+					"longitude":      "-122.878817",
+					"latitude":       "40.673083",
+					"elevation":      "2240",
+					"direction":      "*",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "62.50",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-09-18",
+						"statusTime": "12:09:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-65.339-23.2-*",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "Big French Creek",
+					"nearbyPlace":    "Big Bar",
+					"longitude":      "-123.309964",
+					"latitude":       "40.779948",
+					"elevation":      "1171",
+					"direction":      "",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "65.34",
+					"alignment":      "",
+					"milepost":       "Not Reported"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-02-06",
+						"statusTime": "23:48:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-67.4-E-5-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "11 miles east of Douglas City",
+					"nearbyPlace":    "Lewiston",
+					"longitude":      "-122.797666",
+					"latitude":       "40.663524",
+					"elevation":      "2408",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "67.40",
+					"alignment":      "",
+					"milepost":       "109.34"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "11:36:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "2-TRI-299-70-E-5A-E",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "2",
+					"locationName":   "2.25 miles west of Trinity \/ Shasta county line",
+					"nearbyPlace":    "Lewiston",
+					"longitude":      "-122.756220",
+					"latitude":       "40.654210",
+					"elevation":      "2739",
+					"direction":      "East",
+					"county":         "Trinity",
+					"route":          "SR-299",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "70.00",
+					"alignment":      "",
+					"milepost":       "111.95"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "11:36:03"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		}
+	]
+}

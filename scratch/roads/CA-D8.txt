@@ -1,0 +1,3086 @@
+{
+	"data":
+	[
+		{
+			"cc":
+			{
+				"index": "8-LA-2-64.1-E-40",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. 39 Islip Saddle thru to  5 miles West of Big Pines",
+					"nearbyPlace":    "Azusa",
+					"longitude":      "-117.850810",
+					"latitude":       "34.356940",
+					"elevation":      "6686",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "64.10",
+					"alignment":      "",
+					"milepost":       "55.56"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-12-24",
+						"statusTime": "21:08:24"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-LA-2-74.9-E-41",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "5 miles West of Big Pines thru to  LA\/SBD Co Line",
+					"nearbyPlace":    "Valyermo",
+					"longitude":      "-117.751450",
+					"latitude":       "34.373470",
+					"elevation":      "6594",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "74.90",
+					"alignment":      "",
+					"milepost":       "66.36"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "07:24:38"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-LA-138-69.3-E-22a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct 18\/138",
+					"nearbyPlace":    "Llano",
+					"longitude":      "-117.740539",
+					"latitude":       "34.498547",
+					"elevation":      "3415",
+					"direction":      "East",
+					"county":         "Los Angeles",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "69.30",
+					"alignment":      "",
+					"milepost":       "62.82"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2021-01-25",
+						"statusTime": "07:58:22"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-74-59.4-E-21",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mountain Center thru to  Pinyon Drive",
+					"nearbyPlace":    "Mountain Center",
+					"longitude":      "-116.724950",
+					"latitude":       "33.704330",
+					"elevation":      "4543",
+					"direction":      "East",
+					"county":         "Riv",
+					"route":          "SR-74",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "59.40",
+					"alignment":      "",
+					"milepost":       "74.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "09:46:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-74-80.5-E-22",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Pinyon Drive thru to  Jct. SR 111",
+					"nearbyPlace":    "Mountain Center",
+					"longitude":      "-116.455280",
+					"latitude":       "33.583450",
+					"elevation":      "4028",
+					"direction":      "East",
+					"county":         "Riv",
+					"route":          "SR-74",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "80.50",
+					"alignment":      "",
+					"milepost":       "95.99"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "13:55:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-74-R47.35-E-20",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Hemet thru to  Mountain Center",
+					"nearbyPlace":    "Hemet",
+					"longitude":      "-116.857900",
+					"latitude":       "33.742750",
+					"elevation":      "1856",
+					"direction":      "East",
+					"county":         "Riv",
+					"route":          "SR-74",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "47.35",
+					"alignment":      "",
+					"milepost":       "62.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-13",
+						"statusTime": "20:33:36"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-243-0-N-32",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 74 thru to  Pine Cove",
+					"nearbyPlace":    "Mountain Center",
+					"longitude":      "-116.725750",
+					"latitude":       "33.704580",
+					"elevation":      "4543",
+					"direction":      "North",
+					"county":         "Riv",
+					"route":          "SR-243",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "12:23:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-243-7.5-N-33",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Pine Cove thru to  Lake Fulmor",
+					"nearbyPlace":    "Idyllwild",
+					"longitude":      "-116.738920",
+					"latitude":       "33.758450",
+					"elevation":      "6184",
+					"direction":      "North",
+					"county":         "Riv",
+					"route":          "SR-243",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.50",
+					"alignment":      "",
+					"milepost":       "7.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "12:23:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-243-14.4-N-34",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Lake Fulmor thru to  Forest Boundary",
+					"nearbyPlace":    "Idyllwild",
+					"longitude":      "-116.781500",
+					"latitude":       "33.804330",
+					"elevation":      "5341",
+					"direction":      "North",
+					"county":         "Riv",
+					"route":          "SR-243",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.40",
+					"alignment":      "",
+					"milepost":       "14.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-17",
+						"statusTime": "10:10:01"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-243-20.1-N-35",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Forest Boundary thru to  Jct I-10",
+					"nearbyPlace":    "Banning",
+					"longitude":      "-116.835300",
+					"latitude":       "33.857090",
+					"elevation":      "4251",
+					"direction":      "North",
+					"county":         "Riv",
+					"route":          "SR-243",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.10",
+					"alignment":      "",
+					"milepost":       "20.10"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-07",
+						"statusTime": "12:06:49"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-371-56.4-E-38",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 79 Aguana thru to  Anza",
+					"nearbyPlace":    "Aguanga",
+					"longitude":      "-116.862110",
+					"latitude":       "33.441740",
+					"elevation":      "1955",
+					"direction":      "East",
+					"county":         "Riv",
+					"route":          "SR-371",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "56.40",
+					"alignment":      "",
+					"milepost":       "0.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-13",
+						"statusTime": "12:54:48"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-RIV-371-71-E-39",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Anza thru to  Jct. SR 74",
+					"nearbyPlace":    "Anza",
+					"longitude":      "-116.677920",
+					"latitude":       "33.555150",
+					"elevation":      "3930",
+					"direction":      "East",
+					"county":         "Riv",
+					"route":          "SR-371",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "71.00",
+					"alignment":      "",
+					"milepost":       "14.61"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "10:16:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-2-0-E-42",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "LA\/SBD Co Line thru to  Jct. SR 138",
+					"nearbyPlace":    "Wrightwood",
+					"longitude":      "-117.652540",
+					"latitude":       "34.366130",
+					"elevation":      "6171",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-2",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "73.82"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "04:14:21"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-15-14.7-N-CP1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Devore Jct. 215\/15 thru to  Main St in Hesperia",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.419550",
+					"latitude":       "34.232480",
+					"elevation":      "2329",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "I-15",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "14.70",
+					"alignment":      "",
+					"milepost":       "121.47"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2020-02-09",
+						"statusTime": "21:50:33"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-15-150-N-MP1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Halloran Springs thru to  State Line",
+					"nearbyPlace":    "Baker",
+					"longitude":      "-115.887900",
+					"latitude":       "35.375460",
+					"elevation":      "3024",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "I-15",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "150.00",
+					"alignment":      "",
+					"milepost":       "257.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2019-02-22",
+						"statusTime": "03:38:32"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-9.1-N-6a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Lower Waterman Cyn. thru to  Vista Point",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.273120",
+					"latitude":       "34.182060",
+					"elevation":      "1768",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.10",
+					"alignment":      "",
+					"milepost":       "3.04"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-10-29",
+						"statusTime": "15:45:18"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-20.6-S-8c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct SR 189 [Cliffhanger] thru to  4000 Ft Level (1mi S\/O Jct 138) [Manned]",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.253870",
+					"latitude":       "34.227440",
+					"elevation":      "5177",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.60",
+					"alignment":      "",
+					"milepost":       "14.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "14:37:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-20.332-N-9a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 189 thru to  Arrowhead Highland Summit",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.253870",
+					"latitude":       "34.227440",
+					"elevation":      "5177",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.33",
+					"alignment":      "",
+					"milepost":       "14.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "16:41:47"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-25-N-9b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Arrowhead Highland Summit thru to  Santas Village",
+					"nearbyPlace":    "Lake Arrowhead",
+					"longitude":      "-117.189410",
+					"latitude":       "34.235100",
+					"elevation":      "5623",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.00",
+					"alignment":      "",
+					"milepost":       "18.67"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "16:00:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-26.5-N-10a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Santa's Village thru to  Heaps Peak Dump",
+					"nearbyPlace":    "Skyforest",
+					"longitude":      "-117.169290",
+					"latitude":       "34.231680",
+					"elevation":      "5748",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "26.50",
+					"alignment":      "",
+					"milepost":       "20.17"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "16:41:47"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-28-N-10b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Heaps Peak Dump thru to  Jct. SR 330",
+					"nearbyPlace":    "Cedar Glen",
+					"longitude":      "-117.147040",
+					"latitude":       "34.233390",
+					"elevation":      "6148",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "28.00",
+					"alignment":      "",
+					"milepost":       "21.67"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:49:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-29.2-S-10c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Arrowhead Ranch thru to  Santas Village",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.132250",
+					"latitude":       "34.224010",
+					"elevation":      "6315",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "29.20",
+					"alignment":      "",
+					"milepost":       "22.87"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:49:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-31.5-S-10d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Running Springs thru to  Arrowhead Ranch",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.109380",
+					"latitude":       "34.207600",
+					"elevation":      "6122",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "31.50",
+					"alignment":      "",
+					"milepost":       "25.17"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:49:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-32.1-N-11a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   ".5 miles East of Jct. SR 330 thru to  Green Valley Road",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.100530",
+					"latitude":       "34.203980",
+					"elevation":      "6079",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "32.10",
+					"alignment":      "",
+					"milepost":       "25.77"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:49:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-34.8-N-11b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Green Valley Road thru to  Snow Valley",
+					"nearbyPlace":    "Green Valley Lake",
+					"longitude":      "-117.071590",
+					"latitude":       "34.219340",
+					"elevation":      "6269",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "34.80",
+					"alignment":      "",
+					"milepost":       "28.47"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:49:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-37.6-N-11c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Snow Valley thru to  Big Bear Dam",
+					"nearbyPlace":    "Green Valley Lake",
+					"longitude":      "-117.033720",
+					"latitude":       "34.225410",
+					"elevation":      "6765",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "37.60",
+					"alignment":      "",
+					"milepost":       "31.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:45:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-37.6-S-11d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Snow Valley thru to  Jct SR-330",
+					"nearbyPlace":    "Green Valley Lake",
+					"longitude":      "-117.033720",
+					"latitude":       "34.225410",
+					"elevation":      "6765",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "37.60",
+					"alignment":      "",
+					"milepost":       "31.27"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:45:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-44.3-N-13a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Big Bear Dam (Jct 38) thru to  Pine Knot Ave",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.977520",
+					"latitude":       "34.242380",
+					"elevation":      "6778",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.30",
+					"alignment":      "",
+					"milepost":       "37.97"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-44.3-S-12",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Big Bear Dam thru to  Snow Valley",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.977520",
+					"latitude":       "34.242380",
+					"elevation":      "6778",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "44.30",
+					"alignment":      "",
+					"milepost":       "37.97"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:45:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-46.3-S-13b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Boulder Bay (0.2 Mi S\/O Blue Jay Dr) thru to  Big Bear Dam (Jct 38)",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.950240",
+					"latitude":       "34.238170",
+					"elevation":      "6768",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "46.30",
+					"alignment":      "",
+					"milepost":       "39.97"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-48.4-S-13c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Modoc Dr thru to  Boulder Bay - Castle Rock Turnout",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.918450",
+					"latitude":       "34.241530",
+					"elevation":      "6778",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "48.40",
+					"alignment":      "",
+					"milepost":       "42.07"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-49.13-S-13d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Pine Knot Ave thru to  Greenway Dr",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.911480",
+					"latitude":       "34.243600",
+					"elevation":      "6771",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.13",
+					"alignment":      "",
+					"milepost":       "42.62"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-50.4-S-13e",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Summit Blvd thru to  Modoc Dr",
+					"nearbyPlace":    "Big Bear Lake",
+					"longitude":      "-116.888430",
+					"latitude":       "34.243380",
+					"elevation":      "6840",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "50.40",
+					"alignment":      "",
+					"milepost":       "43.89"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-55.2-N-14a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Paradise Way thru to  Mitsubishi Cement Plant\/Forest Boundary",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.835750",
+					"latitude":       "34.274290",
+					"elevation":      "6732",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "55.20",
+					"alignment":      "",
+					"milepost":       "48.69"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-58.9-N-14a2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Johnson Summit (0.5 Mi N\/O Baldwin Lake Rd) thru to  Mitsubishi\/Forest Boundary",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.802770",
+					"latitude":       "34.290750",
+					"elevation":      "6837",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "58.90",
+					"alignment":      "",
+					"milepost":       "52.39"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-60.9-S-14b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   ".5 miles South of Smart Ranch Rd thru to  Greenway Dr",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.807440",
+					"latitude":       "34.310220",
+					"elevation":      "6099",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "60.90",
+					"alignment":      "",
+					"milepost":       "54.39"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:55:23"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-63.5-S-14c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "1 mile North of Smart Ranch Rd thru to  .5 miles South of Smart Ranch Rd",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.832150",
+					"latitude":       "34.334230",
+					"elevation":      "5305",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "63.50",
+					"alignment":      "",
+					"milepost":       "56.99"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "23:50:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-65.2-S-14d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Top of Johnson thru to  1 mile North of Smart Ranch Rd",
+					"nearbyPlace":    "Lucerne Valley",
+					"longitude":      "-116.847300",
+					"latitude":       "34.353140",
+					"elevation":      "4448",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "65.20",
+					"alignment":      "",
+					"milepost":       "58.69"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-18",
+						"statusTime": "23:50:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R10.881-N-6b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Vista Point thru to  1.5mi S\/O Upper Waterman Cyn. Rd",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.276880",
+					"latitude":       "34.189380",
+					"elevation":      "2339",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "10.88",
+					"alignment":      "",
+					"milepost":       "4.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-04",
+						"statusTime": "06:40:06"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R11.96-N-6c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "1.5mi S\/O Upper Waterman Cyn. Rd thru to  Upper Waterman Cyn. Rd",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.281010",
+					"latitude":       "34.201660",
+					"elevation":      "2713",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "11.96",
+					"alignment":      "",
+					"milepost":       "5.88"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-04",
+						"statusTime": "06:40:06"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R13.48-N-7",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Upper Waterman Cyn. Rd thru to  4000 Ft Level (1mi S\/O Jct 138)",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.288180",
+					"latitude":       "34.216830",
+					"elevation":      "3175",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "13.48",
+					"alignment":      "",
+					"milepost":       "7.40"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-14",
+						"statusTime": "14:34:52"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R16.13-N-8a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "4000 Ft Level (1mi S\/O Jct 138) thru to  SR 138 (Crestline IC)",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.303210",
+					"latitude":       "34.227300",
+					"elevation":      "3979",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "16.13",
+					"alignment":      "",
+					"milepost":       "10.05"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-14",
+						"statusTime": "02:18:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R17.1-S-8d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mormon Springs thru to  Sbd City Limits",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.293990",
+					"latitude":       "34.232650",
+					"elevation":      "4215",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "17.10",
+					"alignment":      "",
+					"milepost":       "11.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "14:37:10"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-18-R17.68-N-8b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "SR 138 (Crestline IC) thru to  Jct SR 189",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.290710",
+					"latitude":       "34.228570",
+					"elevation":      "4297",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-18",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "17.68",
+					"alignment":      "",
+					"milepost":       "11.36"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-19",
+						"statusTime": "22:36:27"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-8.6-E-15a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mill Creek Ranger Station thru to  Mt. Home Village",
+					"nearbyPlace":    "Yucaipa",
+					"longitude":      "-117.047570",
+					"latitude":       "34.079610",
+					"elevation":      "2696",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "8.60",
+					"alignment":      "",
+					"milepost":       "9.08"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-02-09",
+						"statusTime": "00:42:58"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-16.2-E-16a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "1 mile East of Forest Falls thru to  Angelus Oaks",
+					"nearbyPlace":    "Forest Falls",
+					"longitude":      "-116.973780",
+					"latitude":       "34.108080",
+					"elevation":      "4816",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "16.20",
+					"alignment":      "",
+					"milepost":       "16.34"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "01:36:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-20.3-E-17a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Angelus Oaks thru to  Heart Bar Campground",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.974440",
+					"latitude":       "34.151240",
+					"elevation":      "5905",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.30",
+					"alignment":      "",
+					"milepost":       "20.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "05:13:57"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-20.3-W-16b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Angelus Oaks thru to  Mill Creek Ranger Station",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.974440",
+					"latitude":       "34.151240",
+					"elevation":      "5905",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "20.30",
+					"alignment":      "",
+					"milepost":       "20.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "01:36:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-25.4-W-17b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jenks Lake Rd West thru to  Angelus Oaks",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.911290",
+					"latitude":       "34.164070",
+					"elevation":      "6437",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.40",
+					"alignment":      "",
+					"milepost":       "25.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-25.41-E-17c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jenks Lake Rd West thru to  South Fork Campground",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.911290",
+					"latitude":       "34.164070",
+					"elevation":      "6437",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "25.41",
+					"alignment":      "",
+					"milepost":       "25.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-33.3-E-17d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Heart Bar Campground thru to  Onyx Summit",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.789910",
+					"latitude":       "34.162730",
+					"elevation":      "6811",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.30",
+					"alignment":      "",
+					"milepost":       "33.44"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-39.4-E-18a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Onyx Summit thru to  Stanford Cutoff",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.719410",
+					"latitude":       "34.192270",
+					"elevation":      "8464",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.40",
+					"alignment":      "",
+					"milepost":       "39.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-39.4-W-17e",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Onyx Summit thru to  South Fork Campground",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.719410",
+					"latitude":       "34.192270",
+					"elevation":      "8464",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "39.40",
+					"alignment":      "",
+					"milepost":       "39.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "09:58:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-41.4-W-18b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "8000 Ft Level thru to  Onyx Summit",
+					"nearbyPlace":    "Angelus Oaks",
+					"longitude":      "-116.743070",
+					"latitude":       "34.211430",
+					"elevation":      "7946",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "41.40",
+					"alignment":      "",
+					"milepost":       "41.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-45.7-W-18c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Hatchery Dr thru to  8000 Ft Elev ( 1mi W\/O Blaky Horse Cyn Rd)",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.805930",
+					"latitude":       "34.231500",
+					"elevation":      "7030",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "45.70",
+					"alignment":      "",
+					"milepost":       "45.84"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-49.4-E-18d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mt. Doble Dr. thru to  Hatchery Dr",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.843870",
+					"latitude":       "34.261160",
+					"elevation":      "6807",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.40",
+					"alignment":      "",
+					"milepost":       "49.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-49.4-W-13a2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mt. Doble Dr. thru to  Big Bear Dam (Jct 18)",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.843870",
+					"latitude":       "34.261160",
+					"elevation":      "6807",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.40",
+					"alignment":      "",
+					"milepost":       "49.54"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-49.5-E-19a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Greenway Dr (Jct 18) thru to  Stanfield Cutoff",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.845640",
+					"latitude":       "34.261150",
+					"elevation":      "6781",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "49.50",
+					"alignment":      "",
+					"milepost":       "49.64"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-51.9-W-19b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Standfield Cutoff thru to  Navajo Street",
+					"nearbyPlace":    "Big Bear City",
+					"longitude":      "-116.885620",
+					"latitude":       "34.262440",
+					"elevation":      "6801",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "51.90",
+					"alignment":      "",
+					"milepost":       "52.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-55.9-W-19c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Navajo Street thru to  Big Bear Dam",
+					"nearbyPlace":    "Fawnskin",
+					"longitude":      "-116.947030",
+					"latitude":       "34.269380",
+					"elevation":      "6771",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "55.90",
+					"alignment":      "",
+					"milepost":       "56.03"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-38-R13.215-E-15b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Mt Home Village thru to  1 mile East of Forest Falls Jct.",
+					"nearbyPlace":    "Mentone",
+					"longitude":      "-116.982560",
+					"latitude":       "34.098970",
+					"elevation":      "4012",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-38",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "13.21",
+					"alignment":      "",
+					"milepost":       "13.70"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "09:30:00"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-0-E-23",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "LA\/SBD Co Line thru to  2.3 Miles East of Jct. SR 2",
+					"nearbyPlace":    "Llano",
+					"longitude":      "-117.660050",
+					"latitude":       "34.451880",
+					"elevation":      "3884",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "68.49"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-01-27",
+						"statusTime": "13:36:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-9-E-24",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "2.3 Miles East of Jct. SR 2 thru to  Jct. SR 173 (Cleghorn)",
+					"nearbyPlace":    "Phelan",
+					"longitude":      "-117.543710",
+					"latitude":       "34.370300",
+					"elevation":      "4133",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "9.00",
+					"alignment":      "",
+					"milepost":       "77.49"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-01-27",
+						"statusTime": "13:36:16"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-35.1-W-26b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Camp Seeley thru to  Pilot Rock Road",
+					"nearbyPlace":    "Cedarpines Park",
+					"longitude":      "-117.302890",
+					"latitude":       "34.254040",
+					"elevation":      "4448",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.10",
+					"alignment":      "",
+					"milepost":       "102.61"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "07:00:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-35.5-E-26c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Waters Drive thru to  Crestline",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.302640",
+					"latitude":       "34.249080",
+					"elevation":      "4419",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "35.50",
+					"alignment":      "",
+					"milepost":       "103.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "06:19:25"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-36.5-W-26d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Crestline thru to  Waters Dr",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.293140",
+					"latitude":       "34.241160",
+					"elevation":      "4832",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.50",
+					"alignment":      "",
+					"milepost":       "104.01"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "07:00:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-36.6-E-27a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Crest Forest Drive thru to  Crestline Jct. SR 18",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.291380",
+					"latitude":       "34.238010",
+					"elevation":      "4872",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "36.60",
+					"alignment":      "",
+					"milepost":       "104.21"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-15",
+						"statusTime": "11:03:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-R26.35-E-25",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 173 (Cleghorn) thru to  Pilot Rock Road",
+					"nearbyPlace":    "Hesperia",
+					"longitude":      "-117.353260",
+					"latitude":       "34.288820",
+					"elevation":      "3510",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "26.35",
+					"alignment":      "",
+					"milepost":       "94.48"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2024-02-10",
+						"statusTime": "16:10:02"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-R30.8-E-26a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Pilot Rock Road thru to  Waters Drive",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.290030",
+					"latitude":       "34.270210",
+					"elevation":      "3717",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "30.80",
+					"alignment":      "",
+					"milepost":       "98.93"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-13",
+						"statusTime": "05:52:40"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-138-R37.81-W-27b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Crestline Jct SR-18 thru to  Crest Forest Dr",
+					"nearbyPlace":    "Crestline",
+					"longitude":      "-117.290260",
+					"latitude":       "34.228710",
+					"elevation":      "4409",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-138",
+					"routeSuffix":    "",
+					"postmilePrefix": "R",
+					"postmile":       "37.81",
+					"alignment":      "",
+					"milepost":       "105.32"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-03",
+						"statusTime": "07:00:31"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-173-7.7-E-HV2",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Old Hesperia Road thru to  Near Grass Valley Road",
+					"nearbyPlace":    "Lake Arrowhead",
+					"longitude":      "-117.245940",
+					"latitude":       "34.336750",
+					"elevation":      "3123",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-173",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "7.70",
+					"alignment":      "",
+					"milepost":       "9.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-06",
+						"statusTime": "15:02:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-173-21.6-E-28a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. 189 thru to  Jct. SR 18 End Route",
+					"nearbyPlace":    "Lake Arrowhead",
+					"longitude":      "-117.189470",
+					"latitude":       "34.248490",
+					"elevation":      "5219",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-173",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "21.60",
+					"alignment":      "",
+					"milepost":       "23.50"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "16:41:47"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-173-23-W-28b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 18 thru to  Grass Valley Rd.",
+					"nearbyPlace":    "Lake Arrowhead",
+					"longitude":      "-117.196450",
+					"latitude":       "34.234180",
+					"elevation":      "5656",
+					"direction":      "West",
+					"county":         "SBd",
+					"route":          "SR-173",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "23.00",
+					"alignment":      "",
+					"milepost":       "24.90"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "16:41:47"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-173-L0-E-HV1",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 138 thru to  Old Hesperia Road",
+					"nearbyPlace":    "Hesperia",
+					"longitude":      "-117.346410",
+					"latitude":       "34.312440",
+					"elevation":      "3261",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-173",
+					"routeSuffix":    "",
+					"postmilePrefix": "L",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2023-03-06",
+						"statusTime": "15:02:34"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-189-0-E-31",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Jct. SR 18 thru to  Jct. SR 173",
+					"nearbyPlace":    "San Bernardino",
+					"longitude":      "-117.251300",
+					"latitude":       "34.228310",
+					"elevation":      "5141",
+					"direction":      "East",
+					"county":         "SBd",
+					"route":          "SR-189",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "0.00",
+					"alignment":      "",
+					"milepost":       "0.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-20",
+						"statusTime": "16:41:47"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-330-33.5-N-36a",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Lower Passing Lane thru to  Middle Passing Lane",
+					"nearbyPlace":    "Skyforest",
+					"longitude":      "-117.183070",
+					"latitude":       "34.183180",
+					"elevation":      "2529",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-330",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "33.50",
+					"alignment":      "",
+					"milepost":       "4.60"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2025-03-06",
+						"statusTime": "10:46:43"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-330-37.7-N-36b",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Middle Passing Lane thru to  Upper Passing Lane",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.146680",
+					"latitude":       "34.184590",
+					"elevation":      "3999",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-330",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "37.70",
+					"alignment":      "",
+					"milepost":       "9.00"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-02-21",
+						"statusTime": "00:14:51"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-330-42.5-N-36c",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Upper Passing Lane thru to  Running Springs",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.131960",
+					"latitude":       "34.204610",
+					"elevation":      "5649",
+					"direction":      "North",
+					"county":         "SBd",
+					"route":          "SR-330",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "42.50",
+					"alignment":      "",
+					"milepost":       "13.80"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		},
+		{
+			"cc":
+			{
+				"index": "8-SBD-330-43.9-S-36d",
+				"recordTimestamp":
+				{
+					"recordDate": "2026-12-14",
+					"recordTime": "08:35:02"
+				},
+				"location":
+				{
+					"district":       "8",
+					"locationName":   "Running Springs thru to  Lower Passing Lane",
+					"nearbyPlace":    "Running Springs",
+					"longitude":      "-117.110090",
+					"latitude":       "34.205460",
+					"elevation":      "6043",
+					"direction":      "South",
+					"county":         "SBd",
+					"route":          "SR-330",
+					"routeSuffix":    "",
+					"postmilePrefix": "",
+					"postmile":       "43.90",
+					"alignment":      "",
+					"milepost":       "15.20"
+				},
+				"inService": "true",
+				"statusData":
+				{
+					"statusTimestamp":
+					{
+						"statusDate": "2026-12-02",
+						"statusTime": "10:13:44"
+					},
+					"status": "R-0",
+					"statusDescription": "No chain controls are in effect at this time."
+				}
+			}
+		}
+	]
+}
