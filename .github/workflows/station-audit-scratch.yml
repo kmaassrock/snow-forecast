@@ -10,19 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: claude/cdec-sensors
-          path: pick
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: cd pick && timeout 900 node scripts/upcoming.cjs > ../scratch/upcoming.log 2>&1 || true
       - run: |
-          cp pick/data/upcoming.json scratch/upcoming.json || true
-          cp pick/data/cdec.json scratch/cdec.json || true
+          mkdir -p scratch
+          : > scratch/domains.txt
+          for n in powcheck snowtruth powtruth truepow powproof flakecheck powtally snowledger powscout deepdays snowgrade honestsnow honestpow powgrade snowverdict powverdict trudepth truedepth powmeter snowmeter measuredsnow realpow powcheckapp getpowcheck; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://rdap.verisign.com/com/v1/domain/$n.com")
+            a=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://pubapi.registry.google/rdap/domain/$n.app")
+            echo "$n com=$c app=$a" >> scratch/domains.txt
+            sleep 1
+          done
+          cat scratch/domains.txt
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/
-          git diff --cached --quiet || git commit -m "Scratch CDEC test output"
-          git push
+          git add -f scratch/domains.txt
+          git commit -m "Scratch domain check" && git push
