@@ -10,16 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: claude/road-status
-          path: rs
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: (cd rs && node scripts/roads.cjs) 2>&1 | tee scratch/roads-live.log; cp rs/data/roads.json scratch/roads-live.json
+      - run: curl -sSfo /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
+      - run: node --max-old-space-size=6000 scratch/mountain-audit.cjs
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/roads-live.log scratch/roads-live.json
-          git commit -m "Scratch road status live run" && git pull --rebase && git push
+          git add -f scratch/mountain-audit.json
+          git commit -m "Scratch mountain audit" && git pull --rebase && git push

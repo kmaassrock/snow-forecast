@@ -1,0 +1,410 @@
+[
+{
+"name": "Alyeska",
+"iso": "US-AK",
+"group": "ikon"
+},
+{
+"name": "Taos Ski Valley",
+"iso": "US-NM",
+"group": "ikon",
+"match": "Taos"
+},
+{
+"name": "Revelstoke",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Revelstoke"
+},
+{
+"name": "RED Mountain",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Red Mountain"
+},
+{
+"name": "Cypress Mountain",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Cypress"
+},
+{
+"name": "Panorama",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Panorama"
+},
+{
+"name": "SilverStar",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Silver Star"
+},
+{
+"name": "Sun Peaks",
+"iso": "CA-BC",
+"group": "ikon",
+"match": "Sun Peaks"
+},
+{
+"name": "Sunshine Village",
+"iso": "CA-AB",
+"group": "ikon",
+"match": "Sunshine"
+},
+{
+"name": "Lake Louise",
+"iso": "CA-AB",
+"group": "ikon",
+"match": "Lake Louise"
+},
+{
+"name": "Mt Norquay",
+"iso": "CA-AB",
+"group": "ikon",
+"match": "Norquay"
+},
+{
+"name": "Sugarloaf",
+"iso": "US-ME",
+"group": "ikon"
+},
+{
+"name": "Sunday River",
+"iso": "US-ME",
+"group": "ikon"
+},
+{
+"name": "Boyne Mountain",
+"iso": "US-MI",
+"group": "ikon"
+},
+{
+"name": "The Highlands",
+"iso": "US-MI",
+"group": "ikon",
+"match": "Highlands"
+},
+{
+"name": "Lutsen",
+"iso": "US-MN",
+"group": "ikon"
+},
+{
+"name": "Loon Mountain",
+"iso": "US-NH",
+"group": "ikon",
+"match": "Loon"
+},
+{
+"name": "Blue Mountain PA",
+"iso": "US-PA",
+"group": "ikon",
+"match": "Blue Mountain"
+},
+{
+"name": "Camelback",
+"iso": "US-PA",
+"group": "ikon"
+},
+{
+"name": "Killington",
+"iso": "US-VT",
+"group": "ikon"
+},
+{
+"name": "Pico",
+"iso": "US-VT",
+"group": "ikon",
+"match": "Pico"
+},
+{
+"name": "Stratton",
+"iso": "US-VT",
+"group": "ikon"
+},
+{
+"name": "Sugarbush",
+"iso": "US-VT",
+"group": "ikon"
+},
+{
+"name": "Snowshoe",
+"iso": "US-WV",
+"group": "ikon"
+},
+{
+"name": "Granite Peak",
+"iso": "US-WI",
+"group": "ikon"
+},
+{
+"name": "Snowriver",
+"iso": "US-",
+"group": "ikon"
+},
+{
+"name": "Blue Mountain ON",
+"iso": "CA-ON",
+"group": "ikon",
+"match": "Blue Mountain"
+},
+{
+"name": "Le Massif",
+"iso": "CA-QC",
+"group": "ikon",
+"match": "Massif"
+},
+{
+"name": "Tremblant",
+"iso": "CA-QC",
+"group": "ikon"
+},
+{
+"name": "Fernie",
+"iso": "CA-BC",
+"group": "epic"
+},
+{
+"name": "Kicking Horse",
+"iso": "CA-BC",
+"group": "epic"
+},
+{
+"name": "Kimberley",
+"iso": "CA-BC",
+"group": "epic"
+},
+{
+"name": "Nakiska",
+"iso": "CA-AB",
+"group": "epic"
+},
+{
+"name": "Mont-Sainte-Anne",
+"iso": "CA-QC",
+"group": "epic",
+"match": "Sainte Anne"
+},
+{
+"name": "Stoneham",
+"iso": "CA-QC",
+"group": "epic"
+},
+{
+"name": "Stowe",
+"iso": "US-VT",
+"group": "epic"
+},
+{
+"name": "Okemo",
+"iso": "US-VT",
+"group": "epic"
+},
+{
+"name": "Mount Snow",
+"iso": "US-VT",
+"group": "epic"
+},
+{
+"name": "Hunter Mountain",
+"iso": "US-NY",
+"group": "epic",
+"match": "Hunter"
+},
+{
+"name": "Attitash",
+"iso": "US-NH",
+"group": "epic"
+},
+{
+"name": "Wildcat",
+"iso": "US-NH",
+"group": "epic"
+},
+{
+"name": "Mount Sunapee",
+"iso": "US-NH",
+"group": "epic",
+"match": "Sunapee"
+},
+{
+"name": "Crotched",
+"iso": "US-NH",
+"group": "epic"
+},
+{
+"name": "Seven Springs",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Liberty",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Whitetail",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Roundtop",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Jack Frost",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Big Boulder",
+"iso": "US-PA",
+"group": "epic"
+},
+{
+"name": "Hidden Valley PA",
+"iso": "US-PA",
+"group": "epic",
+"match": "Hidden Valley"
+},
+{
+"name": "Afton Alps",
+"iso": "US-MN",
+"group": "epic"
+},
+{
+"name": "Wilmot",
+"iso": "US-WI",
+"group": "epic"
+},
+{
+"name": "Mt Brighton",
+"iso": "US-MI",
+"group": "epic",
+"match": "Brighton"
+},
+{
+"name": "Paoli Peaks",
+"iso": "US-IN",
+"group": "epic"
+},
+{
+"name": "Snow Creek",
+"iso": "US-MO",
+"group": "epic"
+},
+{
+"name": "Hidden Valley MO",
+"iso": "US-MO",
+"group": "epic",
+"match": "Hidden Valley"
+},
+{
+"name": "Alpine Valley OH",
+"iso": "US-OH",
+"group": "epic",
+"match": "Alpine Valley"
+},
+{
+"name": "Boston Mills",
+"iso": "US-OH",
+"group": "epic"
+},
+{
+"name": "Brandywine",
+"iso": "US-OH",
+"group": "epic"
+},
+{
+"name": "Mad River Mountain",
+"iso": "US-OH",
+"group": "epic",
+"match": "Mad River"
+},
+{
+"name": "Mt Rose",
+"iso": "US-NV",
+"group": "other",
+"match": "Rose"
+},
+{
+"name": "Diamond Peak",
+"iso": "US-NV",
+"group": "other"
+},
+{
+"name": "Lee Canyon",
+"iso": "US-NV",
+"group": "other"
+},
+{
+"name": "Arizona Snowbowl",
+"iso": "US-AZ",
+"group": "other",
+"match": "Snowbowl"
+},
+{
+"name": "Ski Santa Fe",
+"iso": "US-NM",
+"group": "other",
+"match": "Santa Fe"
+},
+{
+"name": "Angel Fire",
+"iso": "US-NM",
+"group": "other"
+},
+{
+"name": "Red River",
+"iso": "US-NM",
+"group": "other"
+},
+{
+"name": "Ski Apache",
+"iso": "US-NM",
+"group": "other",
+"match": "Apache"
+},
+{
+"name": "Big White",
+"iso": "CA-BC",
+"group": "other"
+},
+{
+"name": "Whitewater",
+"iso": "CA-BC",
+"group": "other"
+},
+{
+"name": "Mt Washington",
+"iso": "CA-BC",
+"group": "other",
+"match": "Washington"
+},
+{
+"name": "Marmot Basin",
+"iso": "CA-AB",
+"group": "other",
+"match": "Marmot"
+},
+{
+"name": "Castle Mountain",
+"iso": "CA-AB",
+"group": "other",
+"match": "Castle"
+},
+{
+"name": "Apex",
+"iso": "CA-BC",
+"group": "other",
+"match": "Apex"
+},
+{
+"name": "Hemlock",
+"iso": "CA-BC",
+"group": "other",
+"match": "Hemlock"
+}
+]
