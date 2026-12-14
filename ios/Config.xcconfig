@@ -1,0 +1,24 @@
+// Everything that changes when the app gets its real name or moves to another Apple
+// developer account lives here.
+
+// The name under the icon on the Home Screen (also the widget's name).
+APP_DISPLAY_NAME = Snow Forecast
+
+// Apple's ID for the app. Must be unique on the App Store, usually your domain backwards
+// (com.honestpow.app, for example). Set it once you pick the name; it can't change after
+// the first upload.
+BUNDLE_ID = com.example.snowforecast
+
+// Your team ID from developer.apple.com > Account > Membership. Left empty, the app
+// still builds for the simulator; GitHub's TestFlight upload fills it in from a secret.
+DEVELOPMENT_TEAM =
+
+// The site the app shows. The $() keeps the // from being read as a comment.
+SITE_URL = https:/$()/kmaassrock.github.io/snow-forecast/
+
+// Lets the widget open the app at one mountain (snowforecast://resort/vail).
+URL_SCHEME = snowforecast
+
+APP_GROUP = group.$(BUNDLE_ID)
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1

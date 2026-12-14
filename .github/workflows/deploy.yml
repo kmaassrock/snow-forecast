@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Mountain list for the iPhone app
+        run: node scripts/app-resorts.cjs
       - name: Read resort snow reports
         run: node scripts/reports.cjs
         continue-on-error: true

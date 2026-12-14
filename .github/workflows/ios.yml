@@ -1,0 +1,97 @@
+name: iPhone app
+
+# Builds the iPhone app (ios/) on one of GitHub's Macs, so no Mac of your own is needed.
+# Every change checks that it still builds. Run it by hand with "Upload to TestFlight"
+# ticked to send a build to TestFlight, once the Apple developer secrets below are set.
+on:
+  push:
+    branches: [main, claude/ios-app]
+    paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: Upload to TestFlight
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mountain list
+        run: node scripts/app-resorts.cjs
+      - name: Make the Xcode project
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build for the simulator (no signing)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/SnowForecast.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 60
+
+  # Needs these repository secrets, all from your own Apple developer account:
+  #   APPLE_TEAM_ID       Team ID (developer.apple.com > Account > Membership)
+  #   ASC_KEY_ID          App Store Connect API key ID (Users and Access > Integrations)
+  #   ASC_ISSUER_ID       that page's Issuer ID
+  #   ASC_KEY_P8          the key file's contents (AuthKey_XXXX.p8)
+  # and the app created once in App Store Connect with the BUNDLE_ID from ios/Config.xcconfig.
+  testflight:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.testflight
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets are set
+        run: |
+          for v in TEAM KEY_ID ISSUER; do [ -n "${!v}" ] || { echo "::error::Missing secret for $v"; exit 1; }; done
+      - name: Mountain list
+        run: node scripts/app-resorts.cjs
+      - name: Make the Xcode project
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: API key
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$P8" > ~/private_keys/AuthKey_$KEY_ID.p8
+      - name: Archive
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/SnowForecast.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            archive | tail -n 60
+      - name: Upload to TestFlight
+        run: |
+          set -o pipefail
+          cat > build/export.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/export.plist \
+            -exportPath build/export -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" | tail -n 40
+      - name: Remove the key
+        if: always()
+        run: rm -rf ~/private_keys

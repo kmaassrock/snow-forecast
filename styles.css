@@ -1190,3 +1190,6 @@ button.col { cursor: pointer; }
   .l24-chart { order: 3; flex-basis: 100%; }
   .l24-side { order: 2; flex: 1 1 100%; flex-direction: row; justify-content: flex-start; gap: var(--s5); padding-left: 0; border-left: 0; }
 }
+
+/* Inside the iPhone app, which has its own Alerts tab and widget. */
+.in-app button[data-view="alerts"], .in-app .footer-link { display: none; }

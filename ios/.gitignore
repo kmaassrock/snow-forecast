@@ -1,0 +1,7 @@
+# Made by `xcodegen generate` from project.yml.
+*.xcodeproj
+App/Info.plist
+App/App.entitlements
+Widget/Info.plist
+Widget/Widget.entitlements
+build/
