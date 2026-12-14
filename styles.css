@@ -1197,3 +1197,69 @@ button.col { cursor: pointer; }
 
 /* Inside the iPhone app, which has its own Alerts tab and widget. */
 .in-app button[data-view="alerts"], .in-app .footer-link { display: none; }
+
+/* ============================================================
+   REDESIGN PROPOSAL: glance tiles + compact phone header
+   The first screen answers "how much is coming, what fell, when should I go"
+   before anything else. The same three tiles, smaller, head each Favorites card.
+   ============================================================ */
+.glance { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--s2); margin: 0 0 var(--s4); }
+.gl {
+  display: flex; flex-direction: column; min-width: 0; padding: 10px 12px 11px; text-align: left;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text); font: inherit;
+}
+.gl-k { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-v { font-size: 2.125rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 3px 0 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gl-s { font-size: var(--fs-xs); color: var(--muted); line-height: 1.3; }
+.gl-warn { display: block; color: var(--warm); font-weight: 700; }
+/* The forecast total is the one filled tile: it's the question most people open the app with. */
+.gl-next { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.gl-next .gl-k, .gl-next .gl-s { color: color-mix(in srgb, var(--on-accent) 82%, transparent); }
+/* Orange keeps its one meaning: a 6"+ powder day is in there. */
+.gl-next.pow { box-shadow: inset 0 4px 0 var(--big); }
+.gl-24.pow .gl-v { color: var(--big-text); }
+.gl-best .gl-v { color: var(--good); }
+button.gl-best { cursor: pointer; transition: border-color 0.12s; }
+@media (hover: hover) { button.gl-best:hover { border-color: var(--good); } }
+/* The measured 24-hour detail now sits under the story instead of above the bars. */
+.summary-line + .l24 { margin-top: var(--s3); }
+.sum-help .q-legend:first-of-type { margin-top: var(--s2); }
+
+/* Favorites cards: the tiles replace the 5/10/15-day totals row (those stay on the mountain page). */
+.glance.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: calc(-1 * var(--s1)) 0 var(--s3); }
+.glance.mini .gl { padding: 7px 10px 8px; }
+.glance.mini .gl-k { font-size: 0.625rem; }
+.glance.mini .gl-v { font-size: 1.4rem; margin: 1px 0 0; }
+.fav-card .periods { display: none; }
+.fav-card .bars { margin-top: var(--s2); }
+
+@media (max-width: 620px) {
+  /* Header: one quiet row for place + elevation instead of a 62px elevation bubble. */
+  .sub-range { display: none; }
+  .meta-row { gap: var(--s2); margin-top: 2px; }
+  body:not(.list-mode) .meta-row { flex-wrap: nowrap; }
+  body:not(.list-mode) .meta-row .sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-seg { flex: none; margin-block: 0; padding: 3px; }
+  .hero-seg .seg-lbl { display: none; }
+  .hero-seg button, .hero-seg button.on { min-height: 40px; margin-block: 0; padding: 0 11px; font-size: 0.8125rem; box-shadow: none; }
+  .hero-seg button small, .hero-seg button.on small { font-size: 0.625rem; }
+  .hero-seg button.on { font-weight: 800; }
+  .hero .season-line { margin-top: 6px; font-size: var(--fs-xs); }
+  .hero { padding-bottom: 76px; }
+  .hero-art { height: 128px; }
+  .list-mode .hero { padding-bottom: 84px; }
+
+  .summary-card .card-head { margin-bottom: var(--s2); }
+  .glance { gap: 6px; }
+  .gl { padding: 9px 10px 10px; }
+  .gl-v { font-size: 1.875rem; }
+}
+@media (max-width: 350px) {
+  .gl-v { font-size: 1.5rem; }
+  .hero-seg button, .hero-seg button.on { padding: 0 8px; }
+}
+@media (max-width: 620px) {
+  /* The 5/10/15-day totals read as the second level under the tiles. */
+  .summary-card .p-total { font-size: 1.3rem; }
+  .summary-card .p-label { font-size: 0.6875rem; }
+}
