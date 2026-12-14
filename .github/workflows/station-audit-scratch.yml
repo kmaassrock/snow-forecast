@@ -17,10 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scratch/reports-probe.cjs 2>&1 | tee scratch/reports-probe.log
-      - run: cp scratch/calibration-nostation.json nb/data/calibration.json && (cd nb && CALIBRATE_IDS=warner-canyon node scripts/calibrate.cjs) 2>&1 | tee scratch/calib-nostation.log; cp nb/data/calibration.json scratch/calibration-nostation.json
+      - run: node scratch/reports-probe2.cjs 2>&1 | tee scratch/reports-probe2.log
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/reports-probe.json scratch/reports-probe.log scratch/calib-nostation.log scratch/calibration-nostation.json
+          git add -f scratch/reports-probe2.json scratch/reports-probe2.log
           git commit -m "Scratch no-station calibration" && git pull --rebase && git push
