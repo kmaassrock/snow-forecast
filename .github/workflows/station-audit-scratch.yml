@@ -17,12 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scratch/snolite-probe.cjs 2>&1 | tee scratch/snolite-probe.log
-      - run: (cd nb && CALIBRATE_IDS=hesperus,sunlight,49-north,anthony-lakes,ferguson-ridge,warner-canyon,kelly-canyon,whitefish node scripts/calibrate.cjs) 2>&1 | tee scratch/calib-nostation.log; cp nb/data/calibration.json scratch/calibration-nostation.json
+      - run: node scratch/reports-probe.cjs 2>&1 | tee scratch/reports-probe.log
+      - run: cp scratch/calibration-nostation.json nb/data/calibration.json && (cd nb && CALIBRATE_IDS=warner-canyon node scripts/calibrate.cjs) 2>&1 | tee scratch/calib-nostation.log; cp nb/data/calibration.json scratch/calibration-nostation.json
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/snolite-probe.log scratch/calib-nostation.log scratch/calibration-nostation.json
+          git add -f scratch/reports-probe.json scratch/reports-probe.log scratch/calib-nostation.log scratch/calibration-nostation.json
           git commit -m "Scratch no-station calibration" && git pull --rebase && git push
-# retry 1797225142
-# retry 1797225587
