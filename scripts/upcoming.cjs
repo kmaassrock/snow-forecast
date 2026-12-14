@@ -245,9 +245,13 @@ async function inBatches(items, size, fn) {
       const days = f.days.slice(ti, ti + 7);
       // Today's snow that already fell (since 4 pm yesterday) is listed apart, so totals count only what's still coming.
       const ahead = (d) => Math.max(0, d.snow - (d.fallen || 0));
+      // For "Plan a day": n = snow by first chair (4 pm the day before to 9 am), l = snow while lifts
+      // are open (9 am to 4 pm), g = strongest lift-hours gust in mph (wind-hold risk). Unlike snow,
+      // n and l count today's snow that already fell, since it's all there for first chair.
       entry.days = days.map((d) => ({
         date: d.date, snow: r1(ahead(d)), q: d.slr && d.snow >= 0.5 ? snowType(d.slr).cls : null,
         ...(d.fallen >= 0.1 ? { fell: r1(d.fallen) } : {}),
+        n: r1(d.overnight), l: r1(d.lifts), ...(d.liftGust != null ? { g: Math.round(d.liftGust) } : {}),
       }));
       entry.next7 = r1(days.reduce((s, d) => s + ahead(d), 0));
       entry.tomorrowBy9 = days[1] ? r1(days[1].overnight) : null;

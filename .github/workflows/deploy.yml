@@ -46,6 +46,13 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         continue-on-error: true
+      # Chain controls, pass reports and closures on the roads to each mountain
+      # (Getting There), from free state feeds. An outage leaves the links only.
+      - name: Read road status
+        run: node scripts/roads.cjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        continue-on-error: true
       # Stamp asset links with this commit so a browser never pairs a new page
       # with older cached scripts or styles.
       - name: Version asset URLs

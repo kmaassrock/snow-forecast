@@ -36,7 +36,41 @@ function normals(values) {
     const vals = seasons.map(([, m]) => m.get(k)).filter((v) => v != null);
     return vals.length >= Math.min(MIN_SEASONS, seasons.length) ? Math.round((10 * vals.reduce((a, b) => a + b, 0)) / vals.length) / 10 : null;
   });
-  return { seasons: seasons.length, first: seasons[0][0], last: seasons.at(-1)[0], avg };
+  return { seasons: seasons.length, first: seasons[0][0], last: seasons.at(-1)[0], avg, ...powderNormals(seasons.map(([, m]) => m)) };
+}
+
+// Powder days: the average number of days with a depth gain of 6"+ (p6) and 12"+ (p12) from
+// Oct 1 through the end of each 7-day block of KEYS (block b ends on KEYS[7b + 6]), so the
+// History tab can say "normal by now". A day's gain is worked out exactly as history.js's
+// seasonSeries does it: end-of-day depth minus the last earlier reading this season, gains
+// under 1" or over 36" ignored, rounded to the inch before comparing. The flat end of the
+// season (no more powder days on average) is left off.
+const WEEK = 7;
+function powderNormals(seasons) {
+  const blocks = Math.ceil(KEYS.length / WEEK);
+  const out = {};
+  for (const t of [6, 12]) {
+    const sums = new Array(blocks).fill(0);
+    for (const m of seasons) {
+      let prev = null, n = 0;
+      KEYS.forEach((k, i) => {
+        const v = m.get(k);
+        if (v != null) {
+          const g = prev != null ? v - prev : 0;
+          if (g >= 1 && g <= 36 && Math.round(g) >= t) n++;
+          prev = v;
+        }
+        if (i % WEEK === WEEK - 1 || i === KEYS.length - 1) sums[Math.floor(i / WEEK)] += n;
+      });
+    }
+    // Stored compactly: tenths of a day added in each block (the page adds them back up), so
+    // "p6":[0,10,3] is an average of 0, 1.0 and 1.3 days by the ends of the first three weeks.
+    const tenths = sums.map((x) => Math.round((10 * x) / seasons.length));
+    const steps = tenths.map((x, i) => x - (i ? tenths[i - 1] : 0));
+    while (steps.length > 1 && steps.at(-1) === 0) steps.pop();
+    out[`p${t}`] = steps;
+  }
+  return out;
 }
 
 async function snotel(ids) {
@@ -72,10 +106,11 @@ async function eccc(id) {
   return normals(values);
 }
 
-(async () => {
+if (require.main !== module) module.exports = { normals, powderNormals, KEYS, WEEK };
+else (async () => {
   // Every station a mountain can be measured at (default and alternates), so a picked station has its average too.
   const stations = [...new Map(RESORTS.flatMap(stationChoices).map((s) => [s.id, s])).values()];
-  const out = { generated: new Date().toISOString(), lastSeason, minSeasons: MIN_SEASONS, keys: 'Oct 1 to Jun 30, Feb 29 included', stations: {} };
+  const out = { generated: new Date().toISOString(), lastSeason, minSeasons: MIN_SEASONS, keys: 'Oct 1 to Jun 30, Feb 29 included', powder: 'p6/p12: avg 6"+/12"+ depth-gain days added in each 7-day block from Oct 1, in tenths of a day', stations: {} };
   Object.assign(out.stations, await snotel(stations.filter((s) => s.source === 'snotel').map((s) => s.id)));
   // California's state snow sensors: the average, plus each station's daily depth for the past
   // eight seasons (data/cdec-history.json), since browsers can't ask CDEC for History.

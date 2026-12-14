@@ -121,9 +121,10 @@ async function fetchJSON(url, { tries = 3, timeoutMs = 30e3 } = {}) {
   }
 }
 
-// lean: only what snow totals need (blend models, 5 variables, 8 days), about a
-// quarter of the API cost, for ranking every resort in the background job.
-const LEAN_VARS = ['temperature_2m', 'precipitation', 'snowfall', 'temperature_700hPa', 'wind_speed_10m'];
+// lean: only what snow totals and wind holds need (blend models, 6 variables, 8 days),
+// a fraction of the API cost, for ranking every resort in the background job.
+// Gusts feed the wind-hold warning in "Plan a day" (data/upcoming.json days[].g).
+const LEAN_VARS = ['temperature_2m', 'precipitation', 'snowfall', 'temperature_700hPa', 'wind_speed_10m', 'wind_gusts_10m'];
 // only: limit the request to these model ids (see MODEL_GROUPS).
 function fetchDeterministic(resort, elevM, lean = false, leanDays = 8, only = null, leanPast = 1) {
   const q = new URLSearchParams({
