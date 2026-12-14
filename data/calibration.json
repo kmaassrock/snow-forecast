@@ -1,6 +1,86 @@
 {
   "generated": "2026-12-07",
   "resorts": {
+    "discovery": {
+      "updated": "2026-12-14",
+      "stations": [
+        "Peterson Meadows"
+      ],
+      "period": "2022-11-01 to 2026-12-12 (Nov\u2013Apr)",
+      "models": {
+        "ncep_hrrr_conus": {
+          "ratio": 1.468,
+          "r": 0.657,
+          "maeMm": 4.13,
+          "days": 767,
+          "weight": 0.881,
+          "measuredRatio": 2
+        },
+        "ncep_nbm_conus": {
+          "ratio": 1.369,
+          "r": 0.676,
+          "maeMm": 3.36,
+          "days": 404,
+          "weight": 0.933
+        },
+        "ecmwf_ifs": {
+          "ratio": 1.292,
+          "r": 0.669,
+          "maeMm": 3.28,
+          "days": 767,
+          "weight": 0.913
+        },
+        "gfs_global": {
+          "ratio": 1.497,
+          "r": 0.68,
+          "maeMm": 3.45,
+          "days": 752,
+          "weight": 0.944
+        },
+        "gem_seamless": {
+          "ratio": 1.391,
+          "r": 0.695,
+          "maeMm": 3.72,
+          "days": 745,
+          "weight": 0.986
+        },
+        "icon_seamless": {
+          "ratio": 1.684,
+          "r": 0.641,
+          "maeMm": 3.66,
+          "days": 751,
+          "weight": 0.839
+        },
+        "ukmo_seamless": {
+          "ratio": 1.576,
+          "r": 0.7,
+          "maeMm": 3.63,
+          "days": 767,
+          "weight": 1
+        },
+        "ecmwf_aifs025_single": {
+          "ratio": 1.3,
+          "r": 0.583,
+          "maeMm": 3.73,
+          "days": 296,
+          "weight": 0.694
+        },
+        "ncep_aigfs025": {
+          "ratio": 1.47,
+          "r": 0.635,
+          "maeMm": 3.92,
+          "days": 156,
+          "weight": 0.823
+        }
+      },
+      "check": {
+        "wetDays": 488,
+        "rawPctOfObserved": 69,
+        "calibratedPctOfObserved": 100,
+        "rawMaeMm": 2.64,
+        "calibratedMaeMm": 2.87
+      }
+    },
     "alpental": {
       "updated": "2026-12-13",
       "stations": [
