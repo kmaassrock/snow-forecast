@@ -281,9 +281,11 @@ let shareImg = { key: null, file: null };
 function shareImageKey() {
   return [state.resortId, state.elev, state.fetchedAt, state.todayStr, state.days.length, !!currentReport(), !!currentStation()].join('|');
 }
-function prepareShareImage() {
+// force: draw it again even if nothing in the key changed (a new station reading or the clock
+// moving on can change the picture too), as happens each time the menu opens.
+function prepareShareImage(force = false) {
   const key = shareImageKey();
-  if (shareImg.key === key) return shareImg.file;
+  if (!force && shareImg.key === key) return shareImg.file;
   const cv = drawShareImage();
   const name = `${state.resortId}-snow-forecast.png`;
   shareImg = {
@@ -403,7 +405,7 @@ function openShareMenu(byKeyboard) {
   placeShareMenu();
   $('shareBtn').setAttribute('aria-expanded', 'true');
   if (byKeyboard) m.querySelector('button:not(:disabled)').focus();
-  if (canPicture) setTimeout(prepareShareImage, 0); // draw it now, ready for the tap
+  if (canPicture) setTimeout(() => prepareShareImage(true), 0); // draw it fresh now, ready for the tap
 }
 function closeShareMenu(refocus) {
   const m = $('shareMenu');

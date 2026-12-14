@@ -32,6 +32,7 @@ targets:
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
         NSLocationWhenInUseUsageDescription: Your location sorts mountains by distance. It stays on your phone.
+        NSPhotoLibraryAddUsageDescription: Lets you save a forecast picture to your photos.
         ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
