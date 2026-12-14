@@ -5,7 +5,7 @@ name: iPhone app
 # ticked to send a build to TestFlight, once the Apple developer secrets below are set.
 on:
   push:
-    branches: [main, claude/ios-app]
+    branches: [main]
     paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
   pull_request:
     paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
@@ -59,9 +59,6 @@ jobs:
             sleep 20
             xcrun simctl io $DEV screenshot build/shots/tab-$t.png
           done
-          xcrun simctl openurl $DEV "$(grep -E '^URL_SCHEME' ios/Config.xcconfig | sed 's/.*= *//')://resort/vail"
-          sleep 12
-          xcrun simctl io $DEV screenshot build/shots/vail.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
