@@ -143,7 +143,18 @@ function acres(v) {
   return /^ha|hect/i.test(m[2]) ? Math.round(n * 2.47105) : /^km/i.test(m[2]) ? Math.round(n * 247.105) : Math.round(n);
 }
 const count = (v) => { const m = plain(v).replace(/,/g, '').match(/^(?:[^\d]*?)(\d+)/); return m ? +m[1] : null; };
-const year = (v) => { const m = plain(v).match(/\b(1[89]\d\d|20[0-2]\d)\b/); return m ? +m[1] : null; };
+// Lifts: infoboxes list them by kind ("2 gondolas; 6 high-speed quads; 3 triples"), sometimes with
+// a total. Use the total when given, else add up the counts.
+function liftsOf(v) {
+  const s = plain(v).replace(/,/g, '');
+  if (!s) return null;
+  const tot = s.match(/(\d+)\s*(?:total|lifts?\s*total)|total\D{0,12}(\d+)/i);
+  if (tot) return +(tot[1] || tot[2]);
+  const nums = [...s.replace(/\([^)]*\)/g, '').matchAll(/(?:^|[;\s:])(\d{1,2})\s*(?:x\s*)?[a-z-]/gi)].map((m) => +m[1]).filter((n) => n > 0 && n < 40);
+  const sum = nums.reduce((a, b) => a + b, 0);
+  return sum || count(v);
+}
+const year = (v) => { const m = String(v || '').replace(/<ref[\s\S]*?<\/ref>/g, '').match(/\b(1[89]\d\d|20[0-2]\d)\b/); return m ? +m[1] : null; };
 
 // ---------- OurAirports ----------
 async function airports() {
@@ -159,56 +170,87 @@ async function airports() {
 const close = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= tol;
 const within = (a, b, frac) => a != null && b != null && Math.abs(a - b) <= Math.max(2, frac * Math.max(a, b));
 
-(async () => {
+// What each source said, kept in data/about-sources.json so the checks below can be rerun
+// without asking Wikipedia again (node scripts/about.cjs --cached).
+const SRC = path.join(__dirname, '..', 'data', 'about-sources.json');
+const KEEP = ['top_elevation', 'summit_elevation', 'elevation_top', 'base_elevation', 'elevation_base', 'vertical', 'vertical_drop', 'skiable_area', 'area',
+  'trails', 'runs', 'number_trails', 'lift_system', 'lifts', 'snowfall', 'annual_snowfall', 'nearest_city', 'nearest_town', 'location', 'opened', 'established'];
+async function gather() {
   const [areas, ports] = await Promise.all([skiAreas(), airports()]);
   console.log(`${areas.length} downhill ski areas, ${ports.length} airports`);
-  let shown = false;
-  const out = {}, conflicts = {};
+  const src = {};
   for (const r of RESORTS) {
     const a = matchArea(r, areas);
-    if (a && !shown) { console.log('OpenSkiMap properties:', Object.keys(a.properties).join(','), JSON.stringify(a.properties.statistics?.lifts || {}).slice(0, 300)); shown = true; }
     let wiki = null, ib = null;
     try {
       const t = await wpTitle(r, a);
-      if (t) { const w = await wikitext(t); ib = infobox(w.text); if (ib) wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; }
+      if (t) {
+        const w = await wikitext(t); const full = infobox(w.text);
+        if (full) { wiki = { title: w.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(w.title.replace(/ /g, '_'))}` }; ib = Object.fromEntries(KEEP.filter((k) => full[k]).map((k) => [k, full[k]])); }
+      }
     } catch (e) { console.error(`${r.id} wikipedia: ${e.message}`); }
     await sleep(1000);
     const osm = a ? {
+      name: a.properties.name,
       runs: runCount(a) || null,
       byDifficulty: Object.fromEntries(Object.entries(a.properties.statistics?.runs?.byActivity?.downhill?.byDifficulty || {}).map(([k, v]) => [k, v.count || 0])),
       lifts: liftCount(a),
     } : null;
+    const ap = ports.map((p) => ({ ...p, d: km(r.lat, r.lon, p.lat, p.lon) })).sort((x, y) => x.d - y.d);
+    const near = ap[0], big = ap.find((p) => p.large);
+    const port = (p) => p && { name: p.name, iata: p.iata, miles: Math.round(p.d * 0.621371) };
+    src[r.id] = { wiki, ib, osm, airport: port(near), bigAirport: big && big !== near && big.d < 400 ? port(big) : null };
+  }
+  fs.writeFileSync(SRC, JSON.stringify({ generated: new Date().toISOString(), resorts: src }) + '\n');
+  return src;
+}
+
+(async () => {
+  const src = process.argv.includes('--cached') ? JSON.parse(fs.readFileSync(SRC, 'utf8')).resorts : await gather();
+  const out = {}, conflicts = {};
+  for (const r of RESORTS) {
+    const g = src[r.id] || {};
+    let wiki = g.wiki || null;
+    const ib = g.ib || null, osm = g.osm || null;
     const w = ib ? {
       top: feet(ib.top_elevation || ib.summit_elevation || ib.elevation_top),
       base: feet(ib.base_elevation || ib.elevation_base),
       vertical: feet(ib.vertical || ib.vertical_drop),
       acres: acres(ib.skiable_area || ib.area),
       runs: count(ib.trails || ib.runs || ib.number_trails),
-      lifts: count(ib.lift_system || ib.lifts),
+      lifts: liftsOf(ib.lift_system || ib.lifts),
       snowfall: inches(ib.snowfall || ib.annual_snowfall),
       town: plain(ib.nearest_city || ib.nearest_town || ib.location).split(/[;(]/)[0].trim() || null,
       opened: year(ib.opened || ib.established),
     } : {};
-    // Our elevations come from OpenSkiMap's mapped lifts and runs.
+    // Our elevations come from OpenSkiMap's mapped lifts and runs, so the summit is the highest
+    // lift or run, which can sit below a resort's listed (hike-to) summit.
     const ours = { top: Math.round(r.elevations.summit * 3.28084), base: Math.round(r.elevations.base * 3.28084) };
     const facts = {}, why = [];
-    const take = (key, value, source) => { if (value != null) facts[key] = { value, source }; };
-    // Elevations: ours, confirmed by Wikipedia when it has them (within 250 ft).
-    for (const k of ['top', 'base']) {
-      if (w[k] == null) take(k, ours[k], 'osm');
-      else if (close(w[k], ours[k], 250)) take(k, w[k], 'both');
-      else { take(k, ours[k], 'osm'); why.push(`${k} elevation: Wikipedia ${w[k]} ft, mapped ${ours[k]} ft`); }
+    const take = (key, value, source, extra) => { if (value != null) facts[key] = { value, source, ...(extra || {}) }; };
+    // An article whose elevations are far from the mapped mountain is about some other place.
+    const offBy = (k) => w[k] != null && Math.abs(w[k] - ours[k]) > 1500;
+    if (offBy('top') || offBy('base')) {
+      why.push(`Wikipedia article "${wiki?.title}" doesn't match the mapped mountain (summit ${w.top} vs ${ours.top} ft), so it isn't used`);
+      wiki = null; for (const k of Object.keys(w)) delete w[k];
     }
-    const vert = w.vertical ?? (w.top && w.base ? w.top - w.base : null);
-    const oursVert = ours.top - ours.base;
-    if (vert != null && close(vert, oursVert, 300)) take('vertical', vert, 'both');
-    else { take('vertical', oursVert, 'osm'); if (vert != null) why.push(`vertical: Wikipedia ${vert} ft, mapped ${oursVert} ft`); }
-    // Runs and lifts: Wikipedia's (resorts' own counts) when OpenStreetMap's mapping roughly agrees.
-    for (const k of ['runs', 'lifts']) {
-      if (w[k] != null && osm?.[k] != null) {
-        if (within(w[k], osm[k], 0.35)) take(k, w[k], 'both');
-        else why.push(`${k}: Wikipedia ${w[k]}, OpenStreetMap ${osm[k]}`);
-      } else if (w[k] != null) take(k, w[k], 'wikipedia');
+    // Elevations: the listed numbers from Wikipedia, which the mapped lifts confirm to within
+    // 1,000 ft (hike-to summits sit above the lifts); otherwise the mapped ones.
+    for (const k of ['top', 'base']) {
+      if (w[k] != null && Math.abs(w[k] - ours[k]) <= 1000) take(k, w[k], 'wikipedia', k === 'top' && ours.top < w.top - 150 ? { lifts: ours.top } : null);
+      else { take(k, ours[k], 'osm'); if (w[k] != null) why.push(`${k} elevation: Wikipedia ${w[k]} ft, mapped ${ours[k]} ft`); }
+    }
+    const vert = facts.top.value - facts.base.value;
+    take('vertical', vert, facts.top.source === facts.base.source ? facts.top.source : 'both');
+    // Runs: resorts count named runs; OpenStreetMap maps run pieces, so it only catches a count
+    // that's far off. Lifts: both count lifts, so they should be close.
+    if (w.runs != null) {
+      if (osm?.runs && (w.runs > osm.runs * 1.5 || w.runs < osm.runs / 4)) why.push(`runs: Wikipedia ${w.runs}, OpenStreetMap ${osm.runs} mapped pieces`);
+      else take('runs', w.runs, osm?.runs ? 'both' : 'wikipedia');
+    }
+    if (w.lifts != null) {
+      if (osm?.lifts != null && !(Math.abs(w.lifts - osm.lifts) <= Math.max(3, 0.4 * Math.max(w.lifts, osm.lifts)))) why.push(`lifts: Wikipedia ${w.lifts}, OpenStreetMap ${osm.lifts}`);
+      else take('lifts', w.lifts, osm?.lifts != null ? 'both' : 'wikipedia');
     }
     take('acres', w.acres, 'wikipedia');
     take('snowfall', w.snowfall, 'wikipedia');
@@ -221,14 +263,11 @@ const within = (a, b, frac) => a != null && b != null && Math.abs(a - b) <= Math
       const tot = Object.values(mix).reduce((x, y) => x + y, 0);
       if (tot >= 10) facts.terrain = { value: Object.fromEntries(Object.entries(mix).map(([k, v]) => [k, Math.round((v / tot) * 100)])), source: 'osm' };
     }
-    const ap = ports.map((p) => ({ ...p, d: km(r.lat, r.lon, p.lat, p.lon) })).sort((x, y) => x.d - y.d);
-    const big = ap.find((p) => p.large);
-    const near = ap[0];
-    if (near) facts.airport = { value: { name: near.name, iata: near.iata, miles: Math.round(near.d * 0.621371) }, source: 'ourairports' };
-    if (big && big !== near && big.d < 400) facts.bigAirport = { value: { name: big.name, iata: big.iata, miles: Math.round(big.d * 0.621371) }, source: 'ourairports' };
+    if (g.airport) facts.airport = { value: g.airport, source: 'ourairports' };
+    if (g.bigAirport) facts.bigAirport = { value: g.bigAirport, source: 'ourairports' };
     out[r.id] = { ...(wiki ? { wiki } : {}), facts };
     if (why.length) conflicts[r.id] = why;
-    console.log(r.id, wiki?.title || '-', a ? a.properties.name : '-', JSON.stringify(w), why.join(' | '));
+    console.log(r.id, wiki?.title || '-', osm?.name || '-', JSON.stringify(w), why.join(' | '));
   }
   fs.writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), resorts: out, conflicts }) + '\n');
   console.log(`Wrote data/about.json: ${Object.keys(out).length} mountains, ${Object.values(out).filter((x) => x.wiki).length} with a Wikipedia article, ${Object.keys(conflicts).length} with conflicts`);
