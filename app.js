@@ -716,13 +716,16 @@ function renderSnowReport() {
   if (rep?.pctOpen != null) cells.push(cell(`${rep.pctOpen}%`, 'Terrain open', rep.liftsOpen != null ? `${rep.liftsOpen} lifts` : 'resort report'));
   const notes = [];
   if (rep) notes.push(`<a href="${rep.source}" target="_blank" rel="noopener">${r.name} snow report</a>, ${repWhen(rep)}`);
+  // Vail and Alterra mountains: their own report page, since their numbers can't be shown here.
+  const own = !rep && typeof REPORT_LINKS !== 'undefined' ? REPORT_LINKS[r.id] : null;
+  const ownLink = own ? `<p class="hint"><a href="${own}" target="_blank" rel="noopener">${r.name}'s own snow report →</a></p>` : '';
   const ps = pickedStation(r);
   if (st) notes.push(`${st.station} ${STATION_KIND[ps.source] || 'SNOTEL station'} (${Math.round(mToFt(ps.elev)).toLocaleString()} ft)`);
   $('snowReport').innerHTML = (cells.length
     ? `<div class="report-grid">${cells.join('')}</div><p class="hint">Sources: ${notes.join(' · ')}.</p>`
     : `<p class="hint">${ps?.source === 'eccc'
       ? `${ps.name} (Environment Canada) publishes about a month late, so there's no current report. Its season history is below.`
-      : ps ? `No current reading from the ${ps.name} station.` : `No snow report or nearby snow station for ${r.name}.`}</p>`) + stationPickerHTML(r);
+      : ps ? `No current reading from the ${ps.name} station.` : `No snow report or nearby snow station for ${r.name}.`}</p>`) + ownLink + stationPickerHTML(r);
   const sel = $('stationPick');
   if (sel) sel.onchange = () => {
     setPickedStation(r, sel.value);

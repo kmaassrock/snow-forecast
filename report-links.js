@@ -1,0 +1,43 @@
+// Each Vail Resorts and Alterra mountain's own snow report page. Their terms don't allow reading
+// those reports automatically, so the Snow Report links to them instead of showing their numbers.
+// Every address was found on the resort's own site or in search results on 2026-12-14.
+const REPORT_LINKS = {
+  // Vail Resorts
+  vail: 'https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  'beaver-creek': 'https://www.beavercreek.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  breckenridge: 'https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  keystone: 'https://www.keystoneresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  'crested-butte': 'https://www.skicb.com/the-mountain/mountain-conditions/weather-report.aspx',
+  'park-city': 'https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx',
+  heavenly: 'https://www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  northstar: 'https://www.northstarcalifornia.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  kirkwood: 'https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  'stevens-pass': 'https://www.stevenspass.com/the-mountain/mountain-conditions/weather-report.aspx',
+  whistler: 'https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  stowe: 'https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  okemo: 'https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  'mount-snow': 'https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx',
+  'mount-sunapee': 'https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  attitash: 'https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  wildcat: 'https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  'hunter-mountain': 'https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  // Alterra Mountain Company
+  'arapahoe-basin': 'https://www.arapahoebasin.com/snow-report/',
+  steamboat: 'https://www.steamboat.com/the-mountain/mountain-report',
+  'winter-park': 'https://www.winterparkresort.com/the-mountain/mountain-report',
+  'deer-valley': 'https://www.deervalley.com/explore-the-mountain/mountain-report',
+  solitude: 'https://www.solitudemountain.com/mountain-and-village/conditions-and-maps',
+  'mammoth-mountain': 'https://www.mammothmountain.com/on-the-mountain/mountain-report',
+  'june-mountain': 'https://www.junemountain.com/mountain-information/mountain-report',
+  'bear-mountain': 'https://www.bigbearmountainresort.com/mountain-information',
+  'snow-summit': 'https://www.bigbearmountainresort.com/mountain-information',
+  'snow-valley': 'https://www.bigbearmountainresort.com/mountain-information',
+  'palisades-tahoe-olympic-valley': 'https://www.palisadestahoe.com/mountain-information/mountain-report',
+  'palisades-tahoe-alpine-meadows': 'https://www.palisadestahoe.com/mountain-information/mountain-report',
+  'crystal-mountain': 'https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams',
+  schweitzer: 'https://www.schweitzer.com/mountain-info/mountain-report',
+  tremblant: 'https://www.tremblant.ca/mountain-village/mountain-report',
+  stratton: 'https://www.stratton.com/the-mountain/mountain-report',
+  sugarbush: 'https://www.sugarbush.com/mountain/conditions',
+  snowshoe: 'https://www.snowshoemtn.com/mountain-info',
+};
