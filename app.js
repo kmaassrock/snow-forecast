@@ -397,7 +397,8 @@ const QUALITY = { 't-wet': 'q-wet', 't-med': 'q-med', 't-light': 'q-light', 't-d
 // Period totals + one bar per day for the next 15 days. Bars are colored by snow
 // quality; powder days blend into orange at the top. Shared by the resort view
 // and the favorites cards (interactive = tappable day columns).
-function summaryHTML(days, ens, todayStr, { interactive = true, selected = null, barPx = 112 } = {}) {
+// firstPeriod: false leaves the 1–5 day slot blank (the mountain page's "Next 5 days" tile shows it).
+function summaryHTML(days, ens, todayStr, { interactive = true, selected = null, barPx = 112, firstPeriod = true } = {}) {
   const ti = days.findIndex((d) => d.date === todayStr);
   const up = days.slice(Math.max(0, ti), Math.max(0, ti) + 15);
   const periods = [[0, 4, 'Next 1–5 Days'], [5, 9, 'Next 6–10 Days'], [10, 14, 'Next 11–15 Days']].map(([a, b, label]) => {
@@ -405,7 +406,10 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
     // Only snow still to come: today's already-fallen part is shown on its bar instead.
     const fell = a === 0 && up[0]?.date === todayStr ? fallenOf(up[0]) : 0;
     const total = p ? Math.max(0, p.snow - fell) : null;
-    return `<div class="period" style="flex:${Math.max(1, Math.min(b, up.length - 1) - a + 1)}">
+    const flex = Math.max(1, Math.min(b, up.length - 1) - a + 1);
+    // Keep the slot so 6–10 and 11–15 still sit over their own bars.
+    if (a === 0 && !firstPeriod) return `<div class="period p-skip" style="flex:${flex}" aria-hidden="true"></div>`;
+    return `<div class="period" style="flex:${flex}">
       <div class="p-label">${label}</div>
       <div class="p-total"><span>${total != null ? fmtIn(total) : '–'}</span></div>
     </div>`;
@@ -473,25 +477,6 @@ function powderQuality(d) {
 function qualityMark(d) {
   const q = powderQuality(d);
   return `<span class="pq" ${q ? `title="Powder quality: ${q.label}" aria-label="Powder quality: ${q.label}"` : 'aria-hidden="true"'}>${q ? flakesHTML(q.flakes) : ''}</span>`;
-}
-
-// Redesign proposal: the glance tiles at the top of Snow Summary now carry this (orange when a
-// powder day is in the next 3 days), so the banner stays hidden. Kept so it can come back in one line.
-const SHOW_POWDER_BANNER = false;
-function renderBanner() {
-  const next = upcoming().slice(0, 3).filter((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4);
-  const el = $('alertBanner');
-  if (!next.length || !SHOW_POWDER_BANNER) { el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = '❄️ <b>Powder alert:</b> ' + next.map((d) => {
-    const label = dayLabel(d.date, state.todayStr).long, fell = d.date === state.todayStr ? fallenOf(d) : 0;
-    // Once today's snow is down, say so instead of counting it as still coming.
-    if (fell >= 1) {
-      const ahead = aheadOf(d);
-      return `${label}: ${fmtIn(fell)} fell since 4 pm yesterday${ahead >= 1 ? `, ${fmtIn(ahead)} more by 4 pm` : ''}`;
-    }
-    return `${label}: ${fmtIn(d.snow)} (${fmtIn(d.overnight)} by 9 am)`;
-  }).join(' · ');
 }
 
 // The resort's own report, if read within the last 36 hours (data/reports.json).
@@ -565,11 +550,12 @@ function last24Value() {
 }
 
 // The first thing on the Summary: three answers a skier wants before anything else.
-// Snow still to come in the next 3 days, what fell in the last 24 hours, and the best day.
+// Snow still to come in the next 5 days (the same number the 1–5 day total used to show, so a
+// storm on day 4 or 5 counts), what fell in the last 24 hours, and the best day.
 function glanceHTML() {
   const ti = todayIndex();
   if (ti < 0) return '';
-  const next = state.days.slice(ti, ti + 3);
+  const next = state.days.slice(ti, ti + 5);
   const ahead = Math.max(0, sum(next.map((d) => d.snow)) - fallenOf(next[0]));
   const thru = next.length ? dayLabel(next.at(-1).date, state.todayStr) : null;
   const swe = sum(next.map((d) => d.swe || 0));
@@ -582,7 +568,7 @@ function glanceHTML() {
   const bestName = !bl ? '' : bl.short === 'Today' ? 'Today' : bl.short === 'Tmw' ? 'Tmrw' : bl.wk;
   return `<div class="glance" role="group" aria-label="Snow at a glance">
     <div class="gl gl-next ${next.some((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4) ? 'pow' : ''}">
-      <div class="gl-k">Next 3 days</div>
+      <div class="gl-k">Next 5 days</div>
       <div class="gl-v">${fmtIn(ahead)}</div>
       <div class="gl-s">${type ? `${type} · ` : ''}thru ${thru ? thru.wk : ''}</div>
     </div>
@@ -594,7 +580,7 @@ function glanceHTML() {
     ${best ? `<button class="gl gl-best" data-date="${best.d.date}" aria-label="Best day to ski: ${fullDay(best.d.date)}, ${best.why}">
       <div class="gl-k">Best day</div>
       <div class="gl-v">${bestName}</div>
-      <div class="gl-s">${best.short}${best.hold ? `<span class="gl-warn">💨 ${best.hold.likely ? 'Wind holds' : 'Windy'}</span>` : ''}</div>
+      <div class="gl-s">${best.short}${best.hold ? `<span class="gl-warn">${best.hold.likely ? 'Wind holds' : 'Windy'}</span>` : ''}</div>
     </button>` : ''}
   </div>`;
 }
@@ -677,10 +663,10 @@ function renderSnowSummary() {
   const st = currentStation();
   const keep = stripScroll.resort === state.resortId ? stripScroll.left : null;
   const past = st ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
-  // The box sits between past and forecast on wide screens; phones show it as a banner above.
+  // Glance tiles first, then the bars and the story; the measured Last 24 hours box follows the story.
   $('snowSummary').innerHTML = glanceHTML()
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
-        <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected })}</div></div></div>`
+        <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected, firstPeriod: false })}</div></div></div>`
     + summaryLineHTML()
     + last24HTML()
     + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="Bar colors and how these numbers work"><span class="q-btn">?</span> Bar colors &amp; how these numbers work</summary>
@@ -1659,7 +1645,6 @@ function renderStormCheck() {
 }
 
 function renderResort() {
-  renderBanner();
   renderSnowSummary();
   renderRightNow();
   renderSnowReport();
@@ -1876,7 +1861,7 @@ function favGlanceHTML(r, c) {
   if (!c?.days) return '';
   const ti = c.days.findIndex((d) => d.date === c.todayStr);
   if (ti < 0) return '';
-  const next = c.days.slice(ti, ti + 3);
+  const next = c.days.slice(ti, ti + 5);
   const ahead = Math.max(0, sum(next.map((d) => d.snow)) - fallenOf(next[0], r.tz));
   const night = overnightOf(r, c);
   const best = bestDay({ days: c.days, todayStr: c.todayStr, tz: r.tz, resortId: r.id });
@@ -1884,7 +1869,7 @@ function favGlanceHTML(r, c) {
   const bestName = !bl ? '' : bl.short === 'Today' ? 'Today' : bl.short === 'Tmw' ? 'Tmrw' : bl.wk;
   const nightLabel = night?.label === 'since 4 pm' ? 'Since 4 pm' : 'Overnight';
   return `<div class="glance mini">
-    <div class="gl gl-next ${next.some((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4) ? 'pow' : ''}"><div class="gl-k">Next 3 days</div><div class="gl-v">${fmtIn(ahead)}</div></div>
+    <div class="gl gl-next ${next.some((d) => d.snow >= POWDER_DAY_IN || d.overnight >= 4) ? 'pow' : ''}"><div class="gl-k">Next 5 days</div><div class="gl-v">${fmtIn(ahead)}</div></div>
     ${night ? `<div class="gl gl-24 ${night.inches >= POWDER_DAY_IN ? 'pow' : ''}" title="${night.label}: ${night.src}"><div class="gl-k">${nightLabel}</div><div class="gl-v">${night.shown}</div></div>` : ''}
     ${best ? `<div class="gl gl-best" title="Best day to ski: ${fullDay(best.d.date)}, ${best.why}"><div class="gl-k">Best day</div><div class="gl-v">${bestName}</div></div>` : ''}
   </div>`;
@@ -2947,7 +2932,7 @@ setInterval(() => {
   if (state.view !== 'resort' || !state.days.length || document.hidden) return;
   const key = nowLocalHour(resort().tz);
   if (key.slice(0, 10) > state.todayStr && !state.refreshing) { load({ redraw: false }); return; }
-  if (drawnHour && key !== drawnHour && key.slice(0, 10) === state.todayStr) { renderBanner(); renderSnowSummary(); }
+  if (drawnHour && key !== drawnHour && key.slice(0, 10) === state.todayStr) renderSnowSummary();
   drawnHour = key;
 }, 5 * 60e3);
 
