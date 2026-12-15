@@ -1,0 +1,23 @@
+Turner Mountain                  raw 74% → calibrated 100% of observed
+pass 1: ok (87 calibrated)
+Grand Targhee                    raw NaN% → calibrated NaN% of observed
+pass 2: ok (88 calibrated)
+Jackson Hole                     raw 73% → calibrated 99% of observed
+pass 3: ok (89 calibrated)
+Pine Creek                       raw 86% → calibrated 101% of observed
+pass 4: ok (90 calibrated)
+Snow King                        raw 73% → calibrated 99% of observed
+pass 5: ok (91 calibrated)
+Diamond Peak                     raw 59% → calibrated 89% of observed
+pass 6: ok (92 calibrated)
+Mt. Rose                         raw 41% → calibrated 81% of observed
+pass 7: ok (93 calibrated)
+Arizona Snowbowl                 raw 33% → calibrated 66% of observed
+pass 8: ok (94 calibrated)
+Angel Fire                       raw 104% → calibrated 99% of observed
+pass 9: ok (95 calibrated)
+Red River                        raw 106% → calibrated 99% of observed
+pass 10: ok (96 calibrated)
+Ski Apache                       raw 52% → calibrated 88% of observed
+pass 11: ok (97 calibrated)
+batch done: 11 calibrated in 11 passes
