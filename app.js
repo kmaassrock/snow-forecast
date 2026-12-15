@@ -1723,7 +1723,7 @@ function renderLeadCheck() {
       <td>${s.snowyDates ?? s.snowyDays ?? 0}</td><td>${promised}</td></tr>`;
   }).join('');
   $('leadCheck').innerHTML = `<p class="hint">On snowy days, forecasts tend to promise more snow than actually falls. Each day's snow is reduced by the
-    amount below for how far ahead it is (never raised), and from day 8 on the forecast leans more and more toward the middle of the 82 ensemble runs,
+    amount below for how far ahead it is (never raised), and from day 5 on the forecast leans more and more toward the middle of the 82 ensemble runs,
     which swing far less than the few models that reach that far: by day 12 the middle run is 80% of the number.
     Scoring started ${new Date(lb.logsSince + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. Each correction blends what this
     season's scoring has measured with past winters, leaning more on this season as separate snowy dates add up (past winters count as ${lb.priorDates ?? 30} dates;
