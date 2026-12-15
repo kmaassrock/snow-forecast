@@ -1,0 +1,22 @@
+name: Scratch Purgatory check (temporary, not for main)
+on:
+  push:
+    branches: [claude/purgatory-check]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: IDS=purgatory,wolf-creek,telluride,vail,jackson-hole node scratch/purg.cjs
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f scratch/purg.txt
+          git commit -m "Scratch Purgatory check output" || true
+          git push
