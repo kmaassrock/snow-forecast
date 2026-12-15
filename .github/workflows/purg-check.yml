@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: IDS=purgatory,wolf-creek,telluride,vail,jackson-hole node scratch/purg.cjs
+      - run: node scratch/ratio.cjs
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/purg.txt
+          git add -f scratch/ratio.txt
           git commit -m "Scratch Purgatory check output" || true
           git push
