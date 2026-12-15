@@ -69,7 +69,7 @@
   }
 
   // Station networks the daily check scores (scripts/verify-forecasts.cjs).
-  const GRADED = ['snotel', 'asws', 'acis'];
+  const GRADED = ['snotel', 'asws', 'acis', 'eccc'];
 
   // Every mountain with its station's score; stations shared by several mountains are
   // scored once (pooled numbers count each station once).
@@ -192,7 +192,7 @@
       lines.push(`For ${where}, the forecast the site showed 1 day before a storm was within 25% (or 2") of what the station measured
         ${pct(o.a1.n ? o.a1.close / o.a1.n : null)} of the time${o.a3.n ? `, and ${pct(o.a3.close / o.a3.n)} of the time 3 days before` : ''}.`);
     } else lines.push(`No storms have been scored for ${where} yet.`);
-    lines.push(`${graded} of ${rows.length} mountains have ${MIN_STORMS}+ storms and a grade.${few.length ? ` ${few.length} have too few storms so far.` : ''}${none.length ? ` ${none.length} have no SNOTEL station and aren't scored.` : ''}`);
+    lines.push(`${graded} of ${rows.length} mountains have ${MIN_STORMS}+ storms and a grade.${few.length ? ` ${few.length} have too few storms so far.` : ''}${none.length ? ` ${none.length} have no station we can score against.` : ''}`);
     $('sbSummary').innerHTML = `<div class="summary">${tiles.map(([k, v, r]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="r">${r}</div></div>`).join('')}</div>
       <p class="sb-lede">${lines.join(' ')}</p>
       ${view.partial ? `<p class="hint">For now this uses each station's last 5 storms; the season-long scoreboard builds with the next morning's scoring run.</p>` : ''}`;
@@ -214,7 +214,7 @@
         <p class="hint">Fewer than ${MIN_STORMS} storms measured and forecast at the station so far. Mountains added recently start with none.</p><ul class="sb-names">${fewList}</ul></details>` : ''}
       ${few.length && none.length ? '<hr class="sb-hr">' : ''}
       ${none.length ? `<details class="fold"><summary><h2>Not scored (${none.length})</h2></summary>
-        <p class="hint">No SNOTEL station to score against. California state sensors and Canadian stations aren't in the daily scoring yet.</p><ul class="sb-names">${noneList}</ul></details>` : ''}`;
+        <p class="hint">No station to score against. California state sensors aren't in the daily scoring yet.</p><ul class="sb-names">${noneList}</ul></details>` : ''}`;
   }
 
   function renderLeads(lb) {

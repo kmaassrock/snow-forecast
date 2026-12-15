@@ -376,7 +376,20 @@ function copyAge(responses) {
   return { offline: copies.length > 0, savedAt: ats.length ? Math.min(...ats) : null };
 }
 
+// Short-term trims for mountains whose models ran much wetter this season than their
+// station measured, applied on top of the calibration until the next full retune.
+// Whistler: Nov 25 to Dec 8, 2026 the tuned blend forecast 5.2" of water a day ahead and
+// the Roundhouse station measured 3.5" (0.68), though four past winters matched (0.99).
+const SEASON_TRIM = { whistler: 0.7 };
+function trimCalib(resort, calib) {
+  const t = SEASON_TRIM[resort.id];
+  if (!t || !calib?.models) return calib;
+  const models = Object.fromEntries(Object.entries(calib.models).map(([id, m]) => [id, { ...m, ratio: (m.ratio ?? 1) * t }]));
+  return { ...calib, models };
+}
+
 function buildForecast(resort, det, ensRaw, calib, { leadBias, correct }) {
+  calib = trimCalib(resort, calib);
   const nowKey = nowLocalHour(resort.tz);
   const todayStr = nowKey.slice(0, 10);
   const hours = processModels(det, nowKey, calib);
@@ -509,5 +522,5 @@ function setPickedStation(r, id) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { stationChoices, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
+  module.exports = { stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
 }
