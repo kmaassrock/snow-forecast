@@ -1,0 +1,63 @@
+name: Test copy (preview branch only, not for main)
+
+# Builds the site from claude/preview (main plus the changes waiting for review) with
+# fresh data, and publishes the result to the preview-site branch, which is served at
+# https://raw.githack.com/kmaassrock/snow-forecast/preview-site/index.html
+# The live site is untouched. Runs on each push to claude/preview.
+on:
+  push:
+    branches: [claude/preview]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/reports.cjs
+        continue-on-error: true
+      - run: node scripts/summary.cjs
+        env:
+          WIDGET_RESORTS: ${{ vars.WIDGET_RESORTS }}
+        continue-on-error: true
+      - run: node scripts/upcoming.cjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        continue-on-error: true
+      - run: node scripts/roads.cjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        continue-on-error: true
+      - run: node scripts/season-normals.cjs
+        continue-on-error: true
+      - run: sed -i "s/__V__/${GITHUB_SHA::7}/g" index.html widget.html scoreboard.html
+      - name: Publish to the preview-site branch
+        run: |
+          mkdir /tmp/site
+          tar --exclude=.git --exclude=.github --exclude=ios --exclude=node_modules -cf - . | tar -xf - -C /tmp/site
+          cd /tmp/site
+          rm -f .gitignore  # the built data files are ignored on main; keep them here
+          git init -q -b preview-site
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Test copy built from ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:preview-site
+      - name: Check the test copy loads
+        run: |
+          sleep 20
+          for f in index.html app.js data/upcoming.json data/roads.json data/season-normals.json; do
+            curl -sS -o /tmp/out -w "$f %{http_code} %{content_type} %{size_download}\n" "https://raw.githack.com/${{ github.repository }}/preview-site/$f" || true
+          done
+          node -e 'const u=require("./data/upcoming.json"); const r=Object.values(u.resorts); console.log("resorts",r.length,"with next24",r.filter(x=>x.next24!=null).length,"with day n/l/g",r.filter(x=>x.days?.[0]?.n!=null||x.days?.[0]?.g!=null).length)' || true
+          node -e 'const j=require("./data/roads.json"); console.log("road mountains", Object.keys(j.mountains||{}).length)' || true
+          node -e 'const j=require("./data/season-normals.json"); const v=Object.values(j.stations||j); console.log("normals", v.length, "with p12", v.filter(x=>x&&x.p12).length)' || true
