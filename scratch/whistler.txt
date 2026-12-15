@@ -1,0 +1,65 @@
+== base 675 m
+2026-12-15 before 1.0" (5.9:1) after 1.0" (5.9:1) water 1.7/10" rain 0.7" snowlevel 3217 ft  ens p50 0.0 p90 -
+2026-12-16 before 0.8" (9.5:1) after 0.8" (9.5:1) water 0.8/10" rain 0.1" snowlevel 2445 ft  ens p50 0.1 p90 -
+2026-12-17 before 1.2" (9.7:1) after 1.2" (9.7:1) water 1.3/10" rain 0.2" snowlevel 2375 ft  ens p50 0.0 p90 -
+2026-12-18 before 1.8" (7.8:1) after 1.8" (7.8:1) water 2.3/10" rain 0.8" snowlevel 2843 ft  ens p50 0.0 p90 -
+2026-12-19 before 2.1" (11.4:1) after 2.0" (11.2:1) water 1.8/10" rain 0.3" snowlevel 1858 ft  ens p50 3.1 p90 -
+2026-12-20 before 1.8" (14.2:1) after 1.7" (13.0:1) water 1.3/10" rain 0.0" snowlevel 863 ft  ens p50 2.4 p90 -
+2026-12-21 before 1.5" (17.6:1) after 1.1" (14.8:1) water 0.7/10" rain 0.0" snowlevel 244 ft  ens p50 0.3 p90 -
+2026-12-22 before 0.0" (-:1) after 0.0" (-:1) water 0.0/10" rain 0.0" snowlevel - ft  ens p50 0.0 p90 -
+2026-12-23 before 0.7" (18.6:1) after 0.4" (15.3:1) water 0.3/10" rain 0.0" snowlevel 509 ft  ens p50 0.1 p90 -
+2026-12-24 before 1.1" (11.4:1) after 0.8" (11.3:1) water 0.7/10" rain 0.1" snowlevel 636 ft  ens p50 0.0 p90 -
+2026-12-25 before 0.9" (9.7:1) after 0.6" (9.6:1) water 0.7/10" rain 0.2" snowlevel 1692 ft  ens p50 0.0 p90 -
+2026-12-26 before 0.4" (9.0:1) after 0.3" (9.0:1) water 0.3/10" rain 1.0" snowlevel 1764 ft  ens p50 0.0 p90 -
+2026-12-27 before 0.2" (11.2:1) after 0.2" (11.1:1) water 0.2/10" rain 0.4" snowlevel 1811 ft  ens p50 0.1 p90 -
+2026-12-28 before 0.0" (-:1) after 0.0" (-:1) water 0.0/10" rain 0.5" snowlevel 2562 ft  ens p50 0.0 p90 -
+2026-12-29 before 0.0" (-:1) after 0.0" (-:1) water 0.0/10" rain 0.0" snowlevel 5693 ft  ens p50 0.0 p90 -
+total before 13" after 12"
+== mid 1850 m
+2026-12-15 before 9.8" (12.9:1) after 9.3" (12.1:1) water 7.6/10" rain 0.0" snowlevel 3250 ft  ens p50 12.6 p90 -
+2026-12-16 before 3.4" (19.5:1) after 2.8" (15.8:1) water 1.8/10" rain 0.0" snowlevel 2051 ft  ens p50 3.1 p90 -
+2026-12-17 before 5.4" (18.0:1) after 4.5" (14.9:1) water 3.0/10" rain 0.0" snowlevel 2786 ft  ens p50 7.0 p90 -
+2026-12-18 before 14.6" (16.1:1) after 12.5" (13.7:1) water 9.1/10" rain 0.0" snowlevel 3200 ft  ens p50 20.3 p90 -
+2026-12-19 before 11.0" (21.5:1) after 8.5" (16.5:1) water 5.1/10" rain 0.0" snowlevel 2292 ft  ens p50 12.0 p90 -
+2026-12-20 before 3.4" (24.8:1) after 2.6" (18.0:1) water 1.4/10" rain 0.0" snowlevel 1252 ft  ens p50 3.6 p90 -
+2026-12-21 before 2.3" (25.0:1) after 1.4" (18.0:1) water 0.8/10" rain 0.0" snowlevel 715 ft  ens p50 0.5 p90 -
+2026-12-22 before 0.0" (-:1) after 0.0" (-:1) water 0.0/10" rain 0.0" snowlevel - ft  ens p50 0.0 p90 -
+2026-12-23 before 1.0" (25.0:1) after 0.6" (18.0:1) water 0.3/10" rain 0.0" snowlevel 509 ft  ens p50 0.2 p90 -
+2026-12-24 before 5.9" (21.8:1) after 5.0" (16.8:1) water 3.0/10" rain 0.0" snowlevel 636 ft  ens p50 6.2 p90 -
+2026-12-25 before 7.3" (17.7:1) after 6.4" (14.8:1) water 4.3/10" rain 0.0" snowlevel 1692 ft  ens p50 7.7 p90 -
+2026-12-26 before 13.3" (17.7:1) after 10.5" (14.8:1) water 7.1/10" rain 0.0" snowlevel 1764 ft  ens p50 9.6 p90 -
+2026-12-27 before 8.9" (17.4:1) after 7.2" (14.7:1) water 4.9/10" rain 0.0" snowlevel 1811 ft  ens p50 7.9 p90 -
+2026-12-28 before 8.1" (11.8:1) after 6.4" (11.6:1) water 5.6/10" rain 0.1" snowlevel 2562 ft  ens p50 7.3 p90 -
+2026-12-29 before 4.9" (-:1) after 3.9" (-:1) water 3.7/10" rain 0.0" snowlevel 5693 ft  ens p50 4.9 p90 -
+total before 100" after 82"
+per model next 7 days (raw): {"ncep_hrrr_conus":12,"ncep_nbm_conus":47,"ecmwf_ifs":51,"gfs_global":51,"gem_seamless":39,"icon_seamless":33,"ukmo_seamless":57,"ecmwf_aifs025_single":42}
+== summit 2182 m
+2026-12-15 before 12.9" (16.8:1) after 10.9" (14.2:1) water 7.6/10" rain 0.0" snowlevel 3250 ft  ens p50 14.6 p90 -
+2026-12-16 before 4.2" (23.7:1) after 3.1" (17.7:1) water 1.8/10" rain 0.0" snowlevel 2051 ft  ens p50 3.5 p90 -
+2026-12-17 before 6.6" (22.1:1) after 5.1" (16.9:1) water 3.0/10" rain 0.0" snowlevel 2786 ft  ens p50 7.9 p90 -
+2026-12-18 before 18.1" (19.9:1) after 14.2" (15.6:1) water 9.1/10" rain 0.0" snowlevel 3200 ft  ens p50 23.0 p90 -
+2026-12-19 before 12.3" (24.0:1) after 9.0" (17.6:1) water 5.1/10" rain 0.0" snowlevel 2292 ft  ens p50 13.1 p90 -
+2026-12-20 before 3.4" (25.0:1) after 2.6" (18.0:1) water 1.4/10" rain 0.0" snowlevel 1252 ft  ens p50 3.7 p90 -
+2026-12-21 before 2.3" (25.0:1) after 1.4" (18.0:1) water 0.8/10" rain 0.0" snowlevel 715 ft  ens p50 0.5 p90 -
+2026-12-22 before 0.0" (-:1) after 0.0" (-:1) water 0.0/10" rain 0.0" snowlevel - ft  ens p50 0.0 p90 -
+2026-12-23 before 1.0" (25.0:1) after 0.6" (18.0:1) water 0.3/10" rain 0.0" snowlevel 509 ft  ens p50 0.2 p90 -
+2026-12-24 before 6.5" (24.3:1) after 5.2" (17.9:1) water 2.9/10" rain 0.0" snowlevel 636 ft  ens p50 6.3 p90 -
+2026-12-25 before 8.7" (21.9:1) after 7.0" (16.9:1) water 4.2/10" rain 0.0" snowlevel 1692 ft  ens p50 8.3 p90 -
+2026-12-26 before 15.9" (22.0:1) after 11.7" (17.0:1) water 6.9/10" rain 0.0" snowlevel 1764 ft  ens p50 10.6 p90 -
+2026-12-27 before 10.1" (21.4:1) after 7.6" (16.6:1) water 4.6/10" rain 0.0" snowlevel 1811 ft  ens p50 8.2 p90 -
+2026-12-28 before 9.3" (15.3:1) after 7.0" (13.7:1) water 5.1/10" rain 0.1" snowlevel 2562 ft  ens p50 7.9 p90 -
+2026-12-29 before 5.9" (-:1) after 4.3" (-:1) water 3.3/10" rain 0.0" snowlevel 5693 ft  ens p50 5.4 p90 -
+total before 117" after 90"
+station 1108906: 290 days with data since Oct 2025; latest 2026-12-08 WHISTLER ROUNDHOUSE
+  2026-12-08 precip 8 snow 8 ground 107
+  2026-12-07 precip 10.2 snow 10.2 ground 99
+  2026-12-06 precip 3.2 snow 3.2 ground 97
+  2026-12-05 precip 0.2 snow 0.2 ground 99
+  2026-12-04 precip 0.2 snow 0.2 ground 106
+station 1108914: 0 days with data since Oct 2025; latest undefined 
+station 1108910: 411 days with data since Oct 2025; latest 2026-12-13 WHITE ROCK
+  2026-12-13 precip 13.4 snow null ground 0
+  2026-12-12 precip 2.6 snow null ground 0
+  2026-12-11 precip 1.2 snow null ground 0
+  2026-12-10 precip 4.8 snow null ground 1
+  2026-12-09 precip 22 snow null ground 1
