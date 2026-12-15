@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scratch/whistler2.cjs
+      - run: node scratch/whistler3.cjs
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f scratch/whistler2.txt
+          git add -f scratch/whistler3.txt
           git commit -m "Scratch Purgatory check output" || true
           git push
