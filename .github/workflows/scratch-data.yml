@@ -1,0 +1,28 @@
+name: Scratch calibration batch (temporary, not for main)
+# Calibrates the new mountains a few at a time, spaced out so the weather API
+# stays well under its free per-minute, per-hour and per-day limits.
+on:
+  push:
+    branches: [claude/tuning-scratch]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-data
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Calibrate the next batch of never-calibrated mountains
+        run: bash scratch/calib-batch.sh "$(cat scratch/batch-size)" 2>&1 | tee scratch/calib.log
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f data/calibration.json scratch
+          git commit -m "Scratch calibration output" || true
+          git push
