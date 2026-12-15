@@ -1,0 +1,35 @@
+purgatory base 2680m: snow 7.5" (before lead trim 9.7", trim x0.77) water 0.43" ratio 17.7:1 hi 25F lo 5F range {"lo":0.6569606460661417,"hi":19.592880539765304,"p50":6.215675714285739,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=7.5 ecmwf_ifs=8.0 gfs_global=21.0 gem_seamless=1.0 icon_seamless=13.3 ecmwf_aifs025_single=7.7 ncep_aigfs025=9.1
+purgatory mid 2987m: snow 10.8" (before lead trim 14.0", trim x0.77) water 0.51" ratio 21.1:1 hi 21F lo 1F range {"lo":2.946480944760716,"hi":24.845831650722864,"p50":7.601328215129373,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=9.5 ecmwf_ifs=15.0 gfs_global=29.5 gem_seamless=1.2 icon_seamless=16.9 ecmwf_aifs025_single=10.7 ncep_aigfs025=20.3
+   untuned mid: snow 8.9" water 0.42" ratio 20.9:1
+purgatory summit 3298m: snow 10.7" (before lead trim 13.9", trim x0.77) water 0.50" ratio 21.4:1 hi 17F lo -2F range {"lo":3.0668388527424097,"hi":24.967963938787193,"p50":8.121677503543323,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=9.0 ecmwf_ifs=13.1 gfs_global=29.8 gem_seamless=1.3 icon_seamless=19.4 ecmwf_aifs025_single=10.9 ncep_aigfs025=20.4
+wolf-creek base 3128m: snow 14.5" (before lead trim 18.9", trim x0.77) water 0.69" ratio 21.0:1 hi 19F lo 4F range {"lo":0.2673932721062364,"hi":44.76527470837431,"p50":10.908323959505063,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=8.0 ecmwf_ifs=22.0 gfs_global=34.6 gem_seamless=0.0 icon_seamless=33.8 ecmwf_aifs025_single=10.9 ncep_aigfs025=37.7
+wolf-creek mid 3357m: snow 13.4" (before lead trim 17.4", trim x0.77) water 0.64" ratio 20.8:1 hi 17F lo 2F range {"lo":0.2930158013258737,"hi":41.774059105846575,"p50":10.908323959505063,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=8.3 ecmwf_ifs=22.0 gfs_global=34.6 gem_seamless=0.0 icon_seamless=24.2 ecmwf_aifs025_single=10.9 ncep_aigfs025=37.7
+   untuned mid: snow 8.2" water 0.40" ratio 20.5:1
+wolf-creek summit 3585m: snow 13.5" (before lead trim 17.5", trim x0.77) water 0.64" ratio 20.9:1 hi 14F lo -1F range {"lo":0.341737954155791,"hi":42.063754703321536,"p50":10.908323959505063,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=8.8 ecmwf_ifs=22.0 gfs_global=34.6 gem_seamless=0.0 icon_seamless=24.2 ecmwf_aifs025_single=10.9 ncep_aigfs025=37.7
+telluride base 2662m: snow 11.4" (before lead trim 14.8", trim x0.77) water 0.57" ratio 19.9:1 hi 24F lo 6F range {"lo":1.966541038420372,"hi":26.132870522666366,"p50":7.935082204724447,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=9.6 ecmwf_ifs=18.5 gfs_global=25.7 gem_seamless=2.9 icon_seamless=16.5 ecmwf_aifs025_single=15.5 ncep_aigfs025=16.5
+telluride mid 3237m: snow 12.1" (before lead trim 15.7", trim x0.77) water 0.55" ratio 22.0:1 hi 18F lo 0F range {"lo":2.3313895180109565,"hi":24.39991417643597,"p50":10.142198604472458,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=10.0 ecmwf_ifs=19.5 gfs_global=28.2 gem_seamless=3.2 icon_seamless=17.2 ecmwf_aifs025_single=18.4 ncep_aigfs025=18.5
+   untuned mid: snow 9.3" water 0.43" ratio 21.8:1
+telluride summit 3812m: snow 12.3" (before lead trim 15.9", trim x0.77) water 0.55" ratio 22.2:1 hi 12F lo -6F range {"lo":3.0246992595794637,"hi":24.625339257588138,"p50":10.281562381889765,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=9.8 ecmwf_ifs=21.4 gfs_global=28.2 gem_seamless=3.2 icon_seamless=15.7 ecmwf_aifs025_single=18.4 ncep_aigfs025=18.5
+vail base 2452m: snow 7.1" (before lead trim 9.2", trim x0.77) water 0.35" ratio 20.3:1 hi 24F lo 5F range {"lo":2.262203057220562,"hi":14.13584360401152,"p50":4.870426985376845,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=8.3 ecmwf_ifs=9.0 gfs_global=10.5 gem_seamless=5.5 icon_seamless=15.1 ecmwf_aifs025_single=9.0 ncep_aigfs025=9.5
+vail mid 2989m: snow 8.1" (before lead trim 10.5", trim x0.77) water 0.35" ratio 23.1:1 hi 19F lo -1F range {"lo":2.947341446685769,"hi":14.794328932668126,"p50":6.24328694456694,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=9.7 ecmwf_ifs=10.1 gfs_global=11.0 gem_seamless=6.5 icon_seamless=17.7 ecmwf_aifs025_single=10.0 ncep_aigfs025=11.6
+   untuned mid: snow 6.0" water 0.26" ratio 23.2:1
+vail summit 3526m: snow 8.6" (before lead trim 11.2", trim x0.77) water 0.36" ratio 23.9:1 hi 13F lo -7F range {"lo":3.406754134622201,"hi":15.414479789676474,"p50":6.749990455073121,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=10.6 ecmwf_ifs=10.3 gfs_global=11.0 gem_seamless=6.5 icon_seamless=20.0 ecmwf_aifs025_single=10.0 ncep_aigfs025=11.6
+jackson-hole base 1929m: snow 1.6" (before lead trim 1.8", trim x0.92) water 0.07" ratio 22.4:1 hi 15F lo 2F range {"lo":0.19021415304290068,"hi":4.183206911710078,"p50":3.1428605174353255,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=2.0 ecmwf_ifs=1.1 gfs_global=1.3 gem_seamless=4.2 icon_seamless=0.3 ecmwf_aifs025_single=0.8 ncep_aigfs025=0.8
+jackson-hole mid 2549m: snow 1.9" (before lead trim 2.1", trim x0.91) water 0.08" ratio 24.6:1 hi 7F lo -4F range {"lo":0.21557869854984757,"hi":5.1568268895343135,"p50":3.405854893138361,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=2.6 ecmwf_ifs=1.6 gfs_global=1.3 gem_seamless=4.2 icon_seamless=0.7 ecmwf_aifs025_single=0.8 ncep_aigfs025=0.8
+   untuned mid: snow 1.9" water 0.08" ratio 24.6:1
+jackson-hole summit 3169m: snow 2.2" (before lead trim 2.5", trim x0.88) water 0.09" ratio 24.8:1 hi -2F lo -13F range {"lo":0.2468676040973945,"hi":6.392666130786916,"p50":3.459645669291339,"n":82}
+   models (calibrated snow, before trim): ncep_nbm_conus=3.1 ecmwf_ifs=1.6 gfs_global=1.3 gem_seamless=4.2 icon_seamless=0.7 ecmwf_aifs025_single=0.8 ncep_aigfs025=0.8
