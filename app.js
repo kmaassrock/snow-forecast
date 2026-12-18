@@ -428,19 +428,19 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
     const fell = d.date === todayStr ? fallenOf(d) : 0;
     if (fell >= 0.5 && h) {
       const ahead = aheadOf(d), pct = Math.min(100, (100 * fell) / d.snow).toFixed(0);
-      const say = `${lbl.long}: ${fmtIn(fell)} already fell since 4 pm yesterday${ahead >= 0.5 ? `, ${fmtIn(ahead)} more to come by 4 pm` : ', nothing more expected'}${type}`;
+      const say = `${lbl.long}: ${fmtIn(fell)} already fell since 4 pm yesterday${ahead >= 0.5 ? `, ${fmtIn(ahead)} more to come by 4 pm` : ', nothing more expected'}${type}${flagsSay(d)}`;
       return `<${tag} class="col ${d.date === selected ? 'sel' : ''}" data-date="${d.date}" aria-label="${say}" title="${say}">
       <span class="b-track"><span class="b-val ${ahead >= POWDER_DAY_IN ? 'pow' : ''}">${ahead >= 1 ? `+${fmtIn(ahead)}` : ''}<small class="b-fell">${fmtIn(fell)}<br>fell</small></span><span class="b split ${cls.replace(' pow', '')}" style="height:${h}px;--fell:${pct}%"></span></span>
       <span class="b-wk ${lbl.weekend ? 'wknd' : ''}">${lbl.weekend ? lbl.wk.slice(0, 2) : lbl.wk[0]}</span>
       <span class="b-dt ${lbl.weekend ? 'wknd' : ''} today">${+d.date.slice(8)}</span>
-      ${qualityMark(d)}
+      ${qualityMark(d)}${flagsMark(d)}
     </${tag}>`;
     }
-    return `<${tag} class="col ${d.date === selected ? 'sel' : ''}" data-date="${d.date}" aria-label="${lbl.long}: ${fmtIn(d.snow)}${type}">
+    return `<${tag} class="col ${d.date === selected ? 'sel' : ''}" data-date="${d.date}" aria-label="${lbl.long}: ${fmtIn(d.snow)}${type}${flagsSay(d)}">
       <span class="b-track"><span class="b-val ${powder ? 'pow' : ''}">${d.snow >= 1 ? fmtIn(d.snow) : ''}</span><span class="b ${cls}" style="height:${h}px"></span></span>
       <span class="b-wk ${lbl.weekend ? 'wknd' : ''}">${lbl.weekend ? lbl.wk.slice(0, 2) : lbl.wk[0]}</span>
       <span class="b-dt ${lbl.weekend ? 'wknd' : ''} ${d.date === todayStr ? 'today' : ''}">${+d.date.slice(8)}</span>
-      ${qualityMark(d)}
+      ${qualityMark(d)}${flagsMark(d)}
     </${tag}>`;
   }).join('');
   return `<div class="periods">${periods}</div><div class="bars">${bars}</div>`;
@@ -452,6 +452,12 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
 const FLAKE = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 0L10.5 0M8.5 2.5L6 0L8.5 -2.5M0 0L5.3 9.1M2.1 8.7L3 5.2L6.5 6.1M0 0L-5.2 9.1M-6.5 6.1L-3 5.2L-2.1 8.7M0 0L-10.5 0M-8.5 -2.5L-6 0L-8.5 2.5M0 0L-5.3 -9.1M-2.1 -8.7L-3 -5.2L-6.5 -6.1M0 0L5.3 -9.1M6.5 -6.1L3 -5.2L2.1 -8.7"/></svg>';
 const flakesHTML = (n) => FLAKE.repeat(n);
 
+// Day flags (dayFlags): tiny line icons in the text color, like the powder flakes.
+const ICON_RAIN = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10C4 -4 7 -0.5 7 3.5a7 7 0 0 1 -14 0C-7 -0.5 -4 -4 0 -10z"/></svg>';
+const ICON_MIX = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-5 -10C-2.5 -6 -0.5 -3.5 -0.5 -1a4.5 4.5 0 0 1 -9 0C-9.5 -3.5 -7.5 -6 -5 -10z M6 1V11 M1.7 3.5L10.3 8.5 M1.7 8.5L10.3 3.5"/></svg>';
+const ICON_WIND = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-11 -4H5a3.5 3.5 0 1 0 -3.5 -3.5 M-11 2H7.5a3 3 0 1 1 -3 3 M-11 8H-2"/></svg>';
+const FLAG_ICONS = { rain: ICON_RAIN, mix: ICON_MIX, gust: ICON_WIND };
+
 const QUALITY_LEGEND = `<div class="q-legend">
   <span><i class="q q-wet"></i>Heavy, wet</span><span><i class="q q-med"></i>Medium</span>
   <span><i class="q q-light"></i>Light</span><span><i class="q q-dry"></i>Dry powder</span>
@@ -459,6 +465,9 @@ const QUALITY_LEGEND = `<div class="q-legend">
 </div>
 <div class="q-legend">Powder quality:
   <span><i class="pq">${FLAKE.repeat(3)}</i>Excellent</span><span><i class="pq">${FLAKE.repeat(2)}</i>Good</span><span><i class="pq">${FLAKE}</i>Okay</span>
+</div>
+<div class="q-legend">Under the bars:
+  <span><i class="dflags">${ICON_RAIN}</i>Rain</span><span><i class="dflags">${ICON_MIX}</i>Rain/snow mix or changeover</span><span><i class="dflags">${ICON_WIND}</i>Gusts 45+ mph</span>
 </div>`;
 
 // Powder quality for a ski day: snow by first chair counts most, drier snow scores
@@ -1386,11 +1395,12 @@ function dayDetail(d, lead) {
       <td>${Math.round(h.rh)}%</td><td>${Math.round(h.cloud)}%</td><td>${h.freezeFt ? (Math.round((h.freezeFt - 1000) / 100) * 100).toLocaleString() : ''}</td></tr>`;
   }).join('');
   return `<div class="detail">
+    <p class="d-summary">${daySummary(d)}</p>
     <dl>
       <dt>Before lifts open</dt><dd>${fmtIn(d.overnight)}</dd>
       <dt>While lifts open</dt><dd>${fmtIn(d.lifts)}</dd>
       ${r ? `<dt>Could be</dt><dd>${fmtRange(r.lo, r.hi)}${conf ? ` · ${conf.toLowerCase()} confidence` : ''}</dd>` : ''}
-      ${powderQuality(d) ? `<dt>Powder quality</dt><dd><span class="pq">${flakesHTML(powderQuality(d).flakes)}</span> ${powderQuality(d).label}</dd>` : ''}
+      ${powderTimesHTML(d)}
       ${d.pop != null ? `<dt>Chance of precip</dt><dd>${d.pop}%</dd>` : ''}
       ${trendOf(d) ? `<dt>Forecast trend</dt><dd>${trendText(trendOf(d))}</dd>` : ''}
       ${agreementOf(d) ? `<dt>Models showing snow</dt><dd>${agreementOf(d).agree} of ${agreementOf(d).total}</dd>` : ''}
@@ -1426,10 +1436,11 @@ function renderDays() {
         <span class="d-day"><b>${lbl.short === 'Today' || lbl.short === 'Tmw' ? lbl.short : lbl.wk}</b><small>${lbl.md}</small></span>
         <span class="d-icon">${icon(d)}</span>
         <span class="d-snow ${d.snow >= POWDER_DAY_IN ? 'big' : ''}">${fmtIn(d.snow)}</span>
-        <span class="d-type">${type ? `<span class="${type.cls}">${type.label}</span>` : d.rainIn >= 0.05 ? '<span class="t-rain">Rain</span>' : ''}${trendChip(d)}${agreeChip(d)}${windChip(d)}${rainChip(d)}${skyChip(d)}${crowdChip(d)}</span>
+        <span class="d-type">${type ? `<span class="${type.cls}">${type.label}</span>` : d.rainIn >= 0.05 ? '<span class="t-rain">Rain</span>' : ''}${trendChip(d)}${agreeChip(d)}${windChip(d)}${gustChip(d)}${rainChip(d)}${mixChip(d)}${skyChip(d)}${crowdChip(d)}</span>
         <span class="d-temp">${Math.round(d.hi)}° <small>${Math.round(d.lo)}°</small></span>
         <span class="d-wind">${compass(d.dir)} ${Math.round(d.wind)}<small> mph</small></span>
         <span class="d-chev">›</span>
+        <span class="d-sum">${daySummary(d)}</span>
       </button>
       ${open ? dayDetail(d, i) : ''}
     </div>`;
@@ -1441,7 +1452,275 @@ function selectDay(date, scroll) {
   state.selected = state.selected === date && !scroll ? null : date;
   renderDays();
   renderSnowSummary();
+  renderPowderRating();
   if (scroll && state.selected) document.querySelector(`.drow[data-date="${date}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---------- powder by time of day, day summaries, snowmaking, day flags ----------
+// All worked out from the ski day's own hours with fixed rules (no extra requests).
+
+// A ski day's hours by when they fall. Like the rest of the page, an hour counts at its
+// time stamp: night = 4 pm the day before to 9 am, morning = 9 am to noon,
+// midday-to-3 = noon to 3 pm, late = 3 pm until lifts close.
+const NOON = 12, MID_AFTERNOON = 15;
+function partOf(h, d) {
+  if (h.date !== d.date || h.hour < LIFTS_OPEN) return 'night';
+  if (h.hour < NOON) return 'morning';
+  return h.hour < MID_AFTERNOON ? 'afternoon' : 'late';
+}
+function dayParts(d) {
+  const parts = { night: [], morning: [], afternoon: [], late: [] };
+  for (const h of d.hours || []) if (!h.empty) parts[partOf(h, d)].push(h);
+  return parts;
+}
+
+// Powder by time of day. Each period counts the snow that fell since the one before at full
+// weight and earlier snow at a share, since it gets skied off (first chair: everything since
+// 4 pm; midday: 9–noon plus half the night's; afternoon: noon–3 plus half the morning's and a
+// quarter of the night's). Same dryness, wind and thresholds as powderQuality, so on a typical
+// overnight storm the first-chair rating matches the day's. Rain on the snow knocks it down.
+const POWDER_PERIODS = [
+  { key: 'first', label: 'First chair', at: '9 am', since: '4 pm', weights: { night: 1 } },
+  { key: 'midday', label: 'Midday', at: 'noon', since: '9 am', weights: { night: 0.5, morning: 1 } },
+  { key: 'afternoon', label: 'Afternoon', at: '3 pm', since: 'noon', weights: { night: 0.25, morning: 0.5, afternoon: 1 } },
+];
+const POWDER_LEVELS = [null,
+  { key: 'okay', label: 'Okay', flakes: 1 }, { key: 'good', label: 'Good', flakes: 2 }, { key: 'excellent', label: 'Excellent', flakes: 3 }];
+const dryFactor = (slr) => (!slr ? 1 : slr >= 15 ? 1.25 : slr >= 11.5 ? 1.1 : slr >= 8 ? 1 : 0.7);
+const windFactor = (gust) => (gust >= 40 ? 0.7 : gust >= 30 ? 0.85 : 1);
+function periodPowder(d, p, parts = dayParts(d)) {
+  let snow = 0, swe = 0, rain = 0, gust = 0, fresh = 0;
+  for (const [part, w] of Object.entries(p.weights)) {
+    for (const h of parts[part]) {
+      snow += w * h.snow; swe += w * h.swe; rain += w * h.rain;
+      gust = Math.max(gust, h.gust ?? 0); // wind since 4 pm packs every layer still lying there
+      if (w === 1) fresh += h.snow;
+    }
+  }
+  const slr = swe > 0.25 ? snow / mmToIn(swe) : d.slr;
+  const score = snow * dryFactor(slr) * windFactor(gust);
+  let level = score >= 6 ? 3 : score >= 3 ? 2 : score >= 1 ? 1 : 0;
+  // Rain share of the water (as in precipClass): mostly rain drops two levels, a mix or
+  // more than a trace of rain (0.05") drops one. Anything under 0.25 mm is ignored.
+  const rainShare = swe + rain > 0 ? rain / (swe + rain) : 0;
+  const wet = rain < 0.25 ? 0 : rainShare > 0.7 ? 2 : rainShare >= 0.25 || rain >= 1.27 ? 1 : 0;
+  level = Math.max(0, level - wet);
+  return { ...p, q: POWDER_LEVELS[level], fresh, gust, wet, score };
+}
+const powderTimes = (d) => { const parts = dayParts(d); return POWDER_PERIODS.map((p) => periodPowder(d, p, parts)); };
+function periodSay(r) {
+  const why = r.wet ? (r.wet > 1 ? ', rain on the snow' : ', some rain or mix') : r.q && r.gust >= 30 ? `, gusts to ${Math.round(r.gust)} mph` : '';
+  return `${r.label}: ${r.q ? r.q.label : 'no fresh powder'} · ${fmtIn(r.fresh)} since ${r.since}${why}`;
+}
+
+// Day detail line: the three periods, or nothing on a day with no powder at any time.
+function powderTimesHTML(d) {
+  const times = powderTimes(d);
+  if (!times.some((r) => r.q) && !powderQuality(d)) return '';
+  const item = (r) => `<span class="pt" title="${periodSay(r)}"><small>${r.label}</small> ${r.q ? `<span class="pq">${flakesHTML(r.q.flakes)}</span> ${r.q.label}` : '<span class="muted">–</span>'}</span>`;
+  return `<dt>Powder by time</dt><dd class="pt-list">${times.map(item).join('')}</dd>`;
+}
+
+// The Daily tab's grid: First chair / Midday / Afternoon by day, past days (model estimates)
+// then the next 15. Scrolls sideways on phones, starting at today.
+function renderPowderRating() {
+  const el = $('powderRating');
+  if (!el || !state.days.length) return;
+  const old = el.querySelector('.pr-scroll');
+  // Keep where it was scrolled, unless it was hidden (another tab) or shows another mountain or elevation.
+  const keep = old && old.clientWidth > 0 && old.dataset.resort === state.resortId && old.dataset.elev === state.elev ? old.scrollLeft : null;
+  const ti = todayIndex();
+  const days = state.days.slice(0, (ti < 0 ? 0 : ti) + 15);
+  const cols = days.map((d) => {
+    const past = d.date < state.todayStr;
+    const lbl = dayLabel(d.date, state.todayStr);
+    const times = powderTimes(d);
+    const cells = times.map((r) => `<span class="pr-cell" title="${periodSay(r)}">${r.q ? `<span class="pq">${flakesHTML(r.q.flakes)}</span>` : '<i class="pr-none"></i>'}</span>`).join('');
+    const say = `${lbl.long}${past ? ' (past, model estimate)' : ''}: ${times.map((r) => `${r.label.toLowerCase()} ${r.q ? r.q.label.toLowerCase() : 'none'}`).join(', ')}`;
+    const tag = past ? 'span' : 'button';
+    return `<${tag} class="pr-col${past ? ' past' : ''}${d.date === state.todayStr ? ' is-today' : ''}${d.date === state.selected ? ' sel' : ''}" data-date="${d.date}" ${past ? 'role="group" ' : ''}aria-label="${say}"${past ? ' title="Past day: model estimate"' : ''}>
+      <span class="pr-head"><span class="b-wk ${lbl.weekend ? 'wknd' : ''}">${lbl.weekend ? lbl.wk.slice(0, 2) : lbl.wk[0]}</span><span class="b-dt ${lbl.weekend ? 'wknd' : ''} ${d.date === state.todayStr ? 'today' : ''}">${+d.date.slice(8)}</span></span>
+      ${cells}
+    </${tag}>`;
+  }).join('');
+  const hasPast = days.some((d) => d.date < state.todayStr);
+  el.innerHTML = `<div class="pr">
+      <div class="pr-labels" aria-hidden="true"><span class="pr-head"></span>${POWDER_PERIODS.map((p) => `<span class="pr-lbl">${p.label}<small>${p.at}</small></span>`).join('')}</div>
+      <div class="pr-scroll" data-resort="${state.resortId}" data-elev="${state.elev}"><div class="pr-cols">${cols}</div></div>
+    </div>
+    <p class="hint pr-note">Fresh, untracked snow at each time: everything since 4 pm by first chair; by midday and afternoon earlier snow counts for less because it gets skied off. Drier snow rates higher; wind and rain rate lower.${hasPast ? ' Dimmed days are past: model estimates, not measured.' : ''}</p>`;
+  el.querySelectorAll('button.pr-col').forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.date, true)));
+  const sc = el.querySelector('.pr-scroll');
+  if (keep != null) sc.scrollLeft = keep;
+  else if (sc.scrollWidth > sc.clientWidth) {
+    const t = sc.querySelector('.is-today');
+    if (t) sc.scrollLeft = t.offsetLeft - 2; // .pr-scroll is position: relative
+  }
+}
+
+// Rain and snow by hour: each wet hour (≥ 0.1 mm of water) is snow, mix (25–70% of the water
+// as rain) or rain (> 70%), as in precipClass. A kind counts when it adds up to 1 mm (~0.04").
+function precipPhases(d) {
+  const hs = (d.hours || []).filter((h) => !h.empty && h.swe + h.rain >= 0.1);
+  const kindOf = (h) => { const s = h.rain / (h.rain + h.swe); return s > 0.7 ? 'rain' : s >= 0.25 ? 'mix' : 'snow'; };
+  const by = { snow: [], mix: [], rain: [] };
+  hs.forEach((h) => by[kindOf(h)].push(h));
+  const water = (list) => sum(list.map((h) => h.swe + h.rain));
+  const has = (k) => water(by[k]) >= 1;
+  const center = (list) => sum(list.map((h) => Date.parse(h.time + ':00Z') * (h.swe + h.rain))) / water(list);
+  let kind = null, at = [];
+  if (has('snow') && has('rain')) {
+    // Changeover: which came first, by the water-weighted middle of each.
+    const snowFirst = center(by.snow) < center(by.rain);
+    kind = snowFirst ? 'snow-to-rain' : 'rain-to-snow';
+    const later = snowFirst ? [...by.rain, ...by.mix] : by.snow;
+    const firstLater = later.filter((h) => !snowFirst || Date.parse(h.time + ':00Z') > center(by.snow)).sort((a, b) => (a.time < b.time ? -1 : 1))[0];
+    at = firstLater ? [firstLater] : later;
+  } else if (has('mix')) { kind = 'mix'; at = by.mix; } else if (has('rain')) { kind = 'rain'; at = by.rain; }
+  return { kind, at, by };
+}
+
+// "overnight", "in the afternoon", "overnight and through the day"... from where most of the water (or snow) fell.
+const PART_WORDS = { night: 'overnight', morning: 'in the morning', afternoon: 'in the afternoon', late: 'in the afternoon' };
+function whenPhrase(hours, d, amount = (h) => h.swe + h.rain) {
+  const by = {};
+  for (const h of hours) { const p = partOf(h, d) === 'late' ? 'afternoon' : partOf(h, d); by[p] = (by[p] || 0) + amount(h); }
+  const total = sum(Object.values(by));
+  if (!total) return '';
+  const main = ['night', 'morning', 'afternoon'].filter((p) => (by[p] || 0) >= 0.25 * total);
+  if (main.length === 1) return PART_WORDS[main[0]];
+  if (main.length === 3) return 'on and off all day';
+  if (main[0] === 'night') return main[1] === 'morning' ? 'overnight into the morning' : 'overnight and in the afternoon';
+  return 'during the day';
+}
+
+// Day flags: rain, a rain/snow mix or changeover, and gusts of 45+ mph at any hour of the day.
+const GUST_FLAG_MPH = 45;
+function dayFlags(d) {
+  const ph = precipPhases(d);
+  const flags = [];
+  if (d.rainIn >= 0.05 && (d.snow < 1 || ph.kind === 'rain')) flags.push({ key: 'rain', label: 'Rain', say: `rain, ${d.rainIn.toFixed(2)}" of water` });
+  else if (ph.kind && ph.kind !== 'rain') {
+    const label = ph.kind === 'snow-to-rain' ? 'Snow to rain' : ph.kind === 'rain-to-snow' ? 'Rain to snow' : 'Rain/snow mix';
+    flags.push({ key: 'mix', label, kind: ph.kind, say: `${label.toLowerCase()} ${whenPhrase(ph.at, d)}` });
+  }
+  if (d.gust >= GUST_FLAG_MPH) flags.push({ key: 'gust', label: `Gusts ${GUST_FLAG_MPH}+`, say: `gusts to ${Math.round(d.gust)} mph` });
+  return flags;
+}
+const flagsSay = (d) => dayFlags(d).map((f) => `, ${f.say}`).join('');
+function flagsMark(d) {
+  const f = dayFlags(d);
+  if (!f.length) return '';
+  const say = f.map((x) => x.say[0].toUpperCase() + x.say.slice(1)).join('; ');
+  return `<span class="dflags" title="${say}">${f.map((x) => FLAG_ICONS[x.key]).join('')}</span>`;
+}
+// Daily list chips. Rain is already the row's "Rain" label or rainChip, and lift-hour wind
+// holds are windChip, so these only add a mix/changeover and gusts outside that.
+function mixChip(d) {
+  const f = dayFlags(d).find((x) => x.key === 'mix');
+  if (!f) return '';
+  const ico = f.kind === 'rain-to-snow' ? '🌧→🌨' : f.kind === 'snow-to-rain' ? '🌨→🌧' : '🌨🌧';
+  return `<span class="chip rain-line" title="${f.say[0].toUpperCase() + f.say.slice(1)} at this elevation">${ico} ${f.kind === 'mix' ? 'Mix' : f.label}</span>`;
+}
+function gustChip(d) {
+  const f = dayFlags(d).find((x) => x.key === 'gust');
+  if (!f || windHold(d)) return '';
+  return `<span class="chip wind-hold" title="Gusts to ${Math.round(d.gust)} mph at some point in the day (${Math.round(liftGust(d))} mph during lift hours)">💨 ${f.label}</span>`;
+}
+
+// One or two plain sentences for a ski day, from its own numbers (no AI): when and how much
+// snow, its type, rain or a mix, then sky, wind and the high. Kept to about 30 words.
+const TYPE_WORDS = { 't-wet': 'heavy and wet', 't-med': 'medium density', 't-light': 'light', 't-dry': 'light and dry' };
+function skyWord(cloud) {
+  if (cloud == null) return '';
+  return cloud < 20 ? 'sunny' : cloud < 45 ? 'mostly sunny' : cloud < 75 ? 'partly cloudy' : cloud < 90 ? 'mostly cloudy' : 'cloudy';
+}
+function daySummary(d, days = state.days) {
+  const first = [], second = [];
+  const snow = d.snow, night = d.overnight, lifts = d.lifts;
+  const ph = precipPhases(d);
+  const line = d.snowLevel != null && typeof resort === 'function' && resort() ? rainLine(d) : null;
+  const where = line ? (line.toTop ? ', even up top' : ` below ${levelLabel(d.snowLevel)}`) : '';
+  if (snow >= 0.5) {
+    const light = snow < 1 ? 'Light snow' : 'Snow';
+    let s;
+    if (ph.kind === 'rain-to-snow') s = `Rain turning to snow ${whenPhrase(ph.at, d)}${where}, about ${fmtIn(snow)}${night >= 0.5 && lifts >= 0.5 ? ` (${fmtIn(night)} by first chair)` : ''}`;
+    else if (night >= 0.7 * snow) s = `${light} ${lifts >= 0.1 ? 'mostly ' : ''}overnight, about ${fmtIn(night)} by first chair`;
+    else if (lifts >= 0.7 * snow) {
+      const when = whenPhrase(dayParts(d).morning.concat(dayParts(d).afternoon, dayParts(d).late), d, (h) => h.snow);
+      s = `${light} ${when === 'in the morning' || when === 'in the afternoon' ? when : 'during lift hours'}, about ${fmtIn(lifts)}`;
+    } else s = `${light} overnight and during the day, about ${fmtIn(snow)} (${fmtIn(night)} by first chair)`;
+    if (snow >= 1 && d.slr) s += `, ${TYPE_WORDS[snowType(d.slr).cls]}`;
+    first.push(s + '.');
+  } else if (snow >= 0.1) first.push('A few flurries, under half an inch.');
+
+  if (ph.kind === 'snow-to-rain') first.push(`${snow >= 0.5 ? 'Turning to rain' : 'Snow turning to rain'} ${whenPhrase(ph.at, d)}${where}.`);
+  else if (ph.kind === 'rain-to-snow' && snow < 0.5) first.push(`Rain turning to snow ${whenPhrase(ph.at, d)}${where}.`);
+  else if (ph.kind === 'mix') first.push(`Rain and snow mixed ${whenPhrase(ph.at, d)}${where}.`);
+  else if (ph.kind === 'rain' && d.rainIn >= 0.05) first.push(`Rain ${whenPhrase(ph.at, d)}${where}, about ${d.rainIn < 0.1 ? d.rainIn.toFixed(2) : d.rainIn.toFixed(1)}" of water.`);
+
+  // Sky only when the lifts aren't running in snow or rain (that already says it).
+  const wetLifts = lifts >= 0.5 || sum(dayParts(d).morning.concat(dayParts(d).afternoon, dayParts(d).late).map((h) => h.rain)) >= 1.27;
+  const sky = skyOf(d, days)?.key === 'bluebird' ? 'bluebird' : skyWord(d.cloud);
+  const g = liftGust(d);
+  const wind = g >= 30 ? `gusts to ${Math.round(g)} mph` : d.wind < 10 ? 'light winds' : `winds around ${Math.round(d.wind)} mph`;
+  const high = `high ${Math.round(d.hi)}°F`;
+  const dry = !first.length;
+  if (dry) second.push(sky ? `Dry and ${sky}` : 'Dry');
+  else if (!wetLifts && sky) second.push(sky[0].toUpperCase() + sky.slice(1));
+  second.push(wind, high);
+  const join = (two) => (first.join(' ') + ' ' + (two.length ? two.join(', ').replace(/^./, (c) => c.toUpperCase()) + '.' : '')).trim();
+  let out = join(second);
+  // Over ~30 words: drop the sky, then a calm wind.
+  const words = (t) => t.split(/\s+/).length;
+  if (words(out) > 30 && !dry && second.length > 2) { second.shift(); out = join(second); }
+  if (words(out) > 30 && g < 30) { second.splice(second.indexOf(wind), 1); out = join(second); }
+  return out;
+}
+
+// Snowmaking weather: wet-bulb temperature (Stull 2011) from temperature and humidity, over
+// the night before a ski day (4 pm–9 am, when most resorts make snow).
+function wetBulbF(tempF, rh) {
+  if (tempF == null || rh == null || !(rh > 0)) return null;
+  const T = ((tempF - 32) * 5) / 9;
+  const RH = Math.min(99, Math.max(5, rh));
+  const stull = (t) => t * Math.atan(0.151977 * Math.sqrt(RH + 8.313659)) + Math.atan(t + RH) - Math.atan(RH - 1.676331)
+    + 0.00391838 * RH ** 1.5 * Math.atan(0.023101 * RH) - 4.686035;
+  // The fit holds from -20 °C up; colder, keep the depression it gives at -20 °C.
+  const t = Math.max(-20, T);
+  return cToF(Math.min(T, T - (t - stull(t))));
+}
+const SNOWMAKING = [
+  { key: 'prime', label: 'Prime', below: 20, hours: 8 },
+  { key: 'good', label: 'Good', below: 24, hours: 6 },
+  { key: 'marginal', label: 'Marginal', below: 27, hours: 4 },
+];
+function snowmakingOf(d) {
+  const wbs = dayParts(d).night.map((h) => wetBulbF(h.tempF, h.rh)).filter((x) => x != null);
+  if (wbs.length < 12) return null;
+  const count = (f) => wbs.filter((w) => w <= f).length;
+  const lvl = SNOWMAKING.find((s) => count(s.below) >= s.hours);
+  return { key: lvl?.key || 'none', label: lvl?.label || 'None', hours: count(27), coldest: Math.min(...wbs) };
+}
+function renderSnowmaking() {
+  const el = $('snowmaking');
+  if (!el) return;
+  const nights = upcoming().filter((d) => d.date > state.todayStr).slice(0, 10)
+    .map((d) => ({ d, s: snowmakingOf(d), eve: addDays(d.date, -1) })).filter((x) => x.s);
+  if (!nights.length) { el.innerHTML = '<p class="hint">No humidity data for the nights ahead.</p>'; return; }
+  const tiles = nights.map(({ s, eve, d }) => {
+    const lbl = dayLabel(eve, state.todayStr);
+    const name = lbl.short === 'Today' ? 'Tonight' : lbl.wk;
+    const say = `${name === 'Tonight' ? 'Tonight' : `${lbl.wk} night`} (4 pm ${lbl.wk} to 9 am ${dayLabel(d.date, state.todayStr).wk}): ${s.label}. ${s.hours} hours with wet-bulb at or below 27°F, coldest ${Math.round(s.coldest)}°F`;
+    return `<div class="sm-tile sm-${s.key}" title="${say}" aria-label="${say}">
+      <span class="sm-day">${name}${name === 'Tonight' ? '' : `<small>${lbl.md}</small>`}</span>
+      <b class="sm-rate">${s.label}</b>
+      <span class="sm-hrs">${s.hours} hr</span>
+      <span class="sm-min">${Math.round(s.coldest)}°F</span>
+    </div>`;
+  }).join('');
+  el.innerHTML = `<div class="sm-row">${tiles}</div>
+    <p class="hint sm-note">Wet-bulb temperature (air temperature and humidity together) from 4 pm to 9 am at ${ftLabel(resort().elevations[state.elev])}, the ${state.elev} elevation in the header; most snowmaking happens near the base. Hours = wet-bulb 27°F or colder; °F = coldest. Prime: 8+ hours at 20°F or colder · Good: 6+ at 24°F · Marginal: 4+ at 27°F. Resorts decide when to run their guns.</p>`;
 }
 
 // ---------- lift-hours chart ----------
@@ -1777,6 +2056,8 @@ function renderResort() {
   renderRightNow();
   renderSnowReport();
   renderDays();
+  renderPowderRating();
+  renderSnowmaking();
   renderHourly();
   renderChart();
   renderRange();
@@ -3241,6 +3522,7 @@ function applyTab() {
   });
   if (state.view !== 'resort') return;
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
+  if (state.tab === 'daily' && state.days.length) renderPowderRating(); // same for the powder grid
   if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); }
   if (state.tab === 'history') showHistory();
   if (state.tab === 'models') loadRunTrend();
