@@ -36,11 +36,16 @@ const HOURLY_VARS = [
 
 // ---------- snow physics ----------
 
-// Kuchera snow-to-liquid ratio from the warmest temperature in the column (°C).
+// Snow-to-liquid ratio from the warmest temperature in the column (°C), after Kuchera.
+// Kuchera's own formula climbs 2 points per degree below -2 °C, up to 25:1, which in
+// the mountains turned almost every cold storm into 20–24:1 powder. Studies of measured
+// mountain snow in the interior West put the average near 13–15:1, and storm totals
+// above 20:1 are uncommon, so here it climbs 1 point per degree and stops at 18.
+const SLR_MAX = 18;
 function snowRatio(tMaxC, windMph) {
   const tK = tMaxC + 273.15;
-  let slr = tK > 271.16 ? 12 + (271.16 - tK) : 12 + 2 * (271.16 - tK);
-  slr = Math.min(25, Math.max(4, slr));
+  let slr = 12 + (271.16 - tK);
+  slr = Math.min(SLR_MAX, Math.max(4, slr));
   // Strong winds fracture flakes and pack snow denser.
   if (windMph > 15) slr *= Math.max(0.75, 1 - (windMph - 15) * 0.01);
   return slr;
@@ -371,7 +376,20 @@ function copyAge(responses) {
   return { offline: copies.length > 0, savedAt: ats.length ? Math.min(...ats) : null };
 }
 
+// Short-term trims for mountains whose models ran much wetter this season than their
+// station measured, applied on top of the calibration until the next full retune.
+// Whistler: Nov 25 to Dec 8, 2026 the tuned blend forecast 5.2" of water a day ahead and
+// the Roundhouse station measured 3.5" (0.68), though four past winters matched (0.99).
+const SEASON_TRIM = { whistler: 0.7 };
+function trimCalib(resort, calib) {
+  const t = SEASON_TRIM[resort.id];
+  if (!t || !calib?.models) return calib;
+  const models = Object.fromEntries(Object.entries(calib.models).map(([id, m]) => [id, { ...m, ratio: (m.ratio ?? 1) * t }]));
+  return { ...calib, models };
+}
+
 function buildForecast(resort, det, ensRaw, calib, { leadBias, correct }) {
+  calib = trimCalib(resort, calib);
   const nowKey = nowLocalHour(resort.tz);
   const todayStr = nowKey.slice(0, 10);
   const hours = processModels(det, nowKey, calib);
@@ -453,8 +471,8 @@ const DEFAULT_LEAD_FACTORS = { 1: 0.85, 2: 0.87, 3: 0.91, 4: 0.89, 5: 0.89, 6: 0
 
 // Past forecasts over-promised snowy days by 10–20%, so snow on snowy days is
 // scaled by the factor for how many days ahead it is (light days barely change).
-// From day 8 the blend also leans toward the ensemble median, which swings far
-// less than the two or three model runs that reach that far out: by day 11 the
+// From day 5 the blend also leans toward the ensemble median, which swings far
+// less than a few model runs that can disagree wildly that far out: by day 10 the
 // median counts more than the blend, and from day 12 it is 80% of the number.
 function correctForLead(days, ens, todayStr, leadBias) {
   const ti = days.findIndex((d) => d.date === todayStr);
@@ -468,8 +486,8 @@ function correctForLead(days, ens, todayStr, leadBias) {
     const strength = Math.min(1, Math.max(0, (d.swe - 1) / 3));
     let target = d.snow * (1 - (1 - F) * strength);
     const members = ens[d.date] ? Object.values(ens[d.date]).sort((a, b) => a - b) : [];
-    if (lead >= 8 && members.length >= 10) {
-      const w = Math.max(0.2, 1 - 0.15 * (lead - 7)); // blend share: 0.85 day 8, 0.55 day 10, 0.2 from day 12
+    if (lead >= 5 && members.length >= 10) {
+      const w = Math.max(0.2, 1 - 0.1 * (lead - 4)); // blend share: 0.9 day 5, 0.7 day 7, 0.5 day 9, 0.2 from day 12
       target = w * target + (1 - w) * percentile(members, 0.5);
     }
     const k = target / d.snow;
@@ -504,5 +522,5 @@ function setPickedStation(r, id) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { stationChoices, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
+  module.exports = { stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
 }

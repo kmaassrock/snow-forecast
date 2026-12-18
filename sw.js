@@ -65,7 +65,8 @@ self.addEventListener('fetch', (e) => {
   // Radar frames go stale in minutes; caching every tile would only fill the phone.
   if (url.hostname.endsWith('rainviewer.com')) return;
   // NWS forecaster notes: every issue has its own address, so saving them would only pile up;
-  // nws.js keeps the last few itself.
+  // nws.js keeps the last few itself. Weather alerts must never come from a saved copy either:
+  // an expired warning shown offline would mislead.
   if (url.hostname === 'api.weather.gov') return;
   // Site files: revalidate with the server instead of trusting the 10-minute HTTP cache.
   const sameOrigin = url.origin === self.location.origin;

@@ -50,14 +50,35 @@ async function withRetry(fn, tries = 3, waitMs = 2000) {
 // Networks scored here: SNOTEL, plus BC's snow stations and NOAA's cooperative stations
 // (scripts/stations-extra.cjs). Only SNOTEL sets the lead-time corrections (lead-bias.json),
 // which every mountain uses; the others are scored for their own mountains.
-const GRADED = ['snotel', 'asws', 'acis'];
-const sourceOf = (id) => (id.includes(':') ? 'snotel' : /^\d[A-Z]\d\d[A-Z]$/.test(id) ? 'asws' : 'acis');
+// Environment Canada stations (eccc) post a week or more late, so their days are scored
+// once the data arrives, from logs still inside the 75-day window.
+const GRADED = ['snotel', 'asws', 'acis', 'eccc'];
+const SOURCE = Object.fromEntries(RESORTS.flatMap((r) => [...(r.stations || []), ...(r.alts || [])].map((s) => [s.id, s.source])));
+const sourceOf = (id) => (id.includes(':') ? 'snotel' : SOURCE[id] || (/^\d[A-Z]\d\d[A-Z]$/.test(id) ? 'asws' : 'acis'));
 const tzOfStation = Object.fromEntries(RESORTS.flatMap((r) => (r.stations || []).map((s) => [s.id, r.tz])));
 
 // Daily water (mm) or new snow (in) at BC and NOAA stations, by the day it fell.
 async function extraObserved(ids, from, to, kind) {
   const out = {};
   const bc = ids.filter((id) => sourceOf(id) === 'asws'), us = ids.filter((id) => sourceOf(id) === 'acis');
+  for (const id of ids.filter((x) => sourceOf(x) === 'eccc')) {
+    // Daily precipitation (mm) and snow-on-ground (cm), by local day.
+    try {
+      const q = new URLSearchParams({ f: 'json', CLIMATE_IDENTIFIER: id, datetime: `${addDays(from, -1)}/${to}`, limit: '1000', properties: 'LOCAL_DATE,TOTAL_PRECIPITATION,SNOW_ON_GROUND' });
+      const r = await fetch(`https://api.weather.gc.ca/collections/climate-daily/items?${q}`);
+      if (!r.ok) throw new Error(`Environment Canada ${r.status}`);
+      const rows = Object.fromEntries((await r.json()).features.map((f) => [f.properties.LOCAL_DATE.slice(0, 10), f.properties]));
+      out[id] = {};
+      for (const [d, p] of Object.entries(rows)) {
+        if (d < from || d > to) continue;
+        if (kind === 'water') { if (p.TOTAL_PRECIPITATION != null) out[id][d] = p.TOTAL_PRECIPITATION; continue; }
+        const pv = rows[addDays(d, -1)]?.SNOW_ON_GROUND;
+        if (p.SNOW_ON_GROUND == null || pv == null) continue;
+        const g = (p.SNOW_ON_GROUND - pv) / 2.54;
+        out[id][d] = g >= 1 && g <= 36 ? g : 0;
+      }
+    } catch (e) { console.error(`${id}: ${e.message}`); }
+  }
   if (bc.length) {
     const data = await extra.asws(kind === 'water' ? 'PC' : 'SD', bc);
     for (const id of bc) {

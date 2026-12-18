@@ -699,7 +699,7 @@ function renderSnowSummary() {
 }
 
 // What each station network is called next to its numbers.
-const STATION_KIND = { snotel: 'SNOTEL station', cdec: 'state snow sensor', asws: 'BC snow station', acis: 'NOAA weather station' };
+const STATION_KIND = { snotel: 'SNOTEL station', cdec: 'state snow sensor', asws: 'BC snow station', acis: 'NOAA weather station', eccc: 'Environment Canada station' };
 
 // Snow Report: last 24 hours, base, season, snowpack vs. normal, terrain open.
 function renderSnowReport() {
@@ -724,7 +724,7 @@ function renderSnowReport() {
   $('snowReport').innerHTML = (cells.length
     ? `<div class="report-grid">${cells.join('')}</div><p class="hint">Sources: ${notes.join(' · ')}.</p>`
     : `<p class="hint">${ps?.source === 'eccc'
-      ? `${ps.name} (Environment Canada) publishes about a month late, so there's no current report. Its season history is below.`
+      ? `${ps.name} (Environment Canada) publishes a week or more late, so there's no current report. Its season history is below.`
       : ps ? `No current reading from the ${ps.name} station.` : `No snow report or nearby snow station for ${r.name}.`}</p>`) + ownLink + stationPickerHTML(r);
   const sel = $('stationPick');
   if (sel) sel.onchange = () => {
@@ -1706,7 +1706,9 @@ function renderCalibration() {
     ? `${r.name} has no station ${r.stations.length ? 'with enough history' : 'of its own'}, so it uses the calibration for <b>${c.borrowedFrom}</b> (${c.stations.join(' + ')}).`
     : `Calibration for ${r.name} against ${c.stations.join(' + ')}, ${c.period}.`;
   $('calib').innerHTML = `<p class="hint">${src}
-    Raw models forecast <b>${k.rawPctOfObserved}%</b> of the precipitation that fell; after calibration, <b>${k.calibratedPctOfObserved}%</b>.</p>
+    Raw models forecast <b>${k.rawPctOfObserved}%</b> of the precipitation that fell; after calibration, <b>${k.calibratedPctOfObserved}%</b>.${SEASON_TRIM[r.id]
+      ? ` This season the models have run wetter than the station measured, so ${r.name}'s forecast is trimmed another ${Math.round((1 - SEASON_TRIM[r.id]) * 100)}% until the next retune.`
+      : ''}</p>
     <table><tr><th class="name">Model</th><th>Correction</th><th>Skill (r)</th><th>Weight</th></tr>${rows}</table>`;
 }
 
@@ -1723,7 +1725,7 @@ function renderLeadCheck() {
       <td>${s.snowyDates ?? s.snowyDays ?? 0}</td><td>${promised}</td></tr>`;
   }).join('');
   $('leadCheck').innerHTML = `<p class="hint">On snowy days, forecasts tend to promise more snow than actually falls. Each day's snow is reduced by the
-    amount below for how far ahead it is (never raised), and from day 8 on the forecast leans more and more toward the middle of the 82 ensemble runs,
+    amount below for how far ahead it is (never raised), and from day 5 on the forecast leans more and more toward the middle of the 82 ensemble runs,
     which swing far less than the few models that reach that far: by day 12 the middle run is 80% of the number.
     Scoring started ${new Date(lb.logsSince + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. Each correction blends what this
     season's scoring has measured with past winters, leaning more on this season as separate snowy dates add up (past winters count as ${lb.priorDates ?? 30} dates;
@@ -1753,7 +1755,7 @@ function avgMiss(storms, key) {
 }
 function renderStormCheck() {
   const st = resort().stations[0];
-  const storms = ['snotel', 'asws', 'acis'].includes(st?.source) ? state.stormCheck?.stations?.[st.id] : null;
+  const storms = ['snotel', 'asws', 'acis', 'eccc'].includes(st?.source) ? state.stormCheck?.stations?.[st.id] : null;
   $('stormCheckCard').hidden = !storms?.length;
   if (!storms?.length) return;
   const cell = (fc, m) => (fc == null ? '–' : `<b>${fmtIn(fc)}</b><br><small class="muted">${missText(fc, m)}</small>`);
@@ -1905,7 +1907,7 @@ function favCard(r, c) {
       <span class="muted fc-when">${when}</span>
     </div>
     ${favGlanceHTML(r, c)}
-    <div class="fc-new">${recentBadge(r.id)}</div>
+    <div class="fc-new">${nwsAlertBadge(r.id)}${recentBadge(r.id)}</div>
     ${body}
   </div>`;
 }
@@ -2862,6 +2864,7 @@ function loadResortExtras() {
   loadStation();
   loadAvalanche();
   loadNwsNotes();
+  loadNwsAlerts(); // nws.js: the weather alert banner
   showTrailMap();
   renderGettingThere();
   loadRunTrend();
@@ -3203,6 +3206,7 @@ document.addEventListener('visibilitychange', () => {
   else {
     if (!state.fetchedAt || Date.now() - state.fetchedAt > STALE_MS) { load(); loadStation(); }
     showRoadStatus(state.resortId); // road status changes through the day; it reloads the file once it's half an hour old
+    loadNwsAlerts(); // asks again once the last answer is 10 minutes old
   }
 });
 setInterval(renderStatus, 60e3);

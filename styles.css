@@ -787,6 +787,35 @@ button.col { cursor: pointer; }
   background: color-mix(in srgb, var(--big) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--big) 40%, var(--line)); }
 .nws-watch b { display: block; color: var(--big-text); }
 .nws .nws-foot { margin: var(--s3) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); }
+
+/* ---- weather alert banner (NWS) at the top of a US mountain's page: --warm for warnings, softer for
+   watches, plain for advisories. The event name says which, so color is never the only cue. ---- */
+.nws-alerts { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.nws-alert { --tone: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-left: 5px solid var(--tone);
+  border-radius: var(--r-md); box-shadow: var(--shadow); }
+.nws-alert.lvl-warning { --tone: var(--warm); background: color-mix(in srgb, var(--warm) 13%, var(--panel)); border-color: color-mix(in srgb, var(--warm) 50%, var(--line)); }
+.nws-alert.lvl-watch { --tone: var(--warm); background: color-mix(in srgb, var(--warm) 5%, var(--panel)); border-color: color-mix(in srgb, var(--warm) 30%, var(--line)); }
+.nws-alert > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 8px 12px; border-radius: var(--r-md); }
+.nws-alert > summary::-webkit-details-marker, .nws-alert-more > summary::-webkit-details-marker { display: none; }
+.nws-alert > summary::after { content: '›'; margin-left: auto; padding-left: var(--s2); color: var(--muted); font-size: 1.4rem; line-height: 1; transition: transform 0.15s; }
+.nws-alert[open] > summary::after { transform: rotate(90deg); }
+.nws-alert-ico { color: var(--tone); font-weight: 700; flex: none; }
+.nws-alert-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); min-width: 0; }
+.nws-alert-event { font-size: var(--fs-md); }
+.nws-alert-when { color: var(--muted); font-size: var(--fs-sm); }
+.nws-alert.lvl-warning .nws-alert-when { color: var(--text); }
+.nws-alert-body { padding: 0 12px 12px 14px; font-size: var(--fs-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.nws-alert-body p { margin: 0 0 var(--s2); max-width: 78ch; }
+.nws-alert-body .nws-alert-head { color: var(--muted); }
+.nws-alert-todo { margin: var(--s3) 0 var(--s2); padding-top: var(--s2); border-top: 1px solid color-mix(in srgb, var(--tone) 25%, var(--line)); }
+.nws-alert-todo > b { display: block; margin-bottom: var(--s1); }
+.nws-alert-body > .hint:last-child { margin-bottom: 0; }
+.nws-alert-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: var(--ctl); padding: 0 var(--s1);
+  color: var(--accent); font-size: var(--fs-sm); font-weight: 600; overflow-wrap: anywhere; }
+.nws-alert-more > summary::before { content: '+ '; white-space: pre; }
+.nws-alert-more[open] > summary::before { content: '− '; }
+.nws-alert-more > .nws-alert { margin-top: var(--s2); }
+@media (max-width: 620px) { .nws-alerts { margin-bottom: var(--s3); } }
 #mapCard .card-head { flex-wrap: wrap; gap: var(--s2); }
 .trail-map { height: 380px; border-radius: var(--r-md); overflow: hidden; background: var(--panel-2); margin-bottom: var(--s3); }
 @media (min-width: 900px) { .trail-map { height: 560px; } }
@@ -817,6 +846,8 @@ button.col { cursor: pointer; }
 .fc-night.has b { color: var(--on-accent); }
 .fc-recent { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); white-space: nowrap; }
 .fc-recent.has { color: var(--text); }
+/* An NWS warning in effect, from the alerts already loaded this visit. */
+.fc-wx { font-size: var(--fs-sm); font-weight: 600; color: var(--warm); }
 .fav-card .b-track { height: 84px; }
 .fav-card .p-total { font-size: var(--fs-xl); }
 .fav-view .q-legend:first-child { margin-top: 0; }

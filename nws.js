@@ -143,7 +143,127 @@ function nwsHtml(afd, cwa, issuedHtml = '') {
     Written by the ${nwsEsc(afd.office || cwa)} office's forecasters for their whole region, not just this mountain.</p>`;
 }
 
-if (typeof module !== 'undefined') module.exports = { parseAfd, nwsHtml, nwsAfdUrl };
+// ---------- weather alerts (a banner at the top of a US mountain's page) ----------
+// From GET /alerts/active?point=lat,lon: the warnings, watches and advisories in effect where the mountain is.
+
+const NWS_ALERT_FRESH_MS = 10 * 60e3; // ask again after this long (alerts change fast, so only in memory)
+const NWS_ALERT_DESC_CHARS = 700; // the description is cut to about this; the full text is a tap away at weather.gov
+// Alerts that don't bear on a ski day or the drive: sea and shore, heat, fire weather, air quality,
+// frost on crops, outlooks, tests and non-weather notices. ("Storm Warning" alone is a marine one.)
+const NWS_ALERT_SKIP = /Small Craft|Gale|Hazardous Seas|Freezing Spray|Hurricane Force Wind|Marine|Brisk Wind|Low Water|Lake Wind|Rip Current|Beach Hazard|High Surf|Coastal|Lakeshore|Tsunami|Heat|Air Quality|Air Stagnation|Red Flag|Fire Weather|Frost|Freeze (Warning|Watch)|Outlook|Short Term Forecast|\bTest\b|Child Abduction|Blue Alert|Law Enforcement|Telephone Outage|Administrative/i;
+const NWS_ALERT_KINDS = { warning: 3, watch: 2, advisory: 1, statement: 0 };
+const NWS_ALERT_SEVERITY = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1 };
+
+const nwsAlertKind = (event) => (/Warning$|Emergency$/i.test(event) ? 'warning' : /Watch$/i.test(event) ? 'watch' : /Advisory$/i.test(event) ? 'advisory' : 'statement');
+
+// An alert's own page at weather.gov, if it gave one; otherwise the forecast page for the spot, which lists its alerts.
+function nwsAlertLink(web, lat, lon) {
+  const m = /^https?:\/\/((?:[a-z0-9-]+\.)*weather\.gov)(\/[^\s"'<>]+)$/i.exec(String(web || '').trim());
+  if (m && m[2] !== '/') return `https://${m[1]}${m[2]}`;
+  return lat != null ? `https://forecast.weather.gov/MapClick.php?lat=${(+lat).toFixed(4)}&lon=${(+lon).toFixed(4)}` : '';
+}
+
+// The GeoJSON answer -> the alerts worth showing, most serious first:
+// [{ id, event, kind, severity, onset, ends, headline, description, instruction, sender, web }]
+function pickAlerts(json, now = Date.now()) {
+  const all = (json?.features || []).map((f) => f?.properties).filter(Boolean);
+  // An update lists the alerts it replaces; show only the newest.
+  const replaced = new Set(all.flatMap((p) => (Array.isArray(p.references) ? p.references : []).map((x) => x?.identifier)).filter(Boolean));
+  const seen = new Set();
+  const out = [];
+  for (const p of all) {
+    const event = String(p.event || '').trim();
+    if (!event || p.status !== 'Actual' || p.messageType === 'Cancel' || replaced.has(p.id)) continue;
+    if (NWS_ALERT_SKIP.test(event) || /^Storm (Warning|Watch)$/i.test(event)) continue;
+    const ends = p.ends || null;
+    const over = Date.parse(ends || p.expires);
+    if (over && over <= now) continue;
+    const onset = p.onset || p.effective || null;
+    // The same alert can come once for the forecast zone and once for the county.
+    const key = `${event}|${onset}|${ends}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      id: String(p.id || key), event, kind: nwsAlertKind(event), severity: p.severity || '', onset, ends,
+      headline: String(p.headline || ''), description: String(p.description || ''), instruction: String(p.instruction || ''),
+      sender: String(p.senderName || ''), web: typeof p.web === 'string' ? p.web : '',
+    });
+  }
+  return out.sort((a, b) => NWS_ALERT_KINDS[b.kind] - NWS_ALERT_KINDS[a.kind]
+    || (NWS_ALERT_SEVERITY[b.severity] || 0) - (NWS_ALERT_SEVERITY[a.severity] || 0)
+    || (Date.parse(a.onset) || 0) - (Date.parse(b.onset) || 0));
+}
+
+// Alert text -> paragraphs, with the hard line breaks undone. "* WHAT...Heavy snow." becomes { k: 'What', t: 'Heavy snow.' }.
+// Cut to about max characters (at a word), ending in "…".
+function nwsAlertParas(text, max = Infinity) {
+  const paras = String(text || '').replace(/\r/g, '').split(/\n\s*\n/)
+    .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
+    .filter((p) => p && !/^\.\.\..*\.\.\.$/.test(p)); // an all-caps "...WARNING IN EFFECT..." line repeats the headline
+  const out = [];
+  let used = 0;
+  for (const p of paras) {
+    const m = /^\*\s*([A-Z][A-Z /]*?)\.\.\.\s*(.*)$/.exec(p);
+    const item = m ? { k: nwsSentence(m[1].trim()), t: m[2] } : { t: p.replace(/^\*\s*/, '') };
+    if (used + item.t.length > max) {
+      const room = max - used;
+      if (room >= 80 || !out.length) out.push({ ...item, t: item.t.slice(0, Math.max(room, 80)).replace(/\s+\S*$/, '') + '…' });
+      else out[out.length - 1].t = out[out.length - 1].t.replace(/[\s.…]*$/, '') + '…';
+      break;
+    }
+    out.push(item);
+    used += item.t.length;
+  }
+  return out;
+}
+
+// "5 PM today", "Sat 5 AM", "Dec 28 5 AM" in the mountain's time zone.
+function nwsAlertTime(ms, tz, now = Date.now()) {
+  const day = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: tz });
+  const time = new Date(ms).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).replace(':00', '');
+  if (day(ms) === day(now)) return `${time} today`;
+  const opts = ms - now > 6 * 864e5 ? { month: 'short', day: 'numeric' } : { weekday: 'short' };
+  return `${new Date(ms).toLocaleDateString('en-US', { timeZone: tz, ...opts })} ${time}`;
+}
+// When it's in effect, in plain words: "until Sat 5 AM", "Sat 5 AM to Sun 11 AM", "from 9 PM today".
+function nwsAlertWhen(a, tz, now = Date.now()) {
+  const start = Date.parse(a.onset), end = Date.parse(a.ends);
+  if (start > now) return end ? `${nwsAlertTime(start, tz, now)} to ${nwsAlertTime(end, tz, now)}` : `from ${nwsAlertTime(start, tz, now)}`;
+  return end ? `until ${nwsAlertTime(end, tz, now)}` : 'in effect now';
+}
+
+function nwsAlertParasHtml(items) {
+  return items.map((i) => `<p>${i.k ? `<b>${nwsEsc(i.k)}:</b> ` : ''}${nwsEsc(i.t)}</p>`).join('');
+}
+
+// One alert: the event and when on the bar, the rest folded underneath.
+function nwsAlertHtml(a, r, now = Date.now()) {
+  const desc = nwsAlertParas(a.description, NWS_ALERT_DESC_CHARS);
+  const todo = nwsAlertParas(a.instruction, 500);
+  const link = nwsAlertLink(a.web, r.lat, r.lon);
+  return `<details class="nws-alert lvl-${a.kind}" data-alert="${nwsEsc(a.id)}">
+    <summary><span class="nws-alert-ico" aria-hidden="true">⚠︎</span><span class="nws-alert-main"><b class="nws-alert-event">${nwsEsc(a.event)}</b>
+      <span class="nws-alert-when">${nwsEsc(nwsAlertWhen(a, r.tz, now))}</span></span></summary>
+    <div class="nws-alert-body">
+      ${a.headline ? `<p class="nws-alert-head">${nwsEsc(a.headline)}</p>` : ''}
+      ${nwsAlertParasHtml(desc)}
+      ${todo.length ? `<div class="nws-alert-todo"><b>What to do</b>${nwsAlertParasHtml(todo)}</div>` : ''}
+      <p class="hint">${link ? `<a href="${nwsEsc(link)}" target="_blank" rel="noopener">Full alert at weather.gov</a> · ` : ''}From the National Weather Service${a.sender ? ` (${nwsEsc(a.sender.replace(/^NWS\s+/, ''))} office)` : ''}.</p>
+    </div>
+  </details>`;
+}
+
+// The banner: the most serious alert, then the rest folded under "2 more alerts".
+function nwsAlertsHtml(alerts, r, now = Date.now()) {
+  if (!alerts.length) return '';
+  const [top, ...rest] = alerts;
+  return nwsAlertHtml(top, r, now) + (rest.length ? `<details class="nws-alert-more">
+    <summary>${rest.length} more alert${rest.length === 1 ? '' : 's'}: ${rest.map((a) => nwsEsc(a.event)).join(', ')}</summary>
+    ${rest.map((a) => nwsAlertHtml(a, r, now)).join('')}
+  </details>` : '');
+}
+
+if (typeof module !== 'undefined') module.exports = { parseAfd, nwsHtml, nwsAfdUrl, pickAlerts, nwsAlertParas, nwsAlertWhen, nwsAlertsHtml, nwsAlertLink };
 
 // ---------- loading (browser only) ----------
 
@@ -152,8 +272,8 @@ const nwsMem = new Map(); // office -> { at, id, text, issued } in memory
 const nwsInflight = new Map(); // office -> promise, so two quick views share one request
 let nwsToken = 0;
 
-async function nwsJson(url) {
-  const r = await fetch(url, { signal: timeoutSignal(NWS_TIMEOUT_MS) });
+async function nwsJson(url, headers) {
+  const r = await fetch(url, { signal: timeoutSignal(NWS_TIMEOUT_MS), headers });
   if (!r.ok) { const e = new Error(`${r.status}`); e.status = r.status; throw e; }
   return r.json();
 }
@@ -255,4 +375,57 @@ async function loadNwsNotes() {
     console.warn('NWS forecaster notes unavailable', e);
     el.innerHTML = `<p class="hint">Couldn't load the forecaster notes. <a href="${nwsEsc(nwsAfdUrl(office.cwa))}" target="_blank" rel="noopener">Read them at weather.gov</a>.</p>`;
   }
+}
+
+// ---------- weather alerts: loading (browser only) ----------
+
+const nwsAlertMem = new Map(); // resort id -> { at, alerts }, this visit only
+const nwsAlertInflight = new Map(); // resort id -> promise
+let nwsAlertToken = 0;
+
+// The alerts at a mountain's spot, asked at most every 10 minutes. (The service worker never caches api.weather.gov.)
+function nwsAlertsFor(r) {
+  const mem = nwsAlertMem.get(r.id);
+  if (mem && Date.now() - mem.at < NWS_ALERT_FRESH_MS) return Promise.resolve(mem);
+  if (nwsAlertInflight.has(r.id)) return nwsAlertInflight.get(r.id);
+  const job = nwsJson(`${NWS_API}/alerts/active?point=${r.lat.toFixed(4)},${r.lon.toFixed(4)}`, { Accept: 'application/geo+json' })
+    .then((json) => { const got = { at: Date.now(), alerts: pickAlerts(json) }; nwsAlertMem.set(r.id, got); return got; })
+    .finally(() => nwsAlertInflight.delete(r.id));
+  nwsAlertInflight.set(r.id, job);
+  return job;
+}
+
+// Called when a mountain opens and when the page is shown again; draws the banner, or nothing when there are no alerts.
+async function loadNwsAlerts() {
+  const box = $('nwsAlerts');
+  if (!box || state.view !== 'resort') return;
+  const r = resort();
+  const token = ++nwsAlertToken;
+  // Never leave another mountain's alerts up while this one's load.
+  if (box.dataset.resort !== r.id) { box.hidden = true; box.innerHTML = ''; box.dataset.resort = r.id; box.dataset.key = ''; }
+  if (NWS_NON_US.has(r.state)) return;
+  try {
+    const { alerts } = await nwsAlertsFor(r);
+    if (token !== nwsAlertToken || r.id !== state.resortId || state.view !== 'resort') return;
+    const now = Date.now();
+    const live = alerts.filter((a) => !(Date.parse(a.ends) <= now));
+    // Same alerts as already shown: leave the banner (and whatever is open in it) alone.
+    const key = live.map((a) => a.id).join(' ');
+    if (key === box.dataset.key) return;
+    box.dataset.key = key;
+    box.innerHTML = nwsAlertsHtml(live, r, now);
+    box.hidden = !live.length;
+  } catch (e) {
+    // Offline or the service is down: no banner rather than an error at the top of the page.
+    if (token === nwsAlertToken) console.warn('NWS alerts unavailable', e);
+  }
+}
+
+// A small mark for a favorites card, only from alerts already fetched this visit (no extra requests).
+function nwsAlertBadge(id) {
+  const mem = nwsAlertMem.get(id);
+  if (!mem || Date.now() - mem.at > 60 * 60e3) return '';
+  const now = Date.now();
+  const top = mem.alerts.find((a) => a.kind === 'warning' && !(Date.parse(a.ends) <= now));
+  return top ? `<span class="fc-wx" title="National Weather Service: ${nwsEsc(top.event)}">⚠︎ ${nwsEsc(top.event)}</span>` : '';
 }
