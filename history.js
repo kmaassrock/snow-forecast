@@ -341,3 +341,122 @@ async function loadHistory(resort) {
     return false;
   }
 }
+
+// ---------- every nearby station, hour by hour (Mountain tab, "Nearby stations") ----------
+// Runs only once a visitor opens that section. SNOTEL is asked from the browser, one small
+// request per station (the same hourly call the Snow Report makes, over 3 days); CDEC and BC
+// stations come from the data files the Snow Report already reads, so they cost nothing new.
+
+// A time zone's standard-time offset from UTC, in hours. Stations keep standard time all year.
+function stdOffsetOf(tz) {
+  const jan = new Date(Date.UTC(new Date().getUTCFullYear(), 0, 15, 12));
+  const local = new Date(jan.toLocaleString('en-US', { timeZone: tz }));
+  const utc = new Date(jan.toLocaleString('en-US', { timeZone: 'UTC' }));
+  return Math.round((local - utc) / 3600e3);
+}
+
+// SNOTEL's hourly answer per station, kept 20 minutes so reopening the section (or coming back
+// to the mountain) doesn't ask again. A failed request isn't kept, so the next open retries.
+const nearbySnotel = new Map(); // station id -> { at, req }
+function nearbySnotelHours(st, offset) {
+  const hit = nearbySnotel.get(st.id);
+  if (hit && Date.now() - hit.at < 20 * 60e3) return hit.req;
+  const H = 3600e3, now = Date.now();
+  const stamp = (ms) => new Date(ms + offset * H).toISOString().slice(0, 16).replace('T', ' ');
+  const q = new URLSearchParams({ stationTriplets: st.id, elements: 'SNWD,TOBS', duration: 'HOURLY', beginDate: stamp(now - 72 * H), endDate: stamp(now) });
+  const entry = { at: now, req: null };
+  entry.req = fetch(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?${q}`)
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    .then((j) => { if (!j && nearbySnotel.get(st.id) === entry) nearbySnotel.delete(st.id); return j; });
+  nearbySnotel.set(st.id, entry);
+  return entry.req;
+}
+
+// One station's last ~3 days. Returns { st, kind, pts, last, depth, d24, d48, approx24, approx48, tempF, readDay }
+// with kind 'hourly' (SNOTEL), 'mixed' (hourly for 30 hours, daily before: CDEC, BC) or 'daily'
+// (NOAA observers), or { st, missing } with a short reason when there's nothing recent.
+async function nearbyStation(st, resort) {
+  const H = 3600e3, now = Date.now(), off = stdOffsetOf(resort.tz);
+  // A daily value is the end-of-day reading: midnight local standard time as the next day starts.
+  const endOfDay = (d, o) => Date.parse(`${addDays(d, 1)}T00:00:00Z`) - o * H;
+  const okDepth = (v) => v != null && v >= 0 && v < 600;
+  if (st.source === 'snotel') {
+    const j = await nearbySnotelHours(st, off);
+    if (!j) return { st, missing: "couldn't reach SNOTEL" };
+    const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') - off * H;
+    const el = (code) => (j[0]?.data || []).find((e) => e.stationElement?.elementCode === code)?.values.filter((v) => v.value != null) || [];
+    const pts = el('SNWD').filter((v) => okDepth(v.value)).map((v) => ({ t: toMs(v.date), depth: v.value }));
+    const t = el('TOBS').at(-1);
+    return nearbyStats(st, 'hourly', pts, t && now - toMs(t.date) < 3 * H ? t.value : null);
+  }
+  if (st.source === 'cdec' || st.source === 'asws') {
+    const data = (await (st.source === 'cdec' ? loadCdec() : loadExtra()))?.stations?.[st.id];
+    if (!data) return { st, missing: 'no recent readings' };
+    if (data.down) return { st, missing: 'its depth sensor is out' };
+    if (!(data.hourly || []).length && !Object.keys(data.daily || {}).length) return { st, missing: "doesn't measure snow depth" };
+    // CDEC's times are PST all year; BC's are UTC.
+    const o = st.source === 'cdec' ? -8 : 0;
+    const toMs = (s) => Date.parse(s.replace(' ', 'T') + ':00Z') - o * H;
+    const hourly = (data.hourly || []).filter(([, v]) => okDepth(v)).map(([d, v]) => ({ t: toMs(d), depth: v }));
+    // Daily readings fill in before the hourly ones start (the file keeps only 30 hours of those).
+    const dayOff = st.source === 'cdec' ? -8 : off;
+    const firstHour = hourly[0]?.t ?? Infinity;
+    const daily = Object.entries(data.daily || {}).filter(([, v]) => okDepth(v))
+      .map(([d, v]) => ({ t: endOfDay(d, dayOff), depth: v, day: true }))
+      .filter((p) => p.t >= now - 80 * H && p.t < firstHour - 1800e3 && p.t <= now)
+      .sort((a, b) => a.t - b.t);
+    const temp = data.temp && now - toMs(data.temp[0]) < 3 * H ? data.temp[1] : null;
+    return nearbyStats(st, 'mixed', [...daily, ...hourly], temp);
+  }
+  if (st.source === 'acis') {
+    const data = (await loadExtra())?.stations?.[st.id];
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: resort.tz });
+    if (!data?.readAt || data.readAt < addDays(today, -3)) return { st, missing: 'no reading in the last 3 days' };
+    const pts = Object.entries(data.daily || {}).filter(([, v]) => okDepth(v))
+      .map(([d, v]) => ({ t: endOfDay(d, off), depth: v, day: true }))
+      .filter((p) => p.t >= now - 100 * H).sort((a, b) => a.t - b.t);
+    // New snow by the day it fell, as the observer measured it (read the next morning).
+    const fall = data.snowfall || {};
+    const a = fall[addDays(data.readAt, -1)], b = fall[addDays(data.readAt, -2)];
+    const last = pts.at(-1);
+    return {
+      st, kind: 'daily', pts, last: last?.t ?? null, depth: last?.depth ?? null,
+      d24: a ?? null, d48: a != null && b != null ? a + b : null, tempF: null, readDay: data.readAt,
+    };
+  }
+  if (st.source === 'eccc') return { st, missing: 'Environment Canada posts readings a week or more late' };
+  return { st, missing: 'no live readings' };
+}
+
+// Depth now, and its change over 24 and 48 hours, from readings oldest first. Hourly readings
+// wobble by an inch or so, so they're smoothed over 3 hours (daily ones are left alone).
+function nearbyStats(st, kind, raw, tempF) {
+  const H = 3600e3;
+  const pts = raw.map((p, i) => {
+    if (p.day) return p;
+    const w = raw.slice(Math.max(0, i - 1), i + 2).filter((x) => !x.day);
+    return { t: p.t, depth: w.reduce((s, x) => s + x.depth, 0) / w.length };
+  });
+  const last = pts.at(-1);
+  if (!last || Date.now() - last.t > 3 * 24 * H) return { st, missing: 'no readings in the last 3 days' };
+  // The reading nearest a moment: within 3 hours for hourly ones, 12 for daily ones (marked approx).
+  const near = (t) => {
+    const p = pts.reduce((m, x) => (Math.abs(x.t - t) < Math.abs(m.t - t) ? x : m), pts[0]);
+    const gap = Math.abs(p.t - t);
+    return gap <= 3 * H || (p.day && gap <= 12 * H) ? p : null;
+  };
+  const change = (h) => { const p = near(last.t - h * H); return p ? { v: last.depth - p.depth, approx: !!p.day } : null; };
+  const c24 = change(24), c48 = change(48);
+  return {
+    st, kind, pts, last: last.t, depth: last.depth, tempF,
+    d24: c24?.v ?? null, d48: c48?.v ?? null, approx24: !!c24?.approx, approx48: !!c48?.approx,
+  };
+}
+
+// Every station the app knows for a mountain (default first, then the alternates), in parallel.
+function nearbyStations(resort, stations) {
+  return Promise.all(stations.map((st) => nearbyStation(st, resort).catch((e) => {
+    console.warn(`Nearby station ${st.id}`, e);
+    return { st, missing: "couldn't load" };
+  })));
+}

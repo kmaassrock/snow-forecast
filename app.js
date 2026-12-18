@@ -755,6 +755,85 @@ function stationPickerHTML(r) {
     <p class="hint st-pick-note">Stations off the hill can read high or low. Your pick changes the measured snow on this device; the forecast stays tuned to the default.</p>`;
 }
 
+// ---------- nearby stations, hour by hour (Mountain tab) ----------
+
+// Every snow station the app knows for this mountain, each with its last 3 days of snow depth.
+// Folded shut until tapped; nothing is fetched until then (history.js nearbyStations).
+const nearbyState = { seq: 0 };
+async function loadNearbyStations() {
+  if (state.view !== 'resort') return;
+  const r = resort(), card = $('nearbyStationsCard');
+  const all = stationChoices(r).filter((s) => s.source in STATION_KIND);
+  card.hidden = !all.length;
+  if (!all.length || !card.open || state.tab !== 'mountain') return;
+  const box = $('nearbyStations'), seq = ++nearbyState.seq;
+  if (box.dataset.resort !== r.id) {
+    box.dataset.resort = r.id;
+    box.innerHTML = '<p class="hint">Loading station readings…</p>';
+  }
+  const rows = await nearbyStations(r, all);
+  if (seq !== nearbyState.seq || r.id !== state.resortId) return;
+  box.innerHTML = nearbyStationsHTML(r, rows);
+}
+
+// Change in depth as +3", −1" or 0"; "~" when it leans on a once-a-day reading.
+const fmtChange = (v, approx) => (v == null ? '–' : `${approx ? '~' : ''}${Math.abs(v) < 0.5 ? '0' : `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v))}`}"`);
+
+// Snow depth over the last 3 days as a small filled line, with faint marks 48 and 24 hours ago.
+// Every row shares the same time span so they line up; each has its own depth scale.
+function nearbySpark(row, t1) {
+  const W = 300, H = 44, t0 = t1 - 72 * 3600e3;
+  const pts = row.pts.filter((p) => p.t >= t0 && p.t <= t1);
+  if (pts.length < 2) return '<div class="ns-chart ns-nochart">Too few readings to draw</div>';
+  const lo = Math.min(...pts.map((p) => p.depth)), hi = Math.max(lo + 4, ...pts.map((p) => p.depth));
+  const x = (t) => (((t - t0) / (t1 - t0)) * W).toFixed(1);
+  const y = (v) => (H - 4 - ((v - lo) / (hi - lo)) * (H - 10)).toFixed(1);
+  const line = pts.map((p) => `${x(p.t)},${y(p.depth)}`).join(' ');
+  const area = `${x(pts[0].t)},${H} ${line} ${x(pts.at(-1).t)},${H}`;
+  const marks = [48, 24].map((h) => { const mx = x(t1 - h * 3600e3); return `<line class="ns-mark" x1="${mx}" x2="${mx}" y1="0" y2="${H}"/>`; }).join('');
+  // Once-a-day readings get a dot each: a zero-length line with round ends, which stays round
+  // when the chart stretches to fit the row (a circle would turn into an oval).
+  const dots = row.kind === 'daily' ? pts.map((p) => `<line class="ns-dot" x1="${x(p.t)}" x2="${x(p.t)}" y1="${y(p.depth)}" y2="${y(p.depth)}"/>`).join('') : '';
+  return `<div class="ns-chart"><svg class="ns-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${marks}<polygon points="${area}"/><polyline points="${line}"/>${dots}</svg>
+    <div class="ns-axis"><span>3 days ago</span><span>now</span></div></div>`;
+}
+
+function nearbyStationsHTML(r, rows) {
+  const t1 = Date.now();
+  const [bl, bo] = r.base || [r.lat, r.lon];
+  const picked = pickedStation(r)?.id, def = r.stations[0]?.id;
+  const shown = rows.filter((x) => !x.missing), gone = rows.filter((x) => x.missing);
+  const fmtDay = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const NOTE = {
+    mixed: 'Hour by hour for the last 30 hours, once a day before that. Our copy of this network updates every 3 hours.',
+    daily: 'Read once a day by an observer. The 24 and 48 hour numbers are the new snow they measured.',
+  };
+  const item = (x) => {
+    const s = x.st;
+    const mi = Math.round(kmBetween(bl, bo, s.lat, s.lon) * 0.621);
+    const tags = [s.id === def && '<span class="ns-tag">default</span>', s.id === picked && s.id !== def && '<span class="ns-tag">your pick</span>'].filter(Boolean).join('');
+    const label = x.kind === 'daily' ? 'new snow' : 'change';
+    const when = x.kind === 'daily' ? `Read the morning of ${fmtDay(x.readDay)}` : `Last reading ${fmtWhen(x.last)}`;
+    const foot = [when, x.tempF != null && `${Math.round(x.tempF)}°F`, NOTE[x.kind]].filter(Boolean).join(' · ');
+    return `<li class="ns-row">
+      <div class="ns-head"><span class="ns-name">${escHtml(s.name)}</span>${tags}
+        <span class="ns-meta">${mi} mi · ${Math.round(mToFt(s.elev)).toLocaleString()} ft · ${STATION_KIND[s.source]}</span></div>
+      <div class="ns-body">${nearbySpark(x, t1)}
+        <div class="ns-nums">
+          <div><b class="${x.d24 >= 1 ? 'up' : ''}">${fmtChange(x.d24, x.approx24)}</b><small>24 hr ${label}</small></div>
+          <div><b class="${x.d48 >= 1 ? 'up' : ''}">${fmtChange(x.d48, x.approx48)}</b><small>48 hr ${label}</small></div>
+          <div><b>${fmtIn(x.depth)}</b><small>on the ground</small></div>
+        </div>
+      </div>
+      <div class="ns-foot">${foot}</div>
+    </li>`;
+  };
+  const dropped = gone.length ? `<p class="hint">No recent readings from ${gone.map((x) => `${escHtml(x.st.name)} (${x.missing})`).join(', ')}.</p>` : '';
+  if (!shown.length) return `<p class="hint">None of the stations near ${escHtml(r.name)} has a recent reading right now.</p>${dropped}`;
+  return `<ul class="ns-list">${shown.map(item).join('')}</ul>${dropped}
+    <p class="hint">Each line is snow depth over the last 3 days, oldest on the left; the faint marks are 48 and 24 hours ago. The 24 and 48 hour changes are in snow depth, so settling snow can show as a small drop, and sensors wobble by an inch or so. A ~ means part of the change comes from a once-a-day reading. Distances are from the base area. Stations off the hill can read high or low.</p>`;
+}
+
 // ---------- hourly charts ----------
 
 // Three stacked panels sharing one time axis (snow, temperature, wind), each with
@@ -2863,6 +2942,7 @@ function loadResortExtras() {
   showHistory();
   loadStation();
   loadAvalanche();
+  loadNearbyStations();
   showTrailMap();
   renderGettingThere();
   loadRunTrend();
@@ -3241,7 +3321,7 @@ function applyTab() {
   });
   if (state.view !== 'resort') return;
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
-  if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); }
+  if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); loadNearbyStations(); }
   if (state.tab === 'history') showHistory();
   if (state.tab === 'models') loadRunTrend();
   if (state.tab === 'about') renderAbout();
@@ -3256,6 +3336,7 @@ $('tabs').addEventListener('click', (e) => {
   if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
 });
 applyTab();
+$('nearbyStationsCard').addEventListener('toggle', () => loadNearbyStations());
 $('stormToggle').addEventListener('change', (e) => { stormTotals = e.target.checked; renderModels(); });
 applyTheme();
 

@@ -1287,6 +1287,33 @@ button.col { cursor: pointer; }
   .l24-side { order: 2; flex: 1 1 100%; flex-direction: row; justify-content: flex-start; gap: var(--s5); padding-left: 0; border-left: 0; }
 }
 
+/* Nearby stations (Mountain tab): one row per station, 3 days of snow depth. */
+.ns-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s2); }
+.ns-row { padding: var(--s3); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); min-width: 0; }
+.ns-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s2); }
+.ns-name { font-weight: 700; }
+.ns-tag { font-size: 0.6875rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: var(--r-pill); padding: 0 6px; line-height: 1.5; }
+.ns-meta { font-size: var(--fs-xs); color: var(--muted); }
+.ns-body { display: flex; align-items: flex-end; gap: var(--s4); margin-top: var(--s2); }
+.ns-chart { flex: 1 1 auto; min-width: 0; }
+.ns-nochart { font-size: var(--fs-xs); color: var(--muted); align-self: center; }
+.ns-spark { display: block; width: 100%; height: 44px; border-bottom: 1px solid var(--line); }
+.ns-spark polygon { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+.ns-spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ns-spark .ns-mark { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.ns-spark .ns-dot { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ns-axis { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+.ns-nums { flex: 0 0 auto; display: flex; gap: var(--s4); }
+.ns-nums b { display: block; font-size: var(--fs-lg); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ns-nums b.up { color: var(--accent); }
+.ns-nums small { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+.ns-foot { font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s2); line-height: 1.4; }
+@media (max-width: 560px) {
+  .ns-body { flex-wrap: wrap; gap: var(--s2); }
+  .ns-chart { flex-basis: 100%; }
+  .ns-nums { width: 100%; justify-content: space-between; }
+}
+
 /* Inside the iPhone app, which has its own Alerts tab and widget. */
 .in-app button[data-view="alerts"], .in-app .footer-link { display: none; }
 

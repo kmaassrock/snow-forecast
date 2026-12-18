@@ -87,6 +87,14 @@ visitor switch stations for a mountain (saved on that device). A pick changes th
 (Snow Report, last 24 hours, History, overnight and recent snow on cards) but not the forecast, which stays
 calibrated to the default. `data/upcoming.json` carries each station's own numbers under `stations` for this.
 
+The Mountain tab's "Nearby stations, hour by hour" section (folded shut, `#nearbyStationsCard`) shows
+every station in `stations` and `alts` side by side: snow depth over the last 3 days, its change over
+24 and 48 hours, and the latest reading. Nothing loads until a visitor opens it. SNOTEL stations are
+asked from the browser, one hourly request per station (kept 20 minutes); CDEC and BC stations come
+from `data/cdec.json` and `data/stations-extra.json` (hourly for the last 30 hours, daily before);
+NOAA observer stations are once a day; Environment Canada is left out (it posts weeks late). No build
+script or workflow makes any extra call for it (`history.js` `nearbyStations`, `app.js` `loadNearbyStations`).
+
 The audit moved five defaults: Mt. Baker (Wells Creek to Marten Ridge), Kirkwood (Carson Pass to Forestdale
 Creek), Bear Valley (Blue Lakes to Forestdale Creek), Soldier Mountain (Soldier R.S. to Couch Summit) and
 Aspen Highlands (Chapman Tunnel to Castle Peak, in the Castle Creek valley next to the ski area).

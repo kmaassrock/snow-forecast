@@ -2,9 +2,17 @@
 // to the last cached copy when offline (e.g. on the lift with no signal).
 const CACHE = 'snow-v2';
 
+// SNOTEL's hourly answers (the Snow Report's last 30 hours, the Mountain tab's nearby stations)
+// are asked with the time to the minute, so a saved copy is never asked for again: saving them
+// would only pile up on the phone. They're left to the network (offline they were never found anyway).
+const notSaved = (url) => url.hostname === 'wcc.sc.egov.usda.gov' && url.searchParams.get('duration') === 'HOURLY';
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    // Clear out hourly SNOTEL answers saved before they were left out.
+    .then(() => caches.open(CACHE)).then(async (c) => { for (const k of await c.keys()) if (notSaved(new URL(k.url))) await c.delete(k); })
+    .catch(() => {})
     .then(() => self.clients.claim()),
 ));
 
@@ -64,6 +72,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Radar frames go stale in minutes; caching every tile would only fill the phone.
   if (url.hostname.endsWith('rainviewer.com')) return;
+  if (notSaved(url)) return;
   // Site files: revalidate with the server instead of trusting the 10-minute HTTP cache.
   const sameOrigin = url.origin === self.location.origin;
   e.respondWith(
