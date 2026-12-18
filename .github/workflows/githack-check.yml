@@ -1,0 +1,50 @@
+name: Test copy link check (claude/githack-check only)
+on:
+  push:
+    branches: [claude/githack-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Headers
+        run: |
+          for u in https://raw.githack.com/kmaassrock/snow-forecast/features-site/index.html \
+                   https://raw.githack.com/kmaassrock/snow-forecast/features-site/app.js \
+                   https://raw.githack.com/kmaassrock/snow-forecast/features-site/data/upcoming.json \
+                   https://raw.githack.com/kmaassrock/snow-forecast/features-site/sw.js \
+                   https://raw.githack.com/kmaassrock/snow-forecast/preview-site/index.html; do
+            echo "=== $u"; curl -sS -D - -o /tmp/body -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" "$u" | head -25; echo "size $(wc -c </tmp/body)"; head -c 400 /tmp/body; echo
+          done
+      - name: Open in a phone browser
+        run: |
+          cd /tmp && npm init -y >/dev/null && npm i -s playwright@1.49.1 >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null
+          cat > open.cjs <<'JS'
+          const { webkit, chromium, devices } = require('playwright');
+          (async () => {
+            for (const [name, bt] of [['webkit-iphone', webkit], ['chromium', chromium]]) {
+              const b = await bt.launch();
+              const ctx = await b.newContext(name.startsWith('webkit') ? devices['iPhone 13'] : {});
+              const p = await ctx.newPage();
+              p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log(name, 'console', m.type(), m.text()); });
+              p.on('pageerror', (e) => console.log(name, 'pageerror', e.message));
+              p.on('response', (r) => { if (r.status() >= 400) console.log(name, 'http', r.status(), r.url()); });
+              p.on('requestfailed', (r) => console.log(name, 'failed', r.url(), r.failure()?.errorText));
+              try {
+                await p.goto('https://raw.githack.com/kmaassrock/snow-forecast/features-site/index.html', { waitUntil: 'networkidle', timeout: 60000 });
+              } catch (e) { console.log(name, 'goto', e.message); }
+              await p.waitForTimeout(5000);
+              console.log(name, 'title', await p.title());
+              console.log(name, 'text', (await p.evaluate(() => document.body.innerText)).slice(0, 600).replace(/\n+/g, ' | '));
+              await p.screenshot({ path: `/tmp/${name}.png` });
+              await b.close();
+            }
+          })();
+          JS
+          node open.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: /tmp/*.png
