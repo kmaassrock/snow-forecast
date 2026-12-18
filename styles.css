@@ -53,6 +53,7 @@
   --day: #7cb9f2;
   /* precipitation-by-model cells */
   --p-rain: rgba(214, 51, 108, 0.22);
+  --rain: #c2255c; /* rain bars (last 15 days of weather) */
   --p-snow: rgba(47, 111, 224, 0.26);
   --p-heavy: rgba(221, 119, 0, 0.42);
   --heat: 95, 179, 255;
@@ -126,6 +127,7 @@
   --night: #3d7fd6;
   --day: #9fd2ff;
   --p-rain: rgba(255, 110, 160, 0.3);
+  --rain: #ff6ea0;
   --p-snow: rgba(61, 125, 245, 0.38);
   --p-heavy: rgba(245, 147, 49, 0.5);
   --heat: 95, 179, 255;
@@ -170,6 +172,7 @@
     --night: #3d7fd6;
     --day: #9fd2ff;
     --p-rain: rgba(255, 110, 160, 0.3);
+    --rain: #ff6ea0;
     --p-snow: rgba(61, 125, 245, 0.38);
     --p-heavy: rgba(245, 147, 49, 0.5);
     --heat: 95, 179, 255;
@@ -974,6 +977,7 @@ button.col { cursor: pointer; }
 .hourly-chart { position: relative; max-width: 860px; }
 .hc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .hc-scroll svg { width: 100%; min-width: 560px; height: auto; display: block; touch-action: pan-x; }
+.pw-chart .hc-scroll svg { min-width: 840px; }
 .hourly-chart .axis { font-size: 10px; }
 .hourly-chart .panel-title { fill: var(--text); font-weight: 700; font-size: 11.5px; }
 .hourly-chart .panel-note { font-size: 10px; }
@@ -990,6 +994,16 @@ button.col { cursor: pointer; }
 .hourly-chart .freeze-lbl { fill: var(--cold); font-size: 10px; font-weight: 600; }
 .hourly-chart .hc-cursor { stroke: var(--text); stroke-width: 1; opacity: 0; pointer-events: none; }
 .hourly-chart .hc-cursor.on { opacity: 0.5; }
+/* last 15 days of weather (History tab) */
+.past-wx .pw-sub { display: block; margin-top: 2px; font-weight: 400; letter-spacing: 0; }
+.past-wx .pw-line { margin: 0 0 var(--s3); font-size: var(--fs-md); line-height: 1.5; }
+.past-wx .summary { margin-bottom: var(--s3); }
+.past-wx .hourly-chart { margin-bottom: var(--s3); }
+.pw-chart .pw-thaw { fill: var(--warm); fill-opacity: 0.1; }
+.pw-chart .pw-snow { fill: var(--q-med); }
+.pw-chart .pw-rain { fill: var(--rain); }
+.sw-thaw { background: var(--warm); opacity: 0.25; }
+.sw-rain { background: var(--rain); }
 .hc-tip {
   position: absolute; z-index: 5; pointer-events: none; background: var(--panel); border: 1px solid var(--line);
   border-radius: var(--r-md); padding: 8px 12px; font-size: var(--fs-sm); line-height: 1.45; box-shadow: var(--shadow-pop); white-space: nowrap;

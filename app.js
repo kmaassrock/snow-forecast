@@ -867,6 +867,226 @@ function renderHourly() {
   $('hourly').innerHTML = hours.length ? hourlyChart(hours) : '';
 }
 
+// ---------- last 15 days of weather (History tab, folded shut) ----------
+
+// Model weather for each hour of the last 15 days at the elevation on screen, for spotting
+// freeze-thaw crusts and rain. It's one small Open-Meteo request from the visitor's browser,
+// made only once the fold is opened and kept for the visit per mountain and elevation.
+const PAST_WX_DAYS = 15;
+const pastWxCache = new Map(); // `${resortId}:${elevM}` -> promise of { hours, savedCopy }
+function fetchPastWeather(r, elevM) {
+  const key = `${r.id}:${elevM}`;
+  if (!pastWxCache.has(key)) {
+    const q = new URLSearchParams({
+      latitude: r.lat, longitude: r.lon, elevation: elevM,
+      hourly: 'temperature_2m,precipitation,snowfall,wind_speed_10m',
+      past_days: PAST_WX_DAYS, forecast_days: 1, timezone: r.tz, wind_speed_unit: 'mph',
+    });
+    const p = fetchJSON(`https://api.open-meteo.com/v1/forecast?${q}`).then((data) => {
+      // An offline copy isn't kept, so the next open tries the network again.
+      if (data.savedCopy) pastWxCache.delete(key);
+      return { hours: pastWxHours(data, r.tz), savedCopy: data.savedCopy || null };
+    });
+    p.catch(() => pastWxCache.delete(key)); // a failed load is tried again on the next open
+    pastWxCache.set(key, p);
+  }
+  return pastWxCache.get(key);
+}
+
+// The hours that are over, 15 days' worth. Snow uses the forecast's temperature-based ratio
+// (without the station calibration); rain is whatever fell that wasn't snow.
+function pastWxHours(data, tz) {
+  const h = data.hourly, now = nowLocalHour(tz), out = [];
+  (h?.time || []).forEach((t, i) => {
+    const c = h.temperature_2m?.[i];
+    if (t > now || c == null) return;
+    const precip = h.precipitation?.[i];
+    const sweMm = snowWaterMm(h.snowfall?.[i] ?? 0, precip);
+    const rainMm = Math.max(0, (precip ?? 0) - sweMm);
+    out.push({
+      time: t, date: t.slice(0, 10), hour: +t.slice(11, 13), tempF: cToF(c), sweMm, rainMm,
+      snowIn: mmToIn(sweMm) * snowRatio(c, h.wind_speed_10m?.[i] ?? 0), rainIn: mmToIn(rainMm),
+    });
+  });
+  return out.slice(-PAST_WX_DAYS * 24);
+}
+
+// Thaws: stretches above freezing. One starts once the air reaches 33°F and ends once it's
+// back down to 31°F, so a temperature hovering right at 32° doesn't count as a string of thaws.
+// { from, to, peak }: to is the first hour back below freezing (missing while still thawing).
+const WET_MM = 0.1; // an hour counts as rainy or snowy from this much water
+function pastThaws(hours) {
+  const thaws = [];
+  let cur = hours[0]?.tempF > 32 ? { from: hours[0], early: true, peak: -Infinity } : null;
+  for (const h of hours) {
+    if (!cur && h.tempF >= 33) cur = { from: h, peak: -Infinity };
+    if (!cur) continue;
+    if (h.tempF <= 31) { cur.to = h; thaws.push(cur); cur = null; } else cur.peak = Math.max(cur.peak, h.tempF);
+  }
+  if (cur) thaws.push(cur);
+  return thaws;
+}
+
+const pwWhen = (h) => new Date(`${h.time}:00`).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' });
+const pwHour = (h) => new Date(`${h.time}:00`).toLocaleTimeString('en-US', { hour: 'numeric' });
+const pwRain = (x) => (x < 0.005 ? 'none' : x < 0.1 ? `${x.toFixed(2)}"` : `${x.toFixed(1)}"`);
+
+let pastWxDrawn = null; // { hours, padL, step } for the chart's tap/hover readout
+
+// Temperature with the freezing line and thaws shaded, and below it each hour's rain and snow
+// (bar height = water, so a rainy hour and a snowy hour compare fairly).
+function pastWxChart(hours, thaws) {
+  const W = 720, padL = 40, padR = 10, n = hours.length, step = (W - padL - padR) / n;
+  pastWxDrawn = { hours, padL, step };
+  const x = (i) => padL + step * (i + 0.5);
+  const T = { y: 22, h: 120 }, P = { y: 168, h: 36 };
+  const H = P.y + P.h + 22;
+  const left = padL, right = W - padR;
+  const temps = hours.map((h) => h.tempF);
+  const tLo = Math.min(20, Math.floor(Math.min(...temps) / 10) * 10);
+  const tHi = Math.max(40, Math.ceil(Math.max(...temps) / 10) * 10);
+  const yt = (v) => T.y + T.h * (1 - (v - tLo) / (tHi - tLo));
+  const wMax = Math.max(1, ...hours.map((h) => h.sweMm + h.rainMm));
+  const bar = (mm) => (mm < WET_MM ? 0 : Math.max(1.5, (P.h * mm) / wMax));
+  const idx = new Map(hours.map((h, i) => [h.time, i]));
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperature, rain and snow for each hour of the last 15 days">`;
+  for (const t of thaws) {
+    const a = idx.get(t.from.time), b = t.to ? idx.get(t.to.time) : n;
+    s += `<rect class="pw-thaw" x="${(x(a) - step / 2).toFixed(1)}" y="${T.y}" width="${((b - a) * step).toFixed(1)}" height="${T.h}"/>`;
+  }
+  // Day separators, with the date under each full day.
+  const starts = hours.map((h, i) => (i === 0 || h.hour === 0 ? i : -1)).filter((i) => i >= 0);
+  let lastMonth = null;
+  starts.forEach((a, k) => {
+    const b = starts[k + 1] ?? n;
+    const x0 = x(a) - step / 2, x1 = x(b - 1) + step / 2;
+    if (a > 0) s += `<line class="day-sep" x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="${T.y}" y2="${P.y + P.h}"/>`;
+    if (x1 - x0 < 30) return;
+    const d = new Date(`${hours[a].date}T12:00:00`);
+    const mon = d.toLocaleDateString('en-US', { month: 'short' });
+    s += `<text class="axis" x="${((x0 + x1) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${mon !== lastMonth ? `${mon} ` : ''}${d.getDate()}</text>`;
+    lastMonth = mon;
+  });
+  // Temperature scale, the freezing line and the hourly temperature.
+  s += `<text class="panel-title" x="${padL}" y="${T.y - 8}">Temperature</text>`;
+  const tStep = tHi - tLo > 50 ? 20 : 10;
+  for (let v = tLo; v <= tHi; v += tStep) s += `<line class="grid" x1="${left}" x2="${right}" y1="${yt(v)}" y2="${yt(v)}"/><text class="axis" x="${padL - 6}" y="${yt(v) + 4}" text-anchor="end">${v}°</text>`;
+  s += `<line class="freeze" x1="${left}" x2="${right}" y1="${yt(32)}" y2="${yt(32)}"/><text class="freeze-lbl" x="${right - 2}" y="${yt(32) - 4}" text-anchor="end">32° freezing</text>`;
+  s += `<path class="hr-temp" d="${temps.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${yt(v).toFixed(1)}`).join('')}"/>`;
+  // Rain and snow: snow at the bottom of each bar, rain stacked on top.
+  s += `<text class="panel-title" x="${padL}" y="${P.y - 6}">Rain and snow</text>`;
+  s += `<line class="grid" x1="${left}" x2="${right}" y1="${P.y + P.h}" y2="${P.y + P.h}"/>`;
+  hours.forEach((h, i) => {
+    const bs = bar(h.sweMm), br = bar(h.rainMm), bx = (x(i) - step / 2).toFixed(1), bw = step.toFixed(2);
+    if (bs) s += `<rect class="pw-snow" x="${bx}" y="${(P.y + P.h - bs).toFixed(1)}" width="${bw}" height="${bs.toFixed(1)}"/>`;
+    if (br) s += `<rect class="pw-rain" x="${bx}" y="${(P.y + P.h - bs - br).toFixed(1)}" width="${bw}" height="${br.toFixed(1)}"/>`;
+  });
+  s += `<line class="hc-cursor" x1="0" x2="0" y1="${T.y}" y2="${P.y + P.h}"/>`;
+  return `<div class="hourly-chart pw-chart"><div class="hc-scroll">${s}</svg></div><div class="hc-tip" hidden></div>
+    <p class="legend"><span><i class="sw sw-temp"></i>Temperature</span><span><i class="sw sw-thaw"></i>Above freezing</span>
+      <span><i class="sw sw-snow"></i>Snow</span><span><i class="sw sw-rain"></i>Rain</span></p></div>`;
+}
+
+// Hover (desktop) or tap (phone) the chart to see that hour.
+function onPastWxPointer(e) {
+  const wrap = document.querySelector('.pw-chart');
+  if (!wrap) return;
+  const tip = wrap.querySelector('.hc-tip'), cursor = wrap.querySelector('.hc-cursor'), svg = wrap.querySelector('svg');
+  const hide = () => { tip.hidden = true; cursor.classList.remove('on'); };
+  if (!pastWxDrawn || !svg || !wrap.contains(e.target)) { hide(); return; }
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const i = Math.floor((p.x - pastWxDrawn.padL) / pastWxDrawn.step);
+  const h = pastWxDrawn.hours[i];
+  if (!h) { hide(); return; }
+  const cx = pastWxDrawn.padL + pastWxDrawn.step * (i + 0.5);
+  cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx); cursor.classList.add('on');
+  const wet = [h.sweMm >= WET_MM && `Snow ${h.snowIn.toFixed(1)}"`, h.rainMm >= WET_MM && `Rain ${h.rainIn.toFixed(2)}"`].filter(Boolean);
+  tip.innerHTML = `<b>${pwWhen(h)}</b><br>${Math.round(h.tempF)}°F${h.tempF > 32 ? ', above freezing' : ''}<br>${wet.join(' · ') || 'Dry'}`;
+  tip.hidden = false;
+  const box = wrap.getBoundingClientRect();
+  tip.style.left = `${Math.min(Math.max(8, e.clientX - box.left + 14), box.width - tip.offsetWidth - 8)}px`;
+  tip.style.top = `${Math.max(0, e.clientY - box.top - tip.offsetHeight - 14)}px`;
+}
+document.addEventListener('pointermove', onPastWxPointer);
+document.addEventListener('pointerdown', onPastWxPointer);
+
+function pastWxHTML({ hours, savedCopy }, elevM) {
+  if (hours.length < 48) return '<p class="hint">The weather service sent too little data for this spot. Close and reopen to try again.</p>';
+  const thaws = pastThaws(hours);
+  const cycles = thaws.filter((t) => t.to).length;
+  const above = hours.filter((h) => h.tempF > 32).length;
+  const rain = sum(hours.map((h) => h.rainIn)), snow = sum(hours.map((h) => h.snowIn));
+  const rainHrs = hours.filter((h) => h.rainMm >= WET_MM).length, snowHrs = hours.filter((h) => h.sweMm >= WET_MM).length;
+  const warmest = Math.max(...hours.map((h) => h.tempF));
+  const stat = (k, v, r) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="r">${r}</div></div>`;
+  const tiles = stat('Freeze-thaw cycles', cycles, 'thawed, then refroze')
+    + stat('Hours above 32°F', above, `warmest ${Math.round(warmest)}°F`)
+    + stat('Rain', pwRain(rain), rainHrs ? `in ${rainHrs} hour${rainHrs === 1 ? '' : 's'}` : 'no rainy hours')
+    + stat('Snow', fmtIn(snow), snowHrs ? `in ${snowHrs} hour${snowHrs === 1 ? '' : 's'}` : 'no snowy hours');
+
+  // What the surface likely went through most recently.
+  const last = thaws.at(-1);
+  let line;
+  if (!last) {
+    line = above
+      ? 'The air only just touched 32°F, never a real thaw.'
+      : 'The air stayed below freezing the whole time. Sun can still soften and crust south-facing slopes.';
+  } else if (!last.to) {
+    line = last.early && thaws.length === 1
+      ? `Above freezing the whole 15 days (high ${Math.round(last.peak)}°F).`
+      : `Above freezing now, since ${pwWhen(last.from)} (high so far ${Math.round(last.peak)}°F).`;
+  } else {
+    const since = sum(hours.filter((h) => h.time >= last.to.time).map((h) => h.snowIn));
+    const end = last.to.date === last.from.date ? pwHour(last.to) : pwWhen(last.to);
+    line = `Last thaw: ${last.early ? `from before ${pwWhen(last.from)}` : pwWhen(last.from)} to ${end}, high ${Math.round(last.peak)}°F. `
+      + (since >= 0.5 ? `About ${fmtIn(since)} of snow has fallen since it refroze.` : 'Little or no snow since it refroze, so slopes that softened have likely set up firm or crusty.');
+  }
+  const from = hours[0];
+  return `<p class="hint">Model estimates for ${ftLabel(elevM)}, ${pwWhen(from)} to now. Not measured: the station's measured snow is in Snowfall history above.${savedCopy ? ` Offline: this is the copy saved ${savedCopy.at ? ago(savedCopy.at) : 'earlier'}.` : ''}</p>
+    <div class="summary small">${tiles}</div>
+    <p class="pw-line">${line}</p>
+    ${pastWxChart(hours, thaws)}
+    <p class="hint">A thaw counts once the air reaches 33°F and ends when it drops back to 31°F, so temperatures hovering at 32° don't count as many cycles. Snow is the model's snow water turned into inches with the same temperature-based ratio as the forecast, without the station tuning. Data: Open-Meteo's best-match model.</p>`;
+}
+
+// Fills the fold for the mountain and elevation on screen, only while it's open on the History tab.
+let pastWxSeq = 0;
+async function showPastWeather() {
+  const card = $('pastWxCard');
+  if (!card.open || state.view !== 'resort' || state.tab !== 'history') return;
+  const r = resort(), elevM = r.elevations[state.elev], key = `${r.id}:${elevM}`;
+  if (card.dataset.shown === key) return;
+  card.dataset.shown = key;
+  const seq = ++pastWxSeq;
+  pastWxDrawn = null;
+  $('pastWx').innerHTML = '<p class="hint">Loading the last 15 days…</p>';
+  try {
+    const res = await fetchPastWeather(r, elevM);
+    if (seq !== pastWxSeq) return;
+    $('pastWx').innerHTML = pastWxHTML(res, elevM);
+    // Open on the newest days; older ones are a swipe to the left on a phone.
+    const sc = document.querySelector('#pastWx .hc-scroll');
+    if (sc) sc.scrollLeft = sc.scrollWidth;
+  } catch (e) {
+    if (seq !== pastWxSeq) return;
+    delete card.dataset.shown; // tried again on the next open
+    $('pastWx').innerHTML = `<p class="status err">Couldn't load the last 15 days: ${escHtml(e.message)}. Close and reopen to try again.</p>`;
+  }
+}
+// Another mountain starts with the fold shut, so browsing mountains on History fetches nothing.
+function resetPastWeather() {
+  const card = $('pastWxCard');
+  card.open = false;
+  delete card.dataset.shown;
+  pastWxSeq++;
+  pastWxDrawn = null;
+  $('pastWx').innerHTML = '';
+}
+$('pastWxCard').addEventListener('toggle', showPastWeather);
+
 // ---------- avalanche danger ----------
 
 let avyLayer = null; // the zone map, fetched once (a promise, so overlapping loads share it)
@@ -2965,6 +3185,7 @@ function switchResort(id) {
   state.elev = 'mid';
   state.view = 'resort';
   state.resortId = id;
+  resetPastWeather();
   noteRecent(id);
   state.selected = null;
   state.mapIdx = 0;
@@ -3182,6 +3403,7 @@ $('elevSeg').addEventListener('click', (e) => {
   if (!k) return;
   state.elev = k;
   loadRunTrend();
+  showPastWeather();
   if (state.view === 'favorites') loadFavView(); else if (state.view === 'resort') load();
 });
 $('refresh').addEventListener('click', () => { load(); roadsLoadedAt = 0; showRoadStatus(state.resortId); });
@@ -3242,7 +3464,7 @@ function applyTab() {
   if (state.view !== 'resort') return;
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
   if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); }
-  if (state.tab === 'history') showHistory();
+  if (state.tab === 'history') { showHistory(); showPastWeather(); }
   if (state.tab === 'models') loadRunTrend();
   if (state.tab === 'about') renderAbout();
 }
