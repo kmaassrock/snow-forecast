@@ -766,6 +766,27 @@ button.col { cursor: pointer; }
 .avy-advice { font-size: var(--fs-md); margin: var(--s3) 0; max-width: 78ch; }
 .avy-advice p, .avy-advice ul { margin: 0 0 var(--s2); }
 .avy-advice > :last-child { margin-bottom: 0; }
+/* NWS forecaster notes (Daily tab): the office's own words, reflowed into paragraphs. */
+.nws { font-size: var(--fs-md); line-height: 1.55; }
+.nws .nws-issued { margin: 0 0 var(--s3); }
+.nws-lead { font-size: var(--fs-md); font-weight: 700; margin: 0 0 var(--s2); }
+.nws-lead .muted, .nws-fold summary .muted { font-weight: 400; font-size: var(--fs-sm); }
+.nws-text { max-width: 78ch; overflow-wrap: anywhere; }
+.nws-text p, .nws-text ul { margin: 0 0 var(--s3); }
+.nws-text ul { padding-left: 1.25em; }
+.nws-text li + li { margin-top: var(--s1); }
+.nws-text .nws-head { font-weight: 700; }
+.nws-text pre { font-size: var(--fs-xs); line-height: 1.4; overflow-x: auto; margin: 0 0 var(--s3); padding: var(--s2) var(--s3); background: var(--panel-2); border-radius: var(--r-sm); }
+.nws-fold { border-top: 1px solid var(--line); }
+.nws-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s2); min-height: var(--ctl); font-weight: 700; }
+.nws-fold > summary::-webkit-details-marker { display: none; }
+.nws-fold > summary::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 1.4rem; line-height: 1; transition: transform 0.15s; }
+.nws-fold[open] > summary::after { transform: rotate(90deg); }
+.nws-fold > .nws-text { padding-bottom: var(--s1); }
+.nws-watch { margin: 0 0 var(--s3); padding: var(--s2) var(--s3); border-radius: var(--r-md); font-size: var(--fs-sm); overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--big) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--big) 40%, var(--line)); }
+.nws-watch b { display: block; color: var(--big-text); }
+.nws .nws-foot { margin: var(--s3) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); }
 #mapCard .card-head { flex-wrap: wrap; gap: var(--s2); }
 .trail-map { height: 380px; border-radius: var(--r-md); overflow: hidden; background: var(--panel-2); margin-bottom: var(--s3); }
 @media (min-width: 900px) { .trail-map { height: 560px; } }
