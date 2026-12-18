@@ -35,8 +35,15 @@ jobs:
               try {
                 await p.goto('https://raw.githack.com/kmaassrock/snow-forecast/features-site/index.html', { waitUntil: 'networkidle', timeout: 60000 });
               } catch (e) { console.log(name, 'goto', e.message); }
-              await p.waitForTimeout(5000);
+              await p.waitForTimeout(3000);
+              console.log(name, 'title-before', await p.title());
+              const btn = p.getByText('Open the page');
+              if (await btn.count()) { await btn.first().click().catch((e) => console.log(name, 'click', e.message)); await p.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(6000); }
+              console.log(name, 'url-after', p.url());
               console.log(name, 'title', await p.title());
+              await p.goto('https://raw.githack.com/kmaassrock/snow-forecast/features-site/index.html#telluride', { waitUntil: 'networkidle', timeout: 60000 }).catch((e) => console.log(name, 'goto2', e.message));
+              await p.waitForTimeout(6000);
+              console.log(name, 'second-visit title', await p.title(), p.url());
               console.log(name, 'text', (await p.evaluate(() => document.body.innerText)).slice(0, 600).replace(/\n+/g, ' | '));
               await p.screenshot({ path: `/tmp/${name}.png` });
               await b.close();
