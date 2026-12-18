@@ -2,19 +2,44 @@ import BackgroundTasks
 import Foundation
 import UserNotifications
 
-/// One powder alert: tell me when `resortID` is forecast `inches` or more in a day.
+/// One powder alert: tell me when `resortID` is forecast `inches` or more in a day, or by
+/// first chair (snow from 4 pm the day before to 9 am) when `byFirstChair` is on.
 struct AlertRule: Codable, Hashable, Identifiable {
     var resortID: String
     var resortName: String
     var inches: Int
-    var id: String { "\(resortID)-\(inches)" }
+    var byFirstChair: Bool = false
+    /// One rule per mountain (the picker hides mountains already added), so the row keeps
+    /// its identity while the amount changes.
+    var id: String { resortID }
 
-    static let sizes = [4, 8, 12]
+    /// Amounts people can pick: any whole number of inches from 1 to 36.
+    static let amounts = Array(1...36)
+    static let defaultInches = 6
+
+    private enum CodingKeys: String, CodingKey { case resortID, resortName, inches, byFirstChair }
+
+    init(resortID: String, resortName: String, inches: Int = AlertRule.defaultInches, byFirstChair: Bool = false) {
+        self.resortID = resortID
+        self.resortName = resortName
+        self.inches = inches
+        self.byFirstChair = byFirstChair
+    }
+
+    /// Rules saved by earlier versions have only resortID, resortName and inches (4, 8 or 12).
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        resortID = try c.decode(String.self, forKey: .resortID)
+        resortName = try c.decode(String.self, forKey: .resortName)
+        let saved = try c.decodeIfPresent(Int.self, forKey: .inches) ?? AlertRule.defaultInches
+        inches = min(max(saved, AlertRule.amounts.first!), AlertRule.amounts.last!)
+        byFirstChair = try c.decodeIfPresent(Bool.self, forKey: .byFirstChair) ?? false
+    }
 }
 
 /// Powder alerts that run on the phone: when iOS wakes the app (a few times a day, more
 /// often for apps you open a lot), it reads the forecast and posts an alert the first time
-/// a ski day in the next 3 reaches a size you picked. No server and no account involved.
+/// a ski day in the next 3 reaches the amount you picked. No server and no account involved.
 enum AlertChecker {
     static let taskID = (Bundle.main.bundleIdentifier ?? "app") + ".refresh"
     private static let rulesKey = "alertRules"
@@ -58,16 +83,22 @@ enum AlertChecker {
             let zone = zones[rule.resortID].flatMap(TimeZone.init(identifier:)) ?? .current
             let today = max(saved, Format.dayString(Date(), in: zone))
             let tomorrow = Format.nextDay(today)
-            // Each ski day in the next 3 that reaches the size gets one alert, so a day already
-            // alerted on doesn't hide a bigger storm behind it.
-            let days = (f.days ?? []).filter { $0.date > today }.prefix(3).filter { $0.snow >= Double(rule.inches) }
+            // Each ski day in the next 3 that reaches the amount gets one alert, so a day already
+            // alerted on doesn't hide a bigger storm behind it. By first chair compares the snow
+            // by 9 am (n); a day without it in the data is skipped rather than guessed.
+            let amount = { (day: ForecastDay) -> Double? in rule.byFirstChair ? day.n : Optional(day.snow) }
+            let days = (f.days ?? []).filter { $0.date > today }.prefix(3).filter { (amount($0) ?? 0) >= Double(rule.inches) }
             for day in days {
-                let key = "\(rule.resortID)|\(day.date)|\(rule.inches)"
+                // The amount (and the first-chair mode) is part of the key, so changing a rule
+                // re-arms it. Whole-day rules keep the key earlier versions used.
+                let key = "\(rule.resortID)|\(day.date)|\(rule.inches)" + (rule.byFirstChair ? "|9am" : "")
                 if sent.contains(key) { continue }
                 let content = UNMutableNotificationContent()
                 content.title = "Powder at \(rule.resortName)"
                 let when = day.date == tomorrow ? "tomorrow" : Format.weekday(day.date)
-                content.body = "\(Format.inches(day.snow)) forecast \(when). Tap for the full forecast."
+                content.body = rule.byFirstChair
+                    ? "\(Format.inches(day.n)) by first chair \(when) (\(Format.inches(day.snow)) for the day). Tap for the full forecast."
+                    : "\(Format.inches(day.snow)) forecast \(when). Tap for the full forecast."
                 content.sound = .default
                 content.userInfo = ["resort": rule.resortID]
                 let req = UNNotificationRequest(identifier: key, content: content, trigger: nil)

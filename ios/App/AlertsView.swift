@@ -1,7 +1,7 @@
 import SwiftUI
 import UserNotifications
 
-/// Pick mountains and a size; the phone alerts you when a powder day shows up.
+/// Pick mountains and an amount; the phone alerts you when a powder day shows up.
 struct AlertsView: View {
     @State private var rules = AlertChecker.rules
     @State private var adding = false
@@ -27,14 +27,19 @@ struct AlertsView: View {
                             .foregroundStyle(.secondary)
                     }
                     ForEach($rules) { $rule in
-                        HStack {
-                            Text(rule.resortName)
-                            Spacer()
-                            Picker("Size", selection: $rule.inches) {
-                                ForEach(AlertRule.sizes, id: \.self) { Text("\($0)\"+").tag($0) }
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text(rule.resortName)
+                                Spacer()
+                                Picker("Amount", selection: $rule.inches) {
+                                    ForEach(AlertRule.amounts, id: \.self) { Text("\($0)\"+").tag($0) }
+                                }
+                                .pickerStyle(.menu)
+                                .labelsHidden()
                             }
-                            .pickerStyle(.menu)
-                            .labelsHidden()
+                            Toggle("By first chair (9 am)", isOn: $rule.byFirstChair)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         }
                     }
                     .onDelete { rules.remove(atOffsets: $0) }
@@ -42,7 +47,7 @@ struct AlertsView: View {
                 } header: {
                     Text("Alert me when a day gets")
                 } footer: {
-                    Text("Your phone checks the forecast a few times a day and alerts you once per powder day, up to 3 days ahead. Swipe left to remove one.")
+                    Text("Pick any amount from 1\" to 36\" for each mountain. By first chair counts only the snow that falls by 9 am; otherwise the whole day counts. Your phone checks the forecast a few times a day and alerts you once per powder day, up to 3 days ahead. Swipe left to remove one.")
                 }
                 if !rules.isEmpty {
                     Section {
@@ -58,7 +63,7 @@ struct AlertsView: View {
             .navigationTitle("Alerts")
             .sheet(isPresented: $adding) {
                 ResortPicker(taken: Set(rules.map(\.resortID))) { resort in
-                    rules.append(AlertRule(resortID: resort.id, resortName: resort.name, inches: 8))
+                    rules.append(AlertRule(resortID: resort.id, resortName: resort.name, inches: AlertRule.defaultInches))
                     Task { await askPermission() }
                 }
             }

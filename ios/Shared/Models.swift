@@ -37,6 +37,8 @@ struct ForecastDay: Codable, Hashable {
     let date: String
     let snow: Double
     let fell: Double?
+    /// Snow by first chair: 4 pm the day before to 9 am.
+    let n: Double?
 }
 
 struct Measured: Codable, Hashable {

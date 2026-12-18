@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # Your own alert (private topic, the resorts in ALERT_RESORTS).
+      # Your own alert (private topic, the resorts in ALERT_RESORTS, e.g. purgatory,wolf-creek
+      # or with your own amount per mountain, purgatory:6,wolf-creek:10; see the README).
       - run: node scripts/alerts.cjs
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
