@@ -53,6 +53,7 @@
   --day: #7cb9f2;
   /* precipitation-by-model cells */
   --p-rain: rgba(214, 51, 108, 0.22);
+  --rain-bar: #d6336c;
   --p-snow: rgba(47, 111, 224, 0.26);
   --p-heavy: rgba(221, 119, 0, 0.42);
   --heat: 95, 179, 255;
@@ -126,6 +127,7 @@
   --night: #3d7fd6;
   --day: #9fd2ff;
   --p-rain: rgba(255, 110, 160, 0.3);
+  --rain-bar: #ff6ea0;
   --p-snow: rgba(61, 125, 245, 0.38);
   --p-heavy: rgba(245, 147, 49, 0.5);
   --heat: 95, 179, 255;
@@ -170,6 +172,7 @@
     --night: #3d7fd6;
     --day: #9fd2ff;
     --p-rain: rgba(255, 110, 160, 0.3);
+    --rain-bar: #ff6ea0;
     --p-snow: rgba(61, 125, 245, 0.38);
     --p-heavy: rgba(245, 147, 49, 0.5);
     --heat: 95, 179, 255;
@@ -737,6 +740,13 @@ button.col { cursor: pointer; }
 /* Mix is literally the rain and snow tints striped together. */
 .p-mix { background: repeating-linear-gradient(135deg, var(--p-rain) 0 4px, var(--p-snow) 4px 8px); }
 .q.p-rain, .q.p-mix, .q.p-snow, .q.p-heavy { --q: transparent; width: 14px; height: 12px; }
+.runs-table td.run-word { white-space: nowrap; font-size: var(--fs-sm); }
+/* Phones: the trend shows as its arrow alone so the table fits. */
+@media (max-width: 520px) {
+  .runs-table td.run-word .run-word-text { display: none; }
+  .runs-table td.run-word { font-size: var(--fs-md); text-align: center; }
+  .runs-table th, .runs-table td { padding-left: 6px; padding-right: 6px; }
+}
 .method ul { margin: 0 0 var(--s3); padding-left: 20px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; max-width: 86ch; }
 .method li { margin-bottom: var(--s2); }
 .method b { color: var(--text); }
@@ -959,6 +969,18 @@ button.col { cursor: pointer; }
 .chart .m-line.ref { stroke-dasharray: 4 3; opacity: 0.6; }
 .chart .blend-line { fill: none; stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
 .chart .blend-lbl { fill: var(--text); font-weight: 700; }
+/* forecast range: Temp / Wind / Gusts / Snow level by model */
+.range-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.range-seg::-webkit-scrollbar { display: none; }
+.range-hint { margin: calc(-1 * var(--s2)) 0 var(--s2); }
+.range-wait { padding: var(--s5, 24px) 0; text-align: center; }
+.chart .day-sep { stroke: var(--line); stroke-width: 1; }
+.chart .ref-line { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.chart .ref-line.on { stroke: var(--accent); stroke-width: 1.6; }
+.chart .ref-line.freeze { stroke: var(--cold); }
+.chart .ref-lbl { font-size: 10.5px; font-weight: 600; }
+.chart .ref-lbl.on { fill: var(--accent); }
+.chart .ref-lbl.freeze-lbl { fill: var(--cold); }
 .range-legend { font-size: var(--fs-sm); gap: var(--s1) var(--s4); }
 .range-legend b { color: var(--text); }
 /* legend swatches */
@@ -966,6 +988,9 @@ button.col { cursor: pointer; }
 .sw-day { background: var(--day); }
 .sw-range { width: 12px; height: 16px; border-radius: 6px; background: color-mix(in srgb, var(--night) 14%, transparent); }
 .sw-snow { background: var(--q-med); }
+.sw-rain { background: var(--rain-bar); }
+.sw-mix { background: repeating-linear-gradient(135deg, var(--rain-bar) 0 3px, var(--q-med) 3px 6px); }
+.sw-sl { background: var(--cold); height: 3px; }
 .sw-temp { background: var(--warm); height: 3px; }
 .sw-wind { background: var(--muted); height: 3px; }
 .sw-gust { height: 0; border-top: 2px dashed var(--muted); background: none; border-radius: 0; }
@@ -983,6 +1008,15 @@ button.col { cursor: pointer; }
 .hourly-chart .day-sep { stroke: var(--line); stroke-width: 1.5; }
 .hourly-chart .lift-hrs { fill: var(--accent); fill-opacity: 0.07; }
 .hourly-chart .hr-snow { fill: var(--q-med); }
+.hourly-chart .hr-rain { fill: var(--rain-bar); }
+.hourly-chart .mix-a { fill: var(--q-med); }
+.hourly-chart .mix-b { fill: var(--rain-bar); }
+.hourly-chart .hr-sl { fill: none; stroke: var(--cold); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.hourly-chart .hr-sl-dry { fill: none; stroke: var(--cold); stroke-width: 1.3; opacity: 0.35; stroke-linejoin: round; }
+.hourly-chart .sl-ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.8; }
+.hourly-chart .sl-ref.on { stroke: var(--accent); stroke-width: 1.4; opacity: 1; }
+.hourly-chart .sl-lbl { font-size: 10px; font-weight: 600; }
+.hourly-chart .sl-lbl.on { fill: var(--accent); }
 .hourly-chart .hr-temp { fill: none; stroke: var(--warm); stroke-width: 2.2; stroke-linejoin: round; }
 .hourly-chart .hr-wind { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; }
 .hourly-chart .hr-gust { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 3 3; }
@@ -1000,6 +1034,7 @@ button.col { cursor: pointer; }
    ============================================================ */
 @media (max-width: 620px) {
   :root { --gutter: 14px; --card-pad: 16px; }
+  .range-seg button { padding: 0 10px; }
   .wide-only { display: none; }
   .phone-only { display: inline; }
   main { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }

@@ -131,7 +131,12 @@
 
     <!-- Models -->
     <section class="card resort-only" data-tab="models">
-      <div class="card-head"><h2>Forecast range</h2><span class="hint">Running snow total by model · shaded = likely range</span></div>
+      <div class="card-head"><h2>Forecast range</h2>
+        <div class="seg range-seg" id="rangeSeg" role="group" aria-label="Chart shows">
+          <button data-kind="snow">Snow</button><button data-kind="t">Temp</button><button data-kind="w">Wind</button><button data-kind="g">Gusts</button><button data-kind="sl">Snow level</button>
+        </div>
+      </div>
+      <p class="hint range-hint" id="rangeHint">Running snow total by model · shaded = likely range</p>
       <div id="range" class="chart range-chart"></div>
     </section>
 
@@ -152,6 +157,13 @@
       <p class="hint">Calibrated snow (in) per 12 hours. Night = 4 pm–4 am, day = 4 am–4 pm.</p>
       <div id="models" class="table-wrap"></div>
       <div class="q-legend"><span><i class="q p-rain"></i>Rain</span><span><i class="q p-mix"></i>Mix</span><span><i class="q p-snow"></i>Snow</span><span><i class="q p-heavy"></i>6"+ snow</span><span class="muted">Gray rows: AI models, shown for reference, not in the blend.</span></div>
+    </section>
+
+    <section class="card resort-only" id="runsCard" data-tab="models">
+      <div class="card-head"><h2>Last 3 runs</h2><span class="hint">Is each model trending up or down?</span></div>
+      <p class="hint">Each model's snow for the next 7 days as forecast by its run today, 24 hours ago and 48 hours ago, over the same hours.
+        Models with a shorter reach (HRRR's runs go 2 days out) show only the hours their runs share, and skip the 48-hour-old run when it doesn't reach them; models with less than a day in common are left out.</p>
+      <div id="runs" class="table-wrap"></div>
     </section>
 
     <details class="card fold resort-only method" data-tab="models">

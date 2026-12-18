@@ -161,6 +161,9 @@ function processModels(data, nowKey, calib) {
   return times.map((t, i) => {
     const lead = Math.max(0, i - nowIdx);
     const perModel = {}, perRain = {};
+    // Per-model weather for the Models tab chart: temperature (°F), wind and gusts (mph),
+    // snow level (ft). Reference models included. Not saved with the forecast (see saveForecast).
+    const pmx = { t: {}, w: {}, g: {}, sl: {} };
     const acc = { w: 0, snow: 0, swe: 0, rain: 0, temp: 0, feels: 0, rh: 0, wind: 0, gust: 0, cloud: 0, u: 0, v: 0 };
     const fl = [];
     for (const m of MODELS) {
@@ -178,6 +181,11 @@ function processModels(data, nowKey, calib) {
       const snow = mmToIn(swe) * slr;
       perModel[m.id] = snow;
       perRain[m.id] = mmToIn(Math.max(0, precip - swe));
+      pmx.t[m.id] = cToF(t2);
+      const ws = get('wind_speed_10m', m.id, i), wg = get('wind_gusts_10m', m.id, i), fz = get('freezing_level_height', m.id, i);
+      if (ws != null) pmx.w[m.id] = ws;
+      if (wg != null) pmx.g[m.id] = wg;
+      if (fz != null) pmx.sl[m.id] = Math.max(0, mToFt(fz) - SNOW_BELOW_FREEZE_FT); // a snow level below sea level reads as 0′
       if (m.ref) continue; // reference-only models don't feed the blend
 
       const w = m.weight(lead) * (cal?.weight ?? 1);
@@ -199,7 +207,7 @@ function processModels(data, nowKey, calib) {
       const f = get('freezing_level_height', m.id, i);
       if (f != null) fl.push(f);
     }
-    const base = { time: t, date: t.slice(0, 10), skiDate: skiDate(t), hour: +t.slice(11, 13), past: i < nowIdx, perModel, perRain };
+    const base = { time: t, date: t.slice(0, 10), skiDate: skiDate(t), hour: +t.slice(11, 13), past: i < nowIdx, perModel, perRain, pmx };
     if (!acc.w) return { ...base, empty: true };
     const W = acc.w;
     return {
