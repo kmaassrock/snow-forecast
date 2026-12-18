@@ -61,6 +61,28 @@ function loadFavorites() {
 
 const hash = location.hash.slice(1);
 const LIST_VIEWS = ['favorites', 'upcoming', 'compare', 'alerts']; // views that aren't one mountain
+
+// Pages whose link carries a value: a pass or state page ('#pass=ikon', '#region=CO', or both
+// joined with '&'), and a shared list of mountains ('#favs=purgatory,wolf-creek').
+// Unknown passes, states and mountains are left out; a link with nothing known left is ignored.
+const MAX_SHARED = 20; // a shared list opens this many mountains at most (each card loads a forecast)
+function parseRoute(h) {
+  if (!/^(pass|region|favs)=/.test(h)) return null;
+  const p = new URLSearchParams(h);
+  if (p.has('favs')) {
+    const ids = [...new Set(p.get('favs').split(',').map((s) => s.trim().toLowerCase()))]
+      .filter((id) => RESORTS.some((r) => r.id === id)).slice(0, MAX_SHARED);
+    return { view: 'shared', ids };
+  }
+  const pass = (p.get('pass') || '').toLowerCase(), region = (p.get('region') || '').toUpperCase();
+  const route = { view: 'browse', pass: Object.hasOwn(PASSES, pass) ? pass : null, region: Object.hasOwn(STATE_NAMES, region) ? region : null };
+  return route.pass || route.region ? route : null;
+}
+const routeHash = (rt) => (rt.view === 'shared' ? `favs=${rt.ids.join(',')}`
+  : [rt.pass && `pass=${rt.pass}`, rt.region && `region=${rt.region}`].filter(Boolean).join('&'));
+const browseHref = (pass, region) => '#' + routeHash({ view: 'browse', pass, region });
+const browseTitle = (b) => [b.pass && `${PASSES[b.pass].name} Pass`, b.region && STATE_NAMES[b.region]].filter(Boolean).join(' · ');
+const startRoute = parseRoute(hash);
 const state = {
   // The app opens on Purgatory unless a link names a mountain (#vail) or the favorites list.
   // Views: 'resort' (one mountain), 'favorites' (starred cards), 'upcoming' (ranking).
@@ -80,6 +102,14 @@ const state = {
   reports: null, // resort snow reports (data/reports.json)
 };
 if (!RESORTS.some((r) => r.id === state.resortId)) state.resortId = DEFAULT_RESORT;
+state.browse = null; // { pass, region } on a pass or state page
+state.shared = null; // mountain ids on a shared list
+state.sharedNote = ''; // what "Add all" or "Replace" just did, shown on the shared list
+function applyRoute(rt) {
+  state.view = rt.view;
+  if (rt.view === 'shared') { state.shared = rt.ids; state.sharedNote = ''; } else state.browse = { pass: rt.pass, region: rt.region };
+}
+if (startRoute) { applyRoute(startRoute); history.replaceState(null, '', '#' + routeHash(startRoute)); } // unknown names dropped from the address
 const resort = () => RESORTS.find((r) => r.id === state.resortId);
 const todayIndex = () => state.days.findIndex((d) => d.date === state.todayStr);
 const upcoming = () => state.days.slice(Math.max(0, todayIndex()));
@@ -211,6 +241,11 @@ function renderPickerList() {
       + Object.entries(STATE_NAMES).map(([code, label]) => group(label, rs.filter((r) => r.state === code).sort(byName))).join('');
     if (!html) html = '<p class="pk-empty">No mountains match these filters.</p>';
   }
+  // Choosing mountains (not for Compare) with a pass or a state picked: a link to that page.
+  const pgPass = picker.pass !== 'any' ? picker.pass : null, pgRegion = Object.hasOwn(STATE_NAMES, picker.region) ? picker.region : null;
+  if (!picker.onPick && !words.length && (pgPass || pgRegion)) {
+    html = `<a class="pk-page" href="${browseHref(pgPass, pgRegion)}">${browseTitle({ pass: pgPass, region: pgRegion })}: ranked by the snow coming →</a>` + html;
+  }
   $('pkList').innerHTML = html;
   picker.active = -1;
 }
@@ -271,6 +306,7 @@ $('pkFilters').addEventListener('click', (e) => {
   b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
 });
 $('pkList').addEventListener('click', (e) => {
+  if (e.target.closest('.pk-page')) { closePicker(); return; } // the link itself opens the page
   if (e.target.id === 'pkReset') { picker.region = 'all'; picker.pass = 'any'; renderPickerFilters(); renderPickerList(); return; }
   const star = e.target.closest('[data-star]');
   if (star) {
@@ -348,10 +384,25 @@ function seasonInfo(id, today) {
 function renderHeader() {
   const r = resort();
   const fav = state.view === 'favorites', up = state.view === 'upcoming', cmp = state.view === 'compare', alr = state.view === 'alerts';
-  document.title = fav ? 'Favorites · Snow Forecast' : up ? 'Upcoming Snow' : cmp ? 'Compare Resorts' : alr ? 'Powder Alerts' : `${r.name} Snow Forecast`;
-  $('resortName').textContent = fav ? '★ Favorites' : up ? '❄ Upcoming Snow' : cmp ? '⚖ Compare' : alr ? '🔔 Powder Alerts' : r.name;
-  $('favBtn').hidden = $('shareBtn').hidden = fav || up || cmp || alr;
-  $('elevSeg').hidden = up || cmp || alr;
+  const shr = state.view === 'shared', brw = state.view === 'browse';
+  const nShared = shr ? state.shared.length : 0, nBrowse = brw ? browseResorts().length : 0;
+  const mtns = (n) => `${n} mountain${n === 1 ? '' : 's'}`;
+  document.title = fav ? 'Favorites · Snow Forecast' : up ? 'Upcoming Snow' : cmp ? 'Compare Resorts' : alr ? 'Powder Alerts'
+    : shr ? `Shared list (${mtns(nShared)}) · Snow Forecast` : brw ? `${browseTitle(state.browse)} · Snow Forecast` : `${r.name} Snow Forecast`;
+  $('resortName').textContent = fav ? '★ Favorites' : up ? '❄ Upcoming Snow' : cmp ? '⚖ Compare' : alr ? '🔔 Powder Alerts'
+    : shr ? 'Shared list' : brw ? browseTitle(state.browse) : r.name;
+  $('favBtn').hidden = state.view !== 'resort';
+  // Share: the forecast on a mountain page, the list itself on Favorites and a shared list, the link on a pass or state page.
+  $('shareBtn').hidden = up || cmp || alr || (fav && !state.favorites.length) || (shr && !nShared);
+  const shareWhat = state.view === 'resort' ? 'this forecast' : brw ? 'this page' : 'this list';
+  $('shareBtn').setAttribute('aria-label', `Share ${shareWhat}`);
+  $('shareBtn').title = `Share ${shareWhat}`;
+  if (state.view !== 'resort') ['aria-haspopup', 'aria-expanded'].forEach((a) => $('shareBtn').removeAttribute(a)); // the menu is for a mountain page only
+  else if (typeof toggleShareMenu === 'function' && !$('shareBtn').hasAttribute('aria-haspopup')) {
+    $('shareBtn').setAttribute('aria-haspopup', 'menu');
+    $('shareBtn').setAttribute('aria-expanded', 'false');
+  }
+  $('elevSeg').hidden = up || cmp || alr || brw;
   document.querySelectorAll('#topnav [data-view]').forEach((b) => {
     b.classList.toggle('on', b.dataset.view === state.view);
     b.setAttribute('aria-current', b.dataset.view === state.view ? 'page' : 'false'); // screen readers announce the open view
@@ -362,6 +413,8 @@ function renderHeader() {
   $('favBtn').setAttribute('aria-label', starred ? 'Remove from favorites' : 'Add to favorites');
   if (cmp) $('resortSub').textContent = 'Side by side at mid-mountain · pick 2 or 3 resorts';
   else if (alr) $('resortSub').textContent = 'Free phone notifications when a powder day is coming';
+  else if (shr) $('resortSub').textContent = nShared ? `${mtns(nShared)} · tap one to open it` : 'No mountains found';
+  else if (brw) $('resortSub').textContent = `${mtns(nBrowse)} at mid-mountain, sorted by ${(UP_SORTS[state.upSort]?.label || 'Next 7 days').toLowerCase()}`;
   else $('resortSub').textContent = fav
     ? `${state.favorites.length} mountain${state.favorites.length === 1 ? '' : 's'} · tap one to open it`
     : up ? `Every resort at mid-mountain, sorted by ${(UP_SORTS[state.upSort]?.label || 'Next 7 days').toLowerCase()}`
@@ -372,7 +425,7 @@ function renderHeader() {
   $('seasonLine').hidden = !season;
   $('seasonLine').textContent = season ? `📅 ${season.long}` : '';
   $('elevSeg').innerHTML = `<span class="seg-lbl">Elevation</span>` + ['base', 'mid', 'summit'].map((k) =>
-    `<button data-elev="${k}" class="${k === state.elev ? 'on' : ''}" aria-pressed="${k === state.elev}">${k[0].toUpperCase() + k.slice(1)}${fav ? '' : `<small>${ftLabel(r.elevations[k])}</small>`}</button>`).join('');
+    `<button data-elev="${k}" class="${k === state.elev ? 'on' : ''}" aria-pressed="${k === state.elev}">${k[0].toUpperCase() + k.slice(1)}${fav || shr ? '' : `<small>${ftLabel(r.elevations[k])}</small>`}</button>`).join('');
   $('pickBtn').classList.toggle('on', state.view === 'resort');
   $('nameBtn').disabled = state.view !== 'resort';
   $('nameBtn').title = state.view === 'resort' ? 'Choose another mountain' : '';
@@ -1145,7 +1198,8 @@ async function renderAbout() {
     ${stats ? `<div class="report-grid">${stats}</div>` : ''}
     ${missing.length ? `<p class="hint">Not listed in our sources: ${missing.join(', ')}.</p>` : ''}
     ${terrain}
-    ${passes.length ? `<h3 class="sub-head">Passes</h3><p class="about-pass">${passBadges(r.id)} ${passes.length > 1 ? 'are' : 'is'} good here. Partner resorts can have blackout dates or day limits.</p>` : `<h3 class="sub-head">Passes</h3><p class="hint">Not on the Epic, Ikon or Indy pass.</p>`}
+    ${passes.length ? `<h3 class="sub-head">Passes</h3><p class="about-pass">${passLinks(r.id)} ${passes.length > 1 ? 'are' : 'is'} good here. Partner resorts can have blackout dates or day limits. Tap a pass to see all its mountains, ranked by the snow coming.</p>` : `<h3 class="sub-head">Passes</h3><p class="hint">Not on the Epic, Ikon or Indy pass.</p>`}
+    <p class="about-more"><a href="${browseHref(null, r.state)}">Every ${escHtml(STATE_NAMES[r.state] || r.state)} mountain, ranked by the snow coming →</a></p>
     <h3 class="sub-head">Getting there</h3><ul class="about-list">${where}</ul>
     <div class="road-links">${links}</div>
     <p class="hint about-credit">Sources: ${a.wiki ? `the <a href="${escHtml(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia article</a> (CC BY-SA 4.0), ` : ''}OpenStreetMap contributors via OpenSkiMap (ODbL) and OurAirports. Airport distances are straight-line. Listed elevations are checked against the mapped lifts, and lift counts against OpenStreetMap; numbers the sources disagree on are left out.</p>`;
@@ -1903,7 +1957,7 @@ function favCard(r, c) {
   const when = c?.failed ? "couldn't refresh" : c?.savedAt ? ago(c.savedAt) : '';
   return `<div class="card fav-card" role="button" tabindex="0" data-id="${r.id}">
     <div class="fc-head">
-      <span><b class="fc-name">${r.name}</b> <span class="muted">${ftLabel(r.elevations[state.elev])} · ${r.state}</span></span>
+      <span><b class="fc-name">${state.view === 'shared' && state.favorites.includes(r.id) ? '★ ' : ''}${r.name}</b> <span class="muted">${ftLabel(r.elevations[state.elev])} · ${r.state}</span></span>
       <span class="muted fc-when">${when}</span>
     </div>
     ${favGlanceHTML(r, c)}
@@ -1912,20 +1966,64 @@ function favCard(r, c) {
   </div>`;
 }
 
+// A shared list ('#favs=...'): the same cards as Favorites, under a card that offers to copy
+// the list into this device's favorites. Nothing changes until one of its buttons is tapped.
+function sharedActionsHTML() {
+  const ids = state.shared, have = state.favorites;
+  const fresh = ids.filter((id) => !have.includes(id));
+  const what = !have.length ? "You don't have any favorites yet."
+    : !fresh.length ? 'All of these are already in your favorites.'
+    : fresh.length === ids.length ? `None of these are in your ${have.length} favorites yet.`
+    : `${fresh.length} of these ${fresh.length === 1 ? "isn't" : "aren't"} in your favorites yet.`;
+  const same = have.length === ids.length && ids.every((id, i) => have[i] === id);
+  return `<section class="card shared-card">
+    <p>Someone shared a list of ${ids.length} mountain${ids.length === 1 ? '' : 's'} with you. ${state.sharedNote || what}</p>
+    <div class="shared-actions">
+      <button class="loc-btn" data-shared="add" ${fresh.length ? '' : 'disabled'}>Add all to my favorites</button>
+      <button class="ghost" data-shared="replace" ${same ? 'disabled' : ''}>Replace my favorites</button>
+      ${state.sharedNote ? '<a class="link-btn" href="#favorites">Open my favorites →</a>' : ''}
+    </div>
+  </section>`;
+}
+function sharedAction(act) {
+  const ids = state.shared;
+  if (act === 'add') {
+    const fresh = ids.filter((id) => !state.favorites.includes(id));
+    if (!fresh.length) return;
+    state.favorites = [...state.favorites, ...fresh];
+    state.sharedNote = `Added ${fresh.length} mountain${fresh.length === 1 ? '' : 's'} to your favorites.`;
+  } else if (act === 'replace') {
+    const n = state.favorites.length;
+    if (n && !confirm(`Replace your ${n} favorite${n === 1 ? '' : 's'} with these ${ids.length} mountain${ids.length === 1 ? '' : 's'}? Your current list will be gone.`)) return;
+    state.favorites = [...ids];
+    state.sharedNote = 'Your favorites are now this list.';
+  } else return;
+  store.set('favorites', JSON.stringify(state.favorites));
+  const el = document.querySelector('#favView .shared-card');
+  if (el) el.outerHTML = sharedActionsHTML();
+  document.querySelectorAll('#favView .fc-name').forEach((b) => { // the ★ in front of names already in favorites
+    const id = b.closest('.fav-card')?.dataset.id;
+    if (id) b.textContent = `${state.favorites.includes(id) ? '★ ' : ''}${RESORTS.find((r) => r.id === id).name}`;
+  });
+}
+
 let favSeq = 0;
 async function loadFavView() {
   const seq = ++favSeq;
   renderHeader();
-  const resorts = state.favorites.map((id) => RESORTS.find((r) => r.id === id)).filter(Boolean);
+  const shared = state.view === 'shared';
+  const resorts = (shared ? state.shared : state.favorites).map((id) => RESORTS.find((r) => r.id === id)).filter(Boolean);
   if (!resorts.length) {
-    $('favView').innerHTML = '<p class="card hint">No favorites yet. Open a mountain and tap ☆ next to its name.</p>' + skiLogHTML();
+    $('favView').innerHTML = shared
+      ? '<p class="card hint">None of the mountains in this link are on this site. <a href="#upcoming">See every mountain on Upcoming Snow →</a></p>'
+      : '<p class="card hint">No favorites yet. Open a mountain and tap ☆ next to its name.</p>' + skiLogHTML();
     return;
   }
   const cards = Object.fromEntries(resorts.map((r) => [r.id, savedForecast(r, state.elev)]));
   const draw = () => {
     if (seq !== favSeq) return;
-    $('favView').innerHTML = `<div class="fav-storms">${stormsHTML(resorts.map((r) => r.id))}</div>`
-      + resorts.map((r) => favCard(r, cards[r.id])).join('') + skiLogHTML() + `<div class="card">${QUALITY_LEGEND}</div>`;
+    $('favView').innerHTML = (shared ? sharedActionsHTML() : '') + `<div class="fav-storms">${stormsHTML(resorts.map((r) => r.id))}</div>`
+      + resorts.map((r) => favCard(r, cards[r.id])).join('') + (shared ? '' : skiLogHTML()) + `<div class="card">${QUALITY_LEGEND}</div>`;
   };
   draw();
   loadUpcoming().then(draw); // fills in the last-48-hours badges
@@ -2210,11 +2308,17 @@ function upcomingRows() {
     .filter((r) => state.upPass === 'any' || PASSES[state.upPass].resorts.includes(r.id))
     .filter((r) => !state.upDrive || (driveTo(r.id) != null && driveTo(r.id) <= state.upDrive * 3600))
     .map((r) => ({ r, e: d.resorts[r.id] }))
-    .sort((a, b) => UP_SORTS[state.upSort].value(b.e, b.r.id) - UP_SORTS[state.upSort].value(a.e, a.r.id) || a.r.name.localeCompare(b.r.name));
+    .sort(upOrder);
 }
+// Most first by the chosen sort, then A–Z (shared by Upcoming Snow and the pass and state pages).
+const upOrder = (a, b) => UP_SORTS[state.upSort].value(b.e, b.r.id) - UP_SORTS[state.upSort].value(a.e, a.r.id) || a.r.name.localeCompare(b.r.name);
 
 function passBadges(id) {
   return passesFor(id).map((k) => `<span class="pass pass-${k}">${PASSES[k].name}</span>`).join('');
+}
+// The same badges as links to each pass's page (only where they aren't inside a button).
+function passLinks(id) {
+  return passesFor(id).map((k) => `<a class="pass pass-${k}" href="${browseHref(k, null)}" title="Every ${PASSES[k].name} mountain">${PASSES[k].name}</a>`).join('');
 }
 
 // ---------- plan a day: where to ski on a chosen day ----------
@@ -2320,6 +2424,57 @@ function planHTML() {
   </section>`;
 }
 
+// The Sort by choices, grouped (drive time only once a location is set).
+function upSortOptions() {
+  return Object.entries(UP_GROUPS).map(([g, gl]) => {
+    const opts = Object.entries(UP_SORTS).filter(([k, v]) => v.group === g && (k !== 'drive' || state.drive))
+      .map(([k, v]) => `<option value="${k}" ${state.upSort === k ? 'selected' : ''}>${v.label}</option>`).join('');
+    return opts ? `<optgroup label="${gl}">${opts}</optgroup>` : '';
+  }).join('');
+}
+
+// The ranked rows: daily snow bars, next 7 days and measured snow (Upcoming Snow, pass and state pages).
+function upListHTML(rows) {
+  // The middle measured column follows the chosen window: 24 hours, 48 hours or 7 days.
+  const pastKey = PAST_COL[state.upSort] ? state.upSort : 'recent48';
+  const max = Math.max(3, ...rows.flatMap(({ e }) => e.days.map((x) => x.snow)));
+  const first = rows[0]?.e;
+  const dayHead = first ? first.days.map((x) => {
+    const l = dayLabel(x.date, first.todayStr);
+    return `<span class="${l.weekend ? 'wknd' : ''}">${l.short === 'Today' ? 'Tdy' : l.weekend ? l.wk.slice(0, 2) : l.wk[0]}</span>`;
+  }).join('') : '';
+  // Phones show one extra column: whatever the list is sorted by (or last 48h).
+  const extraKey = state.upSort === 'next7' ? 'recent48' : state.upSort;
+  const extra = (r, e) => ({
+    tomorrow: [fmtIn(e.tomorrowBy9), 'by 9am'], recent24: [fmtRecent(e.recent24), 'last 24h'],
+    recent48: [fmtRecent(e.recent48), 'last 48h'], recent7: [fmtRecent(e.recent7), 'last 7 days'],
+    season: [e.season ? fmtIn(e.season.inches) : '–', 'season'], drive: [fmtDrive(driveTo(r.id)), 'drive'],
+  })[extraKey];
+  const list = rows.map(({ r, e }, i) => {
+    const bars = e.days.map((x) => {
+      const h = x.snow < 0.05 ? 2 : Math.max(4, (x.snow / max) * 34);
+      return `<span class="ub ${x.snow < 0.05 ? 'none' : QUALITY[x.q] || 'q-med'} ${x.snow >= POWDER_DAY_IN ? 'pow' : ''}" style="height:${h}px" title="${x.date}: ${fmtIn(x.snow)}"></span>`;
+    }).join('');
+    const [xv, xl] = extra(r, e);
+    const dt = driveTo(r.id);
+    const season = seasonInfo(r.id, nowLocalHour(r.tz).slice(0, 10))?.short;
+    return `<button class="up-row" data-id="${r.id}">
+      <span class="up-rank">${i + 1}</span>
+      <span class="up-name"><b>${state.favorites.includes(r.id) ? '★ ' : ''}${r.name}</b>
+        <small>${r.state} · ${ftLabel(r.elevations.mid)}${dt != null ? ` · 🚗 ${fmtDrive(dt)}` : ''} ${passBadges(r.id)}</small>${season ? `<small class="up-season">${season}</small>` : ''}</span>
+      <span class="up-bars">${bars}</span>
+      <span class="up-num ${state.upSort === 'next7' ? 'sorted' : ''}"><b>${fmtIn(e.next7)}</b><small>next 7 days</small></span>
+      <span class="up-num wide ${state.upSort === 'tomorrow' ? 'sorted' : ''}"><b>${fmtIn(e.tomorrowBy9)}</b><small>by 9am tmw</small></span>
+      <span class="up-num wide ${state.upSort === pastKey ? 'sorted' : ''}"><b>${fmtRecent(e[pastKey])}</b><small>${{ recent24: 'last 24h', recent48: 'last 48h', recent7: 'last 7 days' }[pastKey]}</small></span>
+      <span class="up-num wide ${state.upSort === 'season' ? 'sorted' : ''}"><b>${e.season ? fmtIn(e.season.inches) : '–'}</b><small>${e.pctNormal != null ? `${e.pctNormal}% of normal` : 'season'}</small></span>
+      <span class="up-num narrow sorted"><b>${xv}</b><small>${xl}</small></span>
+    </button>`;
+  }).join('');
+  return `<div class="up-head"><span></span><span>Resort</span><span class="up-bars">${dayHead}</span><span>Next 7d</span>
+        <span class="wide">Tmw 9am</span><span class="wide">${PAST_COL[pastKey]}</span><span class="wide">Season</span><span class="narrow"></span></div>
+    <div class="up-list">${list || '<p class="hint">No resorts match.</p>'}</div>`;
+}
+
 function renderUpcoming() {
   const d = state.upcoming;
   if (!d) { $('upcomingView').innerHTML = '<p class="card hint">Loading every resort…</p>'; return; }
@@ -2328,13 +2483,11 @@ function renderUpcoming() {
     .map(([k, l]) => chip('filter', k, l, state.upFilter === k)).join('');
   const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
     .map(([k, l]) => chip('pass', k, l, state.upPass === k)).join('');
-  const sorts = Object.entries(UP_GROUPS).map(([g, gl]) => {
-    const opts = Object.entries(UP_SORTS).filter(([k, v]) => v.group === g && (k !== 'drive' || state.drive))
-      .map(([k, v]) => `<option value="${k}" ${state.upSort === k ? 'selected' : ''}>${v.label}</option>`).join('');
-    return opts ? `<optgroup label="${gl}">${opts}</optgroup>` : '';
-  }).join('');
-  // The middle measured column follows the chosen window: 24 hours, 48 hours or 7 days.
-  const pastKey = PAST_COL[state.upSort] ? state.upSort : 'recent48';
+  const sorts = upSortOptions();
+  // A pass or state picked here also has its own page, with a link to share.
+  const pgPass = state.upPass !== 'any' ? state.upPass : null, pgRegion = Object.hasOwn(STATE_NAMES, state.upFilter) ? state.upFilter : null;
+  const pageLink = pgPass || pgRegion
+    ? `<p class="up-page-link"><a href="${browseHref(pgPass, pgRegion)}">${browseTitle({ pass: pgPass, region: pgRegion })} page, with a link to share →</a></p>` : '';
   const drive = state.drive
     ? `<label class="up-sort">🚗 Within <select id="upDrive">${[[0, 'any time'], [1, '1 hour'], [2, '2 hours'], [3, '3 hours'], [5, '5 hours'], [8, '8 hours']]
       .map(([h, l]) => `<option value="${h}" ${state.upDrive === h ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
@@ -2360,42 +2513,7 @@ function renderUpcoming() {
   if (state.upMode === 'map') {
     body = stormWinHTML() + radarBarHTML() + '<div id="snowMap" class="snow-map"></div><div id="mapLegend" class="smap-legend"></div><div id="mapTop" class="smap-top"></div>';
   } else {
-    const max = Math.max(3, ...rows.flatMap(({ e }) => e.days.map((x) => x.snow)));
-    const first = rows[0]?.e;
-    const dayHead = first ? first.days.map((x) => {
-      const l = dayLabel(x.date, first.todayStr);
-      return `<span class="${l.weekend ? 'wknd' : ''}">${l.short === 'Today' ? 'Tdy' : l.weekend ? l.wk.slice(0, 2) : l.wk[0]}</span>`;
-    }).join('') : '';
-    // Phones show one extra column: whatever the list is sorted by (or last 48h).
-    const extraKey = state.upSort === 'next7' ? 'recent48' : state.upSort;
-    const extra = (r, e) => ({
-      tomorrow: [fmtIn(e.tomorrowBy9), 'by 9am'], recent24: [fmtRecent(e.recent24), 'last 24h'],
-      recent48: [fmtRecent(e.recent48), 'last 48h'], recent7: [fmtRecent(e.recent7), 'last 7 days'],
-      season: [e.season ? fmtIn(e.season.inches) : '–', 'season'], drive: [fmtDrive(driveTo(r.id)), 'drive'],
-    })[extraKey];
-    const list = rows.map(({ r, e }, i) => {
-      const bars = e.days.map((x) => {
-        const h = x.snow < 0.05 ? 2 : Math.max(4, (x.snow / max) * 34);
-        return `<span class="ub ${x.snow < 0.05 ? 'none' : QUALITY[x.q] || 'q-med'} ${x.snow >= POWDER_DAY_IN ? 'pow' : ''}" style="height:${h}px" title="${x.date}: ${fmtIn(x.snow)}"></span>`;
-      }).join('');
-      const [xv, xl] = extra(r, e);
-      const dt = driveTo(r.id);
-      const season = seasonInfo(r.id, nowLocalHour(r.tz).slice(0, 10))?.short;
-      return `<button class="up-row" data-id="${r.id}">
-        <span class="up-rank">${i + 1}</span>
-        <span class="up-name"><b>${state.favorites.includes(r.id) ? '★ ' : ''}${r.name}</b>
-          <small>${r.state} · ${ftLabel(r.elevations.mid)}${dt != null ? ` · 🚗 ${fmtDrive(dt)}` : ''} ${passBadges(r.id)}</small>${season ? `<small class="up-season">${season}</small>` : ''}</span>
-        <span class="up-bars">${bars}</span>
-        <span class="up-num ${state.upSort === 'next7' ? 'sorted' : ''}"><b>${fmtIn(e.next7)}</b><small>next 7 days</small></span>
-        <span class="up-num wide ${state.upSort === 'tomorrow' ? 'sorted' : ''}"><b>${fmtIn(e.tomorrowBy9)}</b><small>by 9am tmw</small></span>
-        <span class="up-num wide ${state.upSort === pastKey ? 'sorted' : ''}"><b>${fmtRecent(e[pastKey])}</b><small>${{ recent24: 'last 24h', recent48: 'last 48h', recent7: 'last 7 days' }[pastKey]}</small></span>
-        <span class="up-num wide ${state.upSort === 'season' ? 'sorted' : ''}"><b>${e.season ? fmtIn(e.season.inches) : '–'}</b><small>${e.pctNormal != null ? `${e.pctNormal}% of normal` : 'season'}</small></span>
-        <span class="up-num narrow sorted"><b>${xv}</b><small>${xl}</small></span>
-      </button>`;
-    }).join('');
-    body = `<div class="up-head"><span></span><span>Resort</span><span class="up-bars">${dayHead}</span><span>Next 7d</span>
-        <span class="wide">Tmw 9am</span><span class="wide">${PAST_COL[pastKey]}</span><span class="wide">Season</span><span class="narrow"></span></div>
-      <div class="up-list">${list || '<p class="hint">No resorts match.</p>'}</div>`;
+    body = upListHTML(rows);
   }
 
   $('upcomingView').innerHTML = stormsHTML(ids) + planHTML() + `<section class="card">
@@ -2408,10 +2526,51 @@ function renderUpcoming() {
       <div class="chips">${passes}</div>
       <div class="up-tools-right">${drive}${state.upMode === 'map' ? '' : `<label class="up-sort">Sort by <select id="upSort">${sorts}</select></label>`}</div>
     </div>
+    ${pageLink}
     ${body}
     <p class="hint">Forecasts are the model blend at each resort's mid-mountain, updated ${ago(Date.parse(d.generated))}. Snow that already fell is measured: the resort's own report where available, otherwise the nearest snow station (station season totals count early snow that has since melted). A ~ marks mountains with no station, where it's the forecast models' estimate. Passes are 2025–26 lineups; check the pass site before you go. Drive times are estimates that ignore winter road closures.</p>
   </section>`;
   if (state.upMode === 'map') renderSnowMap(rows);
+}
+
+// ---------- pass and state pages ('#pass=ikon', '#region=CO') ----------
+// The Upcoming Snow ranking for one pass or state (or both), as its own page with its own link.
+
+function browseResorts() {
+  const b = state.browse;
+  return b ? RESORTS.filter((r) => (!b.pass || PASSES[b.pass].resorts.includes(r.id)) && (!b.region || r.state === b.region)) : [];
+}
+
+function renderBrowse() {
+  const b = state.browse, d = state.upcoming;
+  const all = browseResorts();
+  const chip = (attr, k, label, on, href) => `<a class="chip-link ${on ? 'on' : ''}" href="${href}" data-${attr}="${k}" ${on ? 'aria-current="page"' : ''}>${label}</a>`;
+  // Chips move to another page; "Any pass" with "All" goes back to Upcoming Snow.
+  const to = (pass, region) => (pass || region ? browseHref(pass, region) : '#upcoming');
+  const passes = [['any', 'Any pass'], ...Object.entries(PASSES).map(([k, p]) => [k, p.name])]
+    .map(([k, l]) => chip('bpass', k, l, (b.pass || 'any') === k, to(k === 'any' ? null : k, b.region))).join('');
+  const regions = [['all', 'All'], ...Object.entries(STATE_NAMES)
+    .filter(([k]) => k === b.region || RESORTS.some((r) => r.state === k && (!b.pass || PASSES[b.pass].resorts.includes(r.id))))]
+    .map(([k, l]) => chip('bregion', k, l, (b.region || 'all') === k, to(b.pass, k === 'all' ? null : k))).join('');
+  // Laid out like Upcoming Snow: states, then passes with the sort beside them.
+  const tools = (sort) => `<div class="up-tools"><div class="chips up-regions" role="group" aria-label="State">${regions}</div></div>
+    <div class="up-tools"><div class="chips" role="group" aria-label="Pass">${passes}</div>${sort}</div>`;
+  if (!d) { $('browseView').innerHTML = `<section class="card">${tools('')}<p class="hint">Loading the forecast for ${all.length} mountains…</p></section>`; return; }
+  const rows = all.filter((r) => d.resorts[r.id]?.days).map((r) => ({ r, e: d.resorts[r.id] })).sort(upOrder);
+  const missing = all.length - rows.length;
+  $('browseView').innerHTML = stormsHTML(rows.map((x) => x.r.id)) + `<section class="card">
+    ${tools(`<div class="up-tools-right"><label class="up-sort">Sort by <select id="browseSort">${upSortOptions()}</select></label></div>`)}
+    ${upListHTML(rows)}
+    <p class="hint">${missing ? `${missing} more ${missing === 1 ? 'has' : 'have'} no forecast in this update. ` : ''}Forecasts are the model blend at each resort's mid-mountain, updated ${ago(Date.parse(d.generated))}. Snow that already fell is measured where a station or resort report is nearby; a ~ marks the models' estimate.${b.pass ? ' Pass lineups change every year and partners can have blackout dates; check the pass site before you go.' : ''}
+      <a href="#upcoming">All mountains on Upcoming Snow →</a></p>
+  </section>`;
+}
+
+async function loadBrowseView(force) {
+  renderHeader();
+  renderBrowse();
+  await loadUpcoming(force);
+  if (state.view === 'browse') { renderHeader(); renderBrowse(); }
 }
 
 // ---------- storm map ----------
@@ -2808,10 +2967,11 @@ function renderAlerts() {
 }
 
 function applyView() {
-  document.body.classList.toggle('fav-mode', state.view === 'favorites');
+  document.body.classList.toggle('fav-mode', state.view === 'favorites' || state.view === 'shared');
   document.body.classList.toggle('list-mode', state.view !== 'resort');
-  $('favView').hidden = state.view !== 'favorites';
+  $('favView').hidden = state.view !== 'favorites' && state.view !== 'shared'; // a shared list uses the Favorites cards
   $('upcomingView').hidden = state.view !== 'upcoming';
+  $('browseView').hidden = state.view !== 'browse';
   if (state.view !== 'upcoming') { radarStop(); state.mapFocus = null; }
   $('compareView').hidden = state.view !== 'compare';
   $('alertsView').hidden = state.view !== 'alerts';
@@ -2951,6 +3111,16 @@ async function load({ redraw = true } = {}) {
 }
 
 function switchResort(id) {
+  const route = parseRoute(id);
+  if (route) { // a pass or state page, or a shared list
+    state.elev = 'mid';
+    applyRoute(route);
+    history.replaceState(null, '', '#' + routeHash(route));
+    applyView();
+    window.scrollTo(0, 0);
+    if (route.view === 'shared') loadFavView(); else loadBrowseView();
+    return;
+  }
   if (LIST_VIEWS.includes(id)) {
     state.elev = 'mid'; // every mountain and view starts at mid-mountain
     state.view = id;
@@ -2982,7 +3152,9 @@ $('topnav').addEventListener('click', (e) => {
 // A changed #mountain in the address (the iPhone app's Nearby list, its widget and alerts,
 // or a pasted link) opens that mountain without reloading the page.
 window.addEventListener('hashchange', () => {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const raw = location.hash.slice(1);
+  if (parseRoute(raw)) { switchResort(raw); return; } // '#pass=ikon', '#region=CO', '#favs=...'
+  const id = decodeURIComponent(raw);
   if (LIST_VIEWS.includes(id) || RESORTS.some((r) => r.id === id)) switchResort(id);
 });
 // Links to a resort inside banners, map popups etc. (data-open="resortId").
@@ -3122,7 +3294,16 @@ $('skiToday').addEventListener('click', (e) => {
   const act = e.target.closest('[data-log]')?.dataset.log;
   if (act === 'add') logToday(); else if (act === 'undo') undoToday();
 });
+$('browseView').addEventListener('click', (e) => {
+  const row = e.target.closest('button.up-row');
+  if (row) switchResort(row.dataset.id);
+});
+$('browseView').addEventListener('change', (e) => {
+  if (e.target.id === 'browseSort') { state.upSort = e.target.value; renderHeader(); renderBrowse(); }
+});
 $('favView').addEventListener('click', (e) => {
+  const sh = e.target.closest('button[data-shared]');
+  if (sh) { sharedAction(sh.dataset.shared); return; }
   const act = e.target.closest('[data-log]')?.dataset.log;
   if (act === 'export') exportLog();
   else if (act === 'import') $('logFile').click();
@@ -3163,26 +3344,44 @@ function shareText() {
 // The default resort opens on the bare URL, so it's shared without a hash.
 const shareURL = () => location.origin + location.pathname + (state.resortId === DEFAULT_RESORT ? '' : '#' + state.resortId);
 
+// Favorites and a shared list share a '#favs=' link (short ids, at most MAX_SHARED);
+// a pass or state page shares its own address.
+function listShareData() {
+  const base = location.origin + location.pathname;
+  if (state.view === 'browse') {
+    const t = browseTitle(state.browse);
+    return { title: `${t} · Snow Forecast`, text: `${t}: mountains ranked by the snow coming`, url: base + '#' + routeHash({ view: 'browse', ...state.browse }) };
+  }
+  const ids = (state.view === 'shared' ? state.shared : state.favorites).slice(0, MAX_SHARED);
+  const names = ids.map(resortName);
+  return {
+    title: 'Ski mountains · Snow Forecast',
+    text: `${ids.length} mountain${ids.length === 1 ? '' : 's'}: ${names.slice(0, 5).join(', ')}${names.length > 5 ? ` and ${names.length - 5} more` : ''}`,
+    url: base + '#' + routeHash({ view: 'shared', ids }),
+  };
+}
+
 // The share button opens a menu: "Share link" (below) or "Share as picture" (share-image.js).
 let shareMsgTimer;
 async function shareLink() {
-  const data = { title: `${resort().name} Snow Forecast`, text: shareText(), url: shareURL() };
+  const data = state.view === 'resort' ? { title: `${resort().name} Snow Forecast`, text: shareText(), url: shareURL() } : listShareData();
   if (navigator.share) {
     try { await navigator.share(data); } catch {} // closing the share sheet throws AbortError
     return;
   }
   try { await navigator.clipboard.writeText(data.url); } catch { prompt('Link:', data.url); return; }
-  $('shareMsg').textContent = 'Link copied';
+  const cut = state.view === 'favorites' && state.favorites.length > MAX_SHARED;
+  $('shareMsg').textContent = cut ? `Link copied (first ${MAX_SHARED})` : 'Link copied';
   clearTimeout(shareMsgTimer);
   shareMsgTimer = setTimeout(() => { $('shareMsg').textContent = ''; }, 2000);
 }
-$('shareBtn').addEventListener('click', (e) => (typeof toggleShareMenu === 'function' ? toggleShareMenu(e) : shareLink()));
+$('shareBtn').addEventListener('click', (e) => (state.view === 'resort' && typeof toggleShareMenu === 'function' ? toggleShareMenu(e) : shareLink()));
 $('elevSeg').addEventListener('click', (e) => {
   const k = e.target.closest('button')?.dataset.elev;
   if (!k) return;
   state.elev = k;
   loadRunTrend();
-  if (state.view === 'favorites') loadFavView(); else if (state.view === 'resort') load();
+  if (state.view === 'favorites' || state.view === 'shared') loadFavView(); else if (state.view === 'resort') load();
 });
 $('refresh').addEventListener('click', () => { load(); roadsLoadedAt = 0; showRoadStatus(state.resortId); });
 // Summary card "Radar →": the Upcoming Snow map, centered here, radar on.
@@ -3198,8 +3397,9 @@ $('radarLink').addEventListener('click', () => {
 // Reopening the app later (it stays in memory on iPhone) refreshes a stale forecast.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') { radarStop(); return; } // reopening redraws the map, radar too
-  if (state.view === 'favorites') loadFavView();
+  if (state.view === 'favorites' || state.view === 'shared') loadFavView();
   else if (state.view === 'upcoming') loadUpcomingView();
+  else if (state.view === 'browse') loadBrowseView(true);
   else if (state.view === 'compare') loadCompareView();
   else {
     if (!state.fetchedAt || Date.now() - state.fetchedAt > STALE_MS) { load(); loadStation(); }
@@ -3262,8 +3462,14 @@ applyTheme();
 // Saved forecast first so the app opens instantly; calibration and fresh data follow.
 if (state.view === 'resort') showSaved();
 if (state.view === 'alerts') { renderHeader(); renderAlerts(); }
-loadCalibration().then(() => (state.view === 'favorites' ? loadFavView() : state.view === 'upcoming' ? loadUpcomingView() : state.view === 'compare' ? loadCompareView() : state.view === 'alerts' ? null : load({ redraw: false })));
-loadSeasons().then(() => { renderHeader(); if (state.view === 'upcoming' && state.upcoming) renderUpcoming(); });
+if (state.view === 'browse') loadBrowseView(); // needs only the ranking file, not calibration
+loadCalibration().then(() => (state.view === 'favorites' || state.view === 'shared' ? loadFavView() : state.view === 'upcoming' ? loadUpcomingView()
+  : state.view === 'compare' ? loadCompareView() : state.view === 'alerts' || state.view === 'browse' ? null : load({ redraw: false })));
+loadSeasons().then(() => {
+  renderHeader();
+  if (state.view === 'upcoming' && state.upcoming) renderUpcoming();
+  if (state.view === 'browse' && state.upcoming) renderBrowse();
+});
 loadReports().then(() => { if (state.view === 'resort') { renderSnowReport(); if (state.days.length) renderSnowSummary(); } });
 if (state.view === 'resort') loadResortExtras();
 
