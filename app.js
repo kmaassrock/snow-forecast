@@ -1067,6 +1067,9 @@ async function showPastWeather() {
     const res = await fetchPastWeather(r, elevM);
     if (seq !== pastWxSeq) return;
     $('pastWx').innerHTML = pastWxHTML(res, elevM);
+    // Open on the newest days; older ones are a swipe to the left on a phone.
+    const sc = document.querySelector('#pastWx .hc-scroll');
+    if (sc) sc.scrollLeft = sc.scrollWidth;
   } catch (e) {
     if (seq !== pastWxSeq) return;
     delete card.dataset.shown; // tried again on the next open
