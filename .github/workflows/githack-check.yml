@@ -20,7 +20,7 @@ jobs:
           done
       - name: Open in a phone browser
         run: |
-          cd /tmp && npm init -y >/dev/null && npm i -s playwright@1.49.1 >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null
+          cd /tmp && npm init -y >/dev/null && npm i -s playwright@latest >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null
           cat > open.cjs <<'JS'
           const { webkit, chromium, devices } = require('playwright');
           (async () => {
