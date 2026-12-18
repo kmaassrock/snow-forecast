@@ -9,12 +9,20 @@
 // - ipcamlive: player.php?alias=<alias>
 // - HDRelay: manage.hdrelay.com/snapshot/<camera id>, or the watch.hdrelay.io poster for a cam_ id
 // - Roundshot, Ozolio, Prism: ids from the embed or image URL
-const brownRice = (id, name) => ({ name, img: `https://player.brownrice.com/snapshot/${id}`, live: `https://player.brownrice.com/embed/${id}` });
+//
+// lapse: the provider's own timelapse or archive page for that camera, shown as a button in the
+// cam viewer (lapseLabel names it). Only where the provider's own docs or pages show it; see
+// docs/cam-timelapse-notes.md. The app never saves or copies a picture.
+// - Brown Rice makes a timelapse of every camera each night (.../timelapse/yesterday).
+// - Roundshot cameras have their own page with past pictures; its address isn't built from the
+//   id, so it's given per camera.
+const brownRice = (id, name) => ({ name, img: `https://player.brownrice.com/snapshot/${id}`, live: `https://player.brownrice.com/embed/${id}`,
+  lapse: `https://player.brownrice.com/embed/${id}/timelapse/yesterday`, lapseLabel: 'Yesterday\'s timelapse' });
 const youTube = (id, name) => ({ name, img: `https://i.ytimg.com/vi/${id}/sddefault_live.jpg`, live: `https://www.youtube.com/watch?v=${id}` });
 const ipcam = (alias, name, host = 'g1') => ({ name, img: `https://${host}.ipcamlive.com/player/snapshot.php?alias=${alias}`, live: `https://${host}.ipcamlive.com/player/player.php?alias=${alias}` });
 const hdRelay = (id, name) => ({ name, img: `https://manage.hdrelay.com/snapshot/${id}` });
 const hdPoster = (cam, name) => ({ name, img: `https://watch.hdrelay.io/api/public/poster/${cam}` });
-const roundshot = (id, name) => ({ name, img: `https://backend.roundshot.com/cams/${id}/medium` });
+const roundshot = (id, name, page) => ({ name, img: `https://backend.roundshot.com/cams/${id}/medium`, ...(page && { lapse: page, lapseLabel: 'Panorama and earlier pictures' }) });
 const ozolio = (oid, name) => ({ name, img: `https://relay.ozolio.com/pub.api?cmd=poster&oid=${oid}`, live: `https://relay.ozolio.com/pub.api?cmd=embed&oid=${oid}` });
 const prism = (n, name) => ({ name, img: `https://storage.googleapis.com/prism-cam-${n}/360.jpg` });
 const still = (img, name, live) => ({ name, img, live });
@@ -43,7 +51,7 @@ const CAMS = {
     brownRice('Crestedbuttewarm', 'Paradise'),
   ],
   'arapahoe-basin': [
-    hdPoster('cam_arapahoe_basin_snow_stake_camera_1790623452872', 'Snow stake'),
+    { ...hdPoster('cam_arapahoe_basin_snow_stake_camera_1790623452872', 'Snow stake'), lapse: 'https://www.arapahoebasin.com/mountain-cams/', lapseLabel: 'Timelapse on A-Basin\'s site' },
     hdPoster('cam_arapahoe_basin_pali_cam_1790623627806', 'Pali'),
     hdPoster('cam_arapahoe_basin_black_mountain_lodge_1790623952319', 'Black Mountain Lodge'),
     hdPoster('cam_arapahoe_basin_patrol_headquarters_1790624063379', 'Patrol HQ'),
@@ -92,16 +100,16 @@ const CAMS = {
     brownRice('bcmccoy', 'McCoy Park'),
   ],
   'aspen-mountain': [
-    roundshot('91', 'Aspen Mountain'),
+    roundshot('91', 'Aspen Mountain', 'https://aspen.roundshot.com/aspen/'),
   ],
   'aspen-highlands': [
-    roundshot('89', 'Aspen Highlands'),
+    roundshot('89', 'Aspen Highlands', 'https://aspen.roundshot.com/highlands/'),
   ],
   'buttermilk': [
-    roundshot('87', 'Buttermilk'),
+    roundshot('87', 'Buttermilk', 'https://aspen.roundshot.com/buttermilk/'),
   ],
   'snowmass': [
-    roundshot('88', 'Snowmass'),
+    roundshot('88', 'Snowmass', 'https://aspen.roundshot.com/snowmass'),
   ],
   'monarch-mountain': [
     brownRice('skimonarchpanoflats', 'Panorama Flats'),

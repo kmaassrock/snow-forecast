@@ -100,7 +100,7 @@
     </div>
 
     <section class="card resort-only" id="camsCard" data-tab="summary" hidden>
-      <div class="card-head"><h2>Cams</h2><span class="hint">Tap for the live view</span></div>
+      <div class="card-head"><h2>Cams</h2><span class="hint cams-hint">Tap to see it bigger</span><button id="stakesBtn" class="link-btn" aria-haspopup="dialog">All snow stakes →</button></div>
       <div id="cams" class="cams"></div>
       <p id="camsLink" class="cams-link" hidden></p>
     </section>
@@ -223,6 +223,33 @@
       <div class="pk-filters" id="pkFilters"></div>
     </div>
     <div class="pk-list" id="pkList" role="listbox" aria-labelledby="pkTitle"></div>
+  </dialog>
+
+  <!-- Cam viewer: a mountain's cams (or every snow stake) one at a time, big; swipe between them. -->
+  <dialog id="camViewer" class="cam-viewer" aria-labelledby="cvTitle">
+    <div class="cv-top">
+      <h2 id="cvTitle">Cams</h2>
+      <span id="cvCount" class="cv-count"></span>
+      <button class="pk-close" id="cvClose" aria-label="Close">Close</button>
+    </div>
+    <div class="cv-stage">
+      <div class="cv-track" id="cvTrack"></div>
+      <button class="cv-nav cv-prev" id="cvPrev" aria-label="Previous cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="cv-nav cv-next" id="cvNext" aria-label="Next cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="cv-foot" id="cvFoot"></div>
+  </dialog>
+
+  <!-- Every mountain's snow-stake cam, favorites first. -->
+  <dialog id="stakes" class="picker stakes" aria-labelledby="skTitle">
+    <div class="pk-top">
+      <div class="pk-title-row">
+        <h2 id="skTitle">Snow stakes</h2>
+        <button class="pk-close" id="skClose" aria-label="Close">Close</button>
+      </div>
+      <p class="hint">Each mountain's snow-stake cam, straight from the cam. Tap one to see it bigger.</p>
+    </div>
+    <div class="pk-list sk-list" id="skList"></div>
   </dialog>
 
   <script src="resorts.js?v=__V__"></script>

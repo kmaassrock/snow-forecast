@@ -306,7 +306,7 @@ $('picker').addEventListener('keydown', (e) => {
 });
 // "/" (or Ctrl/⌘-K) opens the picker from anywhere, unless you're typing in a field.
 document.addEventListener('keydown', (e) => {
-  if ($('picker').open || e.target.closest('input, select, textarea')) return;
+  if ($('picker').open || $('camViewer').open || $('stakes').open || e.target.closest('input, select, textarea')) return;
   if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openPicker(); }
 });
 $('pickBtn').addEventListener('click', () => openPicker());
@@ -1643,17 +1643,25 @@ function renderRange() {
 const scaledRangeOf = (total, members) => (Object.keys(members).length >= 10 ? scaledRange(total, members) : null);
 
 // ---------- webcams ----------
+// Tiles on the Summary tab; tapping one opens the cam viewer, which shows that mountain's cams
+// big (snow stake first) and swipes between them. "All snow stakes" lists every mountain's
+// snow-stake cam. Pictures always load straight from the camera's own host: nothing is saved,
+// copied or proxied, and the service worker leaves them alone (sw.js).
+
+const isStake = (c) => /snow (stake|depth)/i.test(c.name);
+// Cache-busting stamp that changes every `every` ms, so the browser asks for a new picture.
+const camSrc = (c, every) => `${c.img}${c.img.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / every)}`;
+const camTime = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
 function renderCams() {
   const cams = CAMS[state.resortId] || [];
   const page = CAM_PAGES[state.resortId];
   $('camsCard').hidden = !cams.length && !page;
   if (!cams.length && !page) return;
-  const t = Math.floor(Date.now() / 300e3); // new image every 5 minutes, cached in between
   const grid = $('cams');
   grid.hidden = !cams.length;
-  grid.innerHTML = cams.map((c) => `<a class="cam" href="${c.live || page || c.img}" target="_blank" rel="noopener">
-      <img src="${c.img}${c.img.includes('?') ? '&' : '?'}t=${t}" alt="${c.name} webcam" loading="lazy"><span>${c.name}</span></a>`).join('');
+  grid.innerHTML = cams.map((c, i) => `<a class="cam" href="${c.live || page || c.img}" target="_blank" rel="noopener" data-i="${i}" aria-label="${escHtml(c.name)}: see it bigger">
+      <img src="${camSrc(c, 300e3)}" alt="${escHtml(c.name)} webcam" loading="lazy"><span>${escHtml(c.name)}</span>${c.lapse ? '<i class="cam-lapse">Timelapse</i>' : ''}</a>`).join('');
   // A camera that fails to load drops its tile; with none left only the link shows.
   grid.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
     img.parentElement.remove();
@@ -1662,6 +1670,158 @@ function renderCams() {
   $('camsLink').hidden = !page;
   if (page) $('camsLink').innerHTML = `<a href="${page}" target="_blank" rel="noopener">All webcams on ${resort().name}'s site →</a>`;
 }
+
+// A plain tap opens the viewer; Ctrl/⌘-click or a middle click still opens the live view in a tab.
+$('cams').addEventListener('click', (e) => {
+  const tile = e.target.closest('.cam');
+  if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  const cams = CAMS[state.resortId] || [];
+  const tiles = [...$('cams').querySelectorAll('.cam')]; // cams that failed to load are gone already
+  openCamViewer(tiles.map((t) => ({ cam: cams[+t.dataset.i], resortId: state.resortId })), tiles.indexOf(tile), resort().name);
+});
+
+// ---- the cam viewer ----
+
+const camView = { items: [], at: 0, timer: 0, stakes: false };
+const CAM_REFRESH_MS = 60e3;
+
+function openCamViewer(items, at = 0, title = 'Cams', { stakes = false } = {}) {
+  if (!items.length) return;
+  Object.assign(camView, { items, at: Math.max(0, at), stakes });
+  $('cvTitle').textContent = title;
+  $('cvTrack').innerHTML = items.map(({ cam, resortId }, i) => `<figure class="cv-slide" data-i="${i}">
+      <img alt="${escHtml(stakes ? `${resortName(resortId)} snow stake` : `${cam.name} webcam`)}" hidden>
+      <figcaption class="cv-wait">Loading…</figcaption></figure>`).join('');
+  $('cvTrack').querySelectorAll('img').forEach((img) => {
+    img.addEventListener('load', () => { img.dataset.at = Date.now(); img.nextElementSibling.hidden = true; img.hidden = false; renderCamFoot(); });
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      Object.assign(img.nextElementSibling, { hidden: false, textContent: 'This cam isn\'t sending a picture right now.' });
+    });
+  });
+  const dlg = $('camViewer');
+  if (!dlg.open) dlg.showModal();
+  document.documentElement.classList.add('cam-open');
+  $('cvTrack').scrollLeft = camView.at * $('cvTrack').clientWidth;
+  showCamSlide(camView.at);
+  $('cvClose').focus();
+  startCamTimer();
+}
+
+// Loads the shown cam and its neighbors (so a swipe lands on a picture), then redraws the footer.
+function showCamSlide(i) {
+  camView.at = Math.max(0, Math.min(camView.items.length - 1, i));
+  const imgs = $('cvTrack').querySelectorAll('img');
+  for (const j of [camView.at, camView.at + 1, camView.at - 1]) {
+    const img = imgs[j];
+    if (img && !img.getAttribute('src')) img.src = camSrc(camView.items[j].cam, CAM_REFRESH_MS);
+  }
+  renderCamFoot();
+}
+
+function renderCamFoot() {
+  const n = camView.items.length;
+  const item = camView.items[camView.at];
+  if (!item) return;
+  const { cam, resortId } = item;
+  const img = $('cvTrack').querySelectorAll('img')[camView.at];
+  const at = +img?.dataset.at;
+  $('cvCount').textContent = n > 1 ? `${camView.at + 1} of ${n}` : '';
+  $('cvPrev').disabled = camView.at === 0;
+  $('cvNext').disabled = camView.at === n - 1;
+  const btn = (href, label, cls = '') => `<a class="ghost ${cls}" href="${escHtml(href)}" target="_blank" rel="noopener">${label}</a>`;
+  $('cvFoot').innerHTML = `<p class="cv-name"><b>${escHtml(camView.stakes ? resortName(resortId) : cam.name)}</b>${camView.stakes && !isStake(cam) ? ` · ${escHtml(cam.name)}` : ''}</p>
+    <p class="hint">${at ? `Loaded ${camTime(at)} · reloads every minute while open` : 'Reloads every minute while open'}</p>
+    <div class="cv-actions">
+      ${cam.lapse ? btn(cam.lapse, `▶ ${escHtml(cam.lapseLabel || 'Timelapse')} ↗`, 'cv-lapse') : ''}
+      ${cam.live ? btn(cam.live, 'Live view ↗') : ''}
+      ${camView.stakes ? `<button class="ghost" data-go="${resortId}">${escHtml(resortName(resortId))} forecast</button>` : ''}
+    </div>`;
+}
+
+// New pictures every minute for the cams that have been shown, only while the page is visible.
+function startCamTimer() {
+  clearInterval(camView.timer);
+  camView.timer = setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    $('cvTrack').querySelectorAll('img').forEach((img, i) => {
+      if (img.getAttribute('src') && Math.abs(i - camView.at) <= 1) img.src = camSrc(camView.items[i].cam, CAM_REFRESH_MS);
+    });
+  }, CAM_REFRESH_MS);
+}
+
+function closeCamViewer() { if ($('camViewer').open) $('camViewer').close(); }
+$('camViewer').addEventListener('close', () => {
+  clearInterval(camView.timer);
+  $('cvTrack').innerHTML = ''; // stops any picture still loading
+  if (!$('stakes').open) document.documentElement.classList.remove('cam-open');
+});
+$('cvClose').addEventListener('click', closeCamViewer);
+const camStep = (d) => {
+  const track = $('cvTrack');
+  track.scrollTo({ left: (camView.at + d) * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+$('cvPrev').addEventListener('click', () => camStep(-1));
+$('cvNext').addEventListener('click', () => camStep(1));
+$('camViewer').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); camStep(e.key === 'ArrowLeft' ? -1 : 1); }
+});
+// Swiping (or the arrows) scrolls the track; the slide closest to center is the shown one.
+let camScrollFrame = 0;
+$('cvTrack').addEventListener('scroll', () => {
+  cancelAnimationFrame(camScrollFrame);
+  camScrollFrame = requestAnimationFrame(() => {
+    const track = $('cvTrack');
+    const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+    if (i !== camView.at) showCamSlide(i);
+  });
+});
+// Turning the phone keeps the same cam in view.
+window.addEventListener('resize', () => { if ($('camViewer').open) $('cvTrack').scrollLeft = camView.at * $('cvTrack').clientWidth; });
+$('cvFoot').addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (!go) return;
+  closeCamViewer();
+  if ($('stakes').open) $('stakes').close();
+  switchResort(go.dataset.go);
+});
+
+// ---- every snow stake, favorites first ----
+
+function stakeList() {
+  const all = RESORTS.map((r) => ({ cam: (CAMS[r.id] || []).find(isStake), resortId: r.id, name: r.name })).filter((x) => x.cam);
+  const favs = state.favorites.map((id) => all.find((x) => x.resortId === id)).filter(Boolean);
+  const rest = all.filter((x) => !state.favorites.includes(x.resortId)).sort((a, b) => a.name.localeCompare(b.name));
+  return { favs, rest, order: [...favs, ...rest] };
+}
+
+function openStakes() {
+  const { favs, rest, order } = stakeList();
+  const tile = (x) => `<button class="cam" data-stake="${order.indexOf(x)}" aria-label="${escHtml(x.name)} snow stake: see it bigger">
+      <img src="${camSrc(x.cam, 300e3)}" alt="${escHtml(x.name)} snow stake" loading="lazy"><span>${escHtml(x.name)}</span></button>`;
+  const group = (label, list) => (list.length
+    ? `<section class="pk-group" aria-label="${label}"><h3>${label}<span>${list.length}</span></h3><div class="cams">${list.map(tile).join('')}</div></section>` : '');
+  $('skList').innerHTML = group('★ Favorites', favs) + group(favs.length ? 'Other mountains' : 'All mountains', rest);
+  // A stake that fails to load drops its tile, like on the Summary tab.
+  $('skList').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.parentElement.remove()));
+  const dlg = $('stakes');
+  if (!dlg.open) dlg.showModal();
+  document.documentElement.classList.add('cam-open');
+  $('skList').scrollTop = 0;
+  $('skClose').focus();
+}
+$('stakesBtn').addEventListener('click', openStakes);
+$('skClose').addEventListener('click', () => $('stakes').close());
+$('stakes').addEventListener('click', (e) => { if (e.target === $('stakes')) $('stakes').close(); });
+$('stakes').addEventListener('close', () => { if (!$('camViewer').open) document.documentElement.classList.remove('cam-open'); });
+$('skList').addEventListener('click', (e) => {
+  const tile = e.target.closest('[data-stake]');
+  if (!tile) return;
+  const { order } = stakeList();
+  const shown = [...$('skList').querySelectorAll('[data-stake]')].map((t) => order[+t.dataset.stake]);
+  openCamViewer(shown, shown.indexOf(order[+tile.dataset.stake]), 'Snow stakes', { stakes: true });
+});
 
 // ---------- right now ----------
 

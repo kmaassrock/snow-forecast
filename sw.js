@@ -64,6 +64,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Radar frames go stale in minutes; caching every tile would only fill the phone.
   if (url.hostname.endsWith('rainviewer.com')) return;
+  // Webcam pictures and other images from other sites are never saved here: cams change by the
+  // minute, and a resort's pictures aren't ours to keep (see docs/cam-timelapse-notes.md).
+  if (e.request.destination === 'image' && url.origin !== self.location.origin) return;
   // Site files: revalidate with the server instead of trusting the 10-minute HTTP cache.
   const sameOrigin = url.origin === self.location.origin;
   e.respondWith(

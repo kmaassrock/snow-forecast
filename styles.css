@@ -693,6 +693,51 @@ button.col { cursor: pointer; }
 .cams-link { margin: var(--s2) 0 0; font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .cams-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .cam span { position: absolute; left: 8px; bottom: 8px; background: var(--scrim); color: var(--white); font-size: var(--fs-xs); font-weight: 600; padding: 2px 8px; border-radius: var(--r-sm); }
+.cam-lapse { position: absolute; right: 8px; top: 8px; background: var(--scrim); color: var(--white); font-size: 0.6875rem; font-style: normal; font-weight: 600; padding: 1px 6px; border-radius: var(--r-sm); }
+button.cam { width: 100%; padding: 0; border: 0; color: inherit; cursor: pointer; }
+.cams-hint { margin-right: auto; }
+
+/* Cam viewer: full screen, one cam at a time; swipe (or the arrows) between a mountain's cams. */
+.cam-viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; background: var(--panel); color: var(--text); overflow: hidden;
+}
+.cam-viewer[open] { display: flex; flex-direction: column; }
+.cam-viewer::backdrop { background: rgba(6, 12, 28, 0.55); }
+.cam-open body { overflow: hidden; }
+.cv-top {
+  flex: none; display: flex; align-items: center; gap: var(--s2);
+  padding: calc(env(safe-area-inset-top) + var(--s2)) var(--s3) var(--s2) var(--s4); border-bottom: 1px solid var(--line);
+}
+.cv-top h2 { flex: 1; min-width: 0; font-size: var(--fs-lg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-count { flex: none; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.cv-stage { position: relative; flex: 1; min-height: 0; background: var(--panel-2); }
+.cv-track {
+  display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.cv-track::-webkit-scrollbar { display: none; }
+.cv-slide { flex: 0 0 100%; min-width: 0; height: 100%; margin: 0; padding: var(--s2); display: flex; align-items: center; justify-content: center; scroll-snap-align: center; scroll-snap-stop: always; }
+.cv-slide img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r-md); }
+.cv-wait { color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: var(--s4); }
+.cv-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: var(--r-pill); background: var(--scrim); color: var(--white);
+}
+.cv-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cv-prev { left: var(--s3); }
+.cv-next { right: var(--s3); }
+.cv-nav:disabled { display: none; }
+@media (hover: none) { .cv-nav { display: none; } } /* phones swipe */
+.cv-foot { flex: none; padding: var(--s3) var(--s4) calc(env(safe-area-inset-bottom) + var(--s3)); border-top: 1px solid var(--line); }
+.cv-name { margin: 0; font-size: var(--fs-md); }
+.cv-foot .hint { margin: 2px 0 0; }
+.cv-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+.cv-actions:empty { display: none; }
+.cv-lapse { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent); }
+/* Every snow stake: the mountain picker's sheet with a grid of cams. */
+.sk-list .cams { padding: 0 var(--s2); }
+.stakes .pk-top .hint { margin: 0; }
 
 /* ---------- Daily ---------- */
 .day-list { display: flex; flex-direction: column; margin: 0 -8px; }
