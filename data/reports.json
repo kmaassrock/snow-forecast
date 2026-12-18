@@ -1,0 +1,62 @@
+{
+  "generated": "2026-12-18T12:47:33.122Z",
+  "resorts": {
+    "wolf-creek": {
+      "new24": 0,
+      "new48": 0,
+      "new72": 0,
+      "stormTotal": 0,
+      "season": 89,
+      "baseDepth": 41,
+      "summitDepth": 48,
+      "pctOpen": 100,
+      "liftsOpen": 10,
+      "source": "https://wolfcreekski.com/",
+      "fetchedAt": "2026-12-18T12:47:33.122Z"
+    },
+    "snowbird": {
+      "new24": 0,
+      "new48": 6,
+      "new72": 9,
+      "overnight": 0,
+      "season": 139,
+      "baseDepth": 55,
+      "reportedAt": "2026-12-18T12:30:00.000Z",
+      "source": "https://www.snowbird.com/",
+      "fetchedAt": "2026-12-18T12:47:33.122Z"
+    },
+    "copper-mountain": {
+      "new24": 0,
+      "new48": 0,
+      "new72": 3,
+      "overnight": 0,
+      "season": 47,
+      "baseDepth": 24,
+      "reportedAt": "2026-12-18T12:00:00.000Z",
+      "source": "https://www.coppercolorado.com/",
+      "fetchedAt": "2026-12-18T12:47:33.122Z"
+    },
+    "eldora": {
+      "new24": 0,
+      "new48": 0,
+      "new72": 3,
+      "overnight": 0,
+      "season": 23,
+      "baseDepth": 20,
+      "reportedAt": "2026-12-17T12:48:00.000Z",
+      "source": "https://www.eldora.com/",
+      "fetchedAt": "2026-12-18T12:47:33.122Z"
+    },
+    "mt-bachelor": {
+      "new24": 2,
+      "new48": 3,
+      "new72": 8,
+      "overnight": 1,
+      "season": 26,
+      "baseDepth": 26,
+      "reportedAt": "2026-12-17T15:30:00.000Z",
+      "source": "https://www.mtbachelor.com/",
+      "fetchedAt": "2026-12-18T12:47:33.122Z"
+    }
+  }
+}
