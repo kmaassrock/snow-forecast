@@ -1067,7 +1067,8 @@ function fetchPastWeather(r, elevM) {
   if (!pastWxCache.has(key)) {
     const q = new URLSearchParams({
       latitude: r.lat, longitude: r.lon, elevation: elevM,
-      hourly: 'temperature_2m,precipitation,snowfall,wind_speed_10m',
+      // Not Open-Meteo's best match: in the US that leans on HRRR, whose past hours hold almost no precipitation.
+      hourly: 'temperature_2m,precipitation,snowfall,wind_speed_10m', models: 'ecmwf_ifs',
       past_days: PAST_WX_DAYS, forecast_days: 1, timezone: r.tz, wind_speed_unit: 'mph',
     });
     const p = fetchJSON(`https://api.open-meteo.com/v1/forecast?${q}`).then((data) => {
@@ -1237,7 +1238,7 @@ function pastWxHTML({ hours, savedCopy }, elevM) {
     <div class="summary small">${tiles}</div>
     <p class="pw-line">${line}</p>
     ${pastWxChart(hours, thaws)}
-    <p class="hint">A thaw counts once the air reaches 33°F and ends when it drops back to 31°F, so temperatures hovering at 32° don't count as many cycles. Snow is the model's snow water turned into inches with the same temperature-based ratio as the forecast, without the station tuning. Data: Open-Meteo's best-match model.</p>`;
+    <p class="hint">A thaw counts once the air reaches 33°F and ends when it drops back to 31°F, so temperatures hovering at 32° don't count as many cycles. Snow is the model's snow water turned into inches with the same temperature-based ratio as the forecast, without the station tuning. Data: the European model (ECMWF), from Open-Meteo.</p>`;
 }
 
 // Fills the fold for the mountain and elevation on screen, only while it's open on the History tab.
