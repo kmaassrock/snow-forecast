@@ -51,6 +51,12 @@ or the 3-day total is ≥ 12". `.github/workflows/powder-alerts.yml` runs it onc
    amount alerts only on that day total (the 9 am and 3-day rules don't apply to it); a mountain without one
    uses the thresholds above. You can mix both, e.g. `purgatory:6,telluride`.
 
+### Checks before anything goes live
+
+Every pull request, and every deploy before it publishes, runs `.github/actions/check-site`: scripts and data files must
+parse, the script tests must pass, and `scripts/check-site.cjs` clicks through the site in a phone-size browser with
+made-up weather. If a check fails, the published site stays as it was, and its forecasts stop updating until `main` is fixed.
+
 ### When alerts go out
 
 GitHub starts scheduled jobs hours late: of 56 nightly runs from October 28 to December 22, 2026, one started between 6 and
@@ -93,7 +99,7 @@ refreshed about monthly while staying inside Open-Meteo's free limits.
 and a copy button are on the site at `widget.html`. It reads `data/upcoming.json` and `data/resorts.json`. `hrs` in
 `upcoming.json` holds the next 36 hours one by one, so the widget can move today's snow from "coming" to "fell" between
 deploys. Copies pasted before December 2026 read `data/summary.json` instead, which `scripts/summary.cjs` still builds on
-each deploy for the mountains in `WIDGET_RESORTS` (`.github/workflows/deploy.yml`, every 3 hours).
+each deploy for the mountains in `WIDGET_RESORTS` (`.github/workflows/deploy.yml`, about every 3 hours).
 
 ## Snow stations and the station picker
 

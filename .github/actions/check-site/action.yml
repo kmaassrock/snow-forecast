@@ -1,0 +1,22 @@
+name: Check the site
+description: Syntax, data files, script tests, then a click-through in a phone-size browser
+
+runs:
+  using: composite
+  steps:
+    - name: Scripts and data files can be read
+      shell: bash
+      run: |
+        for f in *.js scripts/*.cjs; do node --check "$f"; done
+        for f in $(git ls-files '*.json' manifest.webmanifest); do
+          node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "::error file=$f::Not valid JSON"; exit 1; }
+        done
+    - name: Script tests
+      shell: bash
+      run: node --test scripts/*.test.cjs
+    # Installed outside the checkout, because the checkout is what gets published.
+    - name: Click through the site
+      shell: bash
+      run: |
+        npm install --silent --no-save --no-package-lock --prefix "$RUNNER_TEMP/browser" playwright-core@1.56.1
+        NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-site.cjs

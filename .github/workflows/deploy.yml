@@ -1,13 +1,15 @@
 name: Deploy site
 
-# Publishes the site to GitHub Pages on every push, and every 3 hours rebuilds
+# Publishes the site to GitHub Pages on every push, and about every 3 hours rebuilds
 # the data snapshots: resort reports, the widget summary, and the Upcoming Snow
-# ranking (data/reports.json, summary.json, upcoming.json).
+# ranking (data/reports.json, summary.json, upcoming.json). GitHub drops or delays many
+# scheduled starts (3-hourly ones landed about 7 hours apart), so this asks for one every
+# half hour and scripts/data-age.cjs skips those that come too soon.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '15 */3 * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,21 +17,41 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ github.event_name != 'schedule' || steps.age.outputs.go == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+      - id: age
+        if: github.event_name == 'schedule'
+        run: node scripts/data-age.cjs >> "$GITHUB_OUTPUT"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
   deploy:
+    needs: due
+    if: needs.due.outputs.go == 'true'
+    # One at a time. GitHub keeps only the newest waiting run, so every run publishes the
+    # latest main, not the commit that started it: a push whose run is dropped still goes out.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # A broken site stops here and the published one stays up.
+      - uses: ./.github/actions/check-site
       - name: Mountain list for the iPhone app
         run: node scripts/app-resorts.cjs
       - name: Read resort snow reports
@@ -56,7 +78,7 @@ jobs:
       # Stamp asset links with this commit so a browser never pairs a new page
       # with older cached scripts or styles.
       - name: Version asset URLs
-        run: sed -i "s/__V__/${GITHUB_SHA::7}/g" index.html widget.html scoreboard.html
+        run: sed -i "s/__V__/$(git rev-parse --short=7 HEAD)/g" index.html widget.html scoreboard.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
