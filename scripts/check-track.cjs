@@ -20,8 +20,13 @@ if (lines.length - events.length > 1) fail('more than one damaged line');
 if (!background) fail('the app never went to the background');
 if (!reopened) fail('the recording was not picked up after the app was killed');
 
-const hidden = fixes.filter((t) => t > background && t < reopened);
-const after = fixes.filter((t) => t > reopened);
+// Split by place in the file, not by time: on reopening, iOS first hands over its latest known
+// position, which was read a moment before the app wrote "reopened".
+const line = events.findIndex((e) => e.k === 'note' && e.text === 'reopened');
+const gps = (list) => list.filter((e) => e.k === 'gps').map((e) => e.t);
+const hidden = gps(events.slice(0, line)).filter((t) => t > background);
+const after = gps(events.slice(line));
+if (after.length) console.log(`First reading after reopening: ${(after[0] - reopened).toFixed(1)} s from the reopened line`);
 console.log(`In the background: ${hidden.length} readings, longest gap ${longestGap(hidden).toFixed(1)} s. After reopening: ${after.length}.`);
 if (hidden.length < 40) fail('too few readings in the background');
 if (longestGap(hidden) > 5) fail('a gap in the background');
