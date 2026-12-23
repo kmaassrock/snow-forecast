@@ -47,5 +47,29 @@ function saveState(state) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state) + '\n');
 }
 
+// Runs one alert script's work at most once an evening. work(state) returns true when everything
+// went out, false when something didn't, and null for "not yet" (stale data), which doesn't count.
+// A failure is tried again on later starts, up to MAX_TRIES. Each failed run emails the owner, so
+// only the first and the last failure fail the run; the ones between are warnings.
+const MAX_TRIES = 3;
+async function onceAnEvening(name, evening, record, work) {
+  const state = loadState();
+  const was = state[name]?.[evening];
+  if (record && was === 'sent') return console.log(`Already done for the evening of ${evening}.`);
+  if (record && was >= MAX_TRIES) return console.log(`Gave up for the evening of ${evening} after ${was} tries.`);
+  let done, error;
+  try { done = await work(state); } catch (e) { done = false; error = e; }
+  if (error) console.error(error);
+  if (!record) { if (error) process.exitCode = 1; return; }
+  if (done === null) return;
+  const tries = (was || 0) + 1;
+  (state[name] ||= {})[evening] = done ? 'sent' : tries;
+  saveState(state);
+  if (done) return;
+  const loud = tries === 1 || tries >= MAX_TRIES;
+  console.log(`::${loud ? 'error' : 'warning'}::Try ${tries} of ${MAX_TRIES} this evening did not send everything.`);
+  process.exitCode = loud ? 1 : 0;
+}
+
 if (require.main === module) console.log(`go=${!!(alertSlot() || weekendSlot())}`);
-module.exports = { addDays, mountainTime, alertSlot, weekendSlot, loadState, saveState };
+module.exports = { addDays, mountainTime, alertSlot, weekendSlot, saveState, onceAnEvening };

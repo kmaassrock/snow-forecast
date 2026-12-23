@@ -14,7 +14,7 @@
 const { RESORTS, STATE_NAMES, DEFAULT_RESORT } = require('../resorts.js');
 const { WEEKEND_REGIONS, weekendTopic } = require('../alert-topics.js');
 const { publishAll } = require('./ntfy.cjs');
-const { addDays, weekendSlot, loadState, saveState } = require('./alert-time.cjs');
+const { addDays, weekendSlot, saveState, onceAnEvening } = require('./alert-time.cjs');
 
 const SITE = (process.env.SITE_URL || 'https://kmaassrock.github.io/snow-forecast/').replace(/\/?$/, '/');
 const TOP = 5;
@@ -64,12 +64,17 @@ function message(topic, area, ranked, withState) {
 (async () => {
   const slot = weekendSlot();
   if (!slot) return console.log('Not weekend outlook time.');
+  await onceAnEvening('weekend', slot.evening, process.env.SEND === '1', (state) => sendAll(slot, state));
+})().catch((e) => { console.error(e); process.exit(1); });
+
+// True when every channel has it, null when the data is too old to use yet.
+async function sendAll(slot, state) {
   const r = await fetch(`${SITE}data/upcoming.json`, { cache: 'no-store', headers: { 'User-Agent': 'snow-forecast-weekend-alert' } });
   if (!r.ok) throw new Error(`upcoming.json ${r.status}`);
   const up = await r.json();
   if (Date.now() - Date.parse(up.generated) > 8 * 3600e3) {
     console.log(`::warning::upcoming.json is stale (${up.generated}); a later start will try again`);
-    return;
+    return null;
   }
 
   const all = RESORTS.map((res) => weekend(res, up.resorts?.[res.id], slot.sat)).filter(Boolean)
@@ -87,7 +92,6 @@ function message(topic, area, ranked, withState) {
   if (mine.length) msgs.push(message(priv, 'Your mountains', mine, false));
 
   const send = process.env.SEND === '1';
-  const state = loadState();
   // Each channel gets it once, even when some fail and a later start tries those again.
   const mark = (m) => (state[`weekend ${m.topic === priv ? 'private' : m.topic}`] ||= {});
   const due = [];
@@ -99,4 +103,5 @@ function message(topic, area, ranked, withState) {
   }
   const sent = send ? await publishAll(due, ({ msg }) => { mark(msg)[slot.evening] = 'sent'; saveState(state); }) : 0;
   console.log(send ? `Sent ${sent} weekend alerts.` : '(dry run; set SEND=1 to send)');
-})().catch((e) => { console.error(e); process.exit(1); });
+  return sent === due.length;
+}

@@ -15,7 +15,7 @@
 const { RESORTS } = require('../resorts.js');
 const { ALERT_TIERS, alertTopic } = require('../alert-topics.js');
 const { publishAll } = require('./ntfy.cjs');
-const { addDays, alertSlot, loadState, saveState } = require('./alert-time.cjs');
+const { addDays, alertSlot, saveState, onceAnEvening } = require('./alert-time.cjs');
 
 const SITE = (process.env.SITE_URL || 'https://kmaassrock.github.io/snow-forecast/').replace(/\/?$/, '/');
 const PRIORITY = { 4: 3, 8: 4, 12: 4 }; // ntfy: 3 default, 4 high (subscribers can filter)
@@ -27,10 +27,12 @@ const whole = (d) => d.snow + (d.fell || 0);
 (async () => {
   const slot = alertSlot();
   if (!slot) return console.log('Not alert time.');
-  const state = loadState();
+  await onceAnEvening('channels', slot.evening, !!process.env.SEND, (state) => sendAll(slot, state));
+})().catch((e) => { console.error(e); process.exit(1); });
+
+// True when every due alert went out, null when the data is too old to use yet.
+async function sendAll(slot, state) {
   const send = !!process.env.SEND;
-  const evenings = (state.channels ||= {});
-  if (send && evenings[slot.evening]) return console.log(`Already done for the evening of ${slot.evening}.`);
   const r = await fetch(`${SITE}data/upcoming.json`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`upcoming.json ${r.status}`);
   const up = await r.json();
@@ -38,7 +40,7 @@ const whole = (d) => d.snow + (d.fell || 0);
   // skip this run with a warning instead of failing (a failure emails the owner every time).
   if (Date.now() - Date.parse(up.generated) > 12 * 3600e3) {
     console.log(`::warning::upcoming.json is stale (${up.generated}); skipping channel alerts this run`);
-    return;
+    return null;
   }
 
   const due = [];
@@ -76,7 +78,7 @@ const whole = (d) => d.snow + (d.fell || 0);
       due.push({ name: topic, msg, seen, hits, next, finalCall: !!finalCall });
     }
   }
-  // Final calls first: a heads-up that doesn't get out is tried again tomorrow, a final call isn't.
+  // Final calls first: tonight's tries are limited, and an unsent heads-up can still go out tomorrow.
   due.sort((a, b) => b.finalCall - a.finalCall);
   let sent = 0;
   if (send) {
@@ -90,8 +92,7 @@ const whole = (d) => d.snow + (d.fell || 0);
     for (const d of Object.keys(state[t])) if (d < addDays(new Date().toISOString().slice(0, 10), -2)) delete state[t][d];
     if (!Object.keys(state[t]).length) delete state[t];
   }
-  // Anything unsent leaves the evening open, so a later start that night tries it again.
-  if (send && sent === due.length) (state.channels ||= {})[slot.evening] = 'sent';
   if (send) saveState(state);
   console.log(send ? `Sent ${sent} channel alerts.` : '(dry run; set SEND=1 to send)');
-})().catch((e) => { console.error(e); process.exit(1); });
+  return sent === due.length;
+}

@@ -61,7 +61,8 @@ const three = { [A]: forecast({ 1: 5 }), [B]: forecast({ 1: 5 }), [C]: forecast(
 test('a refused alert does not stop the others, is not recorded, and fails the run', async () => {
   const r = await run('channel-alerts.cjs', three, (t) => t === topic(B) && [500, { error: 'no' }]);
   assert.deepStrictEqual(r.got, [topic(A), topic(C)]);
-  assert.deepStrictEqual(Object.keys(r.saved), [topic(A), topic(C)]); // the evening isn't marked done
+  assert.deepStrictEqual(Object.keys(r.saved), [topic(A), topic(C), 'channels']);
+  assert.strictEqual(r.saved.channels[today], 1); // one try used, not done
   assert.strictEqual(r.code, 1);
   assert.match(r.log, new RegExp(`::error::1 of 3 alerts not sent: ${topic(B)}`));
 });
@@ -163,6 +164,21 @@ test('an evening is sent once: a second start stops, and the next evening sends 
   const next = await run('channel-alerts.cjs', bigger, () => null, { state: first.saved, env: { ALERT_NOW: '2026-12-26T01:00:00Z' } });
   assert.deepStrictEqual(next.got, [topic(A)]); // Saturday's final call
   assert.match(next.log, /tomorrow/);
+});
+
+test('a channel that keeps being refused is tried 3 times an evening, and fails only 2 runs', async () => {
+  const codes = [];
+  let state, tried = 0;
+  for (let i = 0; i < 5; i++) {
+    const r = await run('channel-alerts.cjs', three, (t) => t === topic(B) && [500, {}], { state });
+    codes.push(r.code);
+    tried += r.tries[topic(B)] || 0;
+    state = r.saved;
+  }
+  assert.deepStrictEqual(codes, [1, 0, 1, 0, 0]);
+  assert.strictEqual(tried, 3);
+  const next = await run('channel-alerts.cjs', { [B]: forecast({ 2: 5 }) }, () => null, { state, env: { ALERT_NOW: '2026-12-26T01:00:00Z' } });
+  assert.deepStrictEqual(next.got, [topic(B)]); // a new evening starts afresh
 });
 
 test('nothing is sent in the daytime', async () => {

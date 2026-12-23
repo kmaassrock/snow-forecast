@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { RESORTS, DEFAULT_RESORT } = require('../resorts.js');
 const { getForecast } = require('../core.js');
-const { alertSlot, loadState, saveState } = require('./alert-time.cjs');
+const { alertSlot, onceAnEvening } = require('./alert-time.cjs');
 const { publish } = require('./ntfy.cjs');
 
 const OVERNIGHT_IN = +(process.env.OVERNIGHT_IN || 4); // snow by 9 am tomorrow
@@ -63,10 +63,11 @@ async function check(resort, calib, leadBias, dayIn, first) {
 async function main() {
   const slot = alertSlot();
   if (!slot) return console.log('Not alert time.');
-  const state = loadState();
-  const sent = (state.private ||= {});
-  if (sent[slot.evening]) return console.log(`Already done for the evening of ${slot.evening}.`);
-  const done = () => { if (process.env.NTFY_TOPIC) { sent[slot.evening] = 'sent'; saveState(state); } };
+  await onceAnEvening('private', slot.evening, !!process.env.NTFY_TOPIC, () => checkAll(slot));
+}
+
+// True when it's settled for the evening, null when a later start should look again.
+async function checkAll(slot) {
   const calibration = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'calibration.json'), 'utf8'));
   let leadBias = null;
   try { leadBias = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'lead-bias.json'), 'utf8')); } catch {}
@@ -87,8 +88,8 @@ async function main() {
     }
   }
   if (!lines.length) {
-    if (!failed) done(); // with a failed forecast, a later start tries again
-    return console.log('Nothing to send.');
+    console.log('Nothing to send.');
+    return failed ? null : true;
   }
 
   const msg = {
@@ -102,10 +103,10 @@ async function main() {
   console.log(msg.message);
 
   const topic = process.env.NTFY_TOPIC;
-  if (!topic) return console.log('(NTFY_TOPIC not set; not sent)');
+  if (!topic) { console.log('(NTFY_TOPIC not set; not sent)'); return null; }
   await publish({ topic, ...msg });
-  done();
   console.log('Sent.');
+  return true;
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

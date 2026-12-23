@@ -57,6 +57,7 @@ GitHub starts scheduled jobs hours late: of 56 nightly runs from October 28 to D
 8 pm Mountain and 46 after midnight. So `powder-alerts.yml` is asked to start every hour and after each site rebuild, and
 `scripts/alert-time.cjs` lets only the first start from 5 pm Mountain send; the others stop within seconds. If none lands
 that evening, a start before 9 am still sends, about the ski day just beginning. What was sent is kept in the Actions cache.
+Alerts that fail are tried again on later starts, up to 3 tries an evening, and only the first and last failure mark the run failed.
 A run started by hand sends at any hour, but still only once an evening.
 Test it all against a fake ntfy: `node --test scripts/ntfy.test.cjs`.
 
