@@ -70,6 +70,13 @@ const mToFt = (m) => m * 3.28084;
 const mmToIn = (mm) => mm / 25.4;
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const avg = (a) => (a.length ? sum(a) / a.length : null);
+// Average wind direction, each hour counted by its speed. Degrees can't be averaged as plain
+// numbers: 350° and 10° are both about north, but their average, 180°, is south.
+function avgDir(hs) {
+  if (!hs.length) return null;
+  const part = (f) => sum(hs.map((h) => (h.wind || 0.01) * f((h.dir * Math.PI) / 180)));
+  return ((Math.atan2(part(Math.sin), part(Math.cos)) * 180) / Math.PI + 360) % 360;
+}
 const addDays = (date, n) => new Date(Date.parse(date + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 
 function percentile(sorted, p) {
@@ -327,7 +334,7 @@ function buildDays(hours, ens, todayStr) {
       wind: avg(open.map((h) => h.wind)) ?? avg(cal.map((h) => h.wind)),
       gust: Math.max(...cal.map((h) => h.gust)),
       liftGust: open.length ? Math.max(...open.map((h) => h.gust)) : null, // wind-hold risk
-      dir: avg(open.map((h) => h.dir)) ?? avg(cal.map((h) => h.dir)),
+      dir: avgDir(open) ?? avgDir(cal),
       cloud: avg(open.map((h) => h.cloud)) ?? avg(cal.map((h) => h.cloud)),
       // Snow usually reaches ~1,000 ft below the freezing level. Feet; null on dry days.
       snowLevel: flHours.length ? avg(flHours.map((h) => h.freezeFt)) - SNOW_BELOW_FREEZE_FT : null,
@@ -531,5 +538,5 @@ function setPickedStation(r, id) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
+  module.exports = { avgDir, stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
 }

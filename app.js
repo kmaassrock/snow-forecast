@@ -3230,7 +3230,7 @@ async function locateAndRoute() {
   const { latitude: lat, longitude: lon, accuracy } = pos.coords;
   let label = `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
   try {
-    const r = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=12&lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`)).json();
+    const r = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=12&lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`)).json();
     const a = r.address || {};
     const place = a.city || a.town || a.village || a.hamlet || a.suburb || a.county;
     if (place) label = `${place}${a['ISO3166-2-lvl4'] ? `, ${a['ISO3166-2-lvl4'].split('-')[1]}` : ''}`;
@@ -3982,7 +3982,7 @@ function renderAlerts() {
         <button class="ghost small copy" data-copy="${weekendTopic(id)}" aria-label="Copy the weekend channel name for ${regionName(id)}" title="Copy channel name">⧉</button></span>
     </div>`).join('');
   const weekend = weekendRows && `<h3 class="sub-head">Weekend outlook</h3>
-      <p class="hint">Arrives Thursday evenings: the 5 mountains with the best Saturday and Sunday (snow falling Friday counts toward Saturday),
+      <p class="hint">Arrives Thursday evening, or Friday morning if our alert job runs late: the 5 mountains with the best Saturday and Sunday (snow falling Friday counts toward Saturday),
         with the best day called out. On a quiet weekend it names the best bet and its base depth.</p>${weekendRows}`;
   $('alertsView').innerHTML = `
     <section class="card">
@@ -3994,8 +3994,8 @@ function renderAlerts() {
           Subscribe to one size per mountain.</li>
         <li>Tap the size to open the channel, then subscribe. Or tap ⧉ to copy its name, and in the ntfy app tap <b>+</b> and paste it.</li>
       </ol>
-      <p class="hint">Alerts go out around 6–7 pm Mountain time and look at the next 3 ski days. You get a heads-up the first evening a powder day shows up,
-        then a final call the evening before (with the amount by 9 am). Forecasts can change, so heads-ups can fade. Channels are public: share them with friends.
+      <p class="hint">Alerts go out once an evening, from 5 pm Mountain time, and look at the next 3 ski days. The free service that starts them can run late, so some arrive overnight. You get a heads-up the first evening a powder day shows up,
+        then a final call the night before (with the amount by 9 am). Forecasts can change, so heads-ups can fade. Channels are public: share them with friends.
         To mute a channel for a while, long-press it in the ntfy app.</p>
     </section>
     <section class="card">
@@ -4153,12 +4153,21 @@ async function load({ redraw = true } = {}) {
   } finally { clearTimeout(slow); }
 }
 
-function switchResort(id) {
+// Each view gets its own step in the browser's history, so Back returns to the list a mountain
+// was opened from. When the address already changed (Back, Forward, a tapped #link), the step
+// exists and is only tidied up. The page being left keeps its scroll position for the way back.
+function setAddress(url, move) {
+  if (!move || new URL(url, location.href).href === location.href) { history.replaceState(history.state, '', url); return; }
+  history.replaceState({ y: window.scrollY }, '');
+  history.pushState(null, '', url);
+}
+
+function switchResort(id, { move = true } = {}) {
   const route = parseRoute(id);
   if (route) { // a pass or state page, or a shared list
     state.elev = 'mid';
     applyRoute(route);
-    history.replaceState(null, '', '#' + routeHash(route));
+    setAddress('#' + routeHash(route), move);
     applyView();
     window.scrollTo(0, 0);
     if (route.view === 'shared') loadFavView(); else loadBrowseView();
@@ -4167,7 +4176,7 @@ function switchResort(id) {
   if (LIST_VIEWS.includes(id)) {
     state.elev = 'mid'; // every mountain and view starts at mid-mountain
     state.view = id;
-    history.replaceState(null, '', '#' + id);
+    setAddress('#' + id, move);
     applyView();
     window.scrollTo(0, 0);
     // Alerts has no loader of its own, so it draws the header here (it kept the last view's title).
@@ -4182,7 +4191,7 @@ function switchResort(id) {
   noteRecent(id);
   state.selected = null;
   state.mapIdx = 0;
-  history.replaceState(null, '', id === DEFAULT_RESORT ? location.pathname : '#' + id);
+  setAddress(id === DEFAULT_RESORT ? location.pathname : '#' + id, move);
   applyView();
   window.scrollTo(0, 0);
   load();
@@ -4194,12 +4203,17 @@ $('topnav').addEventListener('click', (e) => {
   if (v) switchResort(v);
 });
 // A changed #mountain in the address (the iPhone app's Nearby list, its widget and alerts,
-// or a pasted link) opens that mountain without reloading the page.
+// a pasted link, or Back and Forward) opens that mountain without reloading the page.
 window.addEventListener('hashchange', () => {
-  const raw = location.hash.slice(1);
-  if (parseRoute(raw)) { switchResort(raw); return; } // '#pass=ikon', '#region=CO', '#favs=...'
-  const id = decodeURIComponent(raw);
-  if (LIST_VIEWS.includes(id) || RESORTS.some((r) => r.id === id)) switchResort(id);
+  const raw = location.hash.slice(1), y = history.state?.y;
+  // Back with a full-screen sheet open: close it, or it would cover the page returned to.
+  document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+  if (parseRoute(raw)) switchResort(raw, { move: false }); // '#pass=ikon', '#region=CO', '#favs=...'
+  else {
+    const id = raw ? decodeURIComponent(raw) : DEFAULT_RESORT; // the default mountain has no #name
+    if (LIST_VIEWS.includes(id) || RESORTS.some((r) => r.id === id)) switchResort(id, { move: false });
+  }
+  if (y) window.scrollTo(0, y); // where it was scrolled when it was left
 });
 // Links to a resort inside banners, map popups etc. (data-open="resortId").
 document.addEventListener('click', (e) => {

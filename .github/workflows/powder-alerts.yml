@@ -1,43 +1,73 @@
 name: Powder alerts
 
+# GitHub starts scheduled jobs hours late (or drops them), so this doesn't count on any one
+# start. It's asked to run every hour and after each site rebuild; scripts/alert-time.cjs lets
+# only the first start of an evening (from 5 pm Mountain) send, and the rest stop right away.
 on:
   schedule:
-    # 01:00 UTC = 6 pm MST / 7 pm MDT, after the afternoon model runs
-    - cron: '0 1 * * *'
+    - cron: '37 * * * *'
+  workflow_run:
+    workflows: [Deploy site]
+    types: [completed]
   workflow_dispatch:
+    inputs:
+      weekend:
+        description: Send the weekend outlook too, whatever the day
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One at a time, so two starts can't both send. A storm night's sending can take an hour.
+concurrency:
+  group: powder-alerts
+  cancel-in-progress: false
 
 jobs:
   alert:
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      ALERT_RESORTS: ${{ vars.ALERT_RESORTS }}
+      ALERT_STATE: alert-state.json
+      # A run started by hand sends at any hour, but still only once an evening.
+      ALERT_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+      ALERT_FORCE_WEEKEND: ${{ inputs.weekend && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - id: time
+        run: node scripts/alert-time.cjs | tee -a "$GITHUB_OUTPUT"
+      # What was already sent lives in the Actions cache, so nothing goes out twice.
+      - uses: actions/cache/restore@v4
+        if: steps.time.outputs.go == 'true'
+        with:
+          path: alert-state.json
+          key: alert-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: alert-state-
       # Your own alert (private topic, the resorts in ALERT_RESORTS, e.g. purgatory,wolf-creek
       # or with your own amount per mountain, purgatory:6,wolf-creek:10; see the README).
       - run: node scripts/alerts.cjs
+        if: steps.time.outputs.go == 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          SITE_URL: ${{ vars.SITE_URL }}
-          ALERT_RESORTS: ${{ vars.ALERT_RESORTS }}
-      # Public per-resort channels (Alerts page). What was already sent lives in the
-      # Actions cache, so a powder day gets at most a heads-up and a final call.
-      # These run even if your own alert above failed; the run still shows as failed.
-      - uses: actions/cache/restore@v4
-        if: ${{ !cancelled() }}
-        with:
-          path: alert-state.json
-          key: alert-state-${{ github.run_id }}
-          restore-keys: alert-state-
-      - run: node scripts/channel-alerts.cjs
-        if: ${{ !cancelled() }}
+      # Thursday evening: the public weekend channels plus your private topic.
+      # This and the next one run even if the step before failed; the run still shows as failed.
+      - run: node scripts/weekend-alert.cjs
+        if: ${{ !cancelled() && steps.time.outputs.go == 'true' }}
         env:
           SEND: '1'
-          SITE_URL: ${{ vars.SITE_URL }}
-          ALERT_STATE: alert-state.json
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      # Public per-resort channels (Alerts page).
+      - run: node scripts/channel-alerts.cjs
+        if: ${{ !cancelled() && steps.time.outputs.go == 'true' }}
+        env:
+          SEND: '1'
       - uses: actions/cache/save@v4
-        if: always()
+        if: ${{ always() && steps.time.outputs.go == 'true' }}
         with:
           path: alert-state.json
-          key: alert-state-${{ github.run_id }}
+          key: alert-state-${{ github.run_id }}-${{ github.run_attempt }}

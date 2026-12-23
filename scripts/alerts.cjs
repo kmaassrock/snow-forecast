@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks each mountain's forecast and sends a phone notification through
-// ntfy (https://ntfy.sh) when a powder day is coming. Run every evening.
+// ntfy (https://ntfy.sh) when a powder day is coming. Sends once an evening (scripts/alert-time.cjs).
 //
 //   NTFY_TOPIC=your-secret-topic node scripts/alerts.cjs
 //
@@ -13,7 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 const { RESORTS, DEFAULT_RESORT } = require('../resorts.js');
-const { getForecast, addDays } = require('../core.js');
+const { getForecast } = require('../core.js');
+const { alertSlot, loadState, saveState } = require('./alert-time.cjs');
 const { publish } = require('./ntfy.cjs');
 
 const OVERNIGHT_IN = +(process.env.OVERNIGHT_IN || 4); // snow by 9 am tomorrow
@@ -45,7 +46,7 @@ function alertLine(name, next3, dayIn = null) {
   return `${name}: ${days.join(', ')}; 3-day ${fmt(total)}`;
 }
 
-async function check(resort, calib, leadBias, dayIn) {
+async function check(resort, calib, leadBias, dayIn, first) {
   // Retry network hiccups so a blip on the build server doesn't skip an alert.
   let f;
   for (let i = 1; !f; i++) {
@@ -54,12 +55,18 @@ async function check(resort, calib, leadBias, dayIn) {
       await new Promise((ok) => setTimeout(ok, 3000 * i));
     }
   }
-  const tomorrow = addDays(f.todayStr, 1);
-  const next3 = f.days.filter((d) => d.date >= tomorrow).slice(0, 3);
+  // The 3 ski days from tomorrow, or from today when the job only got to run after midnight.
+  const next3 = f.days.filter((d) => d.date >= first).slice(0, 3);
   return alertLine(resort.name, next3, dayIn);
 }
 
 async function main() {
+  const slot = alertSlot();
+  if (!slot) return console.log('Not alert time.');
+  const state = loadState();
+  const sent = (state.private ||= {});
+  if (sent[slot.evening]) return console.log(`Already done for the evening of ${slot.evening}.`);
+  const done = () => { if (process.env.NTFY_TOPIC) { sent[slot.evening] = 'sent'; saveState(state); } };
   const calibration = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'calibration.json'), 'utf8'));
   let leadBias = null;
   try { leadBias = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'lead-bias.json'), 'utf8')); } catch {}
@@ -68,16 +75,21 @@ async function main() {
   const resorts = RESORTS.filter((r) => r.id in dayIn);
 
   const lines = [];
+  let failed = 0;
   for (const r of resorts) {
     try {
-      const line = await check(r, calibration.resorts[r.id], leadBias, dayIn[r.id]);
+      const line = await check(r, calibration.resorts[r.id], leadBias, dayIn[r.id], slot.first);
       console.log(`${r.name}: ${line ? 'ALERT' : 'no alert'}`);
       if (line) lines.push(line);
     } catch (e) {
+      failed++;
       console.error(`${r.name}: forecast failed`, e.message);
     }
   }
-  if (!lines.length) return console.log('Nothing to send.');
+  if (!lines.length) {
+    if (!failed) done(); // with a failed forecast, a later start tries again
+    return console.log('Nothing to send.');
+  }
 
   const msg = {
     title: '❄️ Powder alert',
@@ -92,6 +104,7 @@ async function main() {
   const topic = process.env.NTFY_TOPIC;
   if (!topic) return console.log('(NTFY_TOPIC not set; not sent)');
   await publish({ topic, ...msg });
+  done();
   console.log('Sent.');
 }
 

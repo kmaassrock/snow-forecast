@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Weekend outlook on ntfy, sent Thursday evenings (.github/workflows/weekend-alert.yml).
+// Weekend outlook on ntfy, sent Thursday evenings, or Friday morning if the job runs late (.github/workflows/powder-alerts.yml).
 //
 // Reads the published data/upcoming.json and ranks resorts for the coming Saturday and
 // Sunday. Snow that falls Friday is on the ground for first chair Saturday, so it counts
@@ -14,19 +14,18 @@
 const { RESORTS, STATE_NAMES, DEFAULT_RESORT } = require('../resorts.js');
 const { WEEKEND_REGIONS, weekendTopic } = require('../alert-topics.js');
 const { publishAll } = require('./ntfy.cjs');
+const { addDays, weekendSlot, loadState, saveState } = require('./alert-time.cjs');
 
 const SITE = (process.env.SITE_URL || 'https://kmaassrock.github.io/snow-forecast/').replace(/\/?$/, '/');
 const TOP = 5;
 const QUIET_IN = 2; // below this Fri–Sun total everywhere in a region, it's a quiet weekend
-const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 86400e3).toISOString().slice(0, 10);
-const dow = (d) => new Date(d + 'T12:00:00Z').getUTCDay();
 const fmt = (x) => (x < 0.05 ? '0"' : `${x < 1 ? x.toFixed(1) : Math.round(x)}"`);
 
 // Fri/Sat/Sun snow and a score for each ski day; null when the weekend isn't in the forecast.
-function weekend(resort, e) {
-  if (!e?.days || e.stale || !e.todayStr) return null;
-  const sat = addDays(e.todayStr, (6 - dow(e.todayStr) + 7) % 7); // today if it's Saturday
-  const snow = (d) => e.days.find((x) => x.date === d)?.snow;
+function weekend(resort, e, sat) {
+  if (!e?.days || e.stale) return null;
+  // The whole ski day, with what already fell (Friday's, when this goes out on Friday morning).
+  const snow = (d) => { const x = e.days.find((y) => y.date === d); return x && x.snow + (x.fell || 0); };
   const s = { fri: snow(addDays(sat, -1)) || 0, sat: snow(sat), sun: snow(addDays(sat, 1)) };
   if (s.sat == null || s.sun == null) return null;
   const days = [
@@ -63,12 +62,17 @@ function message(topic, area, ranked, withState) {
 }
 
 (async () => {
+  const slot = weekendSlot();
+  if (!slot) return console.log('Not weekend outlook time.');
   const r = await fetch(`${SITE}data/upcoming.json`, { cache: 'no-store', headers: { 'User-Agent': 'snow-forecast-weekend-alert' } });
   if (!r.ok) throw new Error(`upcoming.json ${r.status}`);
   const up = await r.json();
-  if (Date.now() - Date.parse(up.generated) > 8 * 3600e3) throw new Error(`upcoming.json is stale (${up.generated})`);
+  if (Date.now() - Date.parse(up.generated) > 8 * 3600e3) {
+    console.log(`::warning::upcoming.json is stale (${up.generated}); a later start will try again`);
+    return;
+  }
 
-  const all = RESORTS.map((res) => weekend(res, up.resorts?.[res.id])).filter(Boolean)
+  const all = RESORTS.map((res) => weekend(res, up.resorts?.[res.id], slot.sat)).filter(Boolean)
     .sort((a, b) => b.score - a.score || b.total - a.total);
   if (!all.length) throw new Error('No resort has a weekend forecast');
 
@@ -77,19 +81,22 @@ function message(topic, area, ranked, withState) {
     return ranked.length && message(weekendTopic(region), region === 'all' ? 'All regions' : STATE_NAMES[region.toUpperCase()], ranked, region === 'all');
   }).filter(Boolean);
 
-  const wanted = (process.env.ALERT_RESORTS || DEFAULT_RESORT).split(',').map((s) => s.trim()).filter(Boolean);
+  const wanted = (process.env.ALERT_RESORTS || DEFAULT_RESORT).split(',').map((s) => s.split(':')[0].trim()).filter(Boolean); // purgatory:6 -> purgatory
   const mine = all.filter((w) => wanted.includes(w.resort.id));
   const priv = process.env.NTFY_TOPIC;
   if (mine.length) msgs.push(message(priv, 'Your mountains', mine, false));
 
   const send = process.env.SEND === '1';
+  const state = loadState();
+  // Each channel gets it once, even when some fail and a later start tries those again.
+  const mark = (m) => (state[`weekend ${m.topic === priv ? 'private' : m.topic}`] ||= {});
   const due = [];
   for (const m of msgs) {
     // Never print the private topic name: it's the only thing keeping that channel private.
     const name = m.topic === priv ? `(private${priv ? '' : ', NTFY_TOPIC not set'})` : m.topic;
     console.log(`${name}: ${m.title} | ${m.message.replace(/\n/g, ' | ')}`);
-    if (m.topic) due.push({ name, msg: m });
+    if (m.topic && !(send && mark(m)[slot.evening])) due.push({ name, msg: m });
   }
-  const sent = send ? await publishAll(due) : 0;
+  const sent = send ? await publishAll(due, ({ msg }) => { mark(msg)[slot.evening] = 'sent'; saveState(state); }) : 0;
   console.log(send ? `Sent ${sent} weekend alerts.` : '(dry run; set SEND=1 to send)');
 })().catch((e) => { console.error(e); process.exit(1); });

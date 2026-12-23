@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Privacy</h1>
-  <p class="updated">Snow Forecast website and iPhone app · Last updated December 14, 2026</p>
+  <p class="updated">Snow Forecast website and iPhone app · Last updated December 23, 2026</p>
 
   <p>Snow Forecast has no accounts, no ads, no analytics and no tracking. It doesn't collect,
     sell or share information about you.</p>
@@ -26,6 +26,9 @@
       your powder alerts are saved on your phone or in your browser. They aren't sent anywhere.</li>
     <li><b>Location (iPhone app):</b> if you allow it, the app uses your approximate location only
       to sort mountains by distance. It's never sent off your phone or stored.</li>
+    <li><b>Drive times (website):</b> only if you set your location on Upcoming Snow. Your location,
+      rounded to about 1 km, and the drive times are saved in your browser for up to 30 days. To work them
+      out, the rounded location is also sent to the two services listed under "Drive times" below.</li>
     <li><b>Powder alerts (iPhone app):</b> your phone checks the published forecast and shows the
       alert itself. No server knows which mountains you follow.</li>
   </ul>
@@ -33,16 +36,19 @@
   <h2>Services the forecast comes from</h2>
   <p>To show forecasts, maps and snow readings, your device downloads data directly from the
     services below. Like any website, they receive your device's IP address and basic browser
-    information when it does, under their own privacy policies. Snow Forecast sends them only
-    the mountain's location, never anything about you.</p>
+    information when it does, under their own privacy policies. Snow Forecast sends them the
+    mountain's location, and nothing about you, except for the drive times described here.</p>
   <ul>
     <li>Weather forecasts: Open-Meteo</li>
+    <li>Drive times, only if you ask for them: the OSRM public router gets your rounded location to work out
+      the driving times. If you tap "Use my location", OpenStreetMap's Nominatim gets it too, to name the
+      nearest town. If you type a town or ZIP code instead, Open-Meteo gets what you typed.</li>
     <li>Snow station readings: USDA NRCS (SNOTEL) and Environment and Climate Change Canada</li>
     <li>Avalanche danger: avalanche.org</li>
     <li>Forecaster notes and weather alerts: the National Weather Service (weather.gov)</li>
     <li>The map library: cdnjs (Cloudflare)</li>
-    <li>Maps and radar: OpenStreetMap, OpenSkiMap and RainViewer</li>
-    <li>Webcams: each mountain's own camera provider, only when you open a cam</li>
+    <li>Maps and radar: OpenStreetMap, OpenSkiMap, skimap.org and RainViewer</li>
+    <li>Webcams: each mountain's own camera provider, when a page shows its cams</li>
   </ul>
   <p>The site and the app's forecast pages are hosted on GitHub Pages, which keeps standard
     server logs, including IP addresses, as described in GitHub's privacy statement.</p>

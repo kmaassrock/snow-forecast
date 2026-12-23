@@ -9,7 +9,9 @@ const path = require('path');
 const { spawn } = require('child_process');
 const { RESORTS } = require('../resorts.js');
 
-const today = new Date().toISOString().slice(0, 10);
+// Thursday 6 pm Mountain, unless a test sets another clock.
+const THU_6PM = '2026-12-25T01:00:00Z';
+const today = '2026-12-24';
 const day = (n) => new Date(Date.parse(today + 'T12:00:00Z') + n * 86400e3).toISOString().slice(0, 10);
 const [A, B, C] = RESORTS.map((r) => r.id);
 const topic = (id) => `snowfc-c3b361-${id}-4in`;
@@ -42,7 +44,7 @@ async function run(script, resorts, answer, { state, env = {} } = {}) {
   const file = path.join(dir, 'state.json');
   if (state) fs.writeFileSync(file, JSON.stringify(state));
   const child = spawn(process.execPath, [path.join(__dirname, script)], {
-    env: { PATH: process.env.PATH, SEND: '1', SITE_URL: url, NTFY_URL: url, ALERT_STATE: file, ...env },
+    env: { PATH: process.env.PATH, SEND: '1', SITE_URL: url, NTFY_URL: url, ALERT_STATE: file, ALERT_NOW: THU_6PM, ...env },
   });
   let log = '';
   child.stdout.on('data', (c) => { log += c; });
@@ -59,7 +61,7 @@ const three = { [A]: forecast({ 1: 5 }), [B]: forecast({ 1: 5 }), [C]: forecast(
 test('a refused alert does not stop the others, is not recorded, and fails the run', async () => {
   const r = await run('channel-alerts.cjs', three, (t) => t === topic(B) && [500, { error: 'no' }]);
   assert.deepStrictEqual(r.got, [topic(A), topic(C)]);
-  assert.deepStrictEqual(Object.keys(r.saved), [topic(A), topic(C)]);
+  assert.deepStrictEqual(Object.keys(r.saved), [topic(A), topic(C)]); // the evening isn't marked done
   assert.strictEqual(r.code, 1);
   assert.match(r.log, new RegExp(`::error::1 of 3 alerts not sent: ${topic(B)}`));
 });
@@ -116,4 +118,93 @@ test('weekend alerts: a refused region does not stop the rest, and the private t
   assert.strictEqual(r.code, 1);
   assert.match(r.log, /::error::2 of 11 alerts not sent/);
   assert.ok(!r.log.includes('secret-topic'));
+});
+
+// ---------- when alerts go out (scripts/alert-time.cjs) ----------
+
+const { mountainTime, alertSlot, weekendSlot } = require('./alert-time.cjs');
+const slotAt = (iso) => alertSlot(mountainTime(Date.parse(iso)), false);
+const weekendAt = (iso) => weekendSlot(mountainTime(Date.parse(iso)), false);
+
+test('alerts wait for 5 pm Mountain, and after midnight still count for that evening', () => {
+  assert.strictEqual(slotAt('2026-12-24T23:59:00Z'), null); // 4:59 pm
+  assert.deepStrictEqual(slotAt('2026-12-25T00:00:00Z'), { evening: '2026-12-24', today: '2026-12-24', first: '2026-12-25' });
+  assert.deepStrictEqual(slotAt('2026-12-25T07:30:00Z'), { evening: '2026-12-24', today: '2026-12-25', first: '2026-12-25' });
+  assert.strictEqual(slotAt('2026-12-25T16:00:00Z'), null); // 9 am
+  assert.strictEqual(slotAt('2027-07-01T22:59:00Z'), null); // 4:59 pm in summer time
+  assert.ok(slotAt('2027-07-01T23:00:00Z'));
+});
+
+test('the weekend outlook runs Thursday 5 pm to Friday noon, for the coming Saturday', () => {
+  assert.strictEqual(weekendAt('2026-12-24T23:00:00Z'), null);
+  for (const t of ['2026-12-25T01:00:00Z', '2026-12-25T08:00:00Z', '2026-12-25T18:59:00Z']) {
+    assert.deepStrictEqual(weekendAt(t), { evening: '2026-12-24', sat: '2026-12-26' });
+  }
+  assert.strictEqual(weekendAt('2026-12-25T19:00:00Z'), null);
+});
+
+test('a run after midnight sends the powder due that same morning, called today', async () => {
+  const late = { ALERT_NOW: '2026-12-25T08:00:00Z' }; // Friday 1 am
+  for (const todayStr of [today, day(1)]) { // forecast file built before or after midnight
+    const f = { ...forecast({ 1: 5 }), todayStr };
+    if (todayStr === day(1)) f.days = f.days.slice(1).map((d, i) => (i ? d : { ...d, snow: 2, fell: 3 }));
+    const r = await run('channel-alerts.cjs', { [A]: f }, () => null, { env: late });
+    assert.deepStrictEqual(r.got, [topic(A)]);
+    assert.match(r.log, /5" today/);
+  }
+});
+
+test('an evening is sent once: a second start stops, and the next evening sends again', async () => {
+  const first = await run('channel-alerts.cjs', { [A]: forecast({ 2: 5 }) }, () => null);
+  assert.deepStrictEqual(first.got, [topic(A)]);
+  const bigger = { [A]: forecast({ 1: 9, 2: 5 }) };
+  const again = await run('channel-alerts.cjs', bigger, () => null, { state: first.saved, env: { ALERT_NOW: '2026-12-25T09:00:00Z' } });
+  assert.deepStrictEqual(again.got, []);
+  const next = await run('channel-alerts.cjs', bigger, () => null, { state: first.saved, env: { ALERT_NOW: '2026-12-26T01:00:00Z' } });
+  assert.deepStrictEqual(next.got, [topic(A)]); // Saturday's final call
+  assert.match(next.log, /tomorrow/);
+});
+
+test('nothing is sent in the daytime', async () => {
+  const r = await run('channel-alerts.cjs', three, () => null, { env: { ALERT_NOW: '2026-12-24T20:00:00Z' } });
+  assert.deepStrictEqual(r.got, []);
+});
+
+test('weekend outlook: a retry sends only the regions that were refused', async () => {
+  const all = Object.fromEntries(RESORTS.map((r) => [r.id, forecast({ 1: 3, 2: 3, 3: 3 })]));
+  const first = await run('weekend-alert.cjs', all, (t) => t.endsWith('-ut') && [500, {}]);
+  const next = await run('weekend-alert.cjs', all, () => null, { state: first.saved, env: { ALERT_NOW: '2026-12-25T15:00:00Z' } });
+  assert.deepStrictEqual(next.got, ['snowfc-c3b361-weekend-ut']);
+});
+
+test('your own alert: covers this morning after midnight, once', async () => {
+  // A stand-in weather service: 1 mm of snow water an hour on the 24 hours to 4 pm on Dec 25.
+  const stub = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'stub-')), 'stub.cjs');
+  fs.writeFileSync(stub, `
+    const RealDate = Date, now = RealDate.parse(process.env.ALERT_NOW);
+    globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return now; } };
+    const real = globalThis.fetch;
+    globalThis.fetch = async (url, opts) => {
+      if (!String(url).includes('open-meteo.com')) return real(url, opts);
+      const q = new URL(url).searchParams, hourly = { time: [] };
+      for (let t = RealDate.UTC(2026, 11, 21); t < RealDate.UTC(2026, 11, 31); t += 36e5) hourly.time.push(new RealDate(t).toISOString().slice(0, 16));
+      if (!String(url).includes('ensemble')) for (const m of q.get('models').split(',')) for (const v of q.get('hourly').split(',')) {
+        hourly[v + '_' + m] = hourly.time.map((t) => (v === 'precipitation' || v === 'snowfall' ? (t >= '2026-12-24T17' && t < '2026-12-25T16' ? (v === 'snowfall' ? 0.7 : 1) : 0) : -8));
+      }
+      return new Response(JSON.stringify({ hourly }), { headers: { 'content-type': 'application/json' } });
+    };`);
+  const env = { NODE_OPTIONS: `--require ${stub}`, NTFY_TOPIC: 'secret-topic', ALERT_RESORTS: 'purgatory:4', ALERT_NOW: '2026-12-25T08:00:00Z' };
+  const first = await run('alerts.cjs', {}, () => null, { env });
+  assert.deepStrictEqual(first.got, ['secret-topic'], first.log);
+  assert.match(first.log, /Purgatory: Fri/);
+  const again = await run('alerts.cjs', {}, () => null, { env, state: first.saved });
+  assert.deepStrictEqual(again.got, []);
+});
+
+test('wind on either side of north averages to north', () => {
+  const { avgDir } = require('../core.js');
+  const near = (a, b) => assert.ok(Math.abs(((a - b + 540) % 360) - 180) < 0.01, `${a} is not ${b}`);
+  near(avgDir([{ dir: 350, wind: 10 }, { dir: 10, wind: 10 }]), 0);
+  near(avgDir([{ dir: 260, wind: 10 }, { dir: 280, wind: 10 }]), 270);
+  assert.strictEqual(avgDir([]), null);
 });

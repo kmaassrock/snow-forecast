@@ -39,7 +39,7 @@ nearest calibrated resort's corrections (within 80 km), otherwise they run uncor
 
 `scripts/alerts.cjs` checks the mountains in `ALERT_RESORTS` (default `purgatory`) and sends a push notification through
 [ntfy](https://ntfy.sh) when tomorrow has ≥ 4" by 9 am, any of the next 3 days has ≥ 6",
-or the 3-day total is ≥ 12". `.github/workflows/powder-alerts.yml` runs it every evening.
+or the 3-day total is ≥ 12". `.github/workflows/powder-alerts.yml` runs it once an evening (see When alerts go out).
 
 1. Install the free **ntfy** app on your iPhone and subscribe to a long, random topic name
    (anyone who knows the name can read it).
@@ -51,6 +51,15 @@ or the 3-day total is ≥ 12". `.github/workflows/powder-alerts.yml` runs it eve
    amount alerts only on that day total (the 9 am and 3-day rules don't apply to it); a mountain without one
    uses the thresholds above. You can mix both, e.g. `purgatory:6,telluride`.
 
+### When alerts go out
+
+GitHub starts scheduled jobs hours late: of 56 nightly runs from October 28 to December 22, 2026, one started between 6 and
+8 pm Mountain and 46 after midnight. So `powder-alerts.yml` is asked to start every hour and after each site rebuild, and
+`scripts/alert-time.cjs` lets only the first start from 5 pm Mountain send; the others stop within seconds. If none lands
+that evening, a start before 9 am still sends, about the ski day just beginning. What was sent is kept in the Actions cache.
+A run started by hand sends at any hour, but still only once an evening.
+Test it all against a fake ntfy: `node --test scripts/ntfy.test.cjs`.
+
 ### Public alert channels (Alerts page)
 
 Every resort has three public ntfy channels by size, 4"+, 8"+ and 12"+ (names in `alert-topics.js`).
@@ -58,21 +67,21 @@ The 🔔 Alerts page lists them with Subscribe and copy buttons. `scripts/channe
 same evening workflow: it reads the published `data/upcoming.json` and posts when a ski day in the next 3
 reaches a channel's size. Each powder day gets at most a heads-up (first evening it appears) and a final
 call (the evening before). What was sent is kept in the Actions cache (`alert-state.json`), not the repo.
-Dry run: `node scripts/channel-alerts.cjs`. ntfy.sh gives a free sender 250 messages
+Dry run: `ALERT_FORCE=1 node scripts/channel-alerts.cjs`. ntfy.sh gives a free sender 250 messages
 a day, and 100 new topics at once then one more a minute, so a big storm night can take a while: the job waits as
 ntfy asks (up to an hour), sends final calls first, and shows as failed if any alert didn't get out. An unsent
 heads-up is tried again the next evening. Test the sending against a fake ntfy: `node --test scripts/ntfy.test.cjs`.
 
 ### Weekend outlook (Thursday evenings)
 
-`scripts/weekend-alert.cjs` (`.github/workflows/weekend-alert.yml`, Thursday ~6 pm MST) ranks resorts for the coming
+`scripts/weekend-alert.cjs` (a step in `powder-alerts.yml`, Thursday from 5 pm Mountain, or Friday until noon if the job runs late) ranks resorts for the coming
 Saturday and Sunday from the published `data/upcoming.json`. Friday's snow counts toward Saturday (it's there for first
 chair), Saturday's counts half toward Sunday. It posts to one public channel per region (Colorado, Utah, California,
 Washington, Oregon, Idaho, Montana, Wyoming, British Columbia) plus one for all regions (`weekendTopic` in `alert-topics.js`, Subscribe buttons at the top of the
 Alerts page): the top 5 with Sat/Sun amounts and the single best day, e.g. `Best: Wolf Creek Sat, 11" + 4" Fri`. When
 nothing in a region gets 2"+ Fri–Sun it sends a short "quiet weekend" note with the best bet and its base depth. If
 `NTFY_TOPIC` is set, the same outlook for just the `ALERT_RESORTS` mountains goes to your private topic.
-Dry run: `node scripts/weekend-alert.cjs` (add `SEND=1` to send). It refuses data more than 8 hours old.
+Dry run: `ALERT_FORCE_WEEKEND=1 node scripts/weekend-alert.cjs` (add `SEND=1` to send). It skips data more than 8 hours old.
 
 `.github/workflows/calibrate.yml` recalibrates the 15 stalest resorts every week, so each resort is
 refreshed about monthly while staying inside Open-Meteo's free limits.
