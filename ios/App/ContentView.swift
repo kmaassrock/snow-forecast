@@ -11,6 +11,9 @@ struct ContentView: View {
             NearbyView()
                 .tag(1)
                 .tabItem { Label("Nearby", systemImage: "location") }
+            TrackView()
+                .tag(3)
+                .tabItem { Label("Track", systemImage: "figure.snowboarding") }
             AlertsView()
                 .tag(2)
                 .tabItem { Label("Alerts", systemImage: "bell") }
