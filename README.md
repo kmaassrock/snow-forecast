@@ -140,7 +140,8 @@ Mt. Shasta (Sand Flat). The six Southern California mountains still have no sens
 `scripts/reports.cjs` reads official snow reports (last 24 hours, base, season, terrain open) from resort
 websites that allow automated access and writes `data/reports.json` on each deploy. It currently covers
 Wolf Creek, Snowbird, Copper, Eldora, Mt. Bachelor, Loveland, Bogus Basin, Brundage, Discovery, Bluewood,
-Dodge Ridge and Sunshine Village (season and base only). Other resorts use their nearest snow station for measured
+Dodge Ridge, Monarch, Telluride, Mt. Spokane, Lost Trail, Tamarack, Red River, Whitefish, Mt. Baker, Mt. Hood
+Skibowl, Alyeska, Panorama, Lake Louise, Sun Peaks, and season and base only for Sunshine Village and Timberline. Other resorts use their nearest snow station for measured
 snow, plus a link to their own report page from `report-links.js`. Sites that block bots (for example Purgatory's),
 or whose terms rule out reading or republishing, are not read; `report-links.js` notes which.
 

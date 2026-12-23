@@ -61,6 +61,11 @@ function dated(reportedAt, { new24 = null, new48 = null, new72 = null, ...rest }
 }
 
 const cmToIn = (cm) => cm == null ? null : Math.round(cm / 2.54);
+const newCmToIn = (cm) => cm == null ? null : Math.round(cm / 2.54 * 10) / 10; // new snow, to a tenth
+
+// For a page that gives only the report's day: the day decides whether the report is current, but
+// the site isn't told a time the resort never gave.
+const dayOnly = (report) => ({ ...report, reportedAt: null });
 
 // Powdr resorts publish a plain-text copy of their daily snow report for automated
 // readers ("For AI Agents crawling this page ..." on each resort's home page), and
@@ -83,6 +88,22 @@ const powdr = (host, site, tz) => ({
       baseDepth: num(text, /Base Depth:\s*([\d.]+)/i),
       reportedAt: reportedAt != null ? new Date(reportedAt).toISOString() : null,
     };
+  },
+});
+
+// Discovery and Lost Trail publish the same table.
+const skiReport = (url, time) => ({
+  url,
+  parse(text) {
+    return dated(reportTime(text, time, 'America/Denver'), {
+      new24: num(text, /New Snow, 24 hours ([\d.]+)/i),
+      new48: num(text, /New Snow, 48 hours ([\d.]+)/i),
+      new72: num(text, /New Snow, 72 hours ([\d.]+)/i),
+      season: num(text, /(?:Snowfall, YTD|Season Snowfall) ([\d.]+)/i),
+      baseDepth: num(text, /Snow Depth - Bottom ([\d.]+)/i),
+      summitDepth: num(text, /Snow Depth - Top ([\d.]+)/i),
+      depthSrc: 'resort · base area',
+    });
   },
 });
 
@@ -153,21 +174,8 @@ const PARSERS = {
       });
     },
   },
-  discovery: {
-    url: 'https://www.skidiscovery.com/snow-report/',
-    parse(text) {
-      const at = reportTime(text, /Updated: (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) at (?<hour>\d+):(?<minute>\d\d) (?<ap>[ap]m)/i, 'America/Denver');
-      return dated(at, {
-        new24: num(text, /New Snow, 24 hours ([\d.]+)/i),
-        new48: num(text, /New Snow, 48 hours ([\d.]+)/i),
-        new72: num(text, /New Snow, 72 hours ([\d.]+)/i),
-        season: num(text, /Snowfall, YTD ([\d.]+)/i),
-        baseDepth: num(text, /Snow Depth - Bottom ([\d.]+)/i),
-        summitDepth: num(text, /Snow Depth - Top ([\d.]+)/i),
-        depthSrc: 'resort · base area',
-      });
-    },
-  },
+  discovery: skiReport('https://www.skidiscovery.com/snow-report/', /Updated: (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) at (?<hour>\d+):(?<minute>\d\d) (?<ap>[ap]m)/i),
+  'lost-trail': skiReport('https://losttrail.com/snow-report/', /Snow Report for (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) (?<hour>\d+):(?<minute>\d\d) (?<ap>[ap]m)/i),
   bluewood: {
     url: 'https://bluewood.com/conditions',
     parse(text) {
@@ -192,6 +200,171 @@ const PARSERS = {
         ...dated(at, { new24: num(t, /24 hrs ([\d.]+)/i), new72: num(t, /72 hrs ([\d.]+)/i), season: num(t, /Season Total ([\d.]+)/i) }),
         reportedAt: null,
       };
+    },
+  },
+  'monarch-mountain': {
+    url: 'https://skimonarch.com/conditions/',
+    parse(text) {
+      const at = reportTime(text, /Last Updated: (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) - (?<hour>\d+):(?<minute>\d\d) (?<ap>[AP]M)/i, 'America/Denver');
+      // Six numbers, then their six labels.
+      const v = text.match(/Snow Report ([\d.]+)" ([\d.]+)" ([\d.]+)" ([\d.]+)" ([\d.]+)" ([\d.]+)" Overnight 24 hours 48 hours 7 days Base Season total/i)?.slice(1).map(Number) || [];
+      return dated(at, { new24: v[1], new48: v[2], baseDepth: v[4], season: v[5], depthSrc: 'resort report' });
+    },
+  },
+  telluride: {
+    url: 'https://tellurideskiresort.com/snow-report/',
+    parse(text) {
+      const at = reportTime(text, /Last Updated: (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) at (?<hour>\d+):(?<minute>\d\d) ?(?<ap>[ap]m)/i, 'America/Denver');
+      return dated(at, {
+        new24: num(text, /Last 24 hours ([\d.]+)/i),
+        new48: num(text, /Last 48 hours ([\d.]+)/i),
+        season: num(text, /Season total ([\d.]+)/i),
+        baseDepth: num(text, /Snow depth ([\d.]+)/i),
+        depthSrc: 'resort report',
+      });
+    },
+  },
+  'mt-spokane': {
+    url: 'https://www.mtspokane.com/conditions',
+    parse(text) {
+      const at = reportTime(text, /day, (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4})\. (?<hour>\d+)(?::(?<minute>\d\d))? ?(?<ap>[ap]m)/i, 'America/Los_Angeles');
+      return dated(at, {
+        new24: num(text, /New Snow in Last 24 Hours ([\d.]+)/i),
+        new48: num(text, /New Snow in Last 48 Hours ([\d.]+)/i),
+        baseDepth: num(text, /Base Depth ([\d.]+)/i),
+        summitDepth: num(text, /Summit Depth ([\d.]+)/i),
+        depthSrc: 'resort · base area',
+      });
+    },
+  },
+  tamarack: {
+    url: 'https://tamarackidaho.com/the-mountain/snow-report',
+    // New snow and depth at mid-mountain; the season total is at 7,700 ft.
+    parse(text) {
+      const at = reportTime(text, /Last update: (?<day>\d+) (?<month>[A-Z]+) (?<year>\d{4}) at (?<hour>\d+):(?<minute>\d\d) (?<ap>[AP]M)/i, 'America/Boise');
+      return dated(at, {
+        new24: num(text, /([\d.]+)" 24 HRS Mid/i),
+        new48: num(text, /([\d.]+)" 48 HRS Mid/i),
+        season: num(text, /([\d.]+)" Total Season Snowfall/i),
+        baseDepth: num(text, /([\d.]+)" Mid Base Depth/i),
+        summitDepth: num(text, /([\d.]+)" Summit Base Depth/i),
+      });
+    },
+  },
+  'red-river': {
+    url: 'https://www.redriverskiarea.com/winter/winter-mountain/snow-report/',
+    // The depth is a range, such as 14 - 20"; this keeps the low end.
+    parse(text) {
+      const at = reportTime(text, /Updated (?<hour>\d+):(?<minute>\d\d) (?<ap>[AP]M), (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4})/i, 'America/Denver');
+      return dated(at, {
+        new24: num(text, /Last 24 Hours ([\d.]+)/i),
+        new72: num(text, /Last 72 Hours ([\d.]+)/i),
+        season: num(text, /Season Total ([\d.]+)/i),
+        baseDepth: num(text, /Base Depth ([\d.]+)/i),
+        depthSrc: 'resort · low end of range',
+      });
+    },
+  },
+  whitefish: {
+    url: 'https://skiwhitefish.com/snowreport/',
+    // Summit numbers: the base area's has no season total or depth.
+    parse(text) {
+      const at = reportTime(text, /day, (?<month>[A-Z]{3,})\.? (?<day>\d+), (?<year>\d{4})/i, 'America/Denver');
+      const top = text.match(/Summit 6,817 feet.*?Base Area/i)?.[0] || '';
+      return dayOnly(dated(at, {
+        new24: num(top, /Past 24 Hours ([\d.]+)/i),
+        season: num(top, /Season to Date ([\d.]+)/i),
+        baseDepth: num(top, /Settled Base ([\d.]+)/i),
+        depthSrc: 'resort · summit',
+      }));
+    },
+  },
+  'mt-baker': {
+    url: 'https://www.mtbaker.us/snow-report/',
+    parse(text) {
+      const at = reportTime(text, /Snow Report (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) Last Updated (?<hour>\d+):(?<minute>\d\d) (?<ap>[AP]M)/i, 'America/Los_Angeles');
+      return dated(at, {
+        new24: num(text, /NEW SNOW ([\d.]+) &Prime; [\d.]+ cm 24 HR/i),
+        new48: num(text, /24 HR ([\d.]+) &Prime; [\d.]+ cm 48 HR/i),
+        baseDepth: num(text, /SNOWBASE HEATHER MEADOWS ([\d.]+)/i),
+        summitDepth: num(text, /([\d.]+) &Prime; [\d.]+ cm PAN DOME/i),
+        depthSrc: 'resort · Heather Meadows',
+      });
+    },
+  },
+  'mt-hood-skibowl': {
+    url: 'https://skibowl.com/winter-condition-and-lift-status/',
+    // Measured at Midway, by the resort's own note.
+    parse(text) {
+      const at = reportTime(text, /report updated (?<month>[A-Z]+) (?<day>\d+) at (?<hour>\d+):(?<minute>\d\d) (?<ap>[ap]m)/i, 'America/Los_Angeles');
+      return dated(at, {
+        new24: num(text, /New Snow \(Last 24 Hours\) ([\d.]+)/i),
+        new48: num(text, /New Snow \(Last 48 Hours\) ([\d.]+)/i),
+        season: num(text, /Year to Date Snow ([\d.]+)/i),
+        baseDepth: num(text, /Snow Depth ([\d.]+)/i),
+      });
+    },
+  },
+  timberline: {
+    url: 'https://timberlinelodge.com/',
+    // Undated, so the 24-hour total is left out: it could be from any day.
+    parse(text) {
+      const t = text.match(/CONDITIONS [\d.]+ &rdquo; 24HR.{0,60}/i)?.[0] || '';
+      return dated(null, { season: num(t, /([\d.]+) &rdquo; Total/i), baseDepth: num(t, /([\d.]+) &rdquo; Depth/i), depthSrc: 'resort report' });
+    },
+  },
+  alyeska: {
+    url: 'https://www.alyeskaresort.com/mountain-report-winter/',
+    // The 24-hour and season totals are from the top (Glacier Bowl Express).
+    parse(text) {
+      const at = reportTime(text, /(?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) Mountain Report Snow Totals/i, 'America/Anchorage');
+      const t = text.match(/Past 24 Hours Season Total ([\d.]+)" Top of GBX ([\d.]+)" Top of GBX/i);
+      const depth = text.match(/\*Snow Depth ([\d.]+)" ([\d.]+)" ([\d.]+)" Base Middle Top/i);
+      return dayOnly(dated(at, {
+        new24: t ? +t[1] : null,
+        season: t ? +t[2] : null,
+        baseDepth: depth ? +depth[2] : null,
+        summitDepth: depth ? +depth[3] : null,
+      }));
+    },
+  },
+  panorama: {
+    url: 'https://www.panoramaresort.com/panorama-today/daily-snow-report',
+    parse(text) {
+      const at = reportTime(text, /Last published (?<hour>\d+):(?<minute>\d\d) (?<ap>[AP]M) (?<day>\d+) (?<month>[A-Z]+),? (?<year>\d{4})/i, 'America/Edmonton');
+      return dated(at, {
+        new24: newCmToIn(num(text, /([\d.]+) cm 24 Hours/i)),
+        new48: newCmToIn(num(text, /([\d.]+) cm 48 Hours/i)),
+        season: cmToIn(num(text, /([\d.]+) cm Season/i)),
+        baseDepth: cmToIn(num(text, /Snow Depth ([\d.]+) cm Village/i)),
+        summitDepth: cmToIn(num(text, /([\d.]+) cm Summit/i)),
+        depthSrc: 'resort · village',
+      });
+    },
+  },
+  'lake-louise': {
+    url: 'https://www.skilouise.com/snow-conditions/',
+    parse(text) {
+      const mid = text.match(/Mid Mountain Snowfall.*?This Season/i)?.[0] || '';
+      const at = reportTime(mid, /(?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) \| (?<hour>\d+):(?<minute>\d\d) (?<ap>[ap]m)/i, 'America/Edmonton');
+      return dated(at, {
+        new24: newCmToIn(num(mid, /([\d.]+) cm [\d.]+ in Last 24 Hours/i)),
+        new48: newCmToIn(num(mid, /([\d.]+) cm [\d.]+ in Last 48 Hours/i)),
+        season: cmToIn(num(mid, /([\d.]+) cm [\d.]+ in This Season/i)),
+        baseDepth: cmToIn(num(mid, /([\d.]+) cm [\d.]+ in Base/i)),
+      });
+    },
+  },
+  'sun-peaks': {
+    url: 'https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/weather-snow-report',
+    parse(text) {
+      const t = text.match(/Snow Conditions Updated.*?Alpine/i)?.[0] || '';
+      const at = reportTime(t, /Updated (?<month>[A-Z]+) (?<day>\d+)\w* at (?<hour>\d+):(?<minute>\d\d)(?<ap>[ap]m)/i, 'America/Vancouver');
+      return dated(at, {
+        new24: newCmToIn(num(t, /New Snow \* .*?24 Hr ([\d.]+) cm/i)),
+        new48: newCmToIn(num(t, /New Snow \* .*?48 Hr ([\d.]+) cm/i)),
+        baseDepth: cmToIn(num(t, /Mid Mountain ([\d.]+) cm/i)),
+      });
     },
   },
   'sunshine-village': {
