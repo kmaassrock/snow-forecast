@@ -58,6 +58,13 @@ function weather(url) {
   return JSON.stringify({ hourly });
 }
 
+// Purgatory's avalanche zone, rated 3, with the given issue and expiry (written as avalanche.org does).
+const stamp = (hours) => new Date(Date.now() + hours * H).toISOString().slice(0, 19);
+const avalanche = (start_date, end_date) => JSON.stringify({ features: [{
+  geometry: { type: 'Polygon', coordinates: [[[-109, 37], [-107, 37], [-107, 38], [-109, 38], [-109, 37]]] },
+  properties: { name: 'Test zone', center: 'Test center', timezone: 'America/Denver', danger_level: 3, color: '#f7941e', font_color: '#000', travel_advice: 'Test advice', link: 'https://example.com/', start_date, end_date },
+}] });
+
 async function main() {
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
   const site = `http://127.0.0.1:${server.address().port}/`;
@@ -96,6 +103,20 @@ async function main() {
       check(await page.evaluate((l) => (document.documentElement.dataset.look || 'classic') === l, look) && await fits(), `Appearance: the ${look} look turns on and fits`);
       await page.reload();
       check(await waitFor((l) => (document.documentElement.dataset.look || 'classic') === l && document.querySelector('.gl-v'), look), `Appearance: the ${look} look stays after a reload`);
+    }
+
+    // Avalanche card: a rating shows as today's only until its expiry.
+    let zones;
+    await context.route('https://api.avalanche.org/**', (route) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: zones }));
+    for (const [what, dates, shows, hides] of [
+      ['a current rating shows its dates', [stamp(-5), stamp(19)], ['3 – Considerable', 'Issued', 'Expires', 'Test advice'], 'Expired'],
+      ['an old rating reads Expired', [stamp(-29), stamp(-5)], ['Expired', 'Issued', 'last rating was 3'], 'Test advice'],
+      ['a rating without dates says so', [null, null], ['No date', 'may be old'], 'Test advice'],
+    ]) {
+      zones = avalanche(...dates);
+      await page.reload();
+      await page.click('#tabs [data-tab="mountain"]');
+      check(await waitFor(([yes, no]) => { const t = document.querySelector('#avalanche').innerText; return yes.every((y) => t.includes(y)) && !t.includes(no); }, [shows, hides]) && await fits(), `Avalanche: ${what}`);
     }
 
     for (const view of await page.$$eval('#topnav [data-view]', (els) => els.map((e) => e.dataset.view))) {

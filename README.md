@@ -259,6 +259,13 @@ on the device (`localStorage` `look` and `theme`), and a short script in each pa
   restyle the same page, so a new feature works in all four; check it in each. Fonts are in `fonts/`.
 - The three use the CSS `light-dark()` function. Browsers without it (before iOS 17.5) only see Light / Dark.
 
+## Avalanche danger
+
+The Mountain tab shows the rating for the resort's zone from [avalanche.org](https://github.com/NationalAvalancheCenter/Avalanche.org-Public-API-Docs),
+with when it was issued and when it expires, in the resort's time. The feed's times are UTC, though they don't say so.
+A rating past its expiry reads **Expired** and one without an expiry reads **No date**: both lose the danger color
+and the travel advice. The card checks every minute while it's open and asks for new ratings every 30 minutes.
+
 ## Live radar
 
 Upcoming Snow → Map has a **Radar** switch (off by default, remembered on the device) that overlays
