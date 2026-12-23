@@ -111,18 +111,18 @@
 
     <!-- Daily -->
     <section class="card resort-only" data-tab="daily">
-      <div class="card-head"><h2>Daily forecast</h2><span class="hint">Tap a day for details</span></div>
-      <div id="days" class="day-list"></div>
-    </section>
-
-    <section class="card resort-only" data-tab="daily">
       <div class="card-head"><h2>Powder rating</h2><span class="hint">Fresh snow by time of day · tap a day for details</span></div>
       <div id="powderRating"></div>
     </section>
 
     <section class="card resort-only" data-tab="daily">
-      <div class="card-head"><h2>Snowmaking weather</h2><span class="hint">Next 10 nights, 4 pm–9 am</span></div>
-      <div id="snowmaking"></div>
+      <div class="card-head"><h2>Daily forecast</h2><span class="hint">Tap a day for details</span></div>
+      <div id="days" class="day-list"></div>
+    </section>
+
+    <section class="card resort-only" id="nwsCard" data-tab="daily" hidden>
+      <div class="card-head"><h2>Forecaster notes</h2><span class="hint" id="nwsHint">National Weather Service</span></div>
+      <div id="nwsNotes" class="nws"></div>
     </section>
 
     <section class="card resort-only" data-tab="daily">
@@ -137,9 +137,9 @@
       <div id="chart" class="chart"></div>
     </section>
 
-    <section class="card resort-only" id="nwsCard" data-tab="daily" hidden>
-      <div class="card-head"><h2>Forecaster notes</h2><span class="hint" id="nwsHint">National Weather Service</span></div>
-      <div id="nwsNotes" class="nws"></div>
+    <section class="card resort-only" data-tab="daily">
+      <div class="card-head"><h2>Snowmaking weather</h2><span class="hint">Next 10 nights, 4 pm–9 am</span></div>
+      <div id="snowmaking"></div>
     </section>
 
     <!-- Hourly -->

@@ -1621,3 +1621,19 @@ button.pr-col { cursor: pointer; }
   .dmain > .d-sum { grid-column: 2 / -1; margin-top: 0; }
   .pr-labels { padding-right: 6px; }
 }
+
+/* Summary highlights: three tappable lines that open the full version on the Daily tab. */
+.hl { margin: var(--s3) 0; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel-2); }
+.hl-row { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: var(--ctl); padding: var(--s3) 0; background: none; border: 0; border-top: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.hl-row:first-child { border-top: 0; }
+.hl-main { flex: 1; min-width: 0; }
+.hl-k { display: block; font-size: var(--fs-sm); font-weight: 700; margin-bottom: 2px; }
+.hl-text { display: block; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
+.hl-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.hl-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s1); max-width: 420px; }
+.hl-t small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.hl-q { display: inline-flex; align-items: center; gap: 3px; min-height: 1.6em; font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+.hl-q .pq { margin: 0; }
+.hl-q .pq svg { width: 9px; height: 9px; }
+.hl-go { flex: none; color: var(--muted); font-size: 1.3em; }
+@media (hover: hover) { .hl-row:hover .hl-k { color: var(--accent); } }

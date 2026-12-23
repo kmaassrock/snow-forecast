@@ -1,5 +1,5 @@
 // National Weather Service forecaster notes (the Area Forecast Discussion) for US mountains,
-// on the Daily tab. Loaded before app.js; the functions here only run once app.js has set up
+// on the Daily tab, with the first key message on Summary. Loaded before app.js; the functions here only run once app.js has set up
 // state, $, resort(), store and ago(). The parser and renderer at the top need none of those,
 // so scripts and tests can use them in node.
 
@@ -60,7 +60,8 @@ function nwsBlocks(lines) {
 
 // productText -> { office: 'Grand Junction', officeLine: 'Grand Junction CO', issuedLine, sections: [...], watches: [lines] | null }
 // Each section: { key: 'SHORT TERM', title: 'Short term', sub: 'Tonight through Thursday', issued, blocks }.
-// Headings look like .KEY MESSAGES..., .SHORT TERM /Tonight through Thursday/... or (older) .LONG TERM (After 12Z Wed)...text
+// Headings look like .KEY MESSAGES..., .SHORT TERM /Tonight through Thursday/...,
+// .KEY MESSAGES, Issued 1222 PM MST Tue Dec 22 2026... (Salt Lake City) or (older) .LONG TERM (After 12Z Wed)...text
 function parseAfd(text) {
   const lines = String(text || '').replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+$/, ''));
   const res = { office: '', officeLine: '', issuedLine: '', sections: [], watches: null };
@@ -68,12 +69,12 @@ function parseAfd(text) {
   const close = () => { if (sec) { res.sections.push(sec); sec = null; } };
   for (const l of lines) {
     if (l.trim() === '$$') { close(); break; } // the rest is the forecasters' initials
-    const h = /^\.([A-Z][A-Z0-9 /&,'-]*?)\s*(\/[^/]*\/|\([^)]*\))?\s*\.\.\.\s*(.*)$/.exec(l);
+    const h = /^\.([A-Z][A-Z0-9 /&,'-]*?)\s*(\/[^/]*\/|\([^)]*\))?(?:,?\s*Issued\s+(?:at\s+)?([^.]*?))?\s*\.\.\.\s*(.*)$/.exec(l);
     if (h) {
       close();
       const key = h[1].trim().replace(/\s+/g, ' ');
-      sec = { key, title: nwsSentence(key), sub: h[2] ? h[2].slice(1, -1).trim() : '', issued: '', lines: [] };
-      if (h[3]) sec.lines.push(h[3]); // older products start the text on the heading line
+      sec = { key, title: nwsSentence(key), sub: h[2] ? h[2].slice(1, -1).trim() : '', issued: h[3] || '', lines: [] };
+      if (h[4]) sec.lines.push(h[4]); // older products start the text on the heading line
       continue;
     }
     if (l.trim() === '&&') { close(); continue; }
@@ -127,9 +128,16 @@ function nwsBlocksHtml(blocks) {
     : `<ul>${b.ul.map((i) => `<li>${nwsEsc(i)}</li>`).join('')}</ul>`)).join('');
 }
 
+const nwsLeadOf = (afd) => NWS_LEAD.map((k) => afd.sections.find((s) => s.key === k)).find(Boolean) || afd.sections[0];
+// The first key message (or first paragraph), for the one-line version on the Summary tab.
+function nwsHeadline(afd) {
+  for (const b of nwsLeadOf(afd)?.blocks || []) { const t = b.p ?? b.ul?.[0]; if (t && !/^[^.]{0,60}:$/.test(t)) return t; } // skip a bare "KEY MESSAGES:" line
+  return '';
+}
+
 // The card body for a parsed discussion. issuedHtml is the line with the issue time.
 function nwsHtml(afd, cwa, issuedHtml = '') {
-  const lead = NWS_LEAD.map((k) => afd.sections.find((s) => s.key === k)).find(Boolean) || afd.sections[0];
+  const lead = nwsLeadOf(afd);
   const sub = (s) => (s.sub ? ` <span class="muted">· ${nwsEsc(s.sub)}</span>` : '');
   const watches = afd.watches
     ? `<div class="nws-watch"><b>Watches &amp; warnings</b>${afd.watches.map((w) => `<div>${nwsEsc(w)}</div>`).join('')}</div>` : '';
@@ -263,7 +271,7 @@ function nwsAlertsHtml(alerts, r, now = Date.now()) {
   </details>` : '');
 }
 
-if (typeof module !== 'undefined') module.exports = { parseAfd, nwsHtml, nwsAfdUrl, pickAlerts, nwsAlertParas, nwsAlertWhen, nwsAlertsHtml, nwsAlertLink };
+if (typeof module !== 'undefined') module.exports = { parseAfd, nwsHeadline, nwsHtml, nwsAfdUrl, pickAlerts, nwsAlertParas, nwsAlertWhen, nwsAlertsHtml, nwsAlertLink };
 
 // ---------- loading (browser only) ----------
 
@@ -336,10 +344,12 @@ function nwsIssued(iso, tz) {
   return `Issued ${ago(ms)} · ${nwsEsc(local)}`;
 }
 
-// Called whenever the Daily tab is shown or the mountain changes; loads once per mountain.
+let nwsLine = null; // { resortId, text }: the first key message, shown on the Summary tab
+
+// Called whenever Summary or Daily is shown or the mountain changes; loads once per mountain.
 async function loadNwsNotes() {
   const card = $('nwsCard'), el = $('nwsNotes'), hint = $('nwsHint');
-  if (!card || state.view !== 'resort' || state.tab !== 'daily') return;
+  if (!card || state.view !== 'resort' || !['summary', 'daily'].includes(state.tab)) return;
   const r = resort();
   if (el.dataset.resort === r.id) return; // already showing (or loading) this mountain
   el.dataset.resort = r.id;
@@ -362,9 +372,11 @@ async function loadNwsNotes() {
     }
     hint.textContent = `National Weather Service, ${office.city || office.cwa} office`;
     el.innerHTML = nwsHtml(afd, office.cwa, nwsIssued(prod.issued, r.tz));
+    nwsLine = { resortId: r.id, text: nwsHeadline(afd) };
+    renderHighlights(); // app.js
   } catch (e) {
     if (!current()) return;
-    el.dataset.resort = ''; // try again the next time Daily is shown
+    el.dataset.resort = ''; // try again the next time Summary or Daily is shown
     if (!office) {
       // No office for this spot (outside the US, or the lookup failed): leave the card out.
       if (e.status === 404 || e.status === 400) nwsNoOffice.add(r.id);

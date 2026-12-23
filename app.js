@@ -730,11 +730,12 @@ function renderSnowSummary() {
   const st = currentStation();
   const keep = stripScroll.resort === state.resortId ? stripScroll.left : null;
   const past = st?.past?.some((d) => d.known) ? `<div class="strip-part past">${pastHTML(st.past)}</div>` : '';
-  // Glance tiles first, then the bars and the story; the measured Last 24 hours box follows the story.
+  // Glance tiles first, then the bars, the story and the highlights; the measured Last 24 hours box comes after.
   $('snowSummary').innerHTML = glanceHTML()
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
         <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected, firstPeriod: false })}</div></div></div>`
     + summaryLineHTML()
+    + '<div id="highlights" class="hl" hidden></div>'
     + last24HTML()
     + `<details class="sum-help"${state.helpOpen ? ' open' : ''}><summary aria-label="Bar colors and how these numbers work"><span class="q-btn">?</span> Bar colors &amp; how these numbers work</summary>
         ${QUALITY_LEGEND}
@@ -760,6 +761,7 @@ function renderSnowSummary() {
     const target = wrap.querySelector('.future');
     wrap.scrollLeft = target.offsetLeft - 2; // .strip-wrap is position: relative
   }
+  renderHighlights();
 }
 
 // What each station network is called next to its numbers.
@@ -1958,6 +1960,41 @@ function renderPowderRating() {
     if (t) sc.scrollLeft = t.offsetLeft - 2; // .pr-scroll is position: relative
   }
 }
+
+// The Summary tab's highlights, under the snow bars: the next day with powder and its rating by time of day, the
+// day in a sentence, and the forecasters' first key message (nws.js). Each line opens the full
+// version on the Daily tab.
+const HL_DAYS = 10; // beyond this a rating by time of day is guesswork
+function renderHighlights() {
+  const el = $('highlights');
+  if (!el) return;
+  const up = upcoming().slice(0, HL_DAYS);
+  if (!up.length) { el.hidden = true; el.innerHTML = ''; return; }
+  const hour = +nowLocalHour(resort().tz).slice(11, 13);
+  const isToday = (d) => d.date === state.todayStr;
+  const name = (d) => { const s = dayLabel(d.date, state.todayStr).short; return s === 'Today' ? s : s === 'Tmw' ? 'Tomorrow' : fullDay(d.date); };
+  // Today counts only while one of its rated times is still ahead.
+  const ahead = { first: 9, midday: 12, afternoon: 15 };
+  const pow = up.find((d) => powderTimes(d).some((r) => r.q && (!isToday(d) || hour < ahead[r.key])));
+  const row = (go, date, key, body) => `<button class="hl-row" data-go="${go}"${date ? ` data-date="${date}"` : ''}><span class="hl-main"><span class="hl-k">${key}</span>${body}</span><span class="hl-go" aria-hidden="true">›</span></button>`;
+  const rating = pow
+    ? row('days', pow.date, `Next powder: ${name(pow)}`, `<span class="hl-times">${powderTimes(pow).map((r) => `<span class="hl-t"><small>${r.label}</small><span class="hl-q">${r.q ? `<span class="pq">${flakesHTML(r.q.flakes)}</span> ${r.q.label}` : '<span class="muted">None</span>'}</span></span>`).join('')}</span>`)
+    : row('powderRating', '', 'Next powder', `<span class="hl-text">None in the next ${up.length} days.</span>`);
+  const day = hour >= LIFTS_CLOSE && isToday(up[0]) && up[1] ? up[1] : up[0];
+  const notes = typeof nwsLine !== 'undefined' && nwsLine?.resortId === state.resortId && nwsLine.text
+    ? row('nwsCard', '', 'Forecaster notes', `<span class="hl-text hl-clamp">${escHtml(nwsLine.text)}</span>`) : '';
+  el.innerHTML = rating + row('days', day.date, name(day), `<span class="hl-text">${daySummary(day)}</span>`) + notes;
+  el.hidden = false;
+}
+$('snowSummary').addEventListener('click', (e) => {
+  const b = e.target.closest('.hl-row');
+  if (!b) return;
+  state.tab = 'daily';
+  store.set('tab', 'daily');
+  applyTab();
+  if (b.dataset.date) selectDay(b.dataset.date, true);
+  else $(b.dataset.go).closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 // Rain and snow by hour: each wet hour (≥ 0.1 mm of water) is snow, mix (25–70% of the water
 // as rain) or rain (> 70%), as in precipClass. A kind counts when it adds up to 1 mm (~0.04").
@@ -4417,7 +4454,7 @@ function applyTab() {
   if (state.view !== 'resort') return;
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
   if (state.tab === 'daily' && state.days.length) renderPowderRating(); // same for the powder grid
-  if (state.tab === 'daily') loadNwsNotes(); // nws.js
+  if (state.tab === 'daily' || state.tab === 'summary') loadNwsNotes(); // nws.js
   if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); loadNearbyStations(); }
   if (state.tab === 'history') { showHistory(); showPastWeather(); }
   if (state.tab === 'models') loadRunTrend();
