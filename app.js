@@ -460,8 +460,7 @@ const QUALITY = { 't-wet': 'q-wet', 't-med': 'q-med', 't-light': 'q-light', 't-d
 // Period totals + one bar per day for the next 15 days. Bars are colored by snow
 // quality; powder days blend into orange at the top. Shared by the resort view
 // and the favorites cards (interactive = tappable day columns).
-// firstPeriod: false leaves the 1–5 day slot blank (the mountain page's "Next 5 days" tile shows it).
-function summaryHTML(days, ens, todayStr, { interactive = true, selected = null, barPx = 112, firstPeriod = true, tz } = {}) {
+function summaryHTML(days, ens, todayStr, { interactive = true, selected = null, barPx = 112, tz } = {}) {
   const ti = days.findIndex((d) => d.date === todayStr);
   const up = days.slice(Math.max(0, ti), Math.max(0, ti) + 15);
   const periods = [[0, 4, 'Next 1–5 Days'], [5, 9, 'Next 6–10 Days'], [10, 14, 'Next 11–15 Days']].map(([a, b, label]) => {
@@ -470,8 +469,6 @@ function summaryHTML(days, ens, todayStr, { interactive = true, selected = null,
     const fell = a === 0 && up[0]?.date === todayStr ? fallenOf(up[0], tz) : 0;
     const total = p ? Math.max(0, p.snow - fell) : null;
     const flex = Math.max(1, Math.min(b, up.length - 1) - a + 1);
-    // Keep the slot so 6–10 and 11–15 still sit over their own bars.
-    if (a === 0 && !firstPeriod) return `<div class="period p-skip" style="flex:${flex}" aria-hidden="true"></div>`;
     return `<div class="period" style="flex:${flex}">
       <div class="p-label">${label}</div>
       <div class="p-total"><span>${total != null ? fmtIn(total) : '–'}</span></div>
@@ -741,7 +738,7 @@ function renderSnowSummary() {
   // Glance tiles first, then the bars, the story and the highlights; the measured Last 24 hours box comes after.
   $('snowSummary').innerHTML = glanceHTML()
     + `<div class="strip-wrap" data-resort="${state.resortId}"><div class="strip">${past}${past ? '<div class="strip-now" aria-hidden="true"><span>Now</span></div>' : ''}
-        <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected, firstPeriod: false })}</div></div></div>`
+        <div class="strip-part future">${summaryHTML(state.days, state.ens, state.todayStr, { selected: state.selected })}</div></div></div>`
     + summaryLineHTML()
     + '<div id="highlights" class="hl" hidden></div>'
     + last24HTML()
