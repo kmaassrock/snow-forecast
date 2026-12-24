@@ -1283,96 +1283,7 @@ function resetPastWeather() {
 }
 $('pastWxCard').addEventListener('toggle', showPastWeather);
 
-// ---------- avalanche danger ----------
-
-let avyLayer = null; // the zone map, fetched once (a promise, so overlapping loads share it)
-function insidePolygon(lon, lat, geom) {
-  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
-  const inRing = (ring) => {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j];
-      if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
-    }
-    return inside;
-  };
-  return polys.some((p) => inRing(p[0]) && !p.slice(1).some(inRing));
-}
-// Distance (deg²) to the nearest zone vertex, for resorts just outside a zone's edge.
-function nearZone(lon, lat, geom) {
-  const pts = (geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates).flat(2);
-  return Math.min(...pts.map(([x, y]) => (x - lon) ** 2 + (y - lat) ** 2));
-}
-
-// Each avalanche center writes its own travel advice, sometimes with simple formatting.
-// Keep only these tags (links only to http(s) pages, opened in a new tab); any other tag is
-// dropped and its text kept, so nothing in the advice can run code or restyle the page.
-const AVY_TAGS = new Set(['P', 'BR', 'UL', 'LI', 'B', 'STRONG', 'I', 'EM', 'A']);
-function safeAdvice(html) {
-  const out = document.createElement('div');
-  const copy = (from, to) => {
-    for (const n of from.childNodes) {
-      if (n.nodeType === Node.TEXT_NODE) to.append(n.textContent);
-      else if (n.nodeType !== Node.ELEMENT_NODE || ['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT'].includes(n.tagName)) continue;
-      else if (!AVY_TAGS.has(n.tagName)) copy(n, to);
-      else {
-        const href = (n.getAttribute('href') || '').trim();
-        if (n.tagName === 'A' && !/^https?:\/\//i.test(href)) { copy(n, to); continue; }
-        const el = document.createElement(n.tagName);
-        if (n.tagName === 'A') Object.assign(el, { href, target: '_blank', rel: 'noopener' });
-        copy(n, el);
-        to.append(el);
-      }
-    }
-  };
-  // DOMParser builds an inert document: nothing in it loads or runs.
-  copy(new DOMParser().parseFromString(String(html), 'text/html').body, out);
-  return out.innerHTML;
-}
 const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
-// The zone map covers every US avalanche center and is large, so it loads only once the
-// Mountain tab (where the card is) is open, not on every page view.
-async function loadAvalanche() {
-  if (state.view !== 'resort' || state.tab !== 'mountain') return;
-  const r = resort();
-  const el = $('avalanche');
-  if (el.dataset.resort === r.id) return; // already showing this mountain
-  el.dataset.resort = r.id;
-  el.innerHTML = '<p class="hint">Loading…</p>';
-  try {
-    avyLayer ||= fetch('https://api.avalanche.org/v2/public/products/map-layer').then((res) => res.json())
-      .catch((e) => { avyLayer = null; throw e; });
-    const layer = await avyLayer;
-    if (r.id !== state.resortId) { if (el.dataset.resort === r.id) el.dataset.resort = ''; return; }
-    const zones = layer.features.filter((f) => f.geometry);
-    let zone = zones.find((f) => insidePolygon(r.lon, r.lat, f.geometry));
-    if (!zone) {
-      const near = zones.map((f) => [f, nearZone(r.lon, r.lat, f.geometry)]).sort((a, b) => a[1] - b[1])[0];
-      if (near && near[1] < 0.3 ** 2) zone = near[0];
-    }
-    if (!zone) {
-      el.innerHTML = r.state === 'BC' || r.state === 'AB'
-        ? `<p class="hint">Avalanche Canada covers ${escHtml(r.name)}: <a href="https://avalanche.ca/map" target="_blank" rel="noopener">avalanche.ca</a>.</p>`
-        : '<p class="hint">No avalanche forecast zone found near this resort.</p>';
-      return;
-    }
-    const p = zone.properties;
-    const names = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
-    const level = p.danger_level >= 1 ? `${p.danger_level} – ${names[p.danger_level]}` : p.off_season ? 'Off season' : 'No rating';
-    const color = (c) => (/^#?[\w(),.% ]+$/.test(c || '') ? c : '');
-    const link = /^https?:\/\//i.test(p.link || '') ? escHtml(p.link) : 'https://avalanche.org/';
-    el.innerHTML = `<div class="avy"><span class="avy-level" style="background:${color(p.color)};color:${color(p.font_color)}">${level}</span>
-      <span><b>${escHtml(p.name)}</b><br><small class="muted">${escHtml(p.center)}</small></span></div>
-      ${p.travel_advice ? `<div class="avy-advice">${safeAdvice(p.travel_advice)}</div>` : ''}
-      <p class="hint"><a href="${link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
-  } catch (e) {
-    console.warn('Avalanche data unavailable', e);
-    if (el.dataset.resort === r.id) el.dataset.resort = ''; // try again next time the tab opens
-    if (r.id !== state.resortId) return;
-    el.innerHTML = '<p class="hint">Avalanche danger is unavailable right now.</p>';
-  }
-}
 
 // ---------- trail map ----------
 
@@ -4059,7 +3970,6 @@ function loadResortExtras() {
   renderCams();
   showHistory();
   loadStation();
-  loadAvalanche();
   loadNwsNotes();
   loadNearbyStations();
   loadNwsAlerts(); // nws.js: the weather alert banner
@@ -4515,7 +4425,7 @@ function applyTab() {
   if (state.tab === 'summary' && state.days.length) renderSnowSummary(); // strip needs to be visible to scroll
   if (state.tab === 'daily' && state.days.length) renderPowderRating(); // same for the powder grid
   if (state.tab === 'daily' || state.tab === 'summary') loadNwsNotes(); // nws.js
-  if (state.tab === 'mountain') { showTrailMap(); loadAvalanche(); loadNearbyStations(); }
+  if (state.tab === 'mountain') { showTrailMap(); loadNearbyStations(); }
   if (state.tab === 'history') { showHistory(); showPastWeather(); }
   if (state.tab === 'models') loadRunTrend();
   if (state.tab === 'about') renderAbout();
