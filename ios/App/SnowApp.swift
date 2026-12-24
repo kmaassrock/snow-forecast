@@ -28,6 +28,12 @@ struct SnowApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        // Pick up a recording that was running when iOS closed the app.
+        TrackRecorder.shared.resumeIfNeeded()
+        #if DEBUG
+        // Launch with `-recordNow 1` to start recording (the build's recorder check uses this).
+        if UserDefaults.standard.bool(forKey: "recordNow") { TrackRecorder.shared.start() }
+        #endif
         return true
     }
 

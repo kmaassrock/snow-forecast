@@ -29,9 +29,12 @@ targets:
         AppGroup: $(APP_GROUP)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        UIBackgroundModes: [fetch]
+        UIBackgroundModes: [fetch, location]
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
-        NSLocationWhenInUseUsageDescription: Sorts mountains by distance. If you ask for drive times, your location rounded to about 1 km is sent to map services to work them out.
+        NSLocationWhenInUseUsageDescription: Sorts mountains by distance, and records your day when you press Start on the Track tab. If you ask for drive times, your location rounded to about 1 km is sent to map services to work them out.
+        NSLocationTemporaryUsageDescriptionDictionary:
+          Track: Recording a day on the mountain needs your exact position. It stays on this phone.
+        NSMotionUsageDescription: Uses the air pressure sensor to measure how far you climb and descend while recording.
         NSPhotoLibraryAddUsageDescription: Lets you save a forecast picture to your photos.
         ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
@@ -69,13 +72,26 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).widget
+  # The parts of the tracker that don't need a phone, tested without launching the app.
+  Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests, App/Tracker/TrackLog.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).tests
 schemes:
   App:
     build:
       targets:
         App: all
         Widget: all
+        Tests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets: [Tests]
     archive:
       config: Release
