@@ -822,11 +822,6 @@ button.cam { width: 100%; padding: 0; border: 0; color: inherit; cursor: pointer
 .rs-meta a { color: inherit; }
 .rs-detail { margin-top: 2px; }
 .rs-note { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--s3); }
-.avy { display: flex; align-items: center; gap: var(--s3); line-height: 1.35; }
-.avy-level { padding: 8px 14px; border-radius: var(--r-md); font-weight: 700; white-space: nowrap; }
-.avy-advice { font-size: var(--fs-md); margin: var(--s3) 0; max-width: 78ch; }
-.avy-advice p, .avy-advice ul { margin: 0 0 var(--s2); }
-.avy-advice > :last-child { margin-bottom: 0; }
 /* NWS forecaster notes (Daily tab): the office's own words, reflowed into paragraphs. */
 .nws { font-size: var(--fs-md); line-height: 1.55; }
 .nws .nws-issued { margin: 0 0 var(--s3); }
