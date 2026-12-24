@@ -69,7 +69,7 @@ function shareImageData() {
     l24,
     best: best ? { date: best.d.date, why: best.why } : null,
     updated: state.fetchedAt ? `${state.offline ? 'Saved' : 'Updated'} ${savedWhen(state.fetchedAt)}` : '',
-    site: shareURL().replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, ''),
+    site: mountainPageURL().replace(/^https?:\/\//, '').replace(/\/$/, ''),
   };
 }
 

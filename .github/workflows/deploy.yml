@@ -75,10 +75,14 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         continue-on-error: true
+      # A page per mountain for search engines and link previews, plus the site map (mountains/,
+      # sitemap.xml). Uses the files built above; without them the pages leave the snow out.
+      - name: Build mountain pages
+        run: node scripts/mountain-pages.cjs
       # Stamp asset links with this commit so a browser never pairs a new page
       # with older cached scripts or styles.
       - name: Version asset URLs
-        run: sed -i "s/__V__/$(git rev-parse --short=7 HEAD)/g" index.html widget.html scoreboard.html
+        run: sed -i "s/__V__/$(git rev-parse --short=7 HEAD)/g" index.html widget.html scoreboard.html mountains/index.html mountains/*/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

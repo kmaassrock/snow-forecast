@@ -8,7 +8,9 @@
 
 const fs = require('fs');
 const http = require('http');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { chromium, devices } = require('playwright-core');
 const { RESORTS } = require('../resorts.js');
 
@@ -31,7 +33,7 @@ const BUILT = { '/data/upcoming.json': upcoming, '/data/reports.json': { resorts
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (BUILT[p]) return res.setHeader('Content-Type', TYPES['.json']).end(JSON.stringify(BUILT[p]));
-  const file = path.join(ROOT, p);
+  const file = path.join(ROOT, p.endsWith('/') ? `${p}index.html` : p);
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return res.writeHead(404).end();
   res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(res);
@@ -58,7 +60,17 @@ function weather(url) {
   return JSON.stringify({ hourly });
 }
 
+// The mountain pages and site map, built from the same made-up forecast.
+function buildMountainPages() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-check-'));
+  const file = path.join(dir, 'upcoming.json');
+  fs.writeFileSync(file, JSON.stringify(upcoming));
+  execFileSync(process.execPath, [path.join(__dirname, 'mountain-pages.cjs')], { env: { ...process.env, UPCOMING_FILE: file }, stdio: 'inherit' });
+  fs.rmSync(dir, { recursive: true });
+}
+
 async function main() {
+  buildMountainPages();
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
   const site = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
@@ -127,7 +139,15 @@ async function main() {
     await page.goBack();
     check(await waitFor(() => location.hash === '#upcoming' && document.querySelector('.up-row')?.offsetParent), 'Back returns to Upcoming');
 
-    for (const p of ['scoreboard.html', 'widget.html', 'privacy.html']) {
+    // A mountain's own page: its forecast is in the page, and the link the site shares goes on to the full one.
+    await page.goto(`${site}mountains/vail/`);
+    check((await page.title()).startsWith('Vail snow forecast') && (await page.locator('.mp-days tbody tr').count()) === 7 && await fits(), 'Vail has its own page with 7 days of snow');
+    await page.locator('.mp-open').click();
+    check(await waitFor(() => location.hash === '#vail' && document.querySelector('.gl-v')), 'Its button opens the full forecast');
+    await page.goto(await page.evaluate(() => shareURL()));
+    check(await waitFor(() => location.hash === '#vail' && !location.pathname.includes('mountains') && document.querySelector('.gl-v')), 'A shared link opens the full forecast');
+
+    for (const p of ['mountains/', 'scoreboard.html', 'widget.html', 'privacy.html']) {
       const r = await page.goto(site + p);
       await page.waitForTimeout(600);
       check(r.ok() && (await page.evaluate(() => document.body.innerText.trim().length)) > 20, `${p} opens`);

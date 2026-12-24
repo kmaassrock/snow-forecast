@@ -97,6 +97,21 @@ Dry run: `ALERT_FORCE_WEEKEND=1 node scripts/weekend-alert.cjs` (add `SEND=1` to
 `.github/workflows/calibrate.yml` recalibrates the 15 stalest resorts every week, so each resort is
 refreshed about monthly while staying inside Open-Meteo's free limits.
 
+## Mountain pages, link previews and search
+
+The site is one page drawn by scripts, so search engines see one address and a shared link has no preview.
+`scripts/mountain-pages.cjs` runs on each deploy after the forecasts and writes a small page per mountain
+(`mountains/<id>/`), a list of them all (`mountains/`) and `sitemap.xml`; none of these are in the repo. Each page
+has its next 7 days in the HTML, its own title and description, and a button to the full forecast. **Share link**
+shares `mountains/<id>/#open`: the message shows that mountain's preview, and tapping it goes straight to the full
+forecast. The preview picture is `icons/share-card.jpg`.
+
+## Visitor counts
+
+`visits.js` counts page visits with [GoatCounter](https://www.goatcounter.com), without cookies. It is off while
+`GOATCOUNTER_CODE` in that file is empty. It never counts the iPhone app, test copies, or browsers sending Do Not
+Track or Global Privacy Control. `privacy.html` says what is sent; change both together.
+
 ## iPhone widget
 
 `widget/snow-widget.js` is a [Scriptable](https://scriptable.app) widget for any mountain, or a list of them. Setup steps
