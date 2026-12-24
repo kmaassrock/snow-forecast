@@ -87,6 +87,14 @@ async function main() {
     const wind = await page.$$eval('.d-wind', (els) => els.map((e) => e.textContent.trim()));
     check(wind.length && wind.every((w) => w.startsWith('N ')), `Wind around north reads as north (${wind[0]})`);
 
+    // The Summary's 15 days all show at once, each 5 with its total, on a phone and on a computer.
+    const phone = page.viewportSize();
+    const barsFit = () => page.evaluate(() => {
+      const wrap = document.querySelector('.strip-wrap'), future = wrap.querySelector('.future');
+      return future.querySelectorAll('.col').length === 15 && future.getBoundingClientRect().width <= wrap.clientWidth + 1
+        && [...future.querySelectorAll('.period')].map((p) => p.innerText.includes('Days')).join() === 'true,true,true';
+    });
+
     // Every look under Appearance: it turns on, fits, and is still on after a reload.
     await page.click('#tabs [data-tab="summary"]');
     for (const look of ['storm', 'diamond', 'alpenglow', 'classic']) {
@@ -96,6 +104,11 @@ async function main() {
       check(await page.evaluate((l) => (document.documentElement.dataset.look || 'classic') === l, look) && await fits(), `Appearance: the ${look} look turns on and fits`);
       await page.reload();
       check(await waitFor((l) => (document.documentElement.dataset.look || 'classic') === l && document.querySelector('.gl-v'), look), `Appearance: the ${look} look stays after a reload`);
+      for (const size of [phone, { width: 1440, height: 900 }]) {
+        await page.setViewportSize(size);
+        check(await barsFit(), `Appearance: the ${look} look fits all 15 days at ${size.width} wide`);
+      }
+      await page.setViewportSize(phone);
     }
 
     for (const view of await page.$$eval('#topnav [data-view]', (els) => els.map((e) => e.dataset.view))) {
