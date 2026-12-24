@@ -59,8 +59,12 @@ made-up weather. If a check fails, the published site stays as it was, and its f
 
 ### When alerts go out
 
-GitHub starts scheduled jobs hours late: of 56 nightly runs from October 28 to December 22, 2026, one started between 6 and
-8 pm Mountain and 46 after midnight. So `powder-alerts.yml` is asked to start every hour and after each site rebuild, and
+GitHub's schedule can't be relied on: asked for a start every half hour, it gave one about every 7 hours. So the site keeps
+its own time. `.github/workflows/timer.yml` waits 20 minutes, starts whatever is due (alerts, a forecast rebuild, the daily
+scoring; `scripts/timer.cjs`), and queues itself again. The wait is the **wait timer of the `timer` environment**
+(repository Settings > Environments, 20 minutes), which uses no runner. Without it the chain stops itself, and only
+GitHub's late starts are left. To start it by hand: Actions > Timer > Run workflow.
+
 `scripts/alert-time.cjs` lets only the first start from 5 pm Mountain send; the others stop within seconds. If none lands
 that evening, a start before 9 am still sends, about the ski day just beginning. What was sent is kept in the Actions cache.
 Alerts that fail are tried again on later starts, up to 3 tries an evening, and only the first and last failure mark the run failed.

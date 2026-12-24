@@ -15,6 +15,10 @@ on:
         description: Send the weekend outlook too, whatever the day
         type: boolean
         default: false
+      timer:
+        description: Used by the Timer workflow; keeps to the normal alert hours
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,7 +36,7 @@ jobs:
       ALERT_RESORTS: ${{ vars.ALERT_RESORTS }}
       ALERT_STATE: alert-state.json
       # A run started by hand sends at any hour, but still only once an evening.
-      ALERT_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+      ALERT_FORCE: ${{ github.event_name == 'workflow_dispatch' && !inputs.timer && '1' || '' }}
       ALERT_FORCE_WEEKEND: ${{ inputs.weekend && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
