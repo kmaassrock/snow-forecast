@@ -1,0 +1,36 @@
+name: Timer
+
+# Starts the alerts, forecast rebuilds and scoring on time. Each run waits 20 minutes, starts
+# what's due (scripts/timer.cjs) and queues the next run. The wait is the wait timer of the
+# "timer" environment (repository Settings > Environments); no runner is used meanwhile.
+# GitHub's own schedule only restarts the chain if it ever stops.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+# One run waiting and at most one queued behind it, so extra starts never make a second chain.
+concurrency:
+  group: timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: timer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/timer.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}

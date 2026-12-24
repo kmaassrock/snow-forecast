@@ -234,3 +234,47 @@ test('forecasts are scored once a day, on the first start from 7 am Mountain', (
   assert.strictEqual(at('2026-12-24T20:00:00Z', ['2026-12-24']), false); // done already
   assert.strictEqual(at('2026-12-25T08:00:00Z', ['2026-12-24']), false); // after midnight waits for morning
 });
+
+// Runs one timer tick against a fake GitHub and a fake site; returns the workflows it started.
+async function tick({ waitedMin, now, ageH, refuse }) {
+  const started = [];
+  const server = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; }).on('end', () => {
+      const json = (x, status = 200) => res.writeHead(status).end(JSON.stringify(x));
+      if (req.url.includes('/data/upcoming.json')) return json({ generated: new Date(Date.now() - ageH * 3600e3).toISOString() });
+      if (req.url.endsWith('/actions/runs/7')) return json({ created_at: new Date(Date.now() - waitedMin * 60e3).toISOString() });
+      const w = req.url.match(/workflows\/([^/]+)\/dispatches$/)[1];
+      if (w === refuse) return json({}, 500);
+      started.push([w, JSON.parse(body).inputs]);
+      res.writeHead(204).end();
+    });
+  });
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const child = spawn(process.execPath, [path.join(__dirname, 'timer.cjs')], {
+    env: { PATH: process.env.PATH, GITHUB_API_URL: url, GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '7', GITHUB_TOKEN: 'x', SITE_URL: url, ALERT_NOW: now },
+  });
+  const code = await new Promise((ok) => child.on('close', ok));
+  server.close();
+  return { code, started };
+}
+
+test('timer: starts what is due and queues the next tick', async () => {
+  // Feb 1, 2099 has no forecast log, so scoring is due from 7 am on.
+  const evening = await tick({ waitedMin: 20, now: '2099-02-02T00:05:00Z', ageH: 3 });
+  assert.deepStrictEqual(evening.started, [['timer.yml', {}], ['deploy.yml', {}], ['verify.yml', {}], ['powder-alerts.yml', { timer: 'true' }]]);
+  const noon = await tick({ waitedMin: 20, now: '2099-02-01T19:00:00Z', ageH: 1 });
+  assert.deepStrictEqual(noon.started.map(([w]) => w), ['timer.yml', 'verify.yml']);
+});
+
+test('timer: a run that did not wait does the work but never queues another', async () => {
+  const r = await tick({ waitedMin: 0.5, now: '2099-02-02T00:05:00Z', ageH: 1 });
+  assert.deepStrictEqual(r.started.map(([w]) => w), ['verify.yml', 'powder-alerts.yml']);
+});
+
+test('timer: one job that fails to start does not stop the others or the timer', async () => {
+  const r = await tick({ waitedMin: 20, now: '2099-02-02T00:05:00Z', ageH: 3, refuse: 'deploy.yml' });
+  assert.deepStrictEqual(r.started.map(([w]) => w), ['timer.yml', 'verify.yml', 'powder-alerts.yml']);
+  assert.strictEqual(r.code, 0);
+});
