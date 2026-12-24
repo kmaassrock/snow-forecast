@@ -4397,8 +4397,10 @@ function shareText() {
   const morning = best.overnight >= 1 && !best.split ? ` (${fmtIn(best.overnight)} by 9 am)` : '';
   return `${r.name}: ${fmtIn(best.snow)} ${best.split ? 'more ' : ''}${when}${morning} · next 7 days ${fmtIn(total)}`;
 }
-// The default resort opens on the bare URL, so it's shared without a hash.
-const shareURL = () => location.origin + location.pathname + (state.resortId === DEFAULT_RESORT ? '' : '#' + state.resortId);
+// A mountain's own page (scripts/mountain-pages.cjs), so the message shows its name and snow.
+// '#open' sends whoever taps the link straight on to the full forecast here.
+const mountainPageURL = () => new URL(`mountains/${state.resortId}/`, location.href.split('#')[0]).href;
+const shareURL = () => `${mountainPageURL()}#open`;
 
 // Favorites and a shared list share a '#favs=' link (short ids, at most MAX_SHARED);
 // a pass or state page shares its own address.
