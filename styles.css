@@ -606,7 +606,7 @@ tr:last-child > td, tr:last-child > th { border-bottom: 0; }
 
 /* ---------- Summary: snow totals + 15-day bars are the hero ---------- */
 .summary-card .card-head { margin-bottom: var(--s2); }
-.strip-wrap { position: relative; overflow-x: auto; scrollbar-width: thin; padding-bottom: var(--s1); -webkit-overflow-scrolling: touch; }
+.strip-wrap { position: relative; container-type: inline-size; overflow-x: auto; scrollbar-width: thin; padding-bottom: var(--s1); -webkit-overflow-scrolling: touch; }
 .strip { display: flex; gap: var(--s4); align-items: stretch; min-width: 100%; width: max-content; }
 .strip-part { flex: 1 1 0; min-width: 270px; }
 .periods { display: flex; gap: 6px; text-align: center; }
@@ -1214,7 +1214,8 @@ button.cam { width: 100%; padding: 0; border: 0; color: inherit; cursor: pointer
   /* Summary */
   .bars, .periods { gap: 2px; }
   .strip { gap: var(--s3); }
-  .strip-part { min-width: calc(100vw - 2 * var(--gutter) - 2 * var(--card-pad) - 2px); }
+  /* The 15 days fill the box exactly, whatever padding a look gives it (the first line is for Safari 15). */
+  .strip-part { min-width: calc(100vw - 2 * var(--gutter) - 2 * var(--card-pad) - 2px); min-width: 100cqw; max-width: 100cqw; }
   .strip-part.past { min-width: 190px; }
   .b { width: 76%; }
   .now-box.inline { display: none; }
@@ -1540,7 +1541,7 @@ button.gl-best { cursor: pointer; transition: border-color 0.12s; }
   .gl-k { letter-spacing: 0.04em; }
   .gl { padding: 9px 10px 10px; }
   .gl-v { font-size: 1.875rem; }
-  /* The 6–10 and 11–15 day totals read as the second level under the tiles. */
+  /* The 1–5, 6–10 and 11–15 day totals read as the second level under the tiles. */
   .summary-card .p-total { font-size: 1.3rem; }
   .summary-card .p-label { font-size: 0.6875rem; }
 }

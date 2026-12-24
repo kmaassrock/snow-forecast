@@ -183,14 +183,10 @@
 [data-look="alpenglow"] .summary-card .gl-next .gl-v { font-size: clamp(5.5rem, 28vw, 9rem); line-height: 0.95; }
 [data-look="alpenglow"] .summary-card .gl:not(.gl-next) .gl-v { font-size: 2.3rem; }
 [data-look="alpenglow"] .summary-card .strip-wrap { background: var(--panel); border-radius: var(--r-lg); padding: 14px 12px 8px; }
-[data-look="alpenglow"] .strip-part { min-width: calc(100vw - 2 * var(--gutter) - 26px); }
-[data-look="alpenglow"] .strip-part.past { min-width: 190px; }
 [data-look="alpenglow"] .summary-card :is(.hl, .summary-line, .l24) { background: var(--panel); border: 0; }
 [data-look="alpenglow"] .b { border-radius: 8px 8px 0 0; }
 
-/* Without the card's own side padding, a strip page is the whole field wide. */
 @media (max-width: 620px) {
-  [data-look="storm"] .strip-part:not(.past), [data-look="diamond"] .strip-part:not(.past) { min-width: calc(100vw - 2 * var(--gutter)); }
   [data-look="storm"] .hero .sub, [data-look="diamond"] .hero .sub { font-size: 0.9375rem; }
 }
 
