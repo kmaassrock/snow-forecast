@@ -1285,10 +1285,7 @@ $('pastWxCard').addEventListener('toggle', showPastWeather);
 
 // ---------- avalanche danger ----------
 
-const AVY_FRESH_MS = 30 * 60e3; // ask for the zone map again once it's this old
-let avyLayer = null; // the zone map (a promise, so overlapping loads share it)
-let avyAskedAt = 0;
-let avyShown = {}; // the card as drawn: which mountain, and its HTML
+let avyLayer = null; // the zone map, fetched once (a promise, so overlapping loads share it)
 function insidePolygon(lon, lat, geom) {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
   const inRing = (ring) => {
@@ -1335,69 +1332,46 @@ function safeAdvice(html) {
 const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // The zone map covers every US avalanche center and is large, so it loads only once the
-// Mountain tab (where the card is) is open, not on every page view. While the tab stays open
-// this runs every minute, so a rating stops showing as today's the minute it expires.
+// Mountain tab (where the card is) is open, not on every page view.
 async function loadAvalanche() {
-  if (state.view !== 'resort' || state.tab !== 'mountain' || document.hidden) return;
+  if (state.view !== 'resort' || state.tab !== 'mountain') return;
   const r = resort();
   const el = $('avalanche');
-  if (avyShown.id !== r.id) { avyShown = { id: r.id, html: '' }; el.innerHTML = '<p class="hint">Loading…</p>'; }
-  let html;
+  if (el.dataset.resort === r.id) return; // already showing this mountain
+  el.dataset.resort = r.id;
+  el.innerHTML = '<p class="hint">Loading…</p>';
   try {
-    if (!avyLayer || Date.now() - avyAskedAt > AVY_FRESH_MS) {
-      avyAskedAt = Date.now();
-      const asked = fetch('https://api.avalanche.org/v2/public/products/map-layer')
-        .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); });
-      // With an older map, draw from it meanwhile: a slow or failed answer mustn't leave an expired rating up.
-      if (avyLayer) asked.then(() => { avyLayer = asked; loadAvalanche(); }).catch((e) => console.warn('Avalanche update failed', e));
-      else avyLayer = asked.catch((e) => { avyLayer = null; throw e; });
+    avyLayer ||= fetch('https://api.avalanche.org/v2/public/products/map-layer').then((res) => res.json())
+      .catch((e) => { avyLayer = null; throw e; });
+    const layer = await avyLayer;
+    if (r.id !== state.resortId) { if (el.dataset.resort === r.id) el.dataset.resort = ''; return; }
+    const zones = layer.features.filter((f) => f.geometry);
+    let zone = zones.find((f) => insidePolygon(r.lon, r.lat, f.geometry));
+    if (!zone) {
+      const near = zones.map((f) => [f, nearZone(r.lon, r.lat, f.geometry)]).sort((a, b) => a[1] - b[1])[0];
+      if (near && near[1] < 0.3 ** 2) zone = near[0];
     }
-    html = avalancheHTML(r, await avyLayer);
+    if (!zone) {
+      el.innerHTML = r.state === 'BC' || r.state === 'AB'
+        ? `<p class="hint">Avalanche Canada covers ${escHtml(r.name)}: <a href="https://avalanche.ca/map" target="_blank" rel="noopener">avalanche.ca</a>.</p>`
+        : '<p class="hint">No avalanche forecast zone found near this resort.</p>';
+      return;
+    }
+    const p = zone.properties;
+    const names = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
+    const level = p.danger_level >= 1 ? `${p.danger_level} – ${names[p.danger_level]}` : p.off_season ? 'Off season' : 'No rating';
+    const color = (c) => (/^#?[\w(),.% ]+$/.test(c || '') ? c : '');
+    const link = /^https?:\/\//i.test(p.link || '') ? escHtml(p.link) : 'https://avalanche.org/';
+    el.innerHTML = `<div class="avy"><span class="avy-level" style="background:${color(p.color)};color:${color(p.font_color)}">${level}</span>
+      <span><b>${escHtml(p.name)}</b><br><small class="muted">${escHtml(p.center)}</small></span></div>
+      ${p.travel_advice ? `<div class="avy-advice">${safeAdvice(p.travel_advice)}</div>` : ''}
+      <p class="hint"><a href="${link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
   } catch (e) {
     console.warn('Avalanche data unavailable', e);
-    html = '<p class="hint">Avalanche danger is unavailable right now.</p>';
+    if (el.dataset.resort === r.id) el.dataset.resort = ''; // try again next time the tab opens
+    if (r.id !== state.resortId) return;
+    el.innerHTML = '<p class="hint">Avalanche danger is unavailable right now.</p>';
   }
-  if (r.id !== state.resortId || (avyShown.id === r.id && avyShown.html === html)) return; // unchanged: leave it be
-  avyShown = { id: r.id, html };
-  el.innerHTML = html;
-}
-setInterval(loadAvalanche, 60e3);
-
-function avalancheHTML(r, layer) {
-  const zones = layer.features.filter((f) => f.geometry);
-  let zone = zones.find((f) => insidePolygon(r.lon, r.lat, f.geometry));
-  if (!zone) {
-    const near = zones.map((f) => [f, nearZone(r.lon, r.lat, f.geometry)]).sort((a, b) => a[1] - b[1])[0];
-    if (near && near[1] < 0.3 ** 2) zone = near[0];
-  }
-  if (!zone) {
-    return r.state === 'BC' || r.state === 'AB'
-      ? `<p class="hint">Avalanche Canada covers ${escHtml(r.name)}: <a href="https://avalanche.ca/map" target="_blank" rel="noopener">avalanche.ca</a>.</p>`
-      : '<p class="hint">No avalanche forecast zone found near this resort.</p>';
-  }
-  const p = zone.properties;
-  const { issued, expires, past, status } = avalancheStatus(p);
-  const names = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
-  const rating = `${p.danger_level} – ${names[p.danger_level]}`;
-  const color = (c) => (/^#?[\w(),.% ]+$/.test(c || '') ? c : '');
-  const link = /^https?:\/\//i.test(p.link || '') ? escHtml(p.link) : 'https://avalanche.org/';
-  // Only a current rating gets the danger color and its travel advice.
-  const old = status === 'expired' || status === 'undated';
-  const badge = old
-    ? `<span class="avy-level avy-old">${status === 'expired' ? 'Expired' : 'No date'}</span>`
-    : `<span class="avy-level" style="background:${color(p.color)};color:${color(p.font_color)}">${status === 'current' ? rating : p.off_season ? 'Off season' : 'No rating'}</span>`;
-  const when = (ms) => new Date(ms).toLocaleString('en-US', { timeZone: r.tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-  const dates = issued == null && expires == null ? (status === 'none' ? '' : 'Issue and expiry times not given')
-    : [issued == null ? 'Issue time not given' : `Issued ${when(issued)}`,
-      expires == null ? 'Expiry time not given' : `${past ? 'Expired' : 'Expires'} ${when(expires)}`].join('<br>');
-  const note = status === 'expired' ? `The last rating was ${rating}. Don’t rely on it: check the full forecast for a new one.`
-    : status === 'undated' ? `The listed rating is ${rating}, but it has no expiry time, so it may be old. Check the full forecast.` : '';
-  return `<div class="avy">${badge}
-      <span><b>${escHtml(p.name)}</b><br><small class="muted">${escHtml(p.center)}</small></span></div>
-      ${dates ? `<p class="avy-dates">${dates}</p>` : ''}
-      ${note ? `<p class="avy-advice">${note}</p>` : ''}
-      ${p.travel_advice && !old && !past ? `<div class="avy-advice">${safeAdvice(p.travel_advice)}</div>` : ''}
-      <p class="hint"><a href="${link}" target="_blank" rel="noopener">Full forecast</a> · Backcountry and sidecountry only; inbounds terrain is managed by ski patrol.</p>`;
 }
 
 // ---------- trail map ----------
@@ -4489,7 +4463,6 @@ document.addEventListener('visibilitychange', () => {
     keepTodayCurrent();
     showRoadStatus(state.resortId); // road status changes through the day; it reloads the file once it's half an hour old
     loadNwsAlerts(); // asks again once the last answer is 10 minutes old
-    loadAvalanche(); // a rating may have expired meanwhile
   }
 });
 setInterval(renderStatus, 60e3);

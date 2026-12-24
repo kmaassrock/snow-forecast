@@ -824,9 +824,6 @@ button.cam { width: 100%; padding: 0; border: 0; color: inherit; cursor: pointer
 .rs-note { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--s3); }
 .avy { display: flex; align-items: center; gap: var(--s3); line-height: 1.35; }
 .avy-level { padding: 8px 14px; border-radius: var(--r-md); font-weight: 700; white-space: nowrap; }
-/* An expired or undated rating: no danger color, so it can't pass for today's. */
-.avy-old { background: transparent; color: var(--muted); border: 2px dashed var(--muted); padding: 6px 12px; }
-.avy-dates { margin: var(--s3) 0; font-size: var(--fs-sm); color: var(--text); line-height: 1.45; }
 .avy-advice { font-size: var(--fs-md); margin: var(--s3) 0; max-width: 78ch; }
 .avy-advice p, .avy-advice ul { margin: 0 0 var(--s2); }
 .avy-advice > :last-child { margin-bottom: 0; }

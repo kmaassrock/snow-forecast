@@ -537,22 +537,6 @@ function setPickedStation(r, id) {
   try { localStorage.setItem(STATION_PICK_KEY, JSON.stringify(p)); } catch {}
 }
 
-// An avalanche rating's issue and expiry times, and whether it may be shown as today's.
-// avalanche.org writes both times in UTC without saying so ("2026-12-23T13:42:00" is 6:42 am in
-// Denver), whatever the zone's own `timezone` says. A rating is 'current' only up to a stated
-// expiry: past it it's 'expired', and with no readable expiry it's 'undated'. 'none' = no rating.
-function avalancheStatus(p, now = Date.now()) {
-  const ms = (t) => {
-    if (typeof t !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t)) return null;
-    const v = Date.parse(/(Z|[+-]\d\d:?\d\d)$/i.test(t) ? t : `${t}Z`);
-    return Number.isNaN(v) ? null : v;
-  };
-  const issued = ms(p.start_date), expires = ms(p.end_date);
-  const past = expires != null && expires <= now;
-  const status = !(p.danger_level >= 1 && p.danger_level <= 5) ? 'none' : past ? 'expired' : expires == null ? 'undated' : 'current';
-  return { issued, expires, past, status };
-}
-
 if (typeof module !== 'undefined') {
-  module.exports = { avgDir, stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour, avalancheStatus };
+  module.exports = { avgDir, stationChoices, SEASON_TRIM, MODELS, FORECAST_DAYS, DEFAULT_LEAD_FACTORS, ENSEMBLE_PARENT, getForecast, periodTotal, snowType, mmToIn, sum, addDays, nowLocalHour };
 }
