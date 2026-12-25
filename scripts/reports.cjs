@@ -213,15 +213,16 @@ const PARSERS = {
   },
   telluride: {
     url: 'https://tellurideskiresort.com/snow-report/',
+    // "Last Updated" is the moment the page was opened, not when the resort reported, so no time is kept.
     parse(text) {
       const at = reportTime(text, /Last Updated: (?<month>[A-Z]+) (?<day>\d+), (?<year>\d{4}) at (?<hour>\d+):(?<minute>\d\d) ?(?<ap>[ap]m)/i, 'America/Denver');
-      return dated(at, {
+      return dayOnly(dated(at, {
         new24: num(text, /Last 24 hours ([\d.]+)/i),
         new48: num(text, /Last 48 hours ([\d.]+)/i),
         season: num(text, /Season total ([\d.]+)/i),
         baseDepth: num(text, /Snow depth ([\d.]+)/i),
         depthSrc: 'resort report',
-      });
+      }));
     },
   },
   'mt-spokane': {
