@@ -1,33 +1,43 @@
-# XcodeGen spec: `xcodegen generate` (run in ios/) makes SnowForecast.xcodeproj, which isn't
-# committed. Names, IDs and the site address are in Config.xcconfig.
 name: SnowForecast
 options:
-  deploymentTarget:
-    iOS: "17.0"
-configFiles:
-  Debug: Config.xcconfig
-  Release: Config.xcconfig
+  minimumXcodeGenVersion: 2.45.0
+  deploymentTarget: { iOS: "17.0" }
+  createIntermediateGroups: true
+configFiles: { Debug: Config.xcconfig, Release: Config.xcconfig }
 settings:
   base:
-    SWIFT_VERSION: "5.0"
+    SWIFT_VERSION: "5.0"                       # language mode, not compiler version
+    SWIFT_STRICT_CONCURRENCY: targeted
+    TARGETED_DEVICE_FAMILY: "1"
     DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)
     CODE_SIGN_STYLE: Automatic
-    TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 targets:
-  App:
+  SnowForecast:
     type: application
     platform: iOS
-    sources: [App, Shared]
+    sources:
+      - { path: Sources/Shared, type: syncedFolder }
+      - { path: Sources/Engine, type: syncedFolder }
+      - { path: Sources/Services, type: syncedFolder }
+      - { path: Sources/DesignSystem, type: syncedFolder }
+      - { path: Sources/App, type: syncedFolder }
+      - { path: Sources/Features, type: syncedFolder }
+      - { path: Resources/Assets.xcassets }
+      - { path: Resources/BundledData, type: folder, buildPhase: resources }
+      - { path: Resources/Fixtures, type: folder, buildPhase: resources }      # Debug only, see configs below
+      - { path: Support/App/PrivacyInfo.xcprivacy, buildPhase: resources }
     info:
-      path: App/Info.plist
+      path: Support/App/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         SiteURL: $(SITE_URL)
         AppGroup: $(APP_GROUP)
+        URLScheme: $(URL_SCHEME)
         UILaunchScreen: {}
+        UIRequiresFullScreen: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
@@ -38,21 +48,23 @@ targets:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [$(URL_SCHEME)]
     entitlements:
-      path: App/App.entitlements
-      properties:
-        com.apple.security.application-groups: [$(APP_GROUP)]
+      path: Support/App/App.entitlements
+      properties: { com.apple.security.application-groups: [$(APP_GROUP)] }
     settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID)
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    dependencies:
-      - target: Widget
-  Widget:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID), ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon }
+      configs:
+        Release: { EXCLUDED_SOURCE_FILE_NAMES: Fixtures }
+    dependencies: [{ target: SnowForecastWidget }]
+  SnowForecastWidget:
     type: app-extension
     platform: iOS
-    sources: [Widget, Shared]
+    sources:
+      - { path: Sources/Widget, type: syncedFolder }
+      - { path: Sources/Shared, type: syncedFolder }
+      - { path: Resources/BundledData/catalog.json, buildPhase: resources }    # lands at the extension's root
+      - { path: Support/Widget/PrivacyInfo.xcprivacy, buildPhase: resources }
     info:
-      path: Widget/Info.plist
+      path: Support/Widget/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -60,22 +72,34 @@ targets:
         SiteURL: $(SITE_URL)
         AppGroup: $(APP_GROUP)
         URLScheme: $(URL_SCHEME)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
     entitlements:
-      path: Widget/Widget.entitlements
-      properties:
-        com.apple.security.application-groups: [$(APP_GROUP)]
+      path: Support/Widget/Widget.entitlements
+      properties: { com.apple.security.application-groups: [$(APP_GROUP)] }
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).widget }
+  SnowForecastTests:                           # unhosted: compiles the core itself, never launches the app
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - { path: Tests/SnowForecastTests, type: syncedFolder, excludes: [Golden] }
+      - { path: Tests/SnowForecastTests/Golden, type: folder, buildPhase: resources }
+      - { path: Sources/Shared, type: syncedFolder }
+      - { path: Sources/Engine, type: syncedFolder }
+      - { path: Sources/Services, type: syncedFolder }
+      - { path: Resources/BundledData, type: folder, buildPhase: resources }
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).widget
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
 schemes:
-  App:
-    build:
-      targets:
-        App: all
-        Widget: all
-    run:
-      config: Debug
-    archive:
-      config: Release
+  SnowForecast:
+    build: { targets: { SnowForecast: all, SnowForecastWidget: all, SnowForecastTests: [test] } }
+    run: { config: Debug }
+    test: { config: Debug, targets: [SnowForecastTests] }
+    archive: { config: Release }
+  Core:                                        # Engine and Services gates; ignores broken UI code
+    build: { targets: { SnowForecastTests: all } }
+    test: { config: Debug, targets: [SnowForecastTests] }
