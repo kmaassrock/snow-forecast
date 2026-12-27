@@ -1,14 +1,14 @@
 name: iPhone app
 
-# Builds the iPhone app (ios/) on one of GitHub's Macs, so no Mac of your own is needed.
-# Every change checks that it still builds. Run it by hand with "Upload to TestFlight"
-# ticked to send a build to TestFlight, once the Apple developer secrets below are set.
+# Builds and tests the native SwiftUI iPhone app (ios/) on GitHub's Macs.
+# Every change runs the Core golden-parity test suite and checks the simulator build.
+# Run by hand with "Upload to TestFlight" ticked to archive and upload once secrets are set.
 on:
   push:
     branches: [main]
-    paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
+    paths: ['ios/**', '.github/workflows/ios.yml', 'core.js', 'app.js', 'history.js', 'nws.js', 'resorts.js', 'cams.js', 'passes.js', 'report-links.js', 'alert-topics.js', 'scoreboard.js']
   pull_request:
-    paths: ['ios/**', '.github/workflows/ios.yml', 'resorts.js', 'scripts/app-resorts.cjs']
+    paths: ['ios/**', '.github/workflows/ios.yml', 'core.js', 'app.js', 'history.js', 'nws.js', 'resorts.js', 'cams.js', 'passes.js', 'report-links.js', 'alert-topics.js', 'scoreboard.js']
   workflow_dispatch:
     inputs:
       testflight:
@@ -22,42 +22,50 @@ permissions:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - name: Use Xcode 26 (the App Store needs apps built with it)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Use Xcode 26 or newer
         run: |
           ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$X" ] || { echo "::error::No Xcode 26 on this runner"; exit 1; }
+          X=$(ls -d /Applications/Xcode_2*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::No Xcode 26+ on this runner"; exit 1; }
           sudo xcode-select -s "$X" && xcodebuild -version
-      - name: Mountain list
-        run: node scripts/app-resorts.cjs
-      - name: Make the Xcode project
+      - name: Sync bundled data and golden test fixtures
+        run: node ios/scripts/sync-bundled-data.mjs --golden
+      - name: Generate Xcode project
         run: brew install xcodegen && cd ios && xcodegen generate
-      - name: Build for the simulator (no signing)
+      - name: Run Core unit and golden parity tests
         run: |
           set -o pipefail
-          xcodebuild -project ios/SnowForecast.xcodeproj -scheme App -configuration Debug \
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
+          xcodebuild -project ios/SnowForecast.xcodeproj -scheme Core -configuration Debug \
+            -destination "id=$DEV" -derivedDataPath build/dd \
+            CODE_SIGN_IDENTITY=- test | tail -n 60
+      - name: Build app and widget for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/SnowForecast.xcodeproj -scheme SnowForecast -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
-            CODE_SIGNING_ALLOWED=NO build | tail -n 60
-      # Opens the app in a simulated iPhone and saves a picture of each tab, so a change
-      # can be looked at without a Mac (Actions run > Artifacts > screenshots).
+            CODE_SIGN_IDENTITY=- build | tail -n 60
       - name: Screenshots
+        continue-on-error: true
         run: |
           DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
-          APP=build/dd/Build/Products/Debug-iphonesimulator/App.app
-          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' $APP/Info.plist)
-          xcrun simctl boot $DEV && xcrun simctl bootstatus $DEV
-          xcrun simctl install $DEV $APP
-          xcrun simctl privacy $DEV grant location $ID || true
-          xcrun simctl location $DEV set 37.48,-106.80 || true
+          APP=build/dd/Build/Products/Debug-iphonesimulator/SnowForecast.app
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV"
+          xcrun simctl install "$DEV" "$APP"
           mkdir -p build/shots
-          for t in 0 1 2; do
-            xcrun simctl terminate $DEV $ID 2>/dev/null || true
-            xcrun simctl launch $DEV $ID -startTab $t
-            sleep 20
-            xcrun simctl io $DEV screenshot build/shots/tab-$t.png
+          for t in 0 1 2 3 4; do
+            xcrun simctl terminate "$DEV" "$ID" 2>/dev/null || true
+            xcrun simctl launch "$DEV" "$ID" -fixture powder -startTab "$t"
+            sleep 5
+            xcrun simctl io "$DEV" screenshot "build/shots/tab-$t.png"
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -83,20 +91,24 @@ jobs:
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Use Xcode 26 (the App Store needs apps built with it)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Use Xcode 26 or newer
         run: |
           ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$X" ] || { echo "::error::No Xcode 26 on this runner"; exit 1; }
+          X=$(ls -d /Applications/Xcode_2*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::No Xcode 26+ on this runner"; exit 1; }
           sudo xcode-select -s "$X" && xcodebuild -version
-      - name: Check the secrets are set
+      - name: Check secrets and bundle ID
         run: |
           for v in TEAM KEY_ID ISSUER; do [ -n "${!v}" ] || { echo "::error::Missing secret for $v"; exit 1; }; done
-      - name: Mountain list
-        run: node scripts/app-resorts.cjs
-      - name: Make the Xcode project
+          ! grep -q '^BUNDLE_ID = com\.example\.' ios/Config.xcconfig || { echo "::error::Set a real BUNDLE_ID in ios/Config.xcconfig before uploading"; exit 1; }
+      - name: Sync bundled data
+        run: node ios/scripts/sync-bundled-data.mjs
+      - name: Generate Xcode project
         run: brew install xcodegen && cd ios && xcodegen generate
-      - name: API key
+      - name: Write API key
         env:
           P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
@@ -105,8 +117,8 @@ jobs:
       - name: Archive
         run: |
           set -o pipefail
-          xcodebuild -project ios/SnowForecast.xcodeproj -scheme App -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+          xcodebuild -project ios/SnowForecast.xcodeproj -scheme SnowForecast -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/SnowForecast.xcarchive \
             DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
@@ -114,20 +126,12 @@ jobs:
       - name: Upload to TestFlight
         run: |
           set -o pipefail
-          cat > build/export.plist <<PLIST
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict>
-            <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
-            <key>teamID</key><string>$TEAM</string>
-            <key>signingStyle</key><string>automatic</string>
-          </dict></plist>
-          PLIST
-          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/export.plist \
+          cp ios/ExportOptions.plist build/export.plist
+          /usr/libexec/PlistBuddy -c "Set :teamID $TEAM" build/export.plist
+          xcodebuild -exportArchive -archivePath build/SnowForecast.xcarchive -exportOptionsPlist build/export.plist \
             -exportPath build/export -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" | tail -n 40
-      - name: Remove the key
+      - name: Remove API key
         if: always()
         run: rm -rf ~/private_keys
