@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "resorts": {
   "arapahoe-basin": {
    "maps": [
@@ -88,42 +88,12 @@
   "copper-mountain": {
    "maps": [
     {
-     "id": 36383,
-     "year": 2025,
-     "img": "https://files.skimap.org/7jl1c5c3187l8gekxvya7umbfos8",
-     "avif": "https://files.skimap.org/2piwp314dcn6g4p2ud0gowji1tvc 800w, https://files.skimap.org/eusso9azzksai2rn9lm0u98e0gws 1200w",
+     "id": 51070,
+     "year": 2026,
+     "img": "https://files.skimap.org/l1p31ossvjtwoq1znp8mrd5przsf",
+     "avif": "https://files.skimap.org/tbk00vutd8hwkkh07m5ydrmllu44 800w, https://files.skimap.org/20l5bljr6vqc2gp30vxlf61bvg82 1200w",
      "w": 1000,
-     "h": 808,
-     "artist": "James Niehues",
-     "area": 509
-    },
-    {
-     "id": 36384,
-     "year": 2025,
-     "img": "https://files.skimap.org/bzoozmy6bk85o4yqh0w1pya1vt46",
-     "avif": "https://files.skimap.org/2msq4r7thqequaic2s1uaxh876sj 800w, https://files.skimap.org/pkyw3636lcgbwpmdbdp1imznrxss 1200w",
-     "w": 1000,
-     "h": 1471,
-     "artist": null,
-     "area": 509
-    },
-    {
-     "id": 36386,
-     "year": 2025,
-     "img": "https://files.skimap.org/dy9bkoc4w7vxujl79ucvj9bdgxva",
-     "avif": "https://files.skimap.org/a17g8910hieqqosvn8mdrdujg62n 800w, https://files.skimap.org/t5crduu7cx381bakgv1yafdjcvho 1200w",
-     "w": 1000,
-     "h": 667,
-     "artist": null,
-     "area": 509
-    },
-    {
-     "id": 36388,
-     "year": 2025,
-     "img": "https://files.skimap.org/nrdcf7va4p7wyq4s4raht8os2gyl",
-     "avif": "https://files.skimap.org/3jvbrjnxb1fsj7reloh5af969tsm 800w, https://files.skimap.org/e1345tjry4x330sxu5pegay750hw 1200w",
-     "w": 1000,
-     "h": 874,
+     "h": 875,
      "artist": null,
      "area": 509
     }
@@ -654,12 +624,12 @@
   "heavenly": {
    "maps": [
     {
-     "id": 48798,
-     "year": 2025,
-     "img": "https://files.skimap.org/ujymk96phxwprx66kkzhfziwrqbh",
-     "avif": "https://files.skimap.org/xfd28welai18tr1av6b3mf1j066s 800w, https://files.skimap.org/phtm9mh4etb05ai55s9ncthe8sje 1200w",
+     "id": 51080,
+     "year": 2026,
+     "img": "https://files.skimap.org/fcc0vjo4ems88lj4a9v61be1o1rh",
+     "avif": "https://files.skimap.org/78j8lc38jai5emsilh2hg2sdabnm 800w, https://files.skimap.org/um7s6leodvy2z8saquzfb6tb9lcn 1200w",
      "w": 1000,
-     "h": 1000,
+     "h": 1355,
      "artist": null,
      "area": 544
     }
@@ -668,13 +638,13 @@
   "homewood": {
    "maps": [
     {
-     "id": 43085,
+     "id": 51081,
      "year": 2026,
-     "img": "https://files.skimap.org/er03n0sji1exyoytpr6wwaycd07n",
-     "avif": "https://files.skimap.org/rsqw779mlymxpv07iga09njstd9a 800w, https://files.skimap.org/imbig6q88o0fl5i8t33qatoo71h1 1200w",
+     "img": "https://files.skimap.org/ej4gar7t1qngj4f9oqnz2h1fnp59",
+     "avif": "https://files.skimap.org/cqmetsq7fnjzq5mzv84cqasza97a 800w, https://files.skimap.org/x1lbzdq8vi70po9fwavhirzpopfm 1200w",
      "w": 1000,
      "h": 861,
-     "artist": "VistaMap (Gary Milliken)",
+     "artist": null,
      "area": 545
     }
    ]
@@ -758,7 +728,7 @@
      "avif": "https://files.skimap.org/8g7s1fyk2rd6v0wkew4cwhw4jcqi 800w, https://files.skimap.org/ijdr9jdj7js70zh3pmv40600y4po 1200w",
      "w": 1000,
      "h": 663,
-     "artist": null,
+     "artist": "VistaMap (Gary Milliken)",
      "area": 522
     },
     {
@@ -768,7 +738,7 @@
      "avif": "https://files.skimap.org/tihlyr0asl1x16etliqbwmwduzre 800w, https://files.skimap.org/qnayvikm0sl84d7x1z2tps1ypt0z 1200w",
      "w": 1000,
      "h": 502,
-     "artist": null,
+     "artist": "VistaMap (Gary Milliken)",
      "area": 522
     }
    ]
@@ -782,7 +752,7 @@
      "avif": "https://files.skimap.org/3wy37qsm3i2iuwwh2r3aeycbst5v 800w, https://files.skimap.org/ylxj96b1ewu5sxgvtrmfulvlrs47 1200w",
      "w": 1000,
      "h": 677,
-     "artist": null,
+     "artist": "VistaMap (Gary Milliken)",
      "area": 538
     },
     {
@@ -792,7 +762,7 @@
      "avif": "https://files.skimap.org/8g7s1fyk2rd6v0wkew4cwhw4jcqi 800w, https://files.skimap.org/ijdr9jdj7js70zh3pmv40600y4po 1200w",
      "w": 1000,
      "h": 663,
-     "artist": null,
+     "artist": "VistaMap (Gary Milliken)",
      "area": 538
     }
    ]
@@ -922,12 +892,12 @@
   "mt-spokane": {
    "maps": [
     {
-     "id": 45600,
-     "year": 2024,
-     "img": "https://files.skimap.org/28mztfn869qjn8zr2mwnt8mrhwtz",
-     "avif": "https://files.skimap.org/crtoctm7xxn9t4u0utit5d3js4gk 800w, https://files.skimap.org/4u734wm6g72ks0u175qjqc66npo0 1200w",
+     "id": 51002,
+     "year": 2026,
+     "img": "https://files.skimap.org/fwg7mc81wps6rk2yaej1xfolo5rz",
+     "avif": "https://files.skimap.org/far3xo0196vuoyad5gp2j1qnxvfg 800w, https://files.skimap.org/spffksh915iboa0wfyxqr2u0ad6z 1200w",
      "w": 1000,
-     "h": 548,
+     "h": 543,
      "artist": "VistaMap (Gary Milliken)",
      "area": 189
     }
@@ -950,30 +920,30 @@
   "summit-at-snoqualmie": {
    "maps": [
     {
-     "id": 40854,
-     "year": 2025,
-     "img": "https://files.skimap.org/zrhg335f7lpu3e8gy2yxeotkv3qd",
-     "avif": "https://files.skimap.org/voecz0do7tbqlxhvcbzsd6h8gkuv 800w, https://files.skimap.org/kkq5rskwqar9h5owq2c5ij2j52hf 1200w",
+     "id": 51004,
+     "year": 2026,
+     "img": "https://files.skimap.org/voy1ooybbjyiqbmiwtchj6oc2sg0",
+     "avif": "https://files.skimap.org/sgoltvghlbg2tia5v13odbcyco43 800w, https://files.skimap.org/muhxph1ivpqop9e57cwk2cjioh36 1200w",
      "w": 1000,
      "h": 503,
      "artist": null,
      "area": 194
     },
     {
-     "id": 40855,
-     "year": 2025,
-     "img": "https://files.skimap.org/9kgsiib8ucm1oz3a5mr5b7avmqgu",
-     "avif": "https://files.skimap.org/pz8r6h3mtygyr2azyks2u3iz49xb 800w, https://files.skimap.org/81q54laieat3ulh9ovlfir5a6zm5 1200w",
+     "id": 51005,
+     "year": 2026,
+     "img": "https://files.skimap.org/ie3r5npv3g0g00cryeq3583ukyye",
+     "avif": "https://files.skimap.org/v187i3qmutpr2o4tcanhmcer1huc 800w, https://files.skimap.org/cd3ttzujnc38wxv462txl7gu4ftm 1200w",
      "w": 1000,
      "h": 503,
      "artist": null,
      "area": 194
     },
     {
-     "id": 40856,
-     "year": 2025,
-     "img": "https://files.skimap.org/izc3xad508itl5la06ay6hw79go4",
-     "avif": "https://files.skimap.org/8w2g8ktlidxkfl3xrm2ji36hf6f2 800w, https://files.skimap.org/hchyuys87jweak4dahdqlhocva7k 1200w",
+     "id": 51006,
+     "year": 2026,
+     "img": "https://files.skimap.org/5ezdiqyfumpzaoey6x4ac2tk0rwl",
+     "avif": "https://files.skimap.org/utz0lzpdmu2agj6bmigllk9h11wk 800w, https://files.skimap.org/631sdrl90dsluhfjxwzjpgs3u4jt 1200w",
      "w": 1000,
      "h": 503,
      "artist": null,
@@ -1056,7 +1026,7 @@
      "avif": "https://files.skimap.org/whiuucxgxtxmza7lcd4t10875nuy 800w, https://files.skimap.org/bsmdv44pcvje9ydcz605t7euf8d3 1200w",
      "w": 1000,
      "h": 850,
-     "artist": null,
+     "artist": "VistaMap (Gary Milliken)",
      "area": 271
     }
    ]
@@ -1106,12 +1076,12 @@
   "bogus-basin": {
    "maps": [
     {
-     "id": 49552,
+     "id": 51067,
      "year": 2026,
-     "img": "https://files.skimap.org/8z5tvzgoucfh7rzvodvsogklroti",
-     "avif": "https://files.skimap.org/2cf199li8favd07wh4fox477xzab 800w, https://files.skimap.org/09a5neylxypqmv4g8rnjou25bfgu 1200w",
+     "img": "https://files.skimap.org/rws0z714qh85c470f3s3296hhrqd",
+     "avif": "https://files.skimap.org/jf8f1x8z5lcdmyu3785nghkynwcd 800w, https://files.skimap.org/5cmdj9sgd2smm8oja8kj6t2eof6g 1200w",
      "w": 1000,
-     "h": 686,
+     "h": 1310,
      "artist": null,
      "area": 487
     }
@@ -1120,22 +1090,12 @@
   "brundage-mountain": {
    "maps": [
     {
-     "id": 45848,
-     "year": 2025,
-     "img": "https://files.skimap.org/bsgnlwe5ryvj6u7ngpa4gs1qgtgn",
-     "avif": "https://files.skimap.org/xw3f232k6krgoqdfcum00rdhuceb 800w, https://files.skimap.org/saavlf7d1eihanw6nc1wwco1z56h 1200w",
+     "id": 51066,
+     "year": 2026,
+     "img": "https://files.skimap.org/d98k2oq4h9u5ccdy677w9bbh4kgo",
+     "avif": "https://files.skimap.org/t8jbkoslqibr7g6w8d402ankzh7e 800w, https://files.skimap.org/vqxd2o4sorvw4mowq5h7ton0eje7 1200w",
      "w": 1000,
-     "h": 774,
-     "artist": "James Niehues",
-     "area": 483
-    },
-    {
-     "id": 49307,
-     "year": 2025,
-     "img": "https://files.skimap.org/7v1i9lpmguqo337eqs4qei0f8zah",
-     "avif": "https://files.skimap.org/2wsba8j5aqxenjzawrmtmibmuk6a 800w, https://files.skimap.org/8z9cdrvbb6rvb8ei56tnckuwlzws 1200w",
-     "w": 1000,
-     "h": 757,
+     "h": 688,
      "artist": null,
      "area": 483
     }
@@ -1286,12 +1246,12 @@
   "blacktail-mountain": {
    "maps": [
     {
-     "id": 45760,
-     "year": 2025,
-     "img": "https://files.skimap.org/emn7vnza01yk3ybem0htbd70cid5",
-     "avif": "https://files.skimap.org/a8ys2ton1q0oa8jb57rfpjl7e2oe 800w, https://files.skimap.org/sn4unaj6jh0kchhroz04ua9goqix 1200w",
+     "id": 51050,
+     "year": 2026,
+     "img": "https://files.skimap.org/7krk5l8mmy45gun9dzk5keilbzp3",
+     "avif": "https://files.skimap.org/ba2ej3i74vd6lc7yi5zt6ak1ykoh 800w, https://files.skimap.org/w2ypvjlfczxnqbb1x4hshbg9q89t 1200w",
      "w": 1000,
-     "h": 548,
+     "h": 544,
      "artist": null,
      "area": 363
     }
@@ -1480,13 +1440,13 @@
   "jackson-hole": {
    "maps": [
     {
-     "id": 37233,
-     "year": 2025,
-     "img": "https://files.skimap.org/21rtuoku7ajtdzzsnx15bj1e23ej",
-     "avif": "https://files.skimap.org/49e3kwfosmqd6dzic6iow28se1no 800w, https://files.skimap.org/oytpx0xfw4ninxhvitcg8px2tqjq 1200w",
+     "id": 51043,
+     "year": 2026,
+     "img": "https://files.skimap.org/p6l5l119obsuarc3psb4j1nq5ibu",
+     "avif": "https://files.skimap.org/5f4znqkmyj7xfctrkehtfe50ejk6 800w, https://files.skimap.org/e18daximlwpgm2hs25teum8dui4l 1200w",
      "w": 1000,
-     "h": 633,
-     "artist": "James Niehues",
+     "h": 663,
+     "artist": null,
      "area": 151
     }
    ]
@@ -1605,6 +1565,16 @@
      "w": 1000,
      "h": 555,
      "artist": "Senan Gorman (North Pole Design)",
+     "area": 333
+    },
+    {
+     "id": 51045,
+     "year": 2025,
+     "img": "https://files.skimap.org/x7a03egh9366r6ygi7nd63exd7je",
+     "avif": "https://files.skimap.org/963jdh4j7dwvpmhz7zws5i1te6uk 800w, https://files.skimap.org/78olqu3mk0sw8ckxwe53fihbcpi9 1200w",
+     "w": 1000,
+     "h": 657,
+     "artist": null,
      "area": 333
     }
    ]
@@ -1770,19 +1740,29 @@
      "h": 1104,
      "artist": "James Niehues",
      "area": 32
+    },
+    {
+     "id": 50979,
+     "year": 2026,
+     "img": "https://files.skimap.org/ig6wtklv8m2i5ax2bhfpodmxa690",
+     "avif": "https://files.skimap.org/xq6pnu6b9xghqn8ixj2w37h4w3z5 800w, https://files.skimap.org/jjb47nv1of4ulwdhaq92usigl9yq 1200w",
+     "w": 1000,
+     "h": 1104,
+     "artist": "James Niehues",
+     "area": 32
     }
    ]
   },
   "silverstar": {
    "maps": [
     {
-     "id": 36748,
+     "id": 50983,
      "year": 2025,
-     "img": "https://files.skimap.org/g11r4wqtwx4uy9f7yh06p0hl0mgg",
-     "avif": "https://files.skimap.org/y3vog8wdje0saahp3t19v2rol5gu 800w, https://files.skimap.org/7vjfzpbo5imeiahnvo3yut9618am 1200w",
+     "img": "https://files.skimap.org/0zgla6ikaqqgb7sf5dskk25v62de",
+     "avif": "https://files.skimap.org/qvk5frg4qicxv9oess7lf5vigvr9 800w, https://files.skimap.org/pi4zbgbehsyul2jo5b9iomz7lsyc 1200w",
      "w": 1000,
-     "h": 1178,
-     "artist": "James Niehues",
+     "h": 633,
+     "artist": null,
      "area": 44
     }
    ]
@@ -1856,12 +1836,12 @@
   "nakiska": {
    "maps": [
     {
-     "id": 45426,
-     "year": 2025,
-     "img": "https://files.skimap.org/45rgoycq1yrwtbd0xrvva0rci86k",
-     "avif": "https://files.skimap.org/3z9oyeu6wzuxrql9tqwuwmccz6kf 800w, https://files.skimap.org/65mdfce3d4uk6my0l41slqd66fi6 1200w",
+     "id": 50973,
+     "year": 2026,
+     "img": "https://files.skimap.org/ln6grh0vib2v0nc4dcl8p8f5fazj",
+     "avif": "https://files.skimap.org/8duuje4odid8d16a463tvx4e74aa 800w, https://files.skimap.org/kgmp3xxaxz2e352zyqm21c35tvtw 1200w",
      "w": 1000,
-     "h": 829,
+     "h": 830,
      "artist": null,
      "area": 9
     }
@@ -1908,13 +1888,13 @@
   "mont-sainte-anne": {
    "maps": [
     {
-     "id": 28195,
-     "year": 2023,
-     "img": "https://files.skimap.org/xayu6y5g5qlpcqths9j6tvdgigui",
-     "avif": "https://files.skimap.org/vcg2f0t0pe78m01ybf093grw14vb 800w, https://files.skimap.org/fo1exqb58nb7yd1wmcoxh9umffzz 1200w",
+     "id": 50891,
+     "year": 2026,
+     "img": "https://files.skimap.org/pidrkhq5fb8r09ntbdklsce0pog7",
+     "avif": "https://files.skimap.org/kn7ap4wq8nc1d6oxj33xej8manwo 800w, https://files.skimap.org/oh8iyfysz25zzdb9l3lg39qzqeci 1200w",
      "w": 1000,
-     "h": 773,
-     "artist": "Murray Hay",
+     "h": 1438,
+     "artist": null,
      "area": 87
     }
    ]
