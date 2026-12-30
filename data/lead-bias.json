@@ -1,168 +1,168 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "logsSince": "2026-11-07",
   "snowyMm": 4,
   "priorDates": 30,
   "factors": {
-    "1": 0.856,
-    "2": 0.91,
-    "3": 0.92,
-    "4": 0.942,
-    "5": 0.942,
-    "6": 0.896,
-    "7": 0.834,
-    "8": 0.829,
-    "9": 0.772,
-    "10": 0.818,
-    "11": 0.735,
-    "12": 0.601,
-    "13": 0.619,
-    "14": 0.636,
-    "15": 0.834
+    "1": 0.86,
+    "2": 0.919,
+    "3": 0.933,
+    "4": 0.96,
+    "5": 0.959,
+    "6": 0.915,
+    "7": 0.85,
+    "8": 0.852,
+    "9": 0.796,
+    "10": 0.851,
+    "11": 0.77,
+    "12": 0.638,
+    "13": 0.629,
+    "14": 0.696,
+    "15": 0.85
   },
   "measuredShare": {
-    "1": 55,
-    "2": 55,
-    "3": 55,
-    "4": 56,
-    "5": 53,
-    "6": 54,
-    "7": 52,
+    "1": 56,
+    "2": 56,
+    "3": 56,
+    "4": 57,
+    "5": 54,
+    "6": 55,
+    "7": 53,
     "8": 52,
-    "9": 55,
+    "9": 56,
     "10": 55,
-    "11": 53,
-    "12": 49,
+    "11": 54,
+    "12": 50,
     "13": 52,
-    "14": 45,
+    "14": 46,
     "15": 0
   },
   "leads": {
     "1": {
-      "snowyDays": 674,
-      "snowyDates": 37,
-      "forecastMm": 11411,
-      "measuredMm": 9830,
-      "allForecastMm": 12333,
-      "allMeasuredMm": 12009,
-      "ratio": 0.861
+      "snowyDays": 695,
+      "snowyDates": 38,
+      "forecastMm": 11921,
+      "measuredMm": 10353,
+      "allForecastMm": 12855,
+      "allMeasuredMm": 12603,
+      "ratio": 0.868
     },
     "2": {
-      "snowyDays": 682,
-      "snowyDates": 37,
-      "forecastMm": 10353,
-      "measuredMm": 9764,
-      "allForecastMm": 11300,
-      "allMeasuredMm": 12022,
-      "ratio": 0.943
+      "snowyDays": 702,
+      "snowyDates": 38,
+      "forecastMm": 10738,
+      "measuredMm": 10284,
+      "allForecastMm": 11699,
+      "allMeasuredMm": 12616,
+      "ratio": 0.958
     },
     "3": {
-      "snowyDays": 660,
-      "snowyDates": 37,
-      "forecastMm": 9755,
-      "measuredMm": 9055,
-      "allForecastMm": 10811,
-      "allMeasuredMm": 11331,
-      "ratio": 0.928
+      "snowyDays": 681,
+      "snowyDates": 38,
+      "forecastMm": 10073,
+      "measuredMm": 9581,
+      "allForecastMm": 11141,
+      "allMeasuredMm": 11925,
+      "ratio": 0.951
     },
     "4": {
-      "snowyDays": 611,
-      "snowyDates": 38,
-      "forecastMm": 8387,
-      "measuredMm": 8245,
-      "allForecastMm": 9537,
-      "allMeasuredMm": 10726,
-      "ratio": 0.983
+      "snowyDays": 636,
+      "snowyDates": 39,
+      "forecastMm": 8668,
+      "measuredMm": 8786,
+      "allForecastMm": 9835,
+      "allMeasuredMm": 11321,
+      "ratio": 1.014
     },
     "5": {
-      "snowyDays": 624,
-      "snowyDates": 34,
-      "forecastMm": 7643,
-      "measuredMm": 7544,
-      "allForecastMm": 8962,
-      "allMeasuredMm": 10676,
-      "ratio": 0.987
+      "snowyDays": 643,
+      "snowyDates": 35,
+      "forecastMm": 7915,
+      "measuredMm": 8062,
+      "allForecastMm": 9252,
+      "allMeasuredMm": 11270,
+      "ratio": 1.019
     },
     "6": {
-      "snowyDays": 568,
-      "snowyDates": 35,
-      "forecastMm": 6868,
-      "measuredMm": 6307,
-      "allForecastMm": 8321,
-      "allMeasuredMm": 10198,
-      "ratio": 0.918
+      "snowyDays": 586,
+      "snowyDates": 36,
+      "forecastMm": 7150,
+      "measuredMm": 6817,
+      "allForecastMm": 8622,
+      "allMeasuredMm": 10792,
+      "ratio": 0.953
     },
     "7": {
-      "snowyDays": 586,
-      "snowyDates": 33,
-      "forecastMm": 6778,
-      "measuredMm": 5611,
-      "allForecastMm": 8082,
-      "allMeasuredMm": 9258,
-      "ratio": 0.828
+      "snowyDays": 600,
+      "snowyDates": 34,
+      "forecastMm": 7067,
+      "measuredMm": 6066,
+      "allForecastMm": 8418,
+      "allMeasuredMm": 9855,
+      "ratio": 0.858
     },
     "8": {
-      "snowyDays": 632,
-      "snowyDates": 32,
-      "forecastMm": 6941,
-      "measuredMm": 5723,
-      "allForecastMm": 8298,
-      "allMeasuredMm": 8664,
-      "ratio": 0.824
+      "snowyDays": 651,
+      "snowyDates": 33,
+      "forecastMm": 7240,
+      "measuredMm": 6175,
+      "allForecastMm": 8640,
+      "allMeasuredMm": 9261,
+      "ratio": 0.853
     },
     "9": {
-      "snowyDays": 625,
-      "snowyDates": 37,
-      "forecastMm": 6910,
-      "measuredMm": 4983,
-      "allForecastMm": 8264,
-      "allMeasuredMm": 8232,
-      "ratio": 0.721
+      "snowyDays": 635,
+      "snowyDates": 38,
+      "forecastMm": 7008,
+      "measuredMm": 5278,
+      "allForecastMm": 8401,
+      "allMeasuredMm": 8829,
+      "ratio": 0.753
     },
     "10": {
-      "snowyDays": 660,
-      "snowyDates": 36,
-      "forecastMm": 6147,
-      "measuredMm": 4948,
-      "allForecastMm": 7489,
-      "allMeasuredMm": 7318,
-      "ratio": 0.805
+      "snowyDays": 669,
+      "snowyDates": 37,
+      "forecastMm": 6220,
+      "measuredMm": 5298,
+      "allForecastMm": 7622,
+      "allMeasuredMm": 7915,
+      "ratio": 0.852
     },
     "11": {
-      "snowyDays": 622,
-      "snowyDates": 34,
-      "forecastMm": 6145,
-      "measuredMm": 3983,
-      "allForecastMm": 7393,
-      "allMeasuredMm": 7198,
-      "ratio": 0.648
+      "snowyDays": 639,
+      "snowyDates": 35,
+      "forecastMm": 6247,
+      "measuredMm": 4376,
+      "allForecastMm": 7540,
+      "allMeasuredMm": 7795,
+      "ratio": 0.701
     },
     "12": {
-      "snowyDays": 426,
-      "snowyDates": 29,
-      "forecastMm": 4637,
-      "measuredMm": 1671,
-      "allForecastMm": 5571,
-      "allMeasuredMm": 5418,
-      "ratio": 0.36
+      "snowyDays": 456,
+      "snowyDates": 30,
+      "forecastMm": 5203,
+      "measuredMm": 2215,
+      "allForecastMm": 6148,
+      "allMeasuredMm": 6015,
+      "ratio": 0.426
     },
     "13": {
-      "snowyDays": 412,
-      "snowyDates": 32,
-      "forecastMm": 4228,
-      "measuredMm": 1768,
-      "allForecastMm": 5001,
-      "allMeasuredMm": 5451,
-      "ratio": 0.418
+      "snowyDays": 425,
+      "snowyDates": 33,
+      "forecastMm": 4298,
+      "measuredMm": 1844,
+      "allForecastMm": 5116,
+      "allMeasuredMm": 6050,
+      "ratio": 0.429
     },
     "14": {
-      "snowyDays": 331,
-      "snowyDates": 25,
-      "forecastMm": 3148,
-      "measuredMm": 1255,
-      "allForecastMm": 4086,
-      "allMeasuredMm": 4437,
-      "ratio": 0.399
+      "snowyDays": 370,
+      "snowyDates": 26,
+      "forecastMm": 3534,
+      "measuredMm": 1831,
+      "allForecastMm": 4488,
+      "allMeasuredMm": 5044,
+      "ratio": 0.518
     },
     "15": {
       "snowyDays": 0,
@@ -176,74 +176,74 @@
   },
   "ensembleCheck": {
     "1": {
-      "days": 1839,
-      "blendMaeMm": 2.6,
+      "days": 1911,
+      "blendMaeMm": 2.7,
       "ensMaeMm": 2.6
     },
     "2": {
-      "days": 1760,
+      "days": 1833,
       "blendMaeMm": 2.8,
-      "ensMaeMm": 2.8
+      "ensMaeMm": 2.9
     },
     "3": {
-      "days": 1681,
+      "days": 1754,
       "blendMaeMm": 3.2,
       "ensMaeMm": 3.2
     },
     "4": {
-      "days": 1602,
+      "days": 1675,
       "blendMaeMm": 3.3,
-      "ensMaeMm": 3.2
+      "ensMaeMm": 3.3
     },
     "5": {
-      "days": 1523,
-      "blendMaeMm": 3.6,
-      "ensMaeMm": 3.5
+      "days": 1596,
+      "blendMaeMm": 3.7,
+      "ensMaeMm": 3.6
     },
     "6": {
-      "days": 1443,
+      "days": 1515,
       "blendMaeMm": 4.1,
       "ensMaeMm": 4
     },
     "7": {
-      "days": 1367,
+      "days": 1439,
       "blendMaeMm": 4.5,
-      "ensMaeMm": 4.1
-    },
-    "8": {
-      "days": 1287,
-      "blendMaeMm": 4.7,
       "ensMaeMm": 4.2
     },
+    "8": {
+      "days": 1360,
+      "blendMaeMm": 4.7,
+      "ensMaeMm": 4.3
+    },
     "9": {
-      "days": 1208,
-      "blendMaeMm": 4.6,
-      "ensMaeMm": 3.9
-    },
-    "10": {
-      "days": 1131,
-      "blendMaeMm": 3.9,
-      "ensMaeMm": 3.4
-    },
-    "11": {
-      "days": 1053,
-      "blendMaeMm": 4.9,
+      "days": 1281,
+      "blendMaeMm": 4.7,
       "ensMaeMm": 4
     },
-    "12": {
-      "days": 975,
+    "10": {
+      "days": 1204,
       "blendMaeMm": 4.1,
-      "ensMaeMm": 3.1
+      "ensMaeMm": 3.5
+    },
+    "11": {
+      "days": 1125,
+      "blendMaeMm": 5.1,
+      "ensMaeMm": 4.2
+    },
+    "12": {
+      "days": 1047,
+      "blendMaeMm": 4.2,
+      "ensMaeMm": 3.3
     },
     "13": {
-      "days": 897,
-      "blendMaeMm": 5.1,
-      "ensMaeMm": 3.4
+      "days": 970,
+      "blendMaeMm": 5.4,
+      "ensMaeMm": 3.7
     },
     "14": {
-      "days": 826,
-      "blendMaeMm": 4.2,
-      "ensMaeMm": 2.8
+      "days": 895,
+      "blendMaeMm": 4.3,
+      "ensMaeMm": 3.1
     }
   }
 }
